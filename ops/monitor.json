@@ -1,15 +1,27 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2026-11-29 07:45",
- "checked_at_utc": "2026-11-28T22:45:30Z",
- "ok": true,
+ "checked_at": "2026-11-29 12:42",
+ "checked_at_utc": "2026-11-29T03:42:13Z",
+ "ok": false,
  "summary": {
-  "장애": 0,
-  "검증 필요": 3,
+  "장애": 1,
+  "검증 필요": 4,
   "공개 보류": 5,
   "복구 완료(7일)": 6
  },
  "incidents": [
+  {
+   "id": "run_missing:-",
+   "kind": "run_missing",
+   "state": "장애",
+   "severity": "P2",
+   "city": "",
+   "title": "'cf-apps' 자동 작업이 8시간째 돌지 않음",
+   "detail": "예상 간격 7시간 — 마지막 실행 2026-11-28T19:54:15Z (success)",
+   "url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/46183569624",
+   "since": "2026-11-29 12:42",
+   "last_seen": "2026-11-29 12:42"
+  },
   {
    "id": "reverify_pending:daedeok",
    "kind": "reverify_pending",
@@ -20,7 +32,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/daejeon-setup/review/daedeok/_reverify.json",
    "since": "2026-11-15 06:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "reverify_pending:djjunggu",
@@ -28,11 +40,11 @@
    "state": "검증 필요",
    "severity": "P3",
    "city": "djjunggu",
-   "title": "중구 의미 변경 재검증 대기 1건: academies.json",
+   "title": "중구 의미 변경 재검증 대기 2건: academies.json",
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/daejeon-setup/review/djjunggu/_reverify.json",
    "since": "2026-11-15 06:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "reverify_pending:djseogu",
@@ -40,11 +52,23 @@
    "state": "검증 필요",
    "severity": "P3",
    "city": "djseogu",
-   "title": "서구 의미 변경 재검증 대기 9건: academies.json",
+   "title": "서구 의미 변경 재검증 대기 10건: academies.json",
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/daejeon-setup/review/djseogu/_reverify.json",
    "since": "2026-11-15 06:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
+  },
+  {
+   "id": "reverify_pending:yuseong",
+   "kind": "reverify_pending",
+   "state": "검증 필요",
+   "severity": "P3",
+   "city": "yuseong",
+   "title": "유성구 의미 변경 재검증 대기 3건: academies.json",
+   "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
+   "url": "https://github.com/leejunsik22-gif/airang-cities/blob/daejeon-setup/review/yuseong/_reverify.json",
+   "since": "2026-11-29 12:42",
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "hold:daedeok",
@@ -56,7 +80,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "hold:djdonggu",
@@ -68,7 +92,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "hold:djjunggu",
@@ -80,7 +104,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "hold:djseogu",
@@ -92,7 +116,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   },
   {
    "id": "hold:yuseong",
@@ -104,7 +128,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-11-29 07:45"
+   "last_seen": "2026-11-29 12:42"
   }
  ],
  "recovered": [
@@ -169,18 +193,7 @@
    "how": "자동(감시에서 사라짐)"
   }
  ],
- "resolved_now": [
-  {
-   "id": "run_missing:-",
-   "kind": "run_missing",
-   "state": "장애",
-   "city": "",
-   "title": "'cf-apps' 자동 작업이 9시간째 돌지 않음",
-   "since": "2026-11-29 01:50",
-   "resolved_at": "2026-11-29 07:45",
-   "how": "자동(감시에서 사라짐)"
-  }
- ],
+ "resolved_now": [],
  "cities": {
   "djdonggu": {
    "name": "동구",
@@ -223,7 +236,7 @@
    "expired": [],
    "region": [],
    "unverified": [],
-   "reverify": 1,
+   "reverify": 2,
    "file_hold": {},
    "auto_pass": 2,
    "official_done": 2,
@@ -247,7 +260,7 @@
    "expired": [],
    "region": [],
    "unverified": [],
-   "reverify": 9,
+   "reverify": 10,
    "file_hold": {},
    "auto_pass": 2,
    "official_done": 2,
@@ -271,7 +284,7 @@
    "expired": [],
    "region": [],
    "unverified": [],
-   "reverify": 0,
+   "reverify": 3,
    "file_hold": {},
    "auto_pass": 2,
    "official_done": 2,
@@ -305,17 +318,17 @@
  },
  "runs": {
   "weather": {
-   "last_at": "2026-11-28T16:58:44Z",
+   "last_at": "2026-11-29T03:20:11Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/46167987192",
-   "last_success_at": "2026-11-28T16:58:44Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/46219885521",
+   "last_success_at": "2026-11-29T03:20:11Z",
    "overdue": false
   },
   "daily": {
-   "last_at": "2026-11-28T02:52:24Z",
+   "last_at": "2026-11-29T01:29:09Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/46100157525",
-   "last_success_at": "2026-11-28T02:52:24Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/46211388255",
+   "last_success_at": "2026-11-29T01:29:09Z",
    "overdue": false
   },
   "hospitals": {
@@ -330,7 +343,7 @@
    "last_conclusion": "success",
    "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/46183569624",
    "last_success_at": "2026-11-28T19:54:15Z",
-   "overdue": false
+   "overdue": true
   }
  },
  "branches": {
@@ -338,7 +351,7 @@
   "app_branch": "main",
   "lag": false,
   "default_head_at": "2026-11-04T17:22:53Z",
-  "app_head_at": "2026-11-28T16:59:12Z"
+  "app_head_at": "2026-11-29T03:20:46Z"
  },
  "customer_view": {
   "app_branch": "main",
