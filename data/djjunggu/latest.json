@@ -1,9 +1,9 @@
 {
  "region": "중구",
- "updated_at": "2026-12-01 18:29:39",
+ "updated_at": "2026-12-03 01:19:26",
  "period": {
-  "from": "20261201",
-  "to": "20270130"
+  "from": "20261203",
+  "to": "20270201"
  },
  "school_count": 55,
  "public_holidays": [
@@ -17,14 +17,6 @@
   }
  ],
  "highlights": [
-  {
-   "school": "대전신평초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-01",
-   "name": "개교기념일",
-   "holiday": false
-  },
   {
    "school": "대전글꽃초등학교",
    "level": "초등학교",
@@ -2726,7 +2718,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-11",
-   "name": "졸업식",
+   "name": "방학식",
    "holiday": false
   },
   {
@@ -2734,7 +2726,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-11",
-   "name": "방학식",
+   "name": "졸업식",
    "holiday": false
   },
   {
@@ -6766,7 +6758,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-21",
-   "name": "겨울방학",
+   "name": "3학년 졸업",
    "holiday": true
   },
   {
@@ -6774,7 +6766,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-21",
-   "name": "3학년 졸업",
+   "name": "겨울방학",
    "holiday": true
   },
   {
@@ -10446,7 +10438,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-30",
-   "name": "3학년 졸업",
+   "name": "겨울방학",
    "holiday": true
   },
   {
@@ -10454,7 +10446,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-30",
-   "name": "겨울방학",
+   "name": "3학년 졸업",
    "holiday": true
   },
   {
@@ -10744,6 +10736,774 @@
    "date": "2027-01-30",
    "name": "겨울방학",
    "holiday": true
+  },
+  {
+   "school": "남대전고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "동계방학",
+   "holiday": true
+  },
+  {
+   "school": "대전고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전국제통상고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전글꽃초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대문중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대문초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대성중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대신초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전동산고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전동산고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "3학년 졸업",
+   "holiday": true
+  },
+  {
+   "school": "대전동산중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전목동초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전목양초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문성초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문창초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문화여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문화초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전버드내초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전보성초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전보운초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "학년말 방학",
+   "holiday": true
+  },
+  {
+   "school": "대전산성초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전석교초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전성모여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전신일여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전신일중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전신평초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전여자상업고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전오류초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전옥계초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전원평초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중앙고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중앙중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중앙초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울 방학",
+   "holiday": true
+  },
+  {
+   "school": "대전태평초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "동명중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "산서초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "학년말방학",
+   "holiday": true
+  },
+  {
+   "school": "서대전초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "청란여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학(1,2학년)",
+   "holiday": true
+  },
+  {
+   "school": "청란여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "충남기계공업고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "충남여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "충남여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "호수돈여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "호수돈여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-01-31",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "남대전고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "동계방학",
+   "holiday": true
+  },
+  {
+   "school": "대전고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전국제통상고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전글꽃초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대문중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대문초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대성고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대성중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대신초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전대흥초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "학년말방학",
+   "holiday": true
+  },
+  {
+   "school": "대전동산고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전동산고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "3학년 졸업",
+   "holiday": true
+  },
+  {
+   "school": "대전동산중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전목동초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전목양초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "개학식",
+   "holiday": false
+  },
+  {
+   "school": "대전문성초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문창초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문화여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전문화초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전버드내초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전보성초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전보운초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "학년말 방학",
+   "holiday": true
+  },
+  {
+   "school": "대전산성초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전석교초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전성모여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전신일여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전신일중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전신평초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전여자상업고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전오류초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전옥계초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "개학식",
+   "holiday": false
+  },
+  {
+   "school": "대전원평초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "개학식",
+   "holiday": false
+  },
+  {
+   "school": "대전중앙고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중앙중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중앙초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전중촌초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "개학식",
+   "holiday": false
+  },
+  {
+   "school": "대전중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울 방학",
+   "holiday": true
+  },
+  {
+   "school": "대전태평초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "대전한빛고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "동명중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "산서초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "학년말방학",
+   "holiday": true
+  },
+  {
+   "school": "서대전초등학교",
+   "level": "초등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울개학식",
+   "holiday": false
+  },
+  {
+   "school": "청란여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학(1,2학년)",
+   "holiday": true
+  },
+  {
+   "school": "청란여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "충남기계공업고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "충남여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "충남여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "호수돈여자고등학교",
+   "level": "고등학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
+  },
+  {
+   "school": "호수돈여자중학교",
+   "level": "중학교",
+   "gu": "",
+   "date": "2027-02-01",
+   "name": "겨울방학",
+   "holiday": true
   }
  ],
  "schools": [
@@ -10979,6 +11739,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -11112,6 +11882,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -11249,6 +12029,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -11384,6 +12174,11 @@
      "date": "2027-01-29",
      "name": "학년말방학",
      "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "학년말방학",
+     "holiday": true
     }
    ]
   },
@@ -11395,16 +12190,6 @@
    "gu": "",
    "dong": "문화동",
    "events": [
-    {
-     "date": "2026-12-01",
-     "name": "동문해피주간",
-     "holiday": false
-    },
-    {
-     "date": "2026-12-02",
-     "name": "동문해피주간",
-     "holiday": false
-    },
     {
      "date": "2026-12-03",
      "name": "동문해피주간",
@@ -11779,6 +12564,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -11984,6 +12779,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "개학식",
+     "holiday": false
     }
    ]
   },
@@ -12097,6 +12902,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -12229,6 +13044,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -12357,6 +13182,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -12529,6 +13364,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -12637,6 +13482,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -12757,6 +13612,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "학년말 방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "학년말 방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "학년말 방학",
      "holiday": true
     }
@@ -12897,6 +13762,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -13092,6 +13967,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -13295,11 +14180,6 @@
    "dong": "태평동",
    "events": [
     {
-     "date": "2026-12-01",
-     "name": "개교기념일",
-     "holiday": false
-    },
-    {
      "date": "2026-12-07",
      "name": "꿈끼탐색주간",
      "holiday": false
@@ -13483,6 +14363,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -13611,6 +14501,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -13843,6 +14743,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "개학식",
+     "holiday": false
     }
    ]
   },
@@ -13948,6 +14858,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "개학식",
+     "holiday": false
     }
    ]
   },
@@ -14268,6 +15188,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -14403,6 +15333,11 @@
      "date": "2027-01-29",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "개학식",
+     "holiday": false
     }
    ]
   },
@@ -14531,6 +15466,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -14671,6 +15616,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "학년말방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "학년말방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "학년말방학",
      "holiday": true
     }
@@ -14843,6 +15798,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울개학식",
+     "holiday": false
     }
    ]
   },
@@ -15008,6 +15973,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -15151,6 +16126,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -15343,6 +16328,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -15503,6 +16498,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -15556,6 +16561,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -15708,6 +16723,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -15856,6 +16881,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -16016,6 +17051,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울 방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울 방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울 방학",
      "holiday": true
     }
@@ -16228,6 +17273,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -16413,6 +17468,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -16593,6 +17658,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -16768,6 +17843,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -16816,12 +17901,12 @@
     },
     {
      "date": "2027-01-11",
-     "name": "졸업식",
+     "name": "방학식",
      "holiday": false
     },
     {
      "date": "2027-01-11",
-     "name": "방학식",
+     "name": "졸업식",
      "holiday": false
     },
     {
@@ -16916,6 +18001,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "동계방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "동계방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "동계방학",
      "holiday": true
     }
@@ -17118,6 +18213,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -17236,6 +18341,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -17418,6 +18533,11 @@
      "date": "2027-01-29",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -17429,11 +18549,6 @@
    "gu": "",
    "dong": "문화동",
    "events": [
-    {
-     "date": "2026-12-02",
-     "name": "공동체의 날",
-     "holiday": false
-    },
     {
      "date": "2026-12-09",
      "name": "공동체의 날",
@@ -17626,12 +18741,12 @@
     },
     {
      "date": "2027-01-21",
-     "name": "겨울방학",
+     "name": "3학년 졸업",
      "holiday": true
     },
     {
      "date": "2027-01-21",
-     "name": "3학년 졸업",
+     "name": "겨울방학",
      "holiday": true
     },
     {
@@ -17716,12 +18831,32 @@
     },
     {
      "date": "2027-01-30",
-     "name": "3학년 졸업",
+     "name": "겨울방학",
      "holiday": true
     },
     {
      "date": "2027-01-30",
+     "name": "3학년 졸업",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
      "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "3학년 졸업",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "3학년 졸업",
      "holiday": true
     }
    ]
@@ -17878,6 +19013,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -17988,6 +19133,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -18031,12 +19186,12 @@
     },
     {
      "date": "2027-01-21",
-     "name": "졸업식",
+     "name": "1,2학년 종업식",
      "holiday": false
     },
     {
      "date": "2027-01-21",
-     "name": "1,2학년 종업식",
+     "name": "졸업식",
      "holiday": false
     },
     {
@@ -18081,6 +19236,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -18156,12 +19321,12 @@
     },
     {
      "date": "2026-12-30",
-     "name": "동아리 전공체험박람회",
+     "name": "학교 자율교육과정주간",
      "holiday": false
     },
     {
      "date": "2026-12-30",
-     "name": "학교 자율교육과정주간",
+     "name": "동아리 전공체험박람회",
      "holiday": false
     },
     {
@@ -18333,6 +19498,16 @@
      "date": "2027-01-30",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -18448,6 +19623,11 @@
      "date": "2027-01-27",
      "name": "겨울방학",
      "holiday": true
+    },
+    {
+     "date": "2027-02-01",
+     "name": "겨울방학",
+     "holiday": true
     }
    ]
   },
@@ -18459,16 +19639,6 @@
    "gu": "",
    "dong": "부사동",
    "events": [
-    {
-     "date": "2026-12-01",
-     "name": "꿈끼탐색기간",
-     "holiday": false
-    },
-    {
-     "date": "2026-12-02",
-     "name": "꿈끼탐색기간",
-     "holiday": false
-    },
     {
      "date": "2026-12-03",
      "name": "꿈끼탐색기간",
@@ -18611,11 +19781,6 @@
     },
     {
      "date": "2026-12-24",
-     "name": "난향제",
-     "holiday": false
-    },
-    {
-     "date": "2026-12-24",
      "name": "동아리 전시회",
      "holiday": false
     },
@@ -18627,6 +19792,11 @@
     {
      "date": "2026-12-24",
      "name": "꿈끼탐색기간",
+     "holiday": false
+    },
+    {
+     "date": "2026-12-24",
+     "name": "난향제",
      "holiday": false
     },
     {
@@ -18801,6 +19971,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학(1,2학년)",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학(1,2학년)",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학(1,2학년)",
      "holiday": true
     }
@@ -18946,6 +20126,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -19101,6 +20291,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
@@ -19311,6 +20511,16 @@
     },
     {
      "date": "2027-01-30",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-01-31",
+     "name": "겨울방학",
+     "holiday": true
+    },
+    {
+     "date": "2027-02-01",
      "name": "겨울방학",
      "holiday": true
     }
