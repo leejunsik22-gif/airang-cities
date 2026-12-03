@@ -633,9 +633,21 @@ function dataFetch(name) {
 let lastTracked = "";
 const NOCOUNT = /[?&]nocount=1/.test(location.search);   // 관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
 function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) fn(window.goatcounter); else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
+/* 197: 통계로 보내는 화면 이름 허용 목록. 아이 번호·검색어·내 일정 번호·옮기기 코드는 화면 이름만 남기고,
+   목록에 없는 주소는 '기타'로 보낸다. 공개 시설 상세(학원·학교·유치원·도서관 번호)는 관리자 인기 통계 때문에 그대로 둔다(대표 결정 대상). */
+const VIEW_NAMES = new Set(["", "home", "about", "acas", "ad", "admin", "bene", "books", "deals", "elite", "events", "hosp", "jobs", "kinders", "library", "my", "news", "premium", "region", "saved", "schools", "sports", "find", "myev", "move"]);
+function viewName(route) {
+  const r = String(route || "");
+  if (/^kid\/new(\/|$)/.test(r)) return "kid/new";
+  if (/^kid\//.test(r)) return "kid/edit";
+  const m = r.match(/^(aca|school|kinder|library)\/([^\/?#&=]{1,120})$/);
+  if (m) return m[1] + "/" + m[2];
+  const head = r.split(/[\/?=&#]/)[0];
+  return VIEW_NAMES.has(head) ? head : "기타";
+}
 function trackView(route) {
   // 2026-11-08 자동검사 발견: 검색 화면 주소(#find/검색어)가 그대로 통계로 나갔음 → 검색어·내 일정 번호는 빼고 화면 이름만 집계
-  const path = "/" + route.replace(/^kid\/(?!new).*/, "kid/edit").replace(/^kid\/new\/.*/, "kid/new").replace(/^find(\/.*)?$/, "find").replace(/^myev\/.*/, "myev").replace(/^move=.*/, "move");  /* 196: 옮기기 코드가 화면 이름으로 나가지 않게 */
+  const path = "/" + viewName(route);  /* 197: 허용한 화면 이름만 보냄(3AI HYO-004 피트·제미나이 보완) */
   if (path === lastTracked) return; lastTracked = path;
   trackUnique();
   gc(g => g.count({ path, title: document.title }));
