@@ -3,7 +3,8 @@
 const { test, expect } = require("@playwright/test");
 const LONG = "가상학원이름이아주길어서두줄이될수도있는수학영어종합학원";
 const KIDS = JSON.stringify([{ id: "k1", name: "가상아이", code: "", grade: 2, gy: 2026, color: 0, al: [1], acas: [{ id: "A123", n: LONG }, { id: "A124", n: "가상학원" }] }]);
-const GU = ["djdonggu", "yuseong"];
+const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];  /* 197: 5개 구 모두(피트 HYO-004 Q1) */
+const fs = require("fs");
 for (const w of [180, 200, 201, 220, 240, 259]) {
   test.describe(`폭 ${w}`, () => {
     test.use({ viewport: { width: w, height: w * 2 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
@@ -18,6 +19,7 @@ for (const w of [180, 200, 201, 220, 240, 259]) {
         const o = await page.evaluate(() => { const W = document.documentElement.clientWidth;
           const bs = [...document.querySelectorAll("#view button")].filter((x) => x.textContent.trim() === "빼기");
           return { 넘침: document.scrollingElement.scrollWidth - W, 빼기수: bs.length, 빼기최대: bs.length ? Math.max(...bs.map((b) => Math.round(b.getBoundingClientRect().right - W))) : null }; });
+        fs.mkdirSync("test-results", { recursive: true }); fs.appendFileSync("test-results/overflow197.jsonl", JSON.stringify({ 폭: w, 구: g, ...o }) + "\n");  /* 197: 실제 값 기록 */
         if (o.넘침 > 2 || o.빼기수 < 2 || o.빼기최대 > 1) bad[g] = o;
       }
       expect(bad, JSON.stringify(bad)).toEqual({});
