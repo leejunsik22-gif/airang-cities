@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
 const NAME = "가상아이별명Z";
 /* 허용 화면 이름(app viewName 과 같은 규칙) + 이벤트 이름 */
-const OK_PATH = /^\/(|home|about|acas|ad|admin|bene|books|deals|elite|events|hosp|jobs|kinders|library|my|news|premium|region|saved|schools|sports|find|myev|move|기타|kid\/new|kid\/edit|(aca|school|kinder|library)\/[^/?#&=]+)$/;
+const OK_PATH = /^\/(|home|about|acas|ad|admin|bene|books|deals|elite|events|hosp|jobs|kinders|library|my|news|premium|region|saved|schools|sports|find|myev|move|기타|kid\/new|kid\/edit|aca|school|kinder)$/;
 
 test("197 아이 등록·학원 추가·수정·삭제·재접속 — 통계 값 전체와 바깥 요청에 아이 정보 0건 (5개 구)", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "한 번만");
@@ -54,7 +54,7 @@ test("197 아이 등록·학원 추가·수정·삭제·재접속 — 통계 값
     await page.locator(`button[onclick^="deleteKid"]`).first().click(); await page.waitForTimeout(800);
     await pull(g, "삭제");
     /* 5. 화면 이름 규칙 직접 실행: 옮기기 코드·검색어·일정 번호·모르는 주소 */
-    for (const r of ["move=QUJDREVGR0hJSktMTU5PUFFSU1RVVg", "find/가상검색어", "myev/ev123", `kid/${kid}`, "kid/new/sch99", "zzz/" + NAME, "acas?q=" + NAME, "home"]) {
+    for (const r of [`aca/${a1.id}`, `school/${SC.code}`, "kinder/가상유치원", "library/가상도서관", "move=QUJDREVGR0hJSktMTU5PUFFSU1RVVg", "find/가상검색어", "myev/ev123", `kid/${kid}`, "kid/new/sch99", "zzz/" + NAME, "acas?q=" + NAME, "home"]) {
       await page.evaluate((x) => { lastTracked = ""; trackView(x); }, r); await page.waitForTimeout(150);
     }
     await page.waitForTimeout(600); await pull(g, "규칙");
