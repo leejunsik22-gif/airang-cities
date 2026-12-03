@@ -635,7 +635,7 @@ const NOCOUNT = /[?&]nocount=1/.test(location.search);   // 관리자 화면(앱
 function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) fn(window.goatcounter); else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
 function trackView(route) {
   // 2026-11-08 자동검사 발견: 검색 화면 주소(#find/검색어)가 그대로 통계로 나갔음 → 검색어·내 일정 번호는 빼고 화면 이름만 집계
-  const path = "/" + route.replace(/^kid\/(?!new).*/, "kid/edit").replace(/^kid\/new\/.*/, "kid/new").replace(/^find(\/.*)?$/, "find").replace(/^myev\/.*/, "myev");
+  const path = "/" + route.replace(/^kid\/(?!new).*/, "kid/edit").replace(/^kid\/new\/.*/, "kid/new").replace(/^find(\/.*)?$/, "find").replace(/^myev\/.*/, "myev").replace(/^move=.*/, "move");  /* 196: 옮기기 코드가 화면 이름으로 나가지 않게 */
   if (path === lastTracked) return; lastTracked = path;
   trackUnique();
   gc(g => g.count({ path, title: document.title }));
@@ -2075,7 +2075,7 @@ function saveKid(id) {
   const name = (kidForm.name || "").trim() || ORD[list.length] || "아이";
   const k = list.find(x => x.id === id);
   const before = new Set(((k && k.acas) || []).map(a => a.id));
-  (kidForm.acas || []).filter(a => !before.has(a.id)).forEach(a => trackEvent("학원등록/" + a.id));
+  /* 196: 아이에게 넣은 학원 번호는 통계로 보내지 않음(안내문 "서버로 보내지 않아요"와 맞춤, 대표 결정 12-03) */
   if (k) { k.name = name; k.code = kidForm.code; k.acas = kidForm.acas; k.grade = kidForm.grade; k.gy = schoolYear(); k.al = kidForm.al; }
   else list.push({ id: "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, code: kidForm.code, acas: kidForm.acas, grade: kidForm.grade, gy: schoolYear(), al: kidForm.al, color: nextColor(list) });
   saveKids(list); kidForm = null; homeKid = "all"; trackEvent(k ? "아이-수정" : "아이-등록");
@@ -3468,12 +3468,8 @@ async function load() {
   reportKidAcas();
 }
 // 이 기능 전에 등록해 둔 아이 학원도 한 번만 집계 (학원 번호만 보내고, 아이·기기 정보는 보내지 않음)
-function reportKidAcas() {
-  if (store("edu.acaReported")) return;
-  const ids = new Set(); kids().forEach(k => (k.acas || []).forEach(a => ids.add(a.id)));
-  ids.forEach(id => trackEvent("학원등록/" + id));
-  store("edu.acaReported", "1");
-}
+/* 196: 학원 번호 통계를 보내지 않음(대표 결정 12-03) */
+function reportKidAcas() {}
 load();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {}));
