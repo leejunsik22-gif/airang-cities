@@ -95,7 +95,7 @@ footer{{margin-top:28px;font-size:12px;color:#6B7280;line-height:1.7}}
 <div class="top"><img src="/icon-192.png" alt=""><b>효숲 <span>{E(c['name'])}</span></b></div>
 <div class="crumb">{nav}</div>
 {body}
-<a class="app" href="/">효숲 {E(c['name'])} 앱으로 보기 — 우리 아이 학교·급식·학원 한곳에</a>
+<a class="app" href="/">효숲 {E(c['name'])} 앱으로 보기 — 우리 아이 학교 일정·학원 한곳에</a>
 <footer>효숲은 공공기관이 아닌 민간이 만든 무료 서비스예요. 공공데이터(나이스 교육정보 개방포털 등)를 모아 보여 드려요.
 정보는 바뀔 수 있으니 방문 전 꼭 전화로 확인해 주세요. 마지막 갱신 {now}.</footer>
 </div></body></html>"""
