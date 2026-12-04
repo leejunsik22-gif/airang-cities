@@ -6,6 +6,16 @@
    "kind": "run_missing",
    "state": "장애",
    "city": "",
+   "title": "'cf-apps' 자동 작업이 23시간째 돌지 않음",
+   "since": "2026-12-03 13:54",
+   "resolved_at": "2026-12-04 23:42",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "run_missing:-",
+   "kind": "run_missing",
+   "state": "장애",
+   "city": "",
    "title": "'daily' 자동 작업이 29시간째 돌지 않음",
    "since": "2026-12-01 00:17",
    "resolved_at": "2026-12-02 13:21",
