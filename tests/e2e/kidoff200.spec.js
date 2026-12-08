@@ -1,0 +1,110 @@
+/* 200: H-01 B안(대표 지시 12-08) — 아이 정보 입력·저장·옮기기 차단 확인 (2026-12-08, 클로드)
+   확인: ① 5개 구 원본에 KID_OFF ② 아이 추가 단추·화면·내 일정 화면 없음 ③ 새로 저장 0 ④ 예전 저장 자료는 지우지 않고 그대로(읽지도 않음)
+   ⑤ #move 옮기기 코드는 받지 않고 주소에서도 지움 ⑥ 바깥 요청에 가상 아이 정보 0 ⑦ 이용자가 두 번 눌렀을 때만 지워짐 ⑧ 좁은 화면 넘침 없음.
+   가상 자료만 사용. 통계·외부 글꼴은 막고 요청 주소만 기록. */
+const { test, expect } = require("@playwright/test");
+const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
+const FAKE = "가상아이별명";
+const KIDS = JSON.stringify([{ id: "k1", name: FAKE, code: "", grade: 2, gy: 2026, color: 0, al: [1], acas: [{ id: "A123", n: "가상학원" }] }]);
+const MYEV = JSON.stringify([{ id: "m1", kid: "k1", title: "가상일정제목", start: "2026-12-20", end: "", rep: "none" }]);
+
+test("200 아이 정보 입력·저장·옮기기 차단 · 예전 자료 보존 (5개 구)", async ({ page, request }, info) => {
+  test.skip(info.project.name !== "폰390", "한 번만");
+  test.setTimeout(300000);
+  const sent = [];
+  await page.route(/gc\.zgo|goatcounter|raw\.github|fonts\./, (r) => { sent.push(decodeURIComponent(r.request().url())); r.abort(); });
+  page.on("request", (q) => sent.push(decodeURIComponent(q.url()) + " " + (q.postData() || "")));
+  for (const g of GU) {
+    const src = await (await request.get(`/${g}/`)).text();
+    expect(src, `${g} 원본 KID_OFF`).toContain("const KID_OFF = true;");
+
+    /* 예전 자료를 심어 둠(가상) */
+    await page.goto(`/${g}/`); await page.waitForLoadState("networkidle");
+    await page.evaluate(([k, m]) => { localStorage.setItem(NS + "edu.kids", k); localStorage.setItem(NS + "edu.myEv", m); localStorage.setItem(NS + "edu.installDone", "1"); }, [KIDS, MYEV]);
+
+    /* 홈: 아이 추가 단추·아이 이름 없음 */
+    await page.goto(`/${g}/?t=200#home`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(500);
+    let t = await page.locator("#view").innerText();
+    expect(t, `${g} 홈 아이 추가`).not.toContain("우리 아이 추가");
+    expect(t, `${g} 홈 아이 이름`).not.toContain(FAKE);
+    expect(await page.locator("#view [onclick*=\"kid/new\"]").count(), `${g} 홈 아이 추가 단추`).toBe(0);
+
+    /* 아이 화면·내 일정 화면 직접 들어가기 → 쉼 안내만, 입력칸 없음 */
+    for (const h of ["#kid/new", "#kid/k1", "#kid/new/7000000", "#myev/new", "#myev/m1"]) {
+      await page.goto(`/${g}/?t=${encodeURIComponent(h)}${h}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+      t = await page.locator("#view").innerText();
+      expect(t, `${g} ${h} 안내`).toContain("쉬고 있어요");
+      expect(await page.locator("#view input, #view textarea, #view select").count(), `${g} ${h} 입력칸`).toBe(0);
+      expect(t, `${g} ${h} 아이 이름`).not.toContain(FAKE);
+    }
+
+    /* 학교 화면: '이 학교로 아이 추가' 없음 */
+    await page.goto(`/${g}/#schools`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    const sch = page.locator("#view [onclick^=\"go('school/\"]").first();
+    if (await sch.count()) { await sch.click(); await page.waitForTimeout(500);
+      expect(await page.locator("#view").innerText(), `${g} 학교 화면`).not.toContain("이 학교로 아이 추가"); }
+
+    /* 마이: 쉼 안내 + 예전 자료 안내, 아이 이름은 안 보임 */
+    await page.goto(`/${g}/#my`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    t = await page.locator("#view").innerText();
+    expect(t, `${g} 마이 안내`).toContain("쉬고 있어요");
+    expect(t, `${g} 마이 예전 자료 안내`).toContain("예전에 이 휴대폰에 등록한 아이 정보");
+    expect(t, `${g} 마이 아이 이름`).not.toContain(FAKE);
+
+    /* 저장 차단·보존: 앱 함수로 저장을 시도해도 바뀌지 않음, 예전 자료 그대로 */
+    const st = await page.evaluate(() => { try { saveKids([{ id: "x", name: "새가상" }]); saveMyEvents([{ id: "y", title: "새가상" }]); } catch (e) {}
+      return { k: localStorage.getItem(NS + "edu.kids"), m: localStorage.getItem(NS + "edu.myEv"), kids: kids().length, code: moveCode(), has: moveHasData() }; });
+    expect(st.k, `${g} 예전 아이 자료 보존`).toBe(KIDS);
+    expect(st.m, `${g} 예전 내 일정 보존`).toBe(MYEV);
+    expect(st.kids, `${g} 앱이 읽는 아이 수`).toBe(0);
+    expect(st.code, `${g} 옮기기 코드`).toBe("");
+    expect(st.has, `${g} 옮기기 대상`).toBe(false);
+
+    /* #move 로 들어온 코드: 받지 않고 주소에서 지움 */
+    const other = Buffer.from(JSON.stringify({ "edu.kids": JSON.stringify([{ id: "z9", name: "옮긴가상" }]) })).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    await page.evaluate(() => localStorage.removeItem(NS + "edu.moved"));
+    await page.goto(`/${g}/?t=mv#move=${other}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(400);
+    const mv = await page.evaluate(() => ({ hash: location.hash, k: localStorage.getItem(NS + "edu.kids"), moved: localStorage.getItem(NS + "edu.moved"), applied: moveApply(location.href) }));
+    expect(mv.hash, `${g} 주소에 코드 남음`).not.toContain("move=");
+    expect(mv.k, `${g} 옮기기 적용됨`).toBe(KIDS);
+    expect(mv.moved, `${g} 옮김 표시`).toBeNull();
+    expect(mv.applied, `${g} moveApply`).toBe(false);
+
+    /* 앱처럼 쓰기 창: 옮기기 코드 칸 없음 */
+    await page.evaluate(() => { try { openInstall(); } catch (e) {} }); await page.waitForTimeout(300);
+    expect(await page.locator("body").innerText(), `${g} 설치 창 옮기기`).not.toContain("옮기기 코드");
+    await page.evaluate(() => { try { closeInstall(); } catch (e) {} });
+
+    /* 이용자가 직접 지우기: 한 번 누르면 안 지워지고, 두 번째에 지워짐 */
+    await page.goto(`/${g}/#my`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(200);
+    expect(await page.evaluate(() => localStorage.getItem(NS + "edu.kids")), `${g} 한 번 눌러 지워짐`).toBe(KIDS);
+    await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(300);
+    const after = await page.evaluate(() => ({ k: localStorage.getItem(NS + "edu.kids"), m: localStorage.getItem(NS + "edu.myEv") }));
+    expect(after, `${g} 두 번째에 지워짐`).toEqual({ k: null, m: null });
+    expect(await page.locator("#view").innerText(), `${g} 지운 뒤 안내`).not.toContain("예전에 이 휴대폰에 등록한");
+  }
+  const leak = sent.filter((u) => /가상아이별명|가상일정제목|옮긴가상|새가상|A123/.test(u));
+  expect(leak, "바깥·통계 요청에 가상 아이 정보").toEqual([]);
+});
+
+for (const w of [180, 200, 240]) {
+  test.describe(`폭 ${w}`, () => {
+    test.use({ viewport: { width: w, height: w * 2 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    test(`200 폭 ${w}: 마이·쉼 안내 가로 넘침 없음`, async ({ page }, info) => {
+      test.skip(info.project.name !== "폰390", "한 번만");
+      await page.route(/goatcounter|gc\.zgo|raw\.github|fonts\./, (r) => r.abort());
+      const bad = {};
+      for (const g of GU) {
+        await page.goto(`/${g}/`); await page.waitForLoadState("networkidle");
+        await page.evaluate((k) => { localStorage.setItem(NS + "edu.kids", k); localStorage.setItem(NS + "edu.installDone", "1"); }, KIDS);
+        for (const h of ["#my", "#kid/new"]) {
+          await page.goto(`/${g}/?t=w${h}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(400);
+          const o = await page.evaluate(() => document.scrollingElement.scrollWidth - document.documentElement.clientWidth);
+          if (o > 2) bad[`${g}${h}`] = o;
+        }
+      }
+      expect(bad, JSON.stringify(bad)).toEqual({});
+    });
+  });
+}

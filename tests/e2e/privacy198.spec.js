@@ -6,6 +6,7 @@
    ③ 같은 서버(시험 서버) 요청까지 포함한 모든 요청의 주소·본문·머리글에서 금지 값 검사.
    시험 서버가 localhost 라 count.js 의 '로컬 제외'만 allow_local 로 끈다(운영과 다른 점은 이것 하나). */
 const { test, expect } = require("@playwright/test");
+const KO = require("./_kidoff");
 const fs = require("fs"), path = require("path");
 const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
 const NAME = "가상아이별명Z", EVT = "가상일정제목Q", EVT2 = "가상일정수정W";
@@ -13,6 +14,7 @@ const COUNT_JS = fs.readFileSync(path.join(__dirname, "..", "fixtures", "goatcou
 const OK_PATH = /^\/(|home|about|acas|ad|admin|bene|books|deals|elite|events|hosp|jobs|kinders|library|my|news|premium|region|saved|schools|sports|find|myev|move|기타|kid\/new|kid\/edit|aca|school|kinder)$/;
 
 test("198 진짜 통계 스크립트 — 아이·학원·알레르기·개인 일정 정보가 어떤 요청에도 0건 (5개 구)", async ({ page }, info) => {
+      test.skip(KO.KID_OFF, KO.WHY);
   test.skip(info.project.name !== "폰390", "한 번만");
   test.setTimeout(480000);
   const reqs = [], gcHits = [];

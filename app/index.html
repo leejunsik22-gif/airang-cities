@@ -762,11 +762,15 @@ function store(k, v) { try { if (v === undefined) return localStorage.getItem(NS
   legacy.forEach(k => { if (localStorage.getItem(NS + k) === null) localStorage.setItem(NS + k, localStorage.getItem(k)); });
   localStorage.setItem("airang.nsMigrated", NS + new Date().toISOString().slice(0, 10));
 } catch (e) {} })();
+/* 200(H-01 B안, 대표 지시 12-08): 아이 정보 입력·저장·옮기기를 쉰다. 기능 코드와 휴대폰에 이미 저장된 자료는 지우지 않고 그대로 둔다. 다시 켤 때는 false 로 바꾸고 3AI 검수를 다시 받는다. */
+const KID_OFF = true;
+function kidCanAdd(n) { return !KID_OFF && n < MAX_KIDS; }
 // ---------- 아이 정보 옮기기: 아이폰은 홈 화면 앱이 사파리와 저장 공간을 따로 써서, 추가할 때 등록 정보를 같이 실어 보냄 ----------
 const MOVE_KEYS = ["edu.kids", "edu.myEv", "edu.region", "edu.level", "edu.school", "edu.seenEv", "edu.newsSeen", "edu.appVer", "edu.first", "edu.uDay", "edu.uMon", "edu.installHide"];
 function moveIsStandalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
-function moveHasData() { try { return (JSON.parse(store("edu.kids") || "[]") || []).length > 0; } catch (e) { return false; } }
+function moveHasData() { if (KID_OFF) return false; try { return (JSON.parse(store("edu.kids") || "[]") || []).length > 0; } catch (e) { return false; } }
 function moveCode() {
+  if (KID_OFF) return "";
   const o = {};
   try { for (let i = 0; i < localStorage.length; i++) { const kk = localStorage.key(i); if (!kk.startsWith(NS)) continue; const k = kk.slice(NS.length); if (MOVE_KEYS.includes(k) || /^edu\.want\.[\w-]+$/.test(k)) o[k] = localStorage.getItem(kk); } } catch (e) {}
   let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(b => { bin += String.fromCharCode(b); });
@@ -781,6 +785,7 @@ function moveSafeList(v) {
   } catch (e) { return null; }
 }
 function moveApply(code) {
+  if (KID_OFF) return false;
   try {
     code = (String(code || "").replace(/^[\s\S]*#move=/, "").match(/[\w-]{16,}/g) || []).sort((a, b) => b.length - a.length)[0] || "";  // 붙여 넣은 글에서 코드만
     const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
@@ -802,7 +807,7 @@ let MOVED = false;
   const code = location.hash.slice(6);
   history.replaceState(null, "", location.pathname + location.search + "#home");
   // 홈 화면 앱으로 처음 열렸고 아직 아무것도 없을 때만 받음 (보낸 링크로는 받지 않음)
-  if (moveIsStandalone() && !moveHasData() && store("edu.moved") !== "1" && moveApply(code)) { store("edu.moved", "1"); MOVED = true; }
+  if (!KID_OFF && moveIsStandalone() && !moveHasData() && store("edu.moved") !== "1" && moveApply(code)) { store("edu.moved", "1"); MOVED = true; }
 })();
 {{#if yongin}}
 // 예전 주소(leejunsik22-gif.github.io)에서 넘어올 때 아이 정보 옮겨 받기 — 주소 # 뒤에만 실려 서버로는 가지 않음
@@ -879,8 +884,9 @@ const ORD = ["첫째", "둘째", "셋째", "넷째", "다섯째"];
 const MAX_KIDS = 5;
 let homeKid = "all", homeAllEv = false;
 let kidForm = null;
-function saveKids(list) { store(KEY_KIDS, JSON.stringify(list)); }
+function saveKids(list) { if (KID_OFF) return; store(KEY_KIDS, JSON.stringify(list)); }
 function kids() {
+  if (KID_OFF) return [];   /* 200: 저장된 자료는 읽지도 쓰지도 않음(지우지 않음) */
   let list = [];
   try { list = JSON.parse(store(KEY_KIDS) || "[]"); } catch (e) { list = []; }
   if (!list.length) {                      // 예전 버전의 "우리 아이 학교"를 첫 번째 아이로 옮기기
@@ -900,8 +906,8 @@ function kidGradeText(k, sc) { const g = kidGrade(k); if (!g || !sc) return ""; 
 function levelShort(s) { return { "초등학교": "초등", "중학교": "중등", "고등학교": "고등" }[levelOf(s)] || ""; }
 // ---------- 내 일정 (엄마가 직접 넣는 일정, 이 휴대폰에만 저장) ----------
 const KEY_MYEV = "edu.myEv";
-function myEvents() { try { return JSON.parse(store(KEY_MYEV) || "[]"); } catch (e) { return []; } }
-function saveMyEvents(l) { store(KEY_MYEV, JSON.stringify(l)); }
+function myEvents() { if (KID_OFF) return []; try { return JSON.parse(store(KEY_MYEV) || "[]"); } catch (e) { return []; } }
+function saveMyEvents(l) { if (KID_OFF) return; store(KEY_MYEV, JSON.stringify(l)); }
 function ymdOf(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function myOccurrences(e) {   // 반복 일정은 다가오는 날짜로 펼침
   const t = today(), out = [], len = e.end ? Math.round((parseDate(e.end) - parseDate(e.start)) / 864e5) : 0;
@@ -1070,7 +1076,7 @@ function viewHome() {
     const chips = ks.length > 1 ? `<div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px">${chip("all", "전체")}${ks.map(k => chip(k.id, k.name, `<span class="tile ${KID_TILES[k.color % 5]}" style="width:18px;height:18px;border-radius:6px"></span>`)).join("")}</div>` : "";
     const list = evs.slice(0, homeAllEv ? 8 : 3);
     const ownCount = ks.filter(k => homeKid === "all" || k.id === homeKid).reduce((n, k) => n + (((kidSchool(k) || {}).events || []).length), 0);
-    mine = `<section class="section"><div class="sec-head"><h2>우리 아이 다가오는 일정</h2>${ks.length < MAX_KIDS ? `<button onclick="go('kid/new')">+ 아이 추가</button>` : ""}</div>
+    mine = `<section class="section"><div class="sec-head"><h2>우리 아이 다가오는 일정</h2>${kidCanAdd(ks.length) ? `<button onclick="go('kid/new')">+ 아이 추가</button>` : ""}</div>
       ${chips}
       <div class="lift card-pad">${list.map(g => g.mine ? `<div style="cursor:pointer" onclick="go('myev/${g.myId}')">${evRow(g, `✏️ 내 일정 · ${g.end !== g.date ? mdw(g.date) + " ~ " + md(g.end) : mdw(g.date)}`, g.kid && ks.length > 1 ? kidPill(g.kid) : "")}</div>` : g.kid ? evRow(g, `${g.school} · ${g.end !== g.date ? mdw(g.date) + " ~ " + md(g.end) : mdw(g.date)}`, ks.length > 1 ? kidPill(g.kid) : "") : evRow(g)).join("")}
       ${ownCount ? "" : `<div class="empty">학교가 아직 나이스에 학사일정을 많이 등록하지 않았어요. 등록되면 자동으로 여기에 나타나요.</div>`}
@@ -1078,7 +1084,7 @@ function viewHome() {
       ${evs.length > 3 ? `<button onclick="homeAllEv=!homeAllEv;render()" style="width:100%;border:0;background:none;padding:12px 0 4px;font:inherit;font-size:13px;font-weight:700;color:var(--indigo);cursor:pointer">${homeAllEv ? "접기 ▲" : `일정 더보기 (${Math.min(evs.length, 8) - 3}개 더) ▼`}</button>` : ""}</div></section>`;
   } else {
     hero = heroV3(`<div class="eyebrow3">${esc(regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", ""))} · ${levelLabel()}</div><h1>아이와 가족이<br><span style="color:var(--orange-ink)">더 행복한</span> {{name}}${HEART_DOODLE}</h1>${LEAF_DOODLE}<p>${homeTagline()}</p>`)
-      + `<div class="lift" style="margin-top:12px;padding:4px 14px"><button class="kidadd" onclick="go('kid/new')"><span class="kid-ic">${KID_ICON}</span><span style="min-width:0"><b>우리 아이 추가</b><small>형제자매가 여러 명이어도 한 번에 볼 수 있어요</small></span><span class="plus" aria-hidden="true">+</span></button></div>`;
+      + (KID_OFF ? "" : `<div class="lift" style="margin-top:12px;padding:4px 14px"><button class="kidadd" onclick="go('kid/new')"><span class="kid-ic">${KID_ICON}</span><span style="min-width:0"><b>우리 아이 추가</b><small>형제자매가 여러 명이어도 한 번에 볼 수 있어요</small></span><span class="plus" aria-hidden="true">+</span></button></div>`);
   }
 
   const install = "";
@@ -1417,9 +1423,9 @@ function viewSchool(code) {
       <p style="margin:6px 0 16px;font-size:13px;color:var(--muted)">${levelShort(s)} · ${esc(s.address)}</p>
       ${here.length ? `<div style="margin-bottom:12px">${here.map(kidPill).join("")}<span style="font-size:13px;color:var(--muted)">의 학교예요</span></div>` : ""}
 {{#if yongin}}
-      ${kids().length < MAX_KIDS ? `<button class="btn ${here.length ? "btn-soft" : "btn-3d"}" onclick="go('kid/new/${s.code}')">${icon.star} 이 학교로 아이 추가</button>` : ""}
+      ${kidCanAdd(kids().length) ? `<button class="btn ${here.length ? "btn-soft" : "btn-3d"}" onclick="go('kid/new/${s.code}')">${icon.star} 이 학교로 아이 추가</button>` : ""}
 {{#else}}
-      ${kids().length < MAX_KIDS ? `<button class="btn ${here.length ? "btn-soft" : "btn-3d"}" onclick="go('kid/new/${jsq(s.code)}')">${icon.star} 이 학교로 아이 추가</button>` : ""}
+      ${kidCanAdd(kids().length) ? `<button class="btn ${here.length ? "btn-soft" : "btn-3d"}" onclick="go('kid/new/${jsq(s.code)}')">${icon.star} 이 학교로 아이 추가</button>` : ""}
 {{/if}}
     </div>
     <section class="section"><div class="sec-head"><h2>다가오는 일정</h2></div>
@@ -1446,6 +1452,23 @@ function ocTab(s) {
   document.querySelectorAll(".oc-list").forEach(d => d.style.display = d.dataset.s === s ? "flex" : "none");
 }
 const MICON = {"acas": "icon-acas", "kinders": "icon-kindergarten", "library": "icon-library", "books": "icon-bestsellers", "schools": "icon-school-calendar", "premium": "icon-tuition", "elite": "icon-special-schools", "deals": "icon-discount", "hosp": "icon-hospital", "sports": "icon-sports", "jobs": "icon-jobs"};
+/* 200: 아이 정보 기능을 쉬는 동안의 안내. 예전에 이 휴대폰에 저장한 자료가 있으면 이용자가 직접 지울 수 있게만 함(자동 삭제 없음) */
+function kidOldData() { try { return [KEY_KIDS, KEY_MYEV].some(k => { const v = localStorage.getItem(NS + k); return !!v && v !== "[]"; }); } catch (e) { return false; } }
+function kidOffCard() {
+  return `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2></div>
+    <div class="lift card-pad" style="font-size:14px;line-height:1.7">아이 정보 등록 기능은 지금 <b>쉬고 있어요</b>. 효숲은 아이 이름·학교 같은 정보를 받지 않고, <b>학교 일정과 학원 정보</b>를 누구나 바로 찾아볼 수 있게 열어 두었어요.
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-soft" style="height:42px;font-size:13px" onclick="go('schools')">학교 일정 찾기</button><button class="btn btn-soft" style="height:42px;font-size:13px" onclick="go('acas')">학원 찾기</button></div>
+    ${kidOldData() ? `<div id="kidOld" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">예전에 이 휴대폰에 등록한 아이 정보·내 일정이 남아 있어요. 어디로도 보내지 않으며, 원하시면 직접 지울 수 있어요.<button class="btn btn-soft" style="display:block;margin-top:8px;height:40px;font-size:13px" onclick="kidOldDelete()">이 휴대폰에서 지우기</button></div>` : ""}</div></section>`;
+}
+let kidDelAsk = false;
+function kidOldDelete() {
+  if (!kidDelAsk) { kidDelAsk = true; toast("한 번 더 누르면 이 휴대폰에서 지워요. 되돌릴 수 없어요"); return; }
+  try { localStorage.removeItem(NS + KEY_KIDS); localStorage.removeItem(NS + KEY_MYEV); } catch (e) {}
+  kidDelAsk = false; toast("지웠어요"); render();
+}
+function viewKidOff() {
+  $view.innerHTML = `<h1 style="margin-bottom:6px">우리 아이</h1>${kidOffCard()}`;
+}
 function viewMy() {
   const ks = kids();
   const kidRows = ks.map(k => { const sc = kidSchool(k);
@@ -1466,7 +1489,7 @@ function viewMy() {
     ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["jobs", "💼", "t-coral", "엄마<br>일자리"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
 {{/if}}
   const fv = favs();
-  $view.innerHTML = `<h1 style="margin-bottom:6px">마이</h1><p class="sub" style="margin:0 0 14px">우리 아이·저장한 것·전체 메뉴·설정. 모든 정보는 이 휴대폰 안에만 있어요.</p>
+  $view.innerHTML = `<h1 style="margin-bottom:6px">마이</h1><p class="sub" style="margin:0 0 14px">${KID_OFF ? "저장한 것·전체 메뉴·설정" : "우리 아이·저장한 것·전체 메뉴·설정"}. 모든 정보는 이 휴대폰 안에만 있어요.</p>
     <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px;cursor:pointer" onclick="go('saved')">${ico("star", 22, "sun")}<div style="flex:1;min-width:0"><b>저장한 것</b><div class="sub">${fv.length ? `${fv.length}개 · ${esc(fv.slice(0, 2).map(f => f.n).join(", "))}${fv.length > 2 ? " 외" : ""}` : "병원·학원·학교·혜택 카드의 ☆로 저장"}</div></div><span style="color:var(--muted)">›</span></div>
     <h2 style="margin:0 0 10px">전체 메뉴</h2>
     ${(() => {
@@ -1479,10 +1502,10 @@ function viewMy() {
       return `<div class="mgrid3">${open.map(tile).join("")}</div>` + (soon.length ? `<div class="soon-head"><h2 style="font-size:15px;font-weight:800;color:var(--muted)">준비 중</h2><span id="soon-note" style="font-size:12px;color:var(--muted)">공식 자료 확인 뒤 열어요</span></div><div class="mgrid3 mgrid-soon">${soon.map(tile).join("")}</div>` : "");
     })()}
     <div class="lift" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin-top:14px">${ico("shield", 20, "sage")}<div style="font-size:13px;color:var(--ink);line-height:1.65"><b>성범죄자 알림e(여성가족부)</b>는 본인 인증 뒤 우리 동네 공개 대상자를 볼 수 있어요.<br><span style="color:var(--muted)">공개 정보는 확인하는 데만 쓸 수 있고, 캡처해서 단톡방·카페·SNS에 올리면 처벌받을 수 있어요.</span></div></div>
-    <section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2><span style="font-size:12px;color:var(--muted)">${ks.length}/${MAX_KIDS}명</span></div>
+    ${KID_OFF ? kidOffCard() : `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2><span style="font-size:12px;color:var(--muted)">${ks.length}/${MAX_KIDS}명</span></div>
       <div class="lift list">${kidRows || `<div class="empty">아직 등록한 아이가 없어요.</div>`}</div>
-      ${ks.length < MAX_KIDS ? `<button class="btn btn-soft" style="width:100%;height:50px" onclick="go('kid/new')">+ 아이 추가</button>` : ""}
-    </section>
+      ${kidCanAdd(ks.length) ? `<button class="btn btn-soft" style="width:100%;height:50px" onclick="go('kid/new')">+ 아이 추가</button>` : ""}
+    </section>`}
     ${otherCities()}
     <section class="section"><div class="sec-head"><h2>설정</h2></div>
     <div class="lift card-pad">
@@ -2544,7 +2567,9 @@ function viewAbout() {
     ${sec("무료로 운영해요", li(["모든 기능을 <b>무료</b>로 제공해요. 회원가입이나 결제가 없어요.", "{{f.sgg}}청, 교육청 등 <b>공공기관이 운영하는 서비스가 아니에요.</b> 개인이 공공 자료를 모아 보여 드리는 서비스예요."]))}
     ${sec("개인정보를 묻지 않아요", `회원가입이 없고, 이름·전화번호·이메일·주소를 <b>묻지 않아요.</b><br>문의하기를 보내면 처리를 위해 <b>문의 종류·적은 글·보낸 구와 화면 이름·접수와 처리 시각</b>만 보관해요. 처리 여부와 상관없이 접수 180일 뒤에 지워요.<br>같은 곳에서 문의를 너무 많이 보내는 것을 막으려고, 접속 주소(IP)를 알아볼 수 없게 바꾼 값을 보관하고, 하루가 지나면 지울 대상이 돼요.<br>기한이 지난 기록은 다음 문의가 접수되거나 관리자가 접수함을 열 때 지워지므로, 실제로 지워지는 날은 조금 늦을 수 있어요. <b>문의 글에는 개인정보를 적지 말아 주세요.</b>`)}
     ${sec("어떤 정보를 어디에, 무엇에 쓰나요", [
-      ["아이 별명 · 학교 · 학년 · 학원(수업 요일·시간), 관심 지역", "<b>사용하시는 분 본인의 휴대폰(또는 컴퓨터)</b> 브라우저 안. 다른 기기나 다른 브라우저에서는 보이지 않아요.", "홈 화면에 우리 아이 학교 일정, 학원, 고입 시기를 보여 주는 데만 써요. 서버로 보내지 않아서 <b>개발자도 볼 수 없어요.</b>", "직접 지우거나 앱·브라우저 데이터를 지울 때까지"]
+      KID_OFF
+        ? ["관심 지역 · 저장한 학교와 학원(별표)", "<b>사용하시는 분 본인의 휴대폰(또는 컴퓨터)</b> 브라우저 안. 다른 기기나 다른 브라우저에서는 보이지 않아요.", "고른 지역의 정보를 먼저 보여 주고, 별표한 곳을 다시 찾기 쉽게 하는 데만 써요. 서버로 보내지 않아요. <b>아이 이름·학교·학년 같은 아이 정보는 받지 않아요.</b>", "직접 지우거나 앱·브라우저 데이터를 지울 때까지"]
+        : ["아이 별명 · 학교 · 학년 · 학원(수업 요일·시간), 관심 지역", "<b>사용하시는 분 본인의 휴대폰(또는 컴퓨터)</b> 브라우저 안. 다른 기기나 다른 브라우저에서는 보이지 않아요.", "홈 화면에 우리 아이 학교 일정, 학원, 고입 시기를 보여 주는 데만 써요. 서버로 보내지 않아서 <b>개발자도 볼 수 없어요.</b>", "직접 지우거나 앱·브라우저 데이터를 지울 때까지"]
     ].map(([what, where, why, keep]) => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="font-weight:800;margin-bottom:6px">${what}</div>
       <div style="display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:13px"><span style="color:var(--muted)">저장 위치</span><span>${where}</span><span style="color:var(--muted)">쓰는 곳</span><span>${why}</span><span style="color:var(--muted)">보관</span><span>${keep}</span></div></div>`).join("")
       + `<div style="padding-top:10px;font-size:13px">${li(["광고에 쓰지 않아요.", "앱 안의 링크(학교 홈페이지, 공고 원문 등)를 누르면 그 사이트의 개인정보 정책이 적용돼요."])}</div>`)}
@@ -3176,7 +3201,8 @@ function render() {
   if (r !== "admin") { adminOpen = false; ADMIN = null; ADMIN_SESS = null; adminMonths = null; adminViaTap = false; }
 {{/if}}
   if (r !== "events") evVisit = false;
-  if (r.startsWith("kid/")) { const p = r.split("/"); if (p[1] === "new") viewKid("", p[2] || ""); else viewKid(p[1]); }
+  if (KID_OFF && (r.startsWith("kid/") || r.startsWith("myev"))) viewKidOff();   /* 200: 내 일정도 자유 글이라 아이 정보가 들어갈 수 있어 함께 쉼 */
+  else if (r.startsWith("kid/")) { const p = r.split("/"); if (p[1] === "new") viewKid("", p[2] || ""); else viewKid(p[1]); }
   else if (gated(r)) viewSoon(r);   // 026: 공식 자료 확인 전 메뉴는 '준비 중' 틀로(빈 화면·오류 문구 대신)
   else if (r === "saved") viewSaved();
   else if (r === "region") viewRegion();
@@ -3363,11 +3389,13 @@ function autoInstall(r) {
   setTimeout(() => { if (!document.getElementById("installSheet")) { trackEvent("앱설치-자동권유"); openInstall(true); } }, 800);
 }
 function copyMoveCode() {
+  if (KID_OFF) return;
   const c = moveCode();
   (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => toast("복사했어요. 홈 화면 앱에서 '정보 가져오기'에 붙여 넣어 주세요")).catch(() => toast("복사가 안 됐어요. 다시 눌러 주세요"));
 }
 // 홈 화면 앱인데 아이 정보가 비어 있으면: 사파리에서 쓰던 정보 가져오기 안내
 function moveCard() {
+  if (KID_OFF) return "";
   if (moveHasData() || store("edu.moveAsk") === "0") return "";
   return `<section class="section"><div class="lift" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
     <span class="tile t-mint" style="width:40px;height:40px;font-size:18px">📥</span>
@@ -3376,6 +3404,7 @@ function moveCard() {
     <button onclick="store('edu.moveAsk','0');render()" aria-label="닫기" style="border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:4px 2px">×</button></div></section>`;
 }
 function openMovePaste() {
+  if (KID_OFF) return;
   closeInstall();
   const el = document.createElement("div");
   el.id = "installSheet";
@@ -3391,6 +3420,7 @@ function openMovePaste() {
   document.body.appendChild(el);
 }
 function doMovePaste() {
+  if (KID_OFF) return;
   const v = (document.getElementById("moveIn") || {}).value || "";
   if (moveHasData() && !confirmMove) { confirmMove = true; toast("지금 등록된 아이 정보가 바뀌어요. 한 번 더 누르면 가져와요"); return; }
   if (moveApply(v)) { store("edu.moved", "1"); closeInstall(); trackEvent("정보-옮기기"); toast("아이 정보를 가져왔어요"); go("home"); render(); }
