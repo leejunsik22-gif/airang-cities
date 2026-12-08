@@ -1445,7 +1445,7 @@ function otherCities() {
   const group = s => `<div class="oc-list" data-s="${s}" style="display:${s === mine ? "flex" : "none"};flex-wrap:wrap;gap:6px;margin:12px 0 14px">${OTHER_CITIES.filter(([n, , x]) => x === s && n !== me).map(([n, u]) => `<a class="btn btn-soft" style="height:34px;font-size:13px;padding:0 12px" href="${u}" target="_blank" rel="noopener" onclick="trackEvent('도시-${n}')">${n}</a>`).join("")}</div>`;
   return `<section class="section"><div class="sec-head"><h2>다른 도시 둘러보기</h2></div>
     <div class="lift card-pad"><div style="display:flex;gap:8px">${tabs.map(tab).join("")}</div>${tabs.map(([s]) => group(s)).join("")}
-    <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.6">다른 도시 정보를 구경할 수 있어요. 아이 정보는 도시마다 따로 저장돼요.</p></div></section>`;
+    <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.6">다른 도시 정보를 구경할 수 있어요.${KID_OFF ? "" : " 아이 정보는 도시마다 따로 저장돼요."}</p></div></section>`;
 }
 function ocTab(s) {
   document.querySelectorAll(".oc-tab").forEach(b => { const on = b.dataset.s === s; b.style.background = on ? "var(--navy)" : "var(--ivory-2)"; b.style.color = on ? "#fff" : "var(--navy)"; });
@@ -2523,7 +2523,7 @@ function homeServiceStatus() {
   const chip = ([r, t], live) => live ? `<button class="svc-on" onclick="go('${r}')">${esc(t)}</button>` : `<span class="svc-soon">${esc(t)}</span>`;
   return `<section class="section"><div class="lift svc-card">
     <div class="svc-h"><b>지금 쓸 수 있어요</b><button onclick="store('edu.svcHide','1');render()" aria-label="닫기" class="svc-x">×</button></div>
-    <div class="svc-row">${on.map(x => chip(x, true)).join("")}<span class="svc-on svc-plain">검색 · 저장 · 우리 아이</span></div>
+    <div class="svc-row">${on.map(x => chip(x, true)).join("")}<span class="svc-on svc-plain">${KID_OFF ? "검색 · 저장" : "검색 · 저장 · 우리 아이"}</span></div>
     ${soon.length ? `<div class="svc-h2">준비 중 <small>공식 자료를 확인한 뒤 열어요</small></div><div class="svc-row">${soon.map(x => chip(x, false)).join("")}</div>` : ""}
   </div></section>`;
 }

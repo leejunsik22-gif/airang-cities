@@ -50,6 +50,7 @@ test("200 아이 정보 입력·저장·옮기기 차단 · 예전 자료 보존
     expect(t, `${g} 마이 안내`).toContain("쉬고 있어요");
     expect(t, `${g} 마이 예전 자료 안내`).toContain("예전에 이 휴대폰에 등록한 아이 정보");
     expect(t, `${g} 마이 아이 이름`).not.toContain(FAKE);
+    expect(t, `${g} 마이 '아이 정보는 도시마다' 문구`).not.toContain("아이 정보는 도시마다");
 
     /* 저장 차단·보존: 앱 함수로 저장을 시도해도 바뀌지 않음, 예전 자료 그대로 */
     const st = await page.evaluate(() => { try { saveKids([{ id: "x", name: "새가상" }]); saveMyEvents([{ id: "y", title: "새가상" }]); } catch (e) {}
