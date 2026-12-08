@@ -635,7 +635,7 @@ const NOCOUNT = /[?&]nocount=1/.test(location.search);   // 관리자 화면(앱
 function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) fn(window.goatcounter); else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
 /* 197: 통계로 보내는 화면 이름 허용 목록. 아이 번호·검색어·내 일정 번호·옮기기 코드는 화면 이름만 남기고,
    목록에 없는 주소는 '기타'로 보낸다. 학원·학교·유치원·도서관 상세도 번호 없이 종류 이름만 보낸다(197b). */
-const VIEW_NAMES = new Set(["", "home", "about", "acas", "ad", "admin", "bene", "books", "deals", "elite", "events", "hosp", "jobs", "kinders", "library", "my", "news", "premium", "region", "saved", "schools", "sports", "find", "myev", "move"]);
+const VIEW_NAMES = new Set(["", "home", "about", "acas", "ad", "admin", "bene", "books", "deals", "elite", "events", "hosp", "jobs", "kinders", "library", "my", "news", "premium", "region", "saved", "schools", "sports", "find", "myev", "move", "privacy"]);  /* 200b: 처리방침 화면 이름 */
 function viewName(route) {
   const r = String(route || "");
   if (/^kid\/new(\/|$)/.test(r)) return "kid/new";
@@ -2665,7 +2665,7 @@ const PATH_NAMES = { "/premium": "수강료 비교", "/deals": "동네 할인", 
   "/kid/new": "아이 추가 화면", "/kid/edit": "아이 수정 화면", "/admin": "관리자" };
 function pathName(p) {
   if (PATH_NAMES[p]) return PATH_NAMES[p];
-  const more = { "/events": "효숲 문화생활 (행사)", "/sports": "효숲 운동교실", "/jobs": "엄마 일자리", "/ad": "가게 정보 (광고)", "/news": "업데이트 소식", "/books": "인기 도서", "/elite": "특목·자사고", "/premium": "학원 리포트", "/about": "이용 안내", "/admin": "관리자" };
+  const more = { "/events": "효숲 문화생활 (행사)", "/sports": "효숲 운동교실", "/jobs": "엄마 일자리", "/ad": "가게 정보 (광고)", "/news": "업데이트 소식", "/books": "인기 도서", "/elite": "특목·자사고", "/premium": "학원 리포트", "/about": "이용 안내", "/privacy": "개인정보 처리방침", "/admin": "관리자" };
   if (more[p]) return more[p];
   if (p.startsWith("/school/")) { const sc = DATA.schools.find(s => s.code === p.slice(8)); return "학교: " + (sc ? sc.name : p.slice(8)); }
   if (p.startsWith("/library/")) return "도서관: " + decodeURIComponent(p.slice(9));
