@@ -754,17 +754,19 @@ let installEvt = null;
 
 const NS = "{{key}}:";   // 2026-11-02: 5개 구가 한 주소(pages.dev) 아래 있어 저장 공간을 구별로 나눔 (유성 아이 정보가 동구에 뜨던 문제)
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(NS + k); localStorage.setItem(NS + k, v); } catch (e) { return null; } }
+/* 200(H-01 B안, 대표 지시 12-08): 아이 정보 입력·저장·옮기기를 쉰다. 기능 코드와 휴대폰에 이미 저장된 자료는 지우지 않고 그대로 둔다. 다시 켤 때는 false 로 바꾸고 3AI 검수를 다시 받는다. */
+const KID_OFF = true;
+function kidCanAdd(n) { return !KID_OFF && n < MAX_KIDS; }
+/* 200f(클로드 검수자 HYO-016 Q2): 아이 정보가 들어 있던 저장 키. 구 이름이 붙은 것(예: yuseong:edu.kids)과 옛 키(edu.kids) 모두 */
+const KID_KEYS = ["edu.kids", "edu.myEv", "edu.school"];
 // 예전 저장값(구 구분 없음, 시범 운영 초기 등록분) → 처음 여는 구로 한 번만 복사. 원본 키는 지우지 않는다(되돌리기 가능).
 (function migrateLegacy() { try {
   if (localStorage.getItem("airang.nsMigrated")) return;   // 이미 어느 구로 옮김
-  const legacy = Object.keys(localStorage).filter(k => k.startsWith("edu.") && !k.includes(":"));
+  const legacy = Object.keys(localStorage).filter(k => k.startsWith("edu.") && !k.includes(":") && !(KID_OFF && KID_KEYS.includes(k)));   /* 200f: 쉬는 동안 아이 정보는 복사하지 않음 */
   if (!legacy.length) return;
   legacy.forEach(k => { if (localStorage.getItem(NS + k) === null) localStorage.setItem(NS + k, localStorage.getItem(k)); });
   localStorage.setItem("airang.nsMigrated", NS + new Date().toISOString().slice(0, 10));
 } catch (e) {} })();
-/* 200(H-01 B안, 대표 지시 12-08): 아이 정보 입력·저장·옮기기를 쉰다. 기능 코드와 휴대폰에 이미 저장된 자료는 지우지 않고 그대로 둔다. 다시 켤 때는 false 로 바꾸고 3AI 검수를 다시 받는다. */
-const KID_OFF = true;
-function kidCanAdd(n) { return !KID_OFF && n < MAX_KIDS; }
 // ---------- 아이 정보 옮기기: 아이폰은 홈 화면 앱이 사파리와 저장 공간을 따로 써서, 추가할 때 등록 정보를 같이 실어 보냄 ----------
 const MOVE_KEYS = ["edu.kids", "edu.myEv", "edu.region", "edu.level", "edu.school", "edu.seenEv", "edu.newsSeen", "edu.appVer", "edu.first", "edu.uDay", "edu.uMon", "edu.installHide"];
 function moveIsStandalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
@@ -1453,17 +1455,19 @@ function ocTab(s) {
 }
 const MICON = {"acas": "icon-acas", "kinders": "icon-kindergarten", "library": "icon-library", "books": "icon-bestsellers", "schools": "icon-school-calendar", "premium": "icon-tuition", "elite": "icon-special-schools", "deals": "icon-discount", "hosp": "icon-hospital", "sports": "icon-sports", "jobs": "icon-jobs"};
 /* 200: 아이 정보 기능을 쉬는 동안의 안내. 예전에 이 휴대폰에 저장한 자료가 있으면 이용자가 직접 지울 수 있게만 함(자동 삭제 없음) */
-function kidOldData() { try { return [KEY_KIDS, KEY_MYEV].some(k => { const v = localStorage.getItem(NS + k); return !!v && v !== "[]"; }); } catch (e) { return false; } }
+/* 200f: 이 브라우저 안의 5개 구·옛 키를 모두 찾음(지금 구만이 아님) */
+function kidOldKeys() { try { return Object.keys(localStorage).filter(k => KID_KEYS.some(x => k === x || k.endsWith(":" + x))).filter(k => { const v = localStorage.getItem(k); return !!v && v !== "[]"; }); } catch (e) { return []; } }
+function kidOldData() { return kidOldKeys().length > 0; }
 function kidOffCard() {
   return `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2></div>
     <div class="lift card-pad" style="font-size:14px;line-height:1.7">아이 정보 등록 기능은 지금 <b>쉬고 있어요</b>. 효숲은 아이 이름·학교 같은 정보를 받지 않고, <b>학교 일정과 학원 정보</b>를 누구나 바로 찾아볼 수 있게 열어 두었어요.
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-soft" style="height:42px;font-size:13px" onclick="go('schools')">학교 일정 찾기</button><button class="btn btn-soft" style="height:42px;font-size:13px" onclick="go('acas')">학원 찾기</button></div>
-    ${kidOldData() ? `<div id="kidOld" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">예전에 이 휴대폰에 등록한 아이 정보·내 일정이 남아 있어요. 어디로도 보내지 않으며, 원하시면 직접 지울 수 있어요.<button class="btn btn-soft" style="display:block;margin-top:8px;height:40px;font-size:13px" onclick="kidOldDelete()">이 휴대폰에서 지우기</button></div>` : ""}</div></section>`;
+    ${kidOldData() ? `<div id="kidOld" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">예전에 이 휴대폰(이 인터넷 창)에 등록한 아이 정보·내 일정이 남아 있어요(대전 5개 구 모두 포함). 어디로도 보내지 않으며, 원하시면 한꺼번에 직접 지울 수 있어요.<button class="btn btn-soft" style="display:block;margin-top:8px;height:40px;font-size:13px" onclick="kidOldDelete()">이 휴대폰에서 지우기</button></div>` : ""}</div></section>`;
 }
 let kidDelAsk = false;
 function kidOldDelete() {
   if (!kidDelAsk) { kidDelAsk = true; toast("한 번 더 누르면 이 휴대폰에서 지워요. 되돌릴 수 없어요"); return; }
-  try { localStorage.removeItem(NS + KEY_KIDS); localStorage.removeItem(NS + KEY_MYEV); } catch (e) {}
+  try { kidOldKeys().forEach(k => localStorage.removeItem(k)); } catch (e) {}
   kidDelAsk = false; toast("지웠어요"); render();
 }
 function viewKidOff() {
@@ -2564,20 +2568,20 @@ function viewPrivacy() {
     <h1 style="font-size:24px;font-weight:800;margin-top:14px">개인정보 처리방침</h1>
     ${PRIVACY_DRAFT ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF3C4;font-size:13px;line-height:1.6"><b>초안</b> — 운영 주체 정보와 법률 확인이 끝나면 확정해요. 노란 칸은 아직 확인 중이에요.</div>` : ""}
     ${T("들어가며", `${need("사업자 등록상 상호")}(이하 '곁나루')는 학부모 정보 서비스 <b>'효숲'</b>을 운영하면서 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다. 효숲은 곁나루가 운영하는 서비스 이름이며, 개인정보에 관한 책임은 운영 주체인 곁나루가 집니다.`)}
-    ${T("1. 한눈에 보기", L(["회원가입이 없어요. 보호자의 이름·전화번호·이메일·주소를 묻지 않아요.", "<b>아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요.</b> 아이 정보 등록 기능은 쉬고 있어요.", "운영자 서버에는 '문의하기'에 직접 쓴 글(접수 180일 뒤 삭제 대상)과 도배 방지용으로 바꾼 접속 값(하루 뒤 삭제 대상)만 남아요.", "방문 통계는 화면 이름과 횟수만 세요(해외 서비스 GoatCounter)."]))}
+    ${T("1. 한눈에 보기", L(["회원가입이 없어요. 보호자의 이름·전화번호·이메일·주소를 묻지 않아요.", "<b>아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요.</b> 아이 정보 등록 기능은 쉬고 있어요.", "운영자 서버에는 '문의하기'에 직접 쓴 글(접수 180일 뒤 삭제 대상)과 도배 방지용으로 바꾼 접속 값(하루 뒤 삭제 대상)만 남아요.", "방문 통계는 해외 서비스 GoatCounter로 세요. 화면 이름 등 통계 서비스가 기본으로 받는 값만 가고, 아이 정보·검색어·학원 번호는 보내지 않아요."]))}
     ${T("2. 처리하는 정보·목적·보유 기간", L([
-      "<b>기기 안 정보</b> — 관심 지역, 별표한 학교·학원, 화면 설정. 고른 지역 정보를 먼저 보여 주는 데만 써요. 운영자에게 보내지 않아요. 브라우저 데이터를 지울 때까지 보관.",
-      "<b>문의하기</b> — 적은 글, 문의 종류, 고른 구, 문의를 연 화면 이름, 접수 시각. 문의 확인·답변에 써요. 접수 180일 뒤 삭제 대상.",
+      "<b>기기 안 정보</b> — 관심 지역, 별표한 학교·학원, 화면 설정, 방문 날짜·횟수 기록(안내 창을 언제 보여 줄지 정하는 데 씀). 고른 지역 정보를 먼저 보여 주는 데만 써요. 운영자에게 보내지 않아요. 브라우저 데이터를 지울 때까지 보관.",
+      "<b>문의하기</b> — 적은 글, 문의 종류, 고른 구, 문의를 연 화면 이름, 접수 시각, 처리 상태·처리 시각. 문의를 확인하고 정보·화면을 고치는 데 써요(연락처를 받지 않아 개별 답장은 드리지 못해요). 접수 180일 뒤 삭제 대상.",
       "<b>도배 방지</b> — 접속 주소(IP)를 그날의 값과 섞어 되돌릴 수 없게 바꾼 값과 시각. 하루 뒤 삭제 대상(관리자 로그인 실패 기록은 1시간).",
-      "<b>방문 통계</b> — 연 화면 이름과 횟수 등. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
+      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
     ${T("3. 만 14세 미만 아동의 정보", L(["만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두).", "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
     ${T("4. 제3자 제공", L(["이용자의 개인정보를 제3자에게 제공하지 않아요."]))}
-    ${T("5. 처리 위탁·국외 이전 " + need("법률 확인 중"), L(["Cloudflare, Inc.(미국 회사) — 화면 전달, 문의 서버·저장소. " + need("저장 지역"), "GoatCounter — 방문 통계(해외). " + need("운영 회사·국가"), "GitHub, Inc.(미국 회사) — 학교·학원 등 공공 자료 파일 전달"]))}
+    ${T("5. 처리 위탁·국외 이전 " + need("법률 확인 중"), L(["Cloudflare, Inc.(미국 회사) — 화면 전달, 문의 서버·저장소. " + need("저장 지역"), "GoatCounter — 방문 통계(해외). " + need("운영 회사·국가"), "GitHub, Inc.(미국 회사) — 학교·학원 등 공공 자료 파일 전달", "Google LLC(미국 회사) — 화면 글꼴 파일 전달(fonts.googleapis.com). 글꼴을 받을 때 접속 주소 등이 전달될 수 있어요."]) + `<p style="font-size:13px;margin-top:8px">${need("국외 이전 세부: 나라·옮기는 항목·때와 방법·받는 회사·보관 기간·거부 방법")}</p>`)}
     ${T("6. 파기", "기한이 지난 문의·접속 값은 다음 문의가 접수되거나 관리자가 접수함을 열 때 서버가 다시 살릴 수 없게 지워요(실제로 지워지는 날은 조금 늦을 수 있어요). 기기 안 정보는 앱 안 지우기 단추나 브라우저 데이터 삭제로 지워요.")}
     ${T("7. 보호자의 권리", L(["기기 안 정보는 브라우저 데이터 삭제로 언제든 직접 지울 수 있어요. 예전 아이 정보는 마이 화면에서 지울 수 있어요.", "문의 글의 열람·정정·삭제·처리정지는 '문의하기'로 요청해 주세요. 이름·연락처를 받지 않으니 보낸 날짜·화면·글 일부를 적어 주세요."]))}
-    ${T("8. 쿠키 등", "광고용 쿠키를 쓰지 않아요. 브라우저 저장 공간은 관심 지역·별표 같은 기기 안 정보를 저장하는 데만 써요. 관리자 로그인에만 12시간 쿠키를 써요.")}
+    ${T("8. 쿠키 등", "광고용 쿠키를 쓰지 않아요. 브라우저 저장 공간은 관심 지역·별표 같은 기기 안 정보를 저장하는 데만 써요. 관리자 로그인에만 12시간 쿠키를 써요. 브라우저 설정에서 사이트 데이터 저장을 막거나 지울 수 있어요(막으면 관심 지역·별표가 저장되지 않아요). " + need("저장 거부 방법 안내 문구 확인"))}
     ${T("9. 안전성 확보 조치", L(["아이 정보를 받지 않는 구조(입력·저장·다른 기기로 옮기기 기능 쉼), 바깥 연결 제한(화면 보안 규칙)", "문의 서버 관리자 비밀번호 12자 이상·로그인 시도 제한, 접속 주소는 바꾼 값만 하루 보관", "시험에는 가상 자료만 써요"]))}
-    ${T("10. 보호책임자·문의", L(["운영 주체: " + need("상호 / 대표자 / 사업자등록번호 / 주소"), "개인정보 보호책임자: " + need("직책"), `연락: <a href="${inqUrl("use", "privacy")}">문의하기</a> ` + need("전화·전자우편 공개 범위")]))}
+    ${T("10. 보호책임자·문의", L(["운영 주체: " + need("상호 / 대표자 / 사업자등록번호 / 주소"), "개인정보 보호책임자: " + need("직책·성명 또는 부서·연락처(전화 등)"), `연락: <a href="${inqUrl("use", "privacy")}">문의하기</a> ` + need("전화·전자우편 공개 범위")]))}
     ${T("11. 권익 침해 구제", L(["개인정보침해 신고센터 118", "개인정보 분쟁조정위원회 " + need("번호 확인"), "대검찰청 1301 · 경찰청 182"]))}
     ${T("12. 변경", "이 처리방침은 " + need("시행일") + "부터 적용해요. 바뀌면 이용 안내로 알리고 이전 판을 함께 볼 수 있게 둬요.")}`;
 }
@@ -2588,9 +2592,9 @@ function viewAbout() {
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">이용 안내</h1>
     <p style="font-size:13px;color:var(--muted);margin:6px 0 0">2026년 11월 · 시범 운영</p>
 {{#if yongin}}
-    ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, {{name}} 시민 한 사람이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>학교 일정, 도서관, 학원, 유치원, 아이와 갈 행사, 일자리 정보를 공공 자료에서 모아 보여 드려요.`)}
+    ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, {{name}} 시민 한 사람이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>학교 일정과 학원 정보</b>를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
 {{#else}}
-    ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 효숲 팀이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>학교 일정, 도서관, 학원, 유치원, 아이와 갈 행사, 일자리 정보를 공공 자료에서 모아 보여 드려요.`)}
+    ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 효숲 팀이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>학교 일정과 학원 정보</b>를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
 {{/if}}
     ${sec("효숲 이야기", `<b>효(孝)</b> — 부모와 어르신을 아끼고 섬기는 마음이에요.<br><b>숲</b> — 나무 한 그루가 아니라 여러 그루가 함께 자라는 곳이에요.<br>그래서 <b>효숲</b>은 어르신·부모·아이 세 세대가 서로 기대어 함께 자라는 숲이라는 뜻이에요. 로고의 세 그루 나무도 세 세대를 나타내요. 영문 이름은 Hyo Forest예요.`)}${"" /* 155: 03 전달 메모 v2의 이름 뜻(대표 확정). 소개 문구 초안은 대표 확정 전이라 넣지 않음 */}
     ${sec("무료로 운영해요", li(["모든 기능을 <b>무료</b>로 제공해요. 회원가입이나 결제가 없어요.", "{{f.sgg}}청, 교육청 등 <b>공공기관이 운영하는 서비스가 아니에요.</b> 개인이 공공 자료를 모아 보여 드리는 서비스예요."]))}
