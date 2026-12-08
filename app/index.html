@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="{{c.city}}">
-<meta name="description" content="{{name}} 아이 키우는 집을 위한 급식·학교 일정·도서관·유치원·학원·행사 정보 모음">
+<meta name="description" content="{{name}} 아이 키우는 집을 위한 학교 일정·학원 정보 모음. 무료, 가입 없이.">
 {{#if yongin}}
 {{#else}}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://raw.githubusercontent.com https://*.goatcounter.com https://gc.zgo.at; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -3297,7 +3297,7 @@ function siteUrl() { return location.origin + location.pathname; }
 // 지인에게 알려주기: 휴대폰 공유창(카톡·문자 등), 안 되면 주소 복사
 function shareApp() {
   const url = siteUrl();
-  const data = { title: "효숲 {{name}}", text: "{{name}} 아이 학교 급식·일정, 도서관, 학원, 유치원, 행사를 한곳에서 보는 무료 서비스예요.", url };
+  const data = { title: "효숲 {{name}}", text: "{{name}} 학교 일정과 학원 정보를 한곳에서 보는 무료 서비스예요. 가입 없이 바로 써요.", url };
   trackEvent("지인-공유");
   if (navigator.share) { navigator.share(data).catch(() => {}); return; }
   (navigator.clipboard ? navigator.clipboard.writeText(data.text + "\n" + url) : Promise.reject()).then(() => toast("소개 글과 주소를 복사했어요. 카톡에 붙여 넣어 알려 주세요")).catch(() => toast(url));

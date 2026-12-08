@@ -108,3 +108,22 @@ for (const w of [180, 200, 240]) {
     });
   });
 }
+
+/* 200d: 검색 결과에 보이는 설명(description)·앱 설명에 아직 열지 않은 메뉴(급식·병원·혜택 등)가 없어야 함 */
+test("200 검색 설명에 비공개 메뉴 이름 없음 (입구·5개 구·앱 설명)", async ({ request }, info) => {
+  test.skip(info.project.name !== "폰390", "한 번만");
+  const bad = /급식|병원|혜택|도서관|유치원|행사/;
+  const pages = ["/entry/", ...GU.map((g) => `/${g}/`)];
+  for (const u of pages) {
+    const t = await (await request.get(u)).text();
+    const d = (t.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+    expect(d, `${u} description 있음`).not.toBe("");
+    expect(d, `${u} description`).not.toMatch(bad);
+    const og = (t.match(/<meta property="og:description" content="([^"]*)"/) || [])[1] || "";
+    expect(og, `${u} og:description`).not.toMatch(bad);
+  }
+  for (const g of GU) {
+    const r = await request.get(`/${g}/manifest.webmanifest`);
+    if (r.ok()) expect(JSON.parse(await r.text()).description || "", `${g} 앱 설명`).not.toMatch(bad);
+  }
+});
