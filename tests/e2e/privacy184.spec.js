@@ -17,7 +17,8 @@ for (const key of GU) {
     expect(v).toContain("초안");
     for (let i = 1; i <= 12; i++) expect(v, `${i}번 항목`).toMatch(new RegExp(`${i}\\. `));
     expect(v).toContain("곁나루"); expect(v).toContain("효숲");
-    expect(v).toContain("법정대리인 동의 확인 방법이 아니에요");
+    expect(v).toContain("아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요");  /* 200: B안 문구 */
+    expect(v).not.toContain("알레르기 확인 카드");
     expect(v).toContain("〔상호 / 대표자 / 사업자등록번호 / 주소〕");
     expect(await page.content()).not.toMatch(/leejunsik22@gmail|010-\d{3,4}-\d{4}/);
     const sent = await page.evaluate(() => (window.__gc || []).map((o) => o.path));
