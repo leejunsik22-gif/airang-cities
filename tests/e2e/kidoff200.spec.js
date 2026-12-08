@@ -48,7 +48,7 @@ test("200 아이 정보 입력·저장·옮기기 차단 · 예전 자료 보존
     await page.goto(`/${g}/#my`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
     t = await page.locator("#view").innerText();
     expect(t, `${g} 마이 안내`).toContain("쉬고 있어요");
-    expect(t, `${g} 마이 예전 자료 안내`).toContain("예전에 이 휴대폰에 등록한 아이 정보");
+    expect(t, `${g} 마이 예전 자료 안내`).toContain("예전에 이 휴대폰(이 인터넷 창)에 등록한 아이 정보");
     expect(t, `${g} 마이 아이 이름`).not.toContain(FAKE);
     expect(t, `${g} 마이 '아이 정보는 도시마다' 문구`).not.toContain("아이 정보는 도시마다");
 
@@ -83,7 +83,7 @@ test("200 아이 정보 입력·저장·옮기기 차단 · 예전 자료 보존
     await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(300);
     const after = await page.evaluate(() => ({ k: localStorage.getItem(NS + "edu.kids"), m: localStorage.getItem(NS + "edu.myEv") }));
     expect(after, `${g} 두 번째에 지워짐`).toEqual({ k: null, m: null });
-    expect(await page.locator("#view").innerText(), `${g} 지운 뒤 안내`).not.toContain("예전에 이 휴대폰에 등록한");
+    expect(await page.locator("#view").innerText(), `${g} 지운 뒤 안내`).not.toContain("예전에 이 휴대폰(이 인터넷 창)에 등록한");
   }
   const leak = sent.filter((u) => /가상아이별명|가상일정제목|옮긴가상|새가상|A123/.test(u));
   expect(leak, "바깥·통계 요청에 가상 아이 정보").toEqual([]);
@@ -127,4 +127,32 @@ test("200 검색 설명에 비공개 메뉴 이름 없음 (입구·5개 구·앱
     const r = await request.get(`/${g}/manifest.webmanifest`);
     if (r.ok()) expect(JSON.parse(await r.text()).description || "", `${g} 앱 설명`).not.toMatch(bad);
   }
+});
+
+
+/* 200f: 클로드 검수자 HYO-016 Q2·Q7 보완 — 지우기는 이 브라우저의 5개 구·옛 키 모두, 쉬는 동안 옛 키를 구 이름 아래로 복사하지 않음,
+   실제와 같은 모양의 통계 스크립트(가짜 count.js)로 보낸 값에도 가상 아이 정보 0 */
+test("200 지우기 범위: 5개 구·옛 키 모두 · 옛 키 복사 안 함 · 통계 값에 아이 정보 0", async ({ page }, info) => {
+  test.skip(info.project.name !== "폰390", "한 번만");
+  test.setTimeout(180000);
+  await page.route(/gc\.zgo\.at\/count\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "window.__gc=[];window.goatcounter={count:function(o){window.__gc.push(JSON.stringify(o))}};" }));
+  await page.route(/goatcounter\.com|raw\.github|fonts\./, (r) => r.abort());
+  await page.goto(`/yuseong/`); await page.waitForLoadState("networkidle");
+  /* 옛 키(구 구분 없음)와 다른 구 키를 심음 — 아직 옮긴 표시는 없는 상태로 */
+  await page.evaluate((k) => { localStorage.clear(); localStorage.setItem("edu.kids", k); localStorage.setItem("edu.myEv", "[{\"id\":\"m\",\"title\":\"가상일정제목\"}]"); localStorage.setItem("edu.school", "7000000");
+    localStorage.setItem("djseogu:edu.kids", k); localStorage.setItem("daedeok:edu.myEv", "[{\"id\":\"m2\",\"title\":\"가상일정제목\"}]"); localStorage.setItem("edu.region", "x"); }, KIDS);
+  await page.goto(`/yuseong/?t=mig#home`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(500);
+  const mig = await page.evaluate(() => ({ kids: localStorage.getItem("yuseong:edu.kids"), myev: localStorage.getItem("yuseong:edu.myEv"), sc: localStorage.getItem("yuseong:edu.school"), region: localStorage.getItem("yuseong:edu.region") }));
+  expect(mig, "쉬는 동안 옛 아이 키는 복사 안 함(다른 값은 복사)").toEqual({ kids: null, myev: null, sc: null, region: "x" });
+  for (const r of ["home", "my", "kid/new", "myev/new", "schools", "acas", "about", "privacy"]) { await page.goto(`/yuseong/?t=${r}#${r}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300); }
+  const gc = await page.evaluate(() => (window.__gc || []).join("\n"));
+  expect(gc.length, "가짜 통계가 실제로 불림").toBeGreaterThan(0);
+  expect(gc, "통계 값에 가상 아이 정보").not.toMatch(/가상아이별명|가상일정제목|A123|7000000/);
+  await page.goto(`/yuseong/#my`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+  expect(await page.locator("#view").innerText()).toContain("대전 5개 구 모두 포함");
+  await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(200);
+  await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(300);
+  const left = await page.evaluate(() => Object.keys(localStorage).filter((k) => /(^|:)edu\.(kids|myEv|school)$/.test(k)));
+  expect(left, "남은 아이 정보 키").toEqual([]);
+  expect(await page.evaluate(() => localStorage.getItem("edu.region")), "아이 정보가 아닌 값은 그대로").toBe("x");
 });
