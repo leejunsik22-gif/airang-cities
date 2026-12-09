@@ -156,3 +156,34 @@ test("200 지우기 범위: 5개 구·옛 키 모두 · 옛 키 복사 안 함 �
   expect(left, "남은 아이 정보 키").toEqual([]);
   expect(await page.evaluate(() => localStorage.getItem("edu.region")), "아이 정보가 아닌 값은 그대로").toBe("x");
 });
+
+
+/* 200h: 처리방침 운영 주체 표기 — 사업자등록 전 개인 운영(운영 주체 ≠ 운영 브랜드), 다른 사업 정보 없음, 빈칸은 '확인 필요' */
+test("200 처리방침 운영 주체: 개인 운영·운영 브랜드 곁나루 구분 (5개 구)", async ({ page }, info) => {
+  test.skip(info.project.name !== "폰390", "한 번만");
+  await page.route(/goatcounter|gc\.zgo|raw\.github|fonts\./, (r) => r.abort());
+  for (const g of GU) {
+    await page.goto(`/${g}/?t=pp#privacy`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    const t = await page.locator("#view").innerText();
+    expect(t, `${g} 개인 운영 문구`).toContain("개인");
+    expect(t, `${g} 운영 브랜드`).toContain("운영 브랜드");
+    expect(t, `${g} 설립 전 표시`).toContain("사업자등록·법인 설립 전");
+    expect(t, `${g} 회사가 아님`).toContain("회사가 아니며");
+    expect(t, `${g} 빈칸 표시`).toContain("〔운영자 성명〕");
+    expect(t, `${g} 분쟁조정 번호`).toContain("1833-6972");
+    expect(t, `${g} 다른 사업 정보`).not.toMatch(/라그릴스|lagrills|용인|펜션|바베큐/i);
+    expect(t, `${g} 법인처럼 보이는 표기`).not.toMatch(/\(주\)|주식회사|㈜/);
+  }
+});
+
+/* 200h: 곁나루 설립 뒤 전환 미리 확인 — OPERATOR.stage 를 'business' 로 바꾸면 사업자 칸이 나타남(가상 값, 화면 안에서만) */
+test("200 처리방침 설립 뒤 전환 모양(가상 값)", async ({ page }, info) => {
+  test.skip(info.project.name !== "폰390", "한 번만");
+  await page.route(/goatcounter|gc\.zgo|raw\.github|fonts\./, (r) => r.abort());
+  await page.goto(`/yuseong/?t=pb#privacy`); await page.waitForLoadState("networkidle");
+  await page.evaluate(() => { OPERATOR.stage = "business"; OPERATOR.biz.name = "가상상호"; OPERATOR.personName = "가상성명"; viewPrivacy(); });
+  const t = await page.locator("#view").innerText();
+  expect(t).toContain("가상상호(이하 '곁나루')");
+  expect(t).toContain("〔사업자등록번호〕");
+  expect(t).not.toContain("사업자등록·법인 설립 전이라 회사가 아니며");
+});

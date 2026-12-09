@@ -19,7 +19,8 @@ for (const key of GU) {
     expect(v).toContain("곁나루"); expect(v).toContain("효숲");
     expect(v).toContain("아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요");  /* 200: B안 문구 */
     expect(v).not.toContain("알레르기 확인 카드");
-    expect(v).toContain("〔상호 / 대표자 / 사업자등록번호 / 주소〕");
+    expect(v).toContain("〔운영자 성명〕");  /* 200h: 사업자등록 전 개인 운영 — 상호·사업자번호 칸 대신 운영자 성명 칸 */
+    expect(v).not.toContain("사업자등록번호 /");
     expect(await page.content()).not.toMatch(/leejunsik22@gmail|010-\d{3,4}-\d{4}/);
     const sent = await page.evaluate(() => (window.__gc || []).map((o) => o.path));
     expect(sent).toContain("/privacy");
