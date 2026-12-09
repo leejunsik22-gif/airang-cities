@@ -59,10 +59,16 @@ export function validate(input) {
   return { ok: true, value: { kind: TYPES[kindKey], body, reply: "", gu: clip(input.gu, 20), screen: clip(input.screen, 40) } };
 }
 
+/* 202: HASH_SALT 가 빠졌을 때 공개된 고정값("dev-only")을 쓰면 저장된 값에서 접속 주소(IP)를 거꾸로 맞혀 볼 수 있었다.
+   이제는 서버가 켜질 때마다 새로 만드는 무작위 값을 쓴다 — 어디에도 저장·출력하지 않으므로 되돌려 맞힐 수 없다.
+   (대신 서버 인스턴스가 바뀌면 '같은 기기 여러 번' 제한이 새로 세어진다. 전체 하루 제한은 그대로.) 16자 미만도 빠진 것으로 본다. */
+const FALLBACK_SALT = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
+export function saltReady(env) { return typeof (env && env.HASH_SALT) === "string" && env.HASH_SALT.trim().length >= 16; }
 export async function ipHash(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "local";
   const day = new Date().toISOString().slice(0, 10);          // 날마다 바뀌는 값을 섞어 하루 넘게 추적 불가
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${env.HASH_SALT || "dev-only"}|${day}|${ip}`));
+  const salt = saltReady(env) ? env.HASH_SALT.trim() : FALLBACK_SALT;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}|${day}|${ip}`));
   return [...new Uint8Array(buf)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
