@@ -6,6 +6,7 @@ const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
 const B = require("../../tools/qa/design_baseline.json");
+const BK = require("../../tools/qa/design_baseline_kidoff_v01.json");   /* 202: B안(KID_OFF) 동안만 쓰는 덮어쓰기 기준 — 원래 기준은 그대로 */
 
 const DAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const SHOTS = path.join(__dirname, "..", "..", "docs", "design_qa", DAY);
@@ -49,6 +50,8 @@ for (const [key, name] of Object.entries(B.names)) {
         ph: q('form.search-v2 input[name="q"]').placeholder, chips: [...document.querySelectorAll(".q-chips .q-chip")].map((e) => e.innerText.trim()),
         nav: [...document.querySelectorAll("nav.nav .navi")].map((e) => e.innerText.trim()),
         order: tops([".top3", ".hero-v3 h1", ".kidadd", "form.search-v2", ".q-chips", ".home-menu"]),
+        orderKidOff: tops([".top3", ".hero-v3 h1", "form.search-v2", ".q-chips", ".home-menu"]),   /* = design_baseline_kidoff_v01.json layout_order */
+        kidOff: typeof KID_OFF !== "undefined" && KID_OFF === true, kidBtns: document.querySelectorAll(".kidadd, #view [onclick*=\"kid/new\"], #view a[href*=\"#kid/new\"]").length,
         tagBetween: (() => { const t = q(".top3").getBoundingClientRect(), a = q(".hero-v3 .img-tag").getBoundingClientRect(), h = q(".hero-v3 h1").getBoundingClientRect(); return a.top >= t.bottom && a.bottom <= h.top + 2; })(),
       };
     });
@@ -78,11 +81,15 @@ for (const [key, name] of Object.entries(B.names)) {
       { k: "AI 표기 위치(상단 바 아래·제목 위)", ok: g.tagBetween, want: true, got: g.tagBetween },
       { k: "지역·학교급 표시", ok: !!g.eyebrow && g.eyebrow.startsWith(name + " · "), want: `${name} · …`, got: g.eyebrow },
       { k: `소개 문구(${S})`, ok: S !== "mixed" && g.sub === TX.sub, want: S === "mixed" ? mixedMsg : TX.sub, got: g.sub },
-      { k: "우리 아이 추가", ok: g.kid === B.texts.kid, want: B.texts.kid, got: g.kid },
+      g.kidOff && BK.kid_absent
+        ? { k: "B안: 우리 아이 추가 단추 없음", ok: g.kid === null && g.kidBtns === 0, want: "단추 0개", got: g.kidBtns + "개" + (g.kid ? " (" + g.kid + ")" : "") }
+        : { k: "우리 아이 추가", ok: g.kid === B.texts.kid, want: B.texts.kid, got: g.kid },
       { k: `검색 안내(${S})`, ok: S !== "mixed" && g.ph === TX.placeholder, want: S === "mixed" ? mixedMsg : TX.placeholder, got: g.ph },
       { k: `빠른 메뉴 앞 2개(${S}; 공개 시 첫 칸은 시간대에 따라 '밤에 여는'/'지금 문 연' 소아과)`, ok: S === "held" ? g.chips[0] === TX.chips_first[0] && g.chips[1] === TX.chips_first[1] : S === "open" && ["밤에 여는 소아과", "주말에 여는 소아과", "지금 문 연 소아과"].includes(g.chips[0]) && g.chips[1] === TX.chips_first[1], want: S === "mixed" ? mixedMsg : TX.chips_first, got: g.chips.slice(0, 2) },
       { k: "하단 메뉴 5개", ok: JSON.stringify(g.nav) === JSON.stringify(B.texts.nav), want: B.texts.nav, got: g.nav },
-      { k: "배치 순서(상단→제목→아이 추가→검색→빠른 메뉴→메뉴판)", ok: sorted(g.order), want: "위에서 아래로 차례", got: g.order },
+      g.kidOff
+        ? { k: "B안 배치 순서(상단→제목→검색→빠른 메뉴→메뉴판)", ok: sorted(g.orderKidOff), want: "위에서 아래로 차례", got: g.orderKidOff }
+        : { k: "배치 순서(상단→제목→아이 추가→검색→빠른 메뉴→메뉴판)", ok: sorted(g.order), want: "위에서 아래로 차례", got: g.order },
     ]);
     await shot(page, `${key}_home`);
   });
