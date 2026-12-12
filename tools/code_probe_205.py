@@ -3,7 +3,7 @@
 각 공공 API 에 설정된 코드(그리고 광주는 옛 코드)로 1페이지만 물어 '몇 건이 나오는지'만 기록한다.
 자료를 저장·공개하지 않는다. 키는 출력하지 않는다. 결과: logs/code_probe_205.json
 """
-import json, os, re, sys, urllib.parse, urllib.request, ssl
+import json, os, re, sys, urllib.parse, urllib.request, urllib.error, ssl
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,9 +20,13 @@ def clean(s):
 
 def get(url, timeout=40):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 hyoforest-code-probe"})
+        req = urllib.request.Request(url, headers={"User-Agent": "airang/1.0"})
         with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context()) as r:
             return r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        try: body = e.read().decode("utf-8", "replace")[:200]
+        except Exception: body = ""
+        return "ERR " + clean(f"{e.code} {body}")
     except Exception as e:
         return "ERR " + clean(e)
 
@@ -64,8 +68,9 @@ def probe(region_file):
         # 유치원알리미(시·도/시·군·구 코드 신/구)
         for lab, sd, sgc in [("신", S["kinder"], c["kinder_sgg"])] + ([("구", old["kinder_old"], old["kinder_old"] + c["kinder_sgg"][2:])] if old else []):
             t = get("https://e-childschoolinfo.moe.go.kr/api/notice/basicInfo2.do?" + urllib.parse.urlencode({"key": K["KINDER_KEY"], "sidoCode": sd, "sggCode": sgc, "pageCnt": 1000, "currentPage": 1}))
-            n = len(re.findall(r'"kindername"', t))
-            res[f"kinder_{lab}({sgc})"] = n if n or t.startswith("{") else clean(t[:160])
+            n = len(re.findall(r'"kindername"', t, re.I))
+            st = re.search(r'"status"\s*:\s*"([^"]*)"', t)
+            res[f"kinder_{lab}({sgc})"] = f"{n}곳 status={st.group(1) if st else '?'}" if t.startswith("{") else clean(t[:160])
         # 정보나루 도서관 검색(지역 코드 신/구)
         for lab, reg, dtl in [("신", S["lib"], list(c["lib"].values())[0])] + ([("구", old["lib_old"], list(c["lib"].values())[0])] if old else []):
             t = get("https://data4library.kr/api/libSrch?" + urllib.parse.urlencode({"authKey": K["LIB_KEY"], "region": reg, "dtl_region": dtl, "pageNo": 1, "pageSize": 1, "format": "json"}))
