@@ -1344,11 +1344,28 @@ function jsq(v) { return esc(String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g
 {{/if}}
 function alNames(a) { return String(a || "").split(/[.,\s]+/).map(Number).filter(n => ALLERGY[n]).map(n => ALLERGY[n]); }
 function alHit(a, al) { if (!al || !al.length) return []; return String(a || "").split(/[.,\s]+/).map(Number).filter(n => al.includes(n)); }
-function kidsAl(list) { return [...new Set(list.flatMap(k => k.al || []))]; }
-function dishTap(ev, n, a) { ev.stopPropagation(); const names = alNames(a); toast(names.length ? `${n} · ${names.join(", ")}` : `${n} · 표시된 알레르기 성분 없음`); }
+function kidsAl(list) { return [...new Set([...list.flatMap(k => k.al || []), ...myAl()])]; }
+/* 205(2026-12-12 대표 승인·HYO-022 v2): 아이 이름·학교 없이 '알레르기 번호'만 이 휴대폰에 저장(edu.al). 서버·통계로 보내지 않음. 처음 쓸 때 안내 확인(edu.alOk) */
+function myAl() { try { const a = JSON.parse(store("edu.al") || "[]"); return Array.isArray(a) ? a.map(Number).filter(n => n >= 1 && n <= 19) : []; } catch (e) { return []; } }
+function alSheet() {
+  closeSheet();
+  const cur = new Set(myAl()), ok = store("edu.alOk") === "1";
+  const chips = ALLERGY.slice(1).map((a, i) => { const n = i + 1, on = cur.has(n); return `<button class="btn ${on ? "btn-3d" : "btn-soft"}" aria-pressed="${on}" style="height:44px;font-size:13px;padding:0 10px" onclick="alToggle(${n})">${n} ${esc(a)}</button>`; }).join("");
+  document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-label="우리 아이 알레르기"><div class="grip"></div>
+    <h2 style="font-size:19px;font-weight:800">우리 아이 알레르기</h2>
+    <div class="al-note" style="margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:#F1F3F8;font-size:13px;line-height:1.6">알레르기 정보는 <b>이 휴대폰에만 저장</b>되고 효숲 서버로 보내지 않아요. 휴대폰을 바꾸거나 인터넷 기록을 지우면 사라지니 <b>마이 › 내 정보 백업</b>으로 보관해 두세요. 같은 휴대폰을 쓰는 다른 사람도 볼 수 있어요.</div>
+    ${ok ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${chips}</div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px">고른 번호가 학교 식단표에 표시된 메뉴에 ⚠ 표시를 해요. 표시가 없어도 안전하다는 뜻은 아니에요.</p>
+      <div class="acts"><button class="btn btn-soft" onclick="alClear()">이 휴대폰에서 지우기</button><button class="btn btn-3d" onclick="closeSheet();render()">완료</button></div>`
+    : `<div class="acts"><button class="btn btn-soft" onclick="closeSheet()">닫기</button><button class="btn btn-3d" onclick="store('edu.alOk','1');alSheet()">확인했어요, 고를게요</button></div>`}
+  </div></div>`);
+}
+function alToggle(n) { const s2 = new Set(myAl()); s2.has(n) ? s2.delete(n) : s2.add(n); store("edu.al", JSON.stringify([...s2].sort((a, b) => a - b))); alSheet(); }
+function alClear() { try { localStorage.removeItem(NS + "edu.al"); localStorage.removeItem(NS + "edu.alOk"); } catch (e) {} closeSheet(); toast("이 휴대폰에서 지웠어요"); render(); }
+function dishTap(ev, n, a) { ev.stopPropagation(); const names = alNames(a); toast(names.length ? `${n} · 식단표 표시: ${names.join(", ")}` : `${n} · 식단표에 알레르기 번호 표시 없음(안전 보증 아님)`); }
 function dishList(ds, small, al) { return ds.map(([n, a]) => { const hit = alHit(a, al);
   return `<span onclick="dishTap(event,'${jsq(n)}','${jsq(a || "")}')" style="display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:12px;cursor:pointer;background:${hit.length ? "#FFECEC" : "var(--ground, #F4F5FB)"};${hit.length ? "box-shadow:inset 0 0 0 1.5px #F2A3A3;color:#B42318;" : ""}font-size:${small ? 12 : 13}px;font-weight:600">${hit.length ? "⚠️ " : ""}${esc(n)}${a ? `<sup style="font-size:9px;color:${hit.length ? "#B42318" : "var(--muted)"};font-weight:${hit.length ? 800 : 500};margin-left:2px">${esc(a)}</sup>` : ""}</span>`; }).join(""); }
-function alLegend(al, kidId) { return `<p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 2px">작은 숫자는 알레르기 성분 번호예요. <b>메뉴를 누르면</b> 성분 이름이 보여요.${al && al.length ? ` <span style="color:#B42318;font-weight:700">⚠️ 표시는 우리 아이 알레르기(${al.map(n => ALLERGY[n]).join("·")})가 든 메뉴예요.</span>` : (kidId ? ` <a href="#kid/${kidId}" onclick="event.stopPropagation()" style="color:var(--indigo);font-weight:700">아이 알레르기 등록하기 ›</a>` : "")}</p>`; }
+function alLegend(al, kidId) { return `<p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 2px">작은 숫자는 학교 식단표에 적힌 알레르기 번호예요. <b>메뉴를 누르면</b> 번호 뜻이 보여요.${al && al.length ? ` <span style="color:#B42318;font-weight:700">⚠ 표시: 등록한 항목(${al.map(n => ALLERGY[n]).join("·")})이 학교 식단표에 표시돼 있어요.</span>` : ""} <a href="javascript:void 0" onclick="event.stopPropagation();alSheet()" style="color:var(--indigo);font-weight:700">우리 아이 알레르기 ${al && al.length ? "바꾸기" : "고르기"} ›</a></p><p class="al-warn" style="font-size:11.5px;color:#7A4B00;background:#FFF6E5;border-radius:10px;padding:7px 10px;line-height:1.6;margin:6px 0 2px">표시가 없어도 안전하다는 뜻은 아니에요. 재료 변경이나 조리 중 섞임 여부는 식사 전 학교·영양교사에게 확인하세요.</p>`; }
 function dayLabel(ymd) { const t = todayYmd(); if (ymd === t) return "오늘"; const d = new Date(ymd + "T00:00:00"), n = new Date(t + "T00:00:00"); if ((d - n) / 864e5 === 1) return "내일"; return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; }
 function homeMeals(ks) {
   if (!MEALS || gated("meals")) return "";   // 공식 원문 확인 전(보류)이면 급식 카드 숨김
@@ -1380,7 +1397,7 @@ function schoolMealsSection(code) {
         ${list.map(m => `${list.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m[1])}${m[3] ? " · " + esc(m[3]) + "kcal" : ""}</div>` : (m[3] ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 6px">${esc(m[3])}kcal</div>` : "")}${dishList(m[2], true, kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)))}`).join("")}</div>`; }).join("")
     : `<div class="empty">이번 주 등록된 급식이 없어요. 방학이거나 학교가 아직 식단을 올리지 않았어요.</div>`;
   return `<section class="section"><div class="sec-head"><h2>🍚 이번 주 급식</h2></div><div class="lift card-pad" style="padding-top:2px">${body}
-    ${alLegend(kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), "")}<p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px">${ALLERGY.slice(1).map((a, i) => `${i + 1} ${a}`).join(" · ")}<br>급식 · 나이스 급식식단정보${MEALS && MEALS.updated_at ? " · " + esc(MEALS.updated_at.slice(5, 16)) + " 갱신" : ""}</p></div></section>`;
+    ${alLegend(kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), "")}<p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px">${ALLERGY.slice(1).map((a, i) => `${i + 1} ${a}`).join(" · ")}<br>급식 · 나이스 급식식단정보${MEALS && MEALS.updated_at ? " · " + esc(MEALS.updated_at.slice(5, 16)) + " 갱신" : ""}<br>식단은 학교 사정으로 바뀔 수 있어요. 정확한 식단은 학교 공지를 확인하세요.</p></div></section>`;
 }
 
 // ---------- 화면: 학교 목록 ----------
@@ -1470,6 +1487,44 @@ function kidOldDelete() {
   try { kidOldKeys().forEach(k => localStorage.removeItem(k)); } catch (e) {}
   kidDelAsk = false; toast("지웠어요"); render();
 }
+/* 205(2026-12-12 대표 지시): 휴대폰을 바꾸거나 기록을 지워도 되살릴 수 있게 '내 정보 백업·불러오기'. 서버를 거치지 않음(복사·파일 저장·붙여 넣기만).
+   담는 것: 알레르기 번호·저장한 것(별표)·관심 지역·학교급. 아이 정보(edu.kids 등)는 KID_OFF 동안 담지 않음. */
+const BK_KEYS = ["edu.al", "edu.alOk", "edu.favs", "edu.region", "edu.level"];
+function bkMake() { const o = { v: 1, app: "hyoforest", gu: NS.slice(0, -1), at: new Date().toISOString().slice(0, 10), d: {} }; BK_KEYS.forEach(k => { const v = store(k); if (v != null) o.d[k] = v; }); let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(c => { bin += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function bkApply(txt) {
+  try {
+    const m = String(txt || "").match(/HYOSUP1-([\w-]+)/); if (!m) return 0;
+    const b = m[1].replace(/-/g, "+").replace(/_/g, "/"), bin = atob(b + "===".slice((b.length + 3) % 4));
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    if (!o || o.app !== "hyoforest" || typeof o.d !== "object") return 0;
+    let n = 0;
+    for (const [k, v] of Object.entries(o.d)) {
+      if (!BK_KEYS.includes(k) || typeof v !== "string" || v.length > 30000 || /[<>`\\]/.test(v)) continue;
+      if (k === "edu.al") { try { const a = JSON.parse(v); if (!Array.isArray(a) || a.some(x => !(x >= 1 && x <= 19))) continue; } catch (e) { continue; } }
+      if (k === "edu.favs") { try { if (!Array.isArray(JSON.parse(v))) continue; } catch (e) { continue; } }
+      store(k, v); n++;
+    }
+    return n;
+  } catch (e) { return 0; }
+}
+function bkSheet() {
+  closeSheet();
+  const code = bkMake();
+  document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-label="내 정보 백업"><div class="grip"></div>
+    <h2 style="font-size:19px;font-weight:800">내 정보 백업 · 불러오기</h2>
+    <p style="font-size:13px;line-height:1.65;margin-top:6px">알레르기 번호·저장한 것·관심 지역을 <b>백업 코드</b>로 보관해 두면, 휴대폰을 바꾸거나 인터넷 기록을 지워도 되살릴 수 있어요. 백업 코드는 효숲 서버로 보내지 않아요. <b>다른 사람에게 보내지 마세요.</b></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-3d" style="height:44px" onclick="bkCopy()">백업 코드 복사</button><button class="btn btn-soft" style="height:44px" onclick="bkFile()">파일로 저장</button></div>
+    <h3 style="font-size:15px;font-weight:800;margin-top:16px">불러오기</h3>
+    <textarea id="bkIn" rows="3" style="width:100%;margin-top:6px;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--line)" placeholder="백업 코드(HYOSUP1-로 시작)를 붙여 넣으세요" aria-label="백업 코드 붙여 넣기"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-3d" style="height:44px" onclick="bkLoad(document.getElementById('bkIn').value)">불러오기</button><label class="btn btn-soft" style="height:44px;display:inline-flex;align-items:center;cursor:pointer">파일에서 불러오기<input type="file" accept=".txt,text/plain" style="display:none" onchange="bkFileIn(this)"></label></div>
+    <div class="acts"><button class="btn btn-soft" onclick="closeSheet()">닫기</button></div>
+  </div></div>`);
+  window.__bkCode = code;
+}
+function bkCopy() { const c = window.__bkCode || bkMake(); (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => toast("백업 코드를 복사했어요. 메모장 등 나만 보는 곳에 붙여 두세요"), () => { const t = document.getElementById("bkIn"); if (t) { t.value = c; t.select(); } toast("아래 칸의 코드를 길게 눌러 복사하세요"); }); }
+function bkFile() { const c = window.__bkCode || bkMake(); try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([c + "\n"], { type: "text/plain" })); a.download = "hyoforest-backup-" + new Date().toISOString().slice(0, 10) + ".txt"; document.body.appendChild(a); a.click(); a.remove(); toast("파일로 저장했어요(다운로드 폴더)"); } catch (e) { toast("이 기기에서는 파일 저장이 안 돼요. 코드 복사를 써 주세요"); } }
+function bkLoad(txt) { const n = bkApply(txt); if (n) { toast(`불러왔어요 (${n}개 항목)`); closeSheet(); render(); } else toast("백업 코드를 읽지 못했어요. HYOSUP1- 로 시작하는 전체를 붙여 넣어 주세요"); }
+function bkFileIn(inp) { const f = inp.files && inp.files[0]; if (!f || f.size > 100000) { toast("파일을 읽지 못했어요"); return; } f.text().then(bkLoad, () => toast("파일을 읽지 못했어요")); }
 function viewKidOff() {
   $view.innerHTML = `<h1 style="margin-bottom:6px">우리 아이</h1>${kidOffCard()}`;
 }
@@ -1506,6 +1561,8 @@ function viewMy() {
       return `<div class="mgrid3">${open.map(tile).join("")}</div>` + (soon.length ? `<div class="soon-head"><h2 style="font-size:15px;font-weight:800;color:var(--muted)">준비 중</h2><span id="soon-note" style="font-size:12px;color:var(--muted)">공식 자료 확인 뒤 열어요</span></div><div class="mgrid3 mgrid-soon">${soon.map(tile).join("")}</div>` : "");
     })()}
     <div class="lift" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin-top:14px">${ico("shield", 20, "sage")}<div style="font-size:13px;color:var(--ink);line-height:1.65"><b>성범죄자 알림e(여성가족부)</b>는 본인 인증 뒤 우리 동네 공개 대상자를 볼 수 있어요.<br><span style="color:var(--muted)">공개 정보는 확인하는 데만 쓸 수 있고, 캡처해서 단톡방·카페·SNS에 올리면 처벌받을 수 있어요.</span></div></div>
+    <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px;cursor:pointer" onclick="alSheet()">${ico("heart", 22, "coral")}<div style="flex:1;min-width:0"><b>우리 아이 알레르기</b><div class="sub">${myAl().length ? esc(myAl().map(n => ALLERGY[n]).join("·")) + " · 급식표에 ⚠ 표시" : "번호만 이 휴대폰에 저장 · 급식표에 ⚠ 표시"}</div></div><span style="color:var(--muted)">›</span></div>
+    <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px;cursor:pointer" onclick="bkSheet()">${ico("shield", 22, "sage")}<div style="flex:1;min-width:0"><b>내 정보 백업 · 불러오기</b><div class="sub">휴대폰을 바꿔도 알레르기·저장한 것을 되살려요</div></div><span style="color:var(--muted)">›</span></div>
     ${KID_OFF ? kidOffCard() : `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2><span style="font-size:12px;color:var(--muted)">${ks.length}/${MAX_KIDS}명</span></div>
       <div class="lift list">${kidRows || `<div class="empty">아직 등록한 아이가 없어요.</div>`}</div>
       ${kidCanAdd(ks.length) ? `<button class="btn btn-soft" style="width:100%;height:50px" onclick="go('kid/new')">+ 아이 추가</button>` : ""}
@@ -2589,8 +2646,8 @@ function viewPrivacy() {
       "<b>기기 안 정보</b> — 관심 지역, 별표한 학교·학원, 화면 설정, 방문 날짜·횟수 기록(안내 창을 언제 보여 줄지 정하는 데 씀). 고른 지역 정보를 먼저 보여 주는 데만 써요. 운영자에게 보내지 않아요. 브라우저 데이터를 지울 때까지 보관.",
       "<b>문의하기</b> — 적은 글, 문의 종류, 고른 구, 문의를 연 화면 이름, 접수 시각, 처리 상태·처리 시각. 문의를 확인하고 정보·화면을 고치는 데 써요(연락처를 받지 않아 개별 답장은 드리지 못해요). 접수 180일 뒤 삭제 대상. <b>문의 글에 아이 이름·학교·건강 정보나 연락처를 적지 말아 주세요</b>(문의 화면에도 안내해요).",
       "<b>도배 방지</b> — 접속 주소(IP)를 비밀 값·그날 날짜와 섞어 복원할 수 없게 바꾼 값과 시각. 하루 뒤 삭제 대상(관리자 로그인 실패 기록은 1시간).",
-      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
-    ${T("3. 만 14세 미만 아동의 정보", L(["만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두).", "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
+      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. <b>우리 아이 알레르기</b>는 이름·학교 없이 고른 번호(1~19)만 이 기기 브라우저에 저장하고, 서버·통계로 보내지 않아요. 같은 기기를 쓰는 다른 사람이 볼 수 있으니 공유 기기에서는 쓰지 않거나 '이 휴대폰에서 지우기'로 지워 주세요. <b>내 정보 백업</b> 코드·파일도 이 기기에서만 만들어지며 운영자에게 전달되지 않아요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
+    ${T("3. 만 14세 미만 아동의 정보", L(["만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두). 알레르기 번호는 보호자가 고르면 이 기기 안에만 저장되고 운영자는 받지 않아요.", "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
     ${T("4. 제3자 제공", L(["이용자의 개인정보를 제3자에게 제공하지 않아요."]))}
     ${T("5. 처리 위탁·국외 이전 " + need("법률 확인 중"), L(["Cloudflare, Inc.(미국 회사) — 화면 전달, 문의 서버·저장소. " + need("저장 지역"), "GoatCounter — 방문 통계(해외). " + need("운영 회사·국가"), "GitHub, Inc.(미국 회사) — 학교·학원 등 공공 자료 파일 전달", "Google LLC(미국 회사) — 화면 글꼴 파일 전달(fonts.googleapis.com). 글꼴을 받을 때 접속 주소 등이 전달될 수 있어요."]) + `<p style="font-size:13px;margin-top:8px">${need("국외 이전 세부: 나라·옮기는 항목·때와 방법·받는 회사·보관 기간·거부 방법")}</p>`)}
     ${T("6. 파기", "기한이 지난 문의·접속 값은 다음 문의가 접수되거나 관리자가 접수함을 열 때 서버가 다시 살릴 수 없게 지워요(실제로 지워지는 날은 조금 늦을 수 있어요). 기기 안 정보는 앱 안 지우기 단추나 브라우저 데이터 삭제로 지워요.")}
@@ -3092,7 +3149,8 @@ function hsSheet(x) {
   const DAYS = ["월", "화", "수", "목", "금", "토", "일", "공휴일"], today = (new Date().getDay() + 6) % 7;
   const f = v => String(v).padStart(4, "0").replace(/(\d\d)(\d\d)/, "$1:$2");
   const hours = x.h && x.h.length ? `<div class="hours">${DAYS.map((d, i) => { const t = x.h[i] || ""; return `<div class="${i === today ? "today" : ""}"><b>${d}</b>${t.length >= 8 ? `${f(t.slice(0, 4))}<br>~${f(t.slice(4, 8))}` : `<span class="sub">정보<br>없음</span>`}</div>`; }).join("")}</div>${hsSpecial(x)}` : `<p class="sub">진료시간 ${x.rv ? "확인 중 — 병원에 전화로 확인해 주세요" : "정보 없음"}</p>`;
-  const tel = (x.t || "").replace(/[^\d-]/g, ""), map = "https://map.naver.com/p/search/" + encodeURIComponent((x.n || "") + " " + (x.a || "").split(" ").slice(0, 2).join(" "));
+  const isEr = !!(HOSP && (HOSP.er || []).some(r => r === x || (r.n === x.n && (r.a || "") === (x.a || ""))));   /* 205(피트 HYO-021 Q4): 응급실은 직통 전화 단추를 두지 않음 — 119·E-Gen 먼저 */
+  const tel = isEr ? "" : (x.t || "").replace(/[^\d-]/g, ""), map = "https://map.naver.com/p/search/" + encodeURIComponent((x.n || "") + " " + (x.a || "").split(" ").slice(0, 2).join(" "));
   const st = GATE && GATE["hospitals.json"] || {};
   const fav = favBtn({ t: "hosp", id: (x.n || "") + "|" + (x.a || ""), n: x.n, sub: x.p || x.k || "", route: "hosp" });
   const html = `<div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(x.n)} 상세"><div class="grip"></div>
@@ -3117,10 +3175,10 @@ function hsRow(x, er) {
   const rvNote = x.rv && x.rv.f && x.rv.f.length ? `<div class="rv-note" role="status">⏳ <b>${esc([...new Set(x.rv.f.map(f => RVF[f] || f))].join("·"))} 확인 중</b><span class="rv-meta">확인 시작 ${esc(x.rv.since || "—")}${x.rv.due ? ` · 확인 기한 ${esc(x.rv.due)}` : ""} · 상태: 공식 확인 전(바뀐 칸은 보여 드리지 않아요)</span><span class="rv-meta">가기 전에 병원에 전화로 확인해 주세요.</span></div>` : "";
   const favB = favBtn({ t: "hosp", id: (x.n || "") + "|" + (x.a || ""), n: x.n, sub: x.p || k, route: "hosp" });
   return `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${kindTag}${x.rv ? tag("확인 중", "#FFF6E5", "#8A5A00") : ""}${td ? (td.open ? tag(k === "약국" ? "지금 영업 중" : "진료 예정 시간 안", "#E6F6EF", "#127A52") : tag(k === "약국" ? "영업 시간 아님" : "진료 예정 시간 아님", "#F1F3F8", "#5C6478")) : ""}${km != null ? tag(km < 1 ? Math.round(km * 1000) + "m" : km.toFixed(1) + "km", "#F4F2FF", "#5B4FD6") : ""}</div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${kindTag}${x.rv ? tag("확인 중", "#FFF6E5", "#8A5A00") : ""}${x.chg && x.chg.since ? tag("정보 바뀜 " + String(x.chg.since).slice(5), "#EEF0F6", "#3A4256") : ""}${td ? (td.open ? tag(k === "약국" ? "지금 영업 중" : "진료 예정 시간 안", "#E6F6EF", "#127A52") : tag(k === "약국" ? "영업 시간 아님" : "진료 예정 시간 아님", "#F1F3F8", "#5C6478")) : ""}${km != null ? tag(km < 1 ? Math.round(km * 1000) + "m" : km.toFixed(1) + "km", "#F4F2FF", "#5B4FD6") : ""}</div>
     <div style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:44px" onclick="hsOpenByKey(${esc(JSON.stringify((x.n || "") + "|" + (x.a || "")))})"><div style="font-size:15.5px;font-weight:800;line-height:1.4">${esc(x.n)} <span class="sub" style="font-weight:700;color:var(--navy)">상세 ›</span></div>
     <div class="hs-sub">${deptLine(x)}${x.a ? `<span class="hs-addr">${esc(x.a)}</span>` : ""}${td ? `<span style="display:block">${esc(td.text)}</span>` : ""}</div></button>${favB}</div>${rvNote}
-    <div style="display:flex;gap:8px;margin-top:10px">${tel ? `<a class="btn ${er ? "btn-3d" : "btn-soft"}" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('병원-전화${er ? "-응급실" : ""}')">📞 전화</a>` : ""}<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(map)}" target="_blank" rel="noopener" onclick="trackEvent('병원-길찾기')">📍 길찾기</a>${x.u ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener" onclick="trackEvent('병원-홈페이지')">홈페이지 ›</a>` : ""}</div></div>`;
+    <div style="display:flex;gap:8px;margin-top:10px">${tel && !er ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('병원-전화')">📞 전화</a>` : ""}<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(map)}" target="_blank" rel="noopener" onclick="trackEvent('병원-길찾기')">📍 길찾기</a>${x.u ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener" onclick="trackEvent('병원-홈페이지')">홈페이지 ›</a>` : ""}</div></div>`;
 }
 function homeOpenKids() {   // 홈: 지금 문 연 소아과 바로가기 (밤·주말엔 문구를 바꿔요)
   const n = new Date(), h = n.getHours(), wk = n.getDay() === 0 || n.getDay() === 6;
@@ -3139,7 +3197,7 @@ function viewHosp(keepFocus) {
   const sos = `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--coral-ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;min-height:52px;box-shadow:var(--shadow)">${ico3d("🚑", 34, 28)}<span style="flex:1">위급하면 바로 119에 전화하세요</span><span style="background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px">📞 119</span></a>`;
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">동네 병원</h1>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}의 의원·병원·약국·응급실을 모았어요. 일주일마다 새로 받아 와요.</p>${sos}`;
+    <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}의 의원·병원·약국·응급실을 모았어요. 일주일마다 새로 받아 와요.</p>${sos}<div class="hs-call-first" style="margin-top:10px;padding:9px 12px;border-radius:12px;background:#FFF6E5;color:#7A4B00;font-size:13px;line-height:1.6">진료시간은 공공자료(국립중앙의료원) 기준 <b>예정 시간</b>이며 바뀔 수 있어요. <b>방문 전 꼭 전화로 확인하세요.</b>${HOSP && HOSP.updated ? ` <span style="white-space:nowrap">(${esc(String(HOSP.updated).slice(0, 10))} 자료)</span>` : ""}</div>`;
   if (!HOSP) { loadHosp(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 불러오는 중이에요…</div>`; return; }
   const all = { clinic: HOSP.clinics || [], hosp: HOSP.hospitals || [], pharm: HOSP.pharm || [], er: HOSP.er || [] };
   if (!all.clinic.length && !all.hosp.length && !all.pharm.length && !all.er.length) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">병원 정보를 준비하고 있어요. 곧 볼 수 있어요.</div>`; return; }
@@ -3177,7 +3235,7 @@ function viewHosp(keepFocus) {
   const filters = `${depts}<div class="chips-scroll" style="margin-top:4px" aria-label="동으로 거르기">${gus.map(g => chip("gu", g, hsGu === g)).join("")}
       <button class="btn ${hsNear ? "btn-3d" : "btn-soft"}" style="height:34px;font-size:12.5px;padding:0 12px;flex:0 0 auto" onclick="hsLocate()">📍 가까운 순</button></div>
     ${hsTab !== "er" ? `<label class="search lift" style="margin-top:6px">${icon.search}<input id="hq" placeholder="병원 이름·동네로 찾기" value="${esc(hsQ)}" aria-label="병원 이름 검색"></label>` : ""}`;
-  const erNote = hsTab === "er" ? `<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#FFF1EE;color:#9A2E1F;font-size:12.5px;line-height:1.6">응급실 빈 병상은 수시로 바뀌어요. 가기 전에 <b>응급실에 전화</b>하거나 <a href="https://www.e-gen.or.kr/" target="_blank" rel="noopener" onclick="trackEvent('병원-응급의료포털')" style="color:#C42B1C;font-weight:800">응급의료포털(실시간 병상) ›</a>에서 확인하세요. 아이가 밤·휴일에 아플 때 문 여는 <b>달빛어린이병원</b>도 응급의료포털에서 찾을 수 있어요.</div>` : "";
+  const erNote = hsTab === "er" ? `<div class="er-first" style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#FFF1EE;color:#9A2E1F;font-size:13px;line-height:1.65"><b style="font-size:14.5px">응급상황은 먼저 119에 전화하세요.</b><br>지금 진료할 수 있는 응급실은 <a href="https://www.e-gen.or.kr/" target="_blank" rel="noopener" onclick="trackEvent('병원-응급의료포털')" style="color:#C42B1C;font-weight:800">응급의료포털(E-Gen) 응급실 찾기 ›</a>에서 확인하세요. 아래 목록은 <b>위치 참고용</b>이에요(진료 가능 여부·빈 병상은 알려 드리지 않아요). 아이가 밤·휴일에 아플 때 문 여는 <b>달빛어린이병원</b>도 응급의료포털에서 찾을 수 있어요.</div>` : "";
   const shown = list.slice(0, hsMore);
   const more = list.length > hsMore ? `<button class="btn btn-soft" style="width:100%;height:46px;font-size:14px" onclick="hsSet('more')">더 보기 (${list.length - hsMore}곳 더)</button>` : "";
   const nearNote = hsNear ? `<div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "";

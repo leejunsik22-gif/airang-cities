@@ -38,9 +38,9 @@
       "min_count": 5,
       "updated_key": "updated_at",
       "valid_days": 10,
-      "official_verify": "미확인",
-      "verified_at": "",
-      "verified_by": ""
+      "official_verify": "확인 완료",
+      "verified_at": "2026-12-12",
+      "verified_by": "클로드 표본 5건(5개 구 각 1개교, 나이스 원문 API 메뉴·알레르기 번호·열량 5/5 일치) · 대표 승인 HYO-022(공개 기준 완화)"
     },
     "academies.json": {
       "label": "학원",
@@ -93,9 +93,16 @@
       "updated_key": "updated",
       "max_age_days": 10,
       "valid_days": 30,
-      "official_verify": "부분 확인",
-      "verified_at": "2026-11-02",
-      "verified_by": "클로드 표본 7건(심평원) — 주소·전화 일치, 진료과목 필터 왜곡 1건·진료시간 원문 대조 불가"
+      "official_verify": "확인 완료",
+      "verified_at": "2026-12-12",
+      "verified_by": "완화 기준(대표 승인 12-12, HYO-022): 국립중앙의료원 원자료 그대로 공개 + 방문 전 전화 확인 안내 · 앱=원자료 10/10(11-09) · 두 공식 자료 주소 53/53·전화 52/53(11-10)",
+      "exclude_records": [
+        {
+          "list": "clinics",
+          "n": "도안누리소아청소년과의원",
+          "why": "두 공식 자료 전화번호 불일치(11-10) — 확인 전 제외"
+        }
+      ]
     },
     "benefits.json": {
       "label": "혜택",

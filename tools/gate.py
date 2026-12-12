@@ -220,6 +220,19 @@ def main():
                 print(f"  ❌ {fn:16} 의미 변경 과다 — {g['file_hold_reason']} → 이전본 유지")
                 status[fn] = ent
                 continue
+            if rule.get("exclude_records") and not a.dry_run:   # 205(2026-12-12): 공식 자료끼리 값이 어긋난 기관 등은 확인 전까지 이 기록만 공개 제외(검색·상세·전화 모두)
+                try:
+                    J = json.load(open(src, encoding="utf-8")); gone = []
+                    for xr in rule["exclude_records"]:
+                        L = J.get(xr.get("list", rule.get("list")))
+                        if isinstance(L, list):
+                            keep_l = [r for r in L if not (isinstance(r, dict) and r.get("n") == xr.get("n"))]
+                            if len(keep_l) != len(L): gone.append(xr.get("n"))
+                            J[xr.get("list", rule.get("list"))] = keep_l
+                    json.dump(J, open(src, "w", encoding="utf-8"), ensure_ascii=False)
+                    if gone: ent["excluded_records"] = gone; print(f"  ⊘ {fn:16} 기록 제외 {len(gone)}건 — {', '.join(gone)}")
+                except Exception as e:
+                    print(f"  ⚠ {fn:16} 기록 제외 실패: {e}")
             ok, rs, n = check(src, rule, dst, today)
             ent["count"] = n
             if ok:
