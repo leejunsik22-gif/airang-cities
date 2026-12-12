@@ -119,6 +119,14 @@ def baseline_check(obj, rule, bl, n, prev_path, path, today):
         reasons.append(f"기준선 경보: {n}건 < 기준선 {b}의 경보선")
     cur = keys_by_list(obj)
     exp_miss, exp_extra = set(bl.get("explained_missing", [])), set(bl.get("explained_extra", []))
+    for lk in REQUIRED_OFFICIAL.get(rule.get("list"), [rule.get("list")]):   # 208(피트 HYO-029): 목록 키가 빠졌거나 형식이 깨졌으면 '0곳'과 구분해 보류
+        v = obj.get(lk) if isinstance(obj, dict) else None
+        if v is None: reasons.append(f"{lk} 목록 없음(키 누락 — 공식 0곳과 다름) → 보류")
+        elif lk == "schools" and isinstance(v, dict): pass
+        elif not isinstance(v, list): reasons.append(f"{lk} 목록 형식 오류({type(v).__name__}) → 보류")
+        else:
+            bad = sum(1 for r in v if not isinstance(r, dict) or rec_key(r) in ("", "|"))
+            if bad: reasons.append(f"{lk} 형식이 깨졌거나 식별값 없는 행 {bad}개 → 보류")
     for lk, v in (obj.items() if isinstance(obj, dict) else []):   # 208(피트 HYO-028): 같은 기관 ID가 두 번 들어간 수집본 보류
         if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
             ks = [rec_key(r) for r in v]; dup = sorted({k for k in ks if k and ks.count(k) > 1})
