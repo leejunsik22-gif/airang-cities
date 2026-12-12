@@ -107,6 +107,7 @@ a.ev{color:inherit;text-decoration:none}
 .navi{flex:1;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11.5px;font-weight:700;background:none;border:none;cursor:pointer}
 .navi .ic{width:48px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:26px;transition:transform .2s}
 .navi.on{color:var(--indigo-ink)}
+.navi[hidden]{display:none!important}   /* 208: 보류 메뉴 탭 숨김 */
 .navi .ic img{width:32px;height:32px;transition:width .2s,height .2s}
 .navi.on .ic{background:var(--pill);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 12px -6px rgba(40,50,120,.35);transform:translateY(-3px)}
 .navi.on .ic img{width:36px;height:36px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
@@ -1111,14 +1112,16 @@ function homeSearch() {   // 026 홈5(고요한 검색): 그림 바로 아래, �
     <button class="btn btn-3d" type="submit" style="padding:0 16px">찾기</button></form>`;
 }
 // 2026-11-12 117: 공개 보류(준비 중) 메뉴는 홈 소개·검색 안내·바로가기 칩에서 앞세우지 않는다(_status.json 그대로 따름)
-function homeTagline() { const p = ["학교", "학원"]; if (!gated("hosp")) p.push("병원"); if (!gated("bene")) p.push("혜택"); return esc(p.join("·")) + "까지, 우리 동네의 믿을 수 있는 정보를 한곳에"; }
+function homeTagline() {   /* 208(HYO-026 피트안·대표 12-12 승인): 병원 공개·혜택 보류면 "학교·급식·학원·병원, 우리 동네 정보를 한곳에" */
+  if (!gated("hosp") && gated("bene")) { const q = ["학교"]; if (!gated("meals")) q.push("급식"); q.push("학원", "병원"); return esc(q.join("·")) + ", 우리 동네 정보를 한곳에"; }
+  const p = ["학교", "학원"]; if (!gated("hosp")) p.push("병원"); if (!gated("bene")) p.push("혜택"); return esc(p.join("·")) + "까지, 우리 동네의 믿을 수 있는 정보를 한곳에"; }
 function searchHint() { const p = []; if (!gated("hosp")) p.push("소아과"); p.push("학원", "학교"); if (!gated("bene")) p.push("혜택"); return esc(p.join(", ") + " 이름"); }
 function homeQuick() {   // 026: 핵심 질문 칩 3~4개 (홈5) — 눌러서 바로 그 조건으로
   const n = new Date(), h = n.getHours(), wk = n.getDay() === 0 || n.getDay() === 6;
-  const kidsTxt = h >= 19 || h < 8 ? "밤에 여는 소아과" : wk ? "주말에 여는 소아과" : "지금 문 연 소아과";
+  const kidsTxt = "소아과 진료시간 보기";   /* 208(HYO-026 피트): '지금 문 연'은 실시간 확인으로 오해 → 시간대와 무관한 한 문구, 거르기 없이 소아과 목록 */
   const chip = (label, fn, name) => `<button class="q-chip" onclick="${fn}">${ico(name, 16, "none")}${esc(label)}</button>`;
   const hH = gated("hosp"), hB = gated("bene");   // 117: 준비 중 메뉴 칩은 숨김
-  return `<div class="q-chips" aria-label="자주 찾는 것">${hH ? "" : chip(kidsTxt, "hsOpenKids()", "stethoscope")}${chip("우리 동네 학원", "go('acas')", "pencil")}${chip("학교 일정", "go('schools')", "calendar")}${hB ? "" : chip("받을 수 있는 혜택", "go('bene')", "gift")}${hH ? "" : chip("약국", "hsTab='pharm';go('hosp')", "pill")}</div>`;
+  return `<div class="q-chips" aria-label="자주 찾는 것">${hH ? "" : chip(kidsTxt, "hsKidsHours()", "stethoscope")}${chip("우리 동네 학원", "go('acas')", "pencil")}${chip("학교 일정", "go('schools')", "calendar")}${hB ? "" : chip("받을 수 있는 혜택", "go('bene')", "gift")}${hH ? "" : chip("약국", "hsTab='pharm';go('hosp')", "pill")}</div>`;
 }
 function homeMenu() {   // v3(2026-11-04): 핵심 메뉴 6개 3×2 큰 타일(PC 6칸) — 준비 중은 눌러도 준비 중 틀. 도서관·유치원은 '전체보기'와 아래 섹션에서
   const nSch = DATA && DATA.schools ? regionSchools().length : 0, nAca = ACAS && ACAS.academies ? ACAS.academies.length : 0;
@@ -3184,11 +3187,11 @@ function hsRow(x, er) {
     <div class="hs-sub">${deptLine(x)}${x.a ? `<span class="hs-addr">${esc(x.a)}</span>` : ""}${td ? `<span style="display:block">${esc(td.text)}</span>` : ""}</div></button>${favB}</div>${rvNote}
     <div style="display:flex;gap:8px;margin-top:10px">${tel && !er ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('병원-전화')">📞 전화</a>` : ""}<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(map)}" target="_blank" rel="noopener" onclick="trackEvent('병원-길찾기')">📍 길찾기</a>${x.u ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener" onclick="trackEvent('병원-홈페이지')">홈페이지 ›</a>` : ""}</div></div>`;
 }
-function homeOpenKids() {   // 홈: 지금 문 연 소아과 바로가기 (밤·주말엔 문구를 바꿔요)
-  const n = new Date(), h = n.getHours(), wk = n.getDay() === 0 || n.getDay() === 6;
-  const sub = h >= 19 || h < 8 ? "밤에도 여는 곳이 있는지 바로 확인" : wk ? "주말에 여는 곳만 골라서 보기" : "오늘 진료 예정 시간인 곳만 보기 · 전화 확인";
-  return `<button class="lift" onclick="hsOpenKids()" style="display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border:0;border-radius:16px;background:var(--card,#fff);text-align:left;cursor:pointer;font:inherit;color:inherit">${e3d("🩺", 34)}<span style="flex:1;min-width:0"><b style="display:block;font-size:14.5px">지금 문 연 소아과</b><span style="font-size:12px;color:var(--muted)">${sub}</span></span><span style="font-size:18px;color:var(--muted)">›</span></button>`;
+function homeOpenKids() {   /* 208(HYO-026 피트): 홈 소아과 바로가기 — '지금 문 연' 대신 진료시간 보기, 공공자료상 예정 시간임을 밝힘 */
+  const sub = "공공자료상 예정 시간 · 방문 전 전화 확인";
+  return `<button class="lift" onclick="hsKidsHours()" style="display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border:0;border-radius:16px;background:var(--card,#fff);text-align:left;cursor:pointer;font:inherit;color:inherit">${e3d("🩺", 34)}<span style="flex:1;min-width:0"><b style="display:block;font-size:14.5px">소아과 진료시간 보기</b><span style="font-size:12px;color:var(--muted)">${sub}</span></span><span style="font-size:18px;color:var(--muted)">›</span></button>`;
 }
+function hsKidsHours() { hsTab = "clinic"; hsDept = "소아청소년과"; hsOf = "전체"; hsGu = "전체"; hsQ = ""; hsMore = 40; trackEvent("병원-소아과진료시간"); if (location.hash === "#hosp") viewHosp(); else go("hosp"); }   /* 208: 거르기 없이 소아과 전체 + 진료 예정 시간 */
 function hsOpenKids() { hsTab = "clinic"; hsDept = "소아청소년과"; hsOf = "🕘 진료 예정 시간 안"; hsGu = "전체"; hsQ = ""; hsMore = 40; trackEvent("병원-지금소아과"); if (location.hash === "#hosp") viewHosp(); else go("hosp"); }
 // P0-4(2026-11-03): 대표 과목(p, 이름 기준)을 먼저, 국립중앙의료원 '신고 과목'은 따로 구분해 표시 — 정신건강의학과의원이 "내과·소아청소년과"로 보이던 문제
 function deptLine(x) {
@@ -3315,7 +3318,7 @@ function render() {
   const r = (location.hash || "#home").slice(1);
   const tab = r.startsWith("school") || r.startsWith("find") || r.startsWith("aca") || r.startsWith("kinder") /* 2026-11-13 129: 학원·유치원도 홈에서 들어가므로 '홈'에 불(전엔 '마이') */ ? "home" : r === "saved" ? "saved" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
   closeSheet();
-  document.querySelectorAll(".navi").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".navi").forEach(b => { b.classList.toggle("on", b.dataset.tab === tab); b.hidden = b.dataset.tab === "bene" && !!gated("bene"); });   /* 208(HYO-026 피트·대표 승인): 혜택 공개 전에는 하단 '혜택' 탭 숨김 */
 {{#if yongin}}
   if (r !== "admin") { adminOpen = false; ADMIN = null; adminMonths = null; }
 {{#else}}
