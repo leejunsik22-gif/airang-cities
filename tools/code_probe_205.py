@@ -7,7 +7,7 @@ import json, os, re, sys, urllib.parse, urllib.request, urllib.error, ssl
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-K = {n: os.environ.get(n, "") for n in ["NEIS_KEY", "KINDER_KEY", "LIB_KEY", "KOPIS_KEY", "TOUR_KEY", "WEATHER_KEY", "CULTURE_KEY"]}
+K = {n: os.environ.get(n, "").strip() for n in ["NEIS_KEY", "KINDER_KEY", "LIB_KEY", "KOPIS_KEY", "TOUR_KEY", "WEATHER_KEY", "CULTURE_KEY"]}
 SECRETS = [v for v in K.values() if v]
 
 
