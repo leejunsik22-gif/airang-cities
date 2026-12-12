@@ -80,54 +80,60 @@ def expired(path, rule, today):
     return (today - d).days > vd, d
 
 
-def names_of(obj, key):
-    v = obj.get(key) if isinstance(obj, dict) else None
-    if isinstance(v, list): return {str(r.get("n") or r.get("name") or "") for r in v if isinstance(r, dict)} - {""}
-    if isinstance(v, dict): return {str(k) for k in v}
-    return set()
+def rec_key(r):
+    """기관 단위 비교 열쇠: 공식 기관 ID(id) 우선, 없으면 이름|주소"""
+    if not isinstance(r, dict): return ""
+    return str(r.get("id") or "") or (str(r.get("n") or r.get("name") or "") + "|" + str(r.get("a") or r.get("address") or ""))
 
 
-def vacation_like(path, obj, today):
-    """208 B안 5): 급식이 줄어든 이유가 방학인지 — 같은 폴더 latest.json 에서 학교 절반 이상이 급식 기간 직전 60일 안에 '방학' 일정"""
-    try:
-        L = json.load(open(os.path.join(os.path.dirname(path), "latest.json"), encoding="utf-8"))
-    except Exception:
-        return False
-    try: end = date.fromisoformat(str(obj.get("to") or obj.get("from") or today)[:10])
-    except Exception: end = today
-    lo = end - timedelta(days=60); sch = set(); hit = set()
-    for e in L.get("highlights", []) or []:
-        if not isinstance(e, dict): continue
-        sch.add(e.get("school"))
-        try: d = date.fromisoformat(str(e.get("date", ""))[:10])
-        except Exception: continue
-        if "방학" in str(e.get("name", "")) and lo <= d <= end + timedelta(days=1): hit.add(e.get("school"))
-    n = len(L.get("schools", []) or []) or len(sch)
-    return bool(n) and len(hit) * 2 >= n
+def keys_by_list(obj):
+    """208 보완(피트 HYO-027): 파일 안 목록마다(의원·병원·약국·응급실 따로) 기관 열쇠 모음. 급식은 학교 코드."""
+    out = {}
+    if not isinstance(obj, dict): return out
+    for k, v in obj.items():
+        if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
+            out[k] = {rec_key(r) for r in v} - {"", "|"}
+        elif k == "schools" and isinstance(v, dict):
+            out[k] = {str(x) for x in v}
+    return out
 
 
 def baseline_check(obj, rule, bl, n, prev_path, path, today):
-    """208 B안: 기준선 규칙 → (reasons, notes)"""
+    """208 B안(HYO-024·026, 피트 HYO-027 보완 반영) → (reasons, notes)
+    - 기준선 사용: 공식 목록 양방향 대조·대표 승인 기록 필수
+    - 첫 공개(직전 공개본 없음): 승인된 공식 목록(official_ids, 목록별)과 수집본을 다시 양방향 대조 — 설명 안 된 빠짐·더함이 있으면 보류
+    - 경보선(50%·기준선<10이면 −2)은 보류 사유일 뿐 통과 조건이 아님
+    - 갱신: 직전 공개본과 목록별 기관 ID 비교 — 설명 안 된 누락 1곳부터 보류
+    - 급식은 방학 예외 없음(학교·날짜·끼니 예정 자료 없이는 판단 불가 → 보류, 직전본은 유효기간까지 유지)"""
     reasons, notes = [], []
     if not (bl.get("cross_checked") is True and bl.get("approved_by") and bl.get("confirmed_at")):
         return ["기준선 미승인(공식 목록 양방향 대조·대표 승인 기록 필요) → 첫 공개 보류"], notes
     b = int(bl.get("baseline", 0)); n = n or 0
     if b == 0:
         if not bl.get("zero_ok"): reasons.append("기준선 0인데 '공식 0곳 확인(zero_ok)' 기록 없음")
+    elif n < b * 0.5 or (b < 10 and n < max(1, b - 2)):
+        reasons.append(f"기준선 경보: {n}건 < 기준선 {b}의 경보선")
+    cur = keys_by_list(obj)
+    exp_miss, exp_extra = set(bl.get("explained_missing", [])), set(bl.get("explained_extra", []))
+    has_prev = bool(prev_path and os.path.exists(prev_path))
+    if not has_prev:
+        off = bl.get("official_ids")
+        if not isinstance(off, dict) or not off:
+            reasons.append("첫 공개: 승인된 공식 목록(official_ids) 기록 없음 → 보류")
+        else:
+            for lk, ids in off.items():
+                got, want = cur.get(lk, set()), set(map(str, ids))
+                miss, extra = want - got - exp_miss, got - want - exp_extra
+                if miss: reasons.append(f"첫 공개 대조({lk}): 공식 목록에 있으나 수집 안 됨 {len(miss)}곳(예: {', '.join(sorted(miss)[:3])})")
+                if extra: reasons.append(f"첫 공개 대조({lk}): 공식 목록에 없는 수집 {len(extra)}곳(예: {', '.join(sorted(extra)[:3])})")
     else:
-        alert = n < b * 0.5 or (b < 10 and n < max(1, b - 2))
-        if alert:
-            if rule.get("list") == "schools" and vacation_like(path, obj, today):
-                notes.append(f"급식 {n}곳(기준선 {b}) — 방학 기간으로 판단, 공개")
-            else:
-                reasons.append(f"기준선 경보: {n}건 < 기준선 {b}의 경보선")
-    if prev_path and os.path.exists(prev_path):
         try:
-            gone = names_of(json.load(open(prev_path, encoding="utf-8")), rule.get("list")) - names_of(obj, rule.get("list")) - set(bl.get("explained_missing", []))
-            if gone and not notes:
-                reasons.append(f"직전 공개본 대비 설명 안 된 누락 {len(gone)}곳(예: {', '.join(sorted(gone)[:3])}) → 확인 전 새 판 보류")
-        except Exception:
-            pass
+            prev = keys_by_list(json.load(open(prev_path, encoding="utf-8")))
+            for lk, pk in prev.items():
+                gone = pk - cur.get(lk, set()) - exp_miss
+                if gone: reasons.append(f"직전 공개본 대비 {lk} 설명 안 된 누락 {len(gone)}곳(예: {', '.join(sorted(gone)[:3])}) → 확인 전 새 판 보류")
+        except Exception as e:
+            reasons.append(f"직전 공개본 비교 실패: {e}")
     return reasons, notes
 
 
@@ -297,11 +303,14 @@ def main():
             ent["count"] = n
             if getattr(check, "notes", None): ent["note"] = "; ".join(check.notes); print(f"  ℹ {fn:16} {ent['note']}")
             _bl = (BASELINES.get(a.city) or {}).get(fn) or {}
-            if _bl.get("zero_lists"): ent["zero_confirmed"] = _bl["zero_lists"]   # 208: 공식 0곳 확인(예: 응급실) → 앱이 '조회 실패'와 구분해 안내
             if ok:
                 if not a.dry_run:
                     shutil.copy(src, dst)
                 ent.update(published=True, auto_check="통과", reason="검사 통과")
+                if _bl.get("zero_lists") and _bl.get("cross_checked") is True and _bl.get("approved_by"):   # 208(피트 HYO-027): 승인·검문 통과한 판에만 '공식 0곳' 표식
+                    try: _J = json.load(open(src, encoding="utf-8"))
+                    except Exception: _J = {}
+                    ent["zero_confirmed"] = {k: v for k, v in _bl["zero_lists"].items() if isinstance(_J.get(k), list) and not _J.get(k)}
                 print(f"  ✅ {fn:16} 공개 ({n}건)")
             else:
                 failed.append(fn)

@@ -37,22 +37,30 @@ def case(title, want_ok, fn, rule, obj, prev=None, bl=None, extra=None):
 
 
 A14 = [f"가상학원{i}" for i in range(14)]
-case("기준선 없음 → 기존 최소 50건 규칙(14곳 보류)", False, "academies.json", ACA, aca(A14))
-case("기준선 미승인(대조 기록 없음) → 첫 공개 보류", False, "academies.json", ACA, aca(A14), bl={"baseline": 14})
-case("승인된 기준선 14 · 14곳 → 공개", True, "academies.json", ACA, aca(A14), bl=dict(OK_BL, baseline=14))
-case("기준선 14 · 6곳(50% 미만) → 경보 보류", False, "academies.json", ACA, aca(A14[:6]), bl=dict(OK_BL, baseline=14))
-case("기준선 14 · 13곳이지만 직전본 대비 설명 안 된 누락 1곳 → 보류", False, "academies.json", ACA, aca(A14[:13]), prev=aca(A14), bl=dict(OK_BL, baseline=14))
-case("같은 누락이 폐원 확인(explained_missing) → 공개", True, "academies.json", ACA, aca(A14[:13]), prev=aca(A14), bl=dict(OK_BL, baseline=14, explained_missing=["가상학원13"]))
-case("기준선 6 · 3곳(기준선−2 미만) → 경보 보류", False, "academies.json", ACA, aca(A14[:3]), bl=dict(OK_BL, baseline=6))
-case("기준선 6 · 4곳(−2까지) 직전본 없음 → 공개", True, "academies.json", ACA, aca(A14[:4]), bl=dict(OK_BL, baseline=6))
-case("기준선 0 · zero_ok 없음 → 보류", False, "academies.json", ACA, aca([]), bl=dict(OK_BL, baseline=0))
-case("기준선 0 · 공식 0곳 확인(zero_ok) → 공개", True, "academies.json", ACA, aca([]), bl=dict(OK_BL, baseline=0, zero_ok=True))
+OFF14 = {"academies": [f"ID{i}" for i in range(14)]}
+def aca2(ids): return {"updated_at": "2026-12-12", "academies": [{"id": f"ID{i}", "n": f"가상학원{i}"} for i in ids]}
+R = range
+case("기준선 없음 → 기존 최소 50건 규칙(14곳 보류)", False, "academies.json", ACA, aca2(R(14)))
+case("기준선 미승인(대조 기록 없음) → 첫 공개 보류", False, "academies.json", ACA, aca2(R(14)), bl={"baseline": 14})
+case("첫 공개: 승인 기준선 있으나 공식 목록(official_ids) 없음 → 보류", False, "academies.json", ACA, aca2(R(14)), bl=dict(OK_BL, baseline=14))
+case("첫 공개: 공식 목록 14곳과 양방향 일치 → 공개", True, "academies.json", ACA, aca2(R(14)), bl=dict(OK_BL, baseline=14, official_ids=OFF14))
+case("첫 공개: 공식 목록 중 1곳 수집 안 됨 → 보류", False, "academies.json", ACA, aca2(R(13)), bl=dict(OK_BL, baseline=14, official_ids=OFF14))
+case("첫 공개: 공식 목록에 없는 1곳 섞임 → 보류", False, "academies.json", ACA, aca2(R(15)), bl=dict(OK_BL, baseline=14, official_ids=OFF14))
+case("갱신: 기준선 14 · 6곳(50% 미만) → 경보 보류", False, "academies.json", ACA, aca2(R(6)), prev=aca2(R(6)), bl=dict(OK_BL, baseline=14))
+case("갱신: 13곳(경보선 위)이지만 직전본 대비 ID 1곳 누락 → 보류", False, "academies.json", ACA, aca2(R(13)), prev=aca2(R(14)), bl=dict(OK_BL, baseline=14))
+case("갱신: 같은 누락이 폐원 확인(explained_missing) → 공개", True, "academies.json", ACA, aca2(R(13)), prev=aca2(R(14)), bl=dict(OK_BL, baseline=14, explained_missing=["ID13"]))
+case("갱신: 이름만 바뀌고 ID 같음 → 누락 아님, 공개", True, "academies.json", ACA, {"updated_at": "2026-12-12", "academies": [{"id": f"ID{i}", "n": f"새이름{i}"} for i in R(14)]}, prev=aca2(R(14)), bl=dict(OK_BL, baseline=14))
+case("기준선 6 · 3곳(기준선−2 미만) → 경보 보류", False, "academies.json", ACA, aca2(R(3)), prev=aca2(R(3)), bl=dict(OK_BL, baseline=6))
+case("기준선 6 · 4곳(−2까지), 직전본과 같음 → 공개", True, "academies.json", ACA, aca2(R(4)), prev=aca2(R(4)), bl=dict(OK_BL, baseline=6))
+case("기준선 0 · zero_ok 없음 → 보류", False, "academies.json", ACA, aca([]), prev=aca([]), bl=dict(OK_BL, baseline=0))
+case("기준선 0 · 공식 0곳 확인(zero_ok) → 공개", True, "academies.json", ACA, aca([]), prev=aca([]), bl=dict(OK_BL, baseline=0, zero_ok=True))
 meal0 = {"updated_at": "2026-12-12", "from": "2026-12-28", "to": "2027-01-08", "schools": {}}
-lat_vac = {"schools": [{"n": "가상초"}, {"n": "가상중"}], "highlights": [{"school": "가상초", "date": "2026-12-24", "name": "겨울방학식"}, {"school": "가상중", "date": "2026-12-26", "name": "겨울 방학"}]}
-lat_none = {"schools": [{"n": "가상초"}, {"n": "가상중"}], "highlights": [{"school": "가상초", "date": "2026-12-16", "name": "진로체험의 날"}]}
-case("급식 0곳 + 학교 절반 이상 방학 일정 → 방학으로 공개", True, "meals.json", MEAL, meal0, bl=dict(OK_BL, baseline=8), extra={"latest.json": lat_vac})
-case("급식 0곳 + 방학 일정 없음 → 수집 실패로 보류", False, "meals.json", MEAL, meal0, bl=dict(OK_BL, baseline=8), extra={"latest.json": lat_none})
-H = {"updated": "2026-12-12", "clinics": [{"n": f"가상의원{i}"} for i in range(29)], "er": []}
-case("병원 기준선 29 · 응급실 0곳 공식 확인 → 공개", True, "hospitals.json", HOSP, H, bl=dict(OK_BL, baseline=29, zero_lists={"er": {"confirmed_at": "2026-12-12"}}))
+lat_vac = {"schools": [{"n": "가상초"}, {"n": "가상중"}], "highlights": [{"school": "가상초", "date": "2026-12-24", "name": "겨울방학식"}]}
+case("급식 0곳 — 방학 일정이 있어도 예외 없음(피트 HYO-027) → 보류", False, "meals.json", MEAL, meal0, prev={"updated_at": "2026-12-05", "schools": {"S1": []}}, bl=dict(OK_BL, baseline=8), extra={"latest.json": lat_vac})
+def hosp(cl, ph, er=()):
+    return {"updated": "2026-12-12", "clinics": [{"id": f"C{i}", "n": f"가상의원{i}"} for i in cl], "pharm": [{"id": f"P{i}", "n": f"가상약국{i}"} for i in ph], "er": [{"id": f"E{i}", "n": f"가상응급{i}"} for i in er]}
+case("갱신: 의원은 그대로인데 약국 1곳 누락 → 목록별 비교로 보류", False, "hospitals.json", HOSP, hosp(R(29), R(6)), prev=hosp(R(29), R(7)), bl=dict(OK_BL, baseline=29))
+case("갱신: 응급실 1곳 → 0곳(설명 없음) → 보류", False, "hospitals.json", HOSP, hosp(R(29), R(7)), prev=hosp(R(29), R(7), R(1)), bl=dict(OK_BL, baseline=29))
+case("갱신: 응급실 0곳 그대로·나머지 같음 → 공개", True, "hospitals.json", HOSP, hosp(R(29), R(7)), prev=hosp(R(29), R(7)), bl=dict(OK_BL, baseline=29, zero_lists={"er": {"confirmed_at": "2026-12-12"}}))
 print("결과:", "모두 통과" if not fails else f"실패 {len(fails)}건 {fails}")
 sys.exit(1 if fails else 0)
