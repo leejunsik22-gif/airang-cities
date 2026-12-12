@@ -1,0 +1,157 @@
+{
+ "checked": "2026-12-12",
+ "note": "읽기 전용 실호출 — 건수만 기록, 자료 저장 없음",
+ "regions": {
+  "ulsan.json": {
+   "sido": "울산광역시",
+   "cities": {
+    "울산중구": {
+     "hira_신(260003)": "ERR HTTP Error 403: Forbidden",
+     "egen(울산광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(31110)": 0,
+     "lib4_신(26010)": 10,
+     "kopis_신(31/3111)": 1,
+     "tour_ldong_신(31-110)": "ERR HTTP Error 403: Forbidden",
+     "grid(102,84)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "울산남구": {
+     "hira_신(260001)": "ERR HTTP Error 403: Forbidden",
+     "egen(울산광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(31140)": 0,
+     "lib4_신(26020)": 6,
+     "kopis_신(31/3114)": 1,
+     "tour_ldong_신(31-140)": "ERR HTTP Error 403: Forbidden",
+     "grid(102,84)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "울산동구": {
+     "hira_신(260002)": "ERR HTTP Error 403: Forbidden",
+     "egen(울산광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(31170)": 0,
+     "lib4_신(26030)": 6,
+     "kopis_신(31/3117)": 1,
+     "tour_ldong_신(31-170)": "ERR HTTP Error 403: Forbidden",
+     "grid(104,83)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "울산북구": {
+     "hira_신(260004)": "ERR HTTP Error 403: Forbidden",
+     "egen(울산광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(31200)": 0,
+     "lib4_신(26040)": 22,
+     "kopis_신(31/3120)": 1,
+     "tour_ldong_신(31-200)": "ERR HTTP Error 403: Forbidden",
+     "grid(103,85)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "울주": {
+     "hira_신(260100)": "ERR HTTP Error 403: Forbidden",
+     "egen(울산광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(31710)": 0,
+     "lib4_신(26510)": 1,
+     "kopis_신(31/3171)": 1,
+     "tour_ldong_신(31-710)": "ERR HTTP Error 403: Forbidden",
+     "grid(101,83)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    }
+   },
+   "air_stations": [],
+   "air_raw": "ERR HTTP Error 403: Forbidden",
+   "lib_std": {
+    "울산광역시": "ERR HTTP Error 403: Forbidden"
+   }
+  },
+  "gwangju.json": {
+   "sido": "전남광주통합특별시",
+   "cities": {
+    "광주동구": {
+     "hira_신(360801)": "ERR HTTP Error 403: Forbidden",
+     "hira_구(240001)": "ERR HTTP Error 403: Forbidden",
+     "egen(전남광주통합특별시)": "ERR HTTP Error 403: Forbidden",
+     "egen(광주광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(12210)": 0,
+     "kinder_구(29210)": 0,
+     "lib4_신(24010)": 4,
+     "lib4_구(24010)": 4,
+     "kopis_신(12/1221)": 1,
+     "kopis_구(29/-)": 1,
+     "tour_ldong_신(12-210)": "ERR HTTP Error 403: Forbidden",
+     "tour_ldong_구(29-210)": "ERR HTTP Error 403: Forbidden",
+     "grid(59,74)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "광주서구": {
+     "hira_신(360803)": "ERR HTTP Error 403: Forbidden",
+     "hira_구(240003)": "ERR HTTP Error 403: Forbidden",
+     "egen(전남광주통합특별시)": "ERR HTTP Error 403: Forbidden",
+     "egen(광주광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(12240)": 0,
+     "kinder_구(29240)": 0,
+     "lib4_신(24020)": 6,
+     "lib4_구(24020)": 6,
+     "kopis_신(12/1224)": 1,
+     "kopis_구(29/-)": 1,
+     "tour_ldong_신(12-240)": "ERR HTTP Error 403: Forbidden",
+     "tour_ldong_구(29-240)": "ERR HTTP Error 403: Forbidden",
+     "grid(59,74)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "광주남구": {
+     "hira_신(360805)": "ERR HTTP Error 403: Forbidden",
+     "hira_구(240005)": "ERR HTTP Error 403: Forbidden",
+     "egen(전남광주통합특별시)": "ERR HTTP Error 403: Forbidden",
+     "egen(광주광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(12270)": 0,
+     "kinder_구(29270)": 0,
+     "lib4_신(24030)": 6,
+     "lib4_구(24030)": 6,
+     "kopis_신(12/1227)": 1,
+     "kopis_구(29/-)": 1,
+     "tour_ldong_신(12-270)": "ERR HTTP Error 403: Forbidden",
+     "tour_ldong_구(29-270)": "ERR HTTP Error 403: Forbidden",
+     "grid(59,74)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "광주북구": {
+     "hira_신(360802)": "ERR HTTP Error 403: Forbidden",
+     "hira_구(240002)": "ERR HTTP Error 403: Forbidden",
+     "egen(전남광주통합특별시)": "ERR HTTP Error 403: Forbidden",
+     "egen(광주광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(12300)": 0,
+     "kinder_구(29300)": 0,
+     "lib4_신(24040)": "ERR <urlopen error timed out>",
+     "lib4_구(24040)": 7,
+     "kopis_신(12/1230)": 1,
+     "kopis_구(29/-)": 1,
+     "tour_ldong_신(12-300)": "ERR HTTP Error 403: Forbidden",
+     "tour_ldong_구(29-300)": "ERR HTTP Error 403: Forbidden",
+     "grid(59,75)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    },
+    "광산": {
+     "hira_신(360804)": "ERR HTTP Error 403: Forbidden",
+     "hira_구(240004)": "ERR HTTP Error 403: Forbidden",
+     "egen(전남광주통합특별시)": "ERR HTTP Error 403: Forbidden",
+     "egen(광주광역시)": "ERR HTTP Error 403: Forbidden",
+     "kinder_신(12330)": 0,
+     "kinder_구(29330)": 0,
+     "lib4_신(24050)": 6,
+     "lib4_구(24050)": 6,
+     "kopis_신(12/1233)": 1,
+     "kopis_구(29/-)": 1,
+     "tour_ldong_신(12-330)": "ERR HTTP Error 403: Forbidden",
+     "tour_ldong_구(29-330)": "ERR HTTP Error 403: Forbidden",
+     "grid(57,74)": "ERR HTTP Error 403: Forbidden",
+     "air_station_in_list": false
+    }
+   },
+   "air_stations": [],
+   "air_raw": "ERR HTTP Error 403: Forbidden",
+   "lib_std": {
+    "전남광주통합특별시": "ERR HTTP Error 403: Forbidden",
+    "광주광역시": "ERR HTTP Error 403: Forbidden"
+   }
+  }
+ }
+}
