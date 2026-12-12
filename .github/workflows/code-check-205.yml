@@ -1,0 +1,34 @@
+name: code-check-205 (울산·광주 지역 코드 실호출 점검 — 읽기 전용, 이 가지에만 기록)
+# 2026-12-12 대표 지시(11:50) "울산이랑 광주도 지역 코드 다시 확인". 각 공공 API 에 1페이지만 물어 건수만 기록. data/·main 변경 없음.
+on:
+  push:
+    branches: [code-check-205]
+    paths: [".github/workflows/code-check-205.yml", "tools/code_probe_205.py"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/code-check-205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEIS_KEY: ${{ secrets.NEIS_KEY }}
+      KINDER_KEY: ${{ secrets.KINDER_KEY }}
+      LIB_KEY: ${{ secrets.LIB_KEY }}
+      KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
+      TOUR_KEY: ${{ secrets.TOUR_KEY || secrets.WEATHER_KEY }}
+      WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+      CULTURE_KEY: ${{ secrets.CULTURE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 실호출 점검 (건수만)
+        run: python3 tools/code_probe_205.py ulsan.json gwangju.json
+      - name: 기록 저장 (logs/ 만)
+        run: |
+          git status --porcelain data | grep . && { echo "::error::data/ 변경 — 중단"; exit 1; } || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/code_probe_205.json; git diff --cached --quiet && exit 0
+          git commit -m "울산·광주 지역 코드 실호출 점검 결과(읽기 전용)"
+          for k in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 5; done
