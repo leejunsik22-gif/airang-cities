@@ -224,6 +224,7 @@ def main():
                 try:
                     J = json.load(open(src, encoding="utf-8")); gone = []
                     for xr in rule["exclude_records"]:
+                        if xr.get("city") and xr["city"] != a.city: continue   # 205: 그 구·군 기록만(다른 지역 같은 이름 보호)
                         L = J.get(xr.get("list", rule.get("list")))
                         if isinstance(L, list):
                             keep_l = [r for r in L if not (isinstance(r, dict) and r.get("n") == xr.get("n"))]
