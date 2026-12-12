@@ -5,7 +5,7 @@
   "description": "{{name}} 아이 키우는 집을 위한 급식·학교·도서관·유치원·학원·행사 정보",
 {{#else}}
   "short_name": "효숲 {{name}}",
-  "description": "{{name}} 학교·급식·도서관·유치원·학원·행사 정보를 한곳에서",
+  "description": "{{name}} 학교 일정·학원 정보를 한곳에서",
 {{/if}}
   "lang": "ko",
   "start_url": "./",

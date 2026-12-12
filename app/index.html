@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="{{c.city}}">
-<meta name="description" content="{{name}} 아이 키우는 집을 위한 급식·학교 일정·도서관·유치원·학원·행사 정보 모음">
+<meta name="description" content="{{name}} 아이 키우는 집을 위한 학교 일정·학원 정보 모음. 무료, 가입 없이.">
 {{#if yongin}}
 {{#else}}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://raw.githubusercontent.com https://*.goatcounter.com https://gc.zgo.at; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -650,7 +650,7 @@ function trackView(route) {
   const path = "/" + viewName(route);  /* 197: 허용한 화면 이름만 보냄(3AI HYO-004 피트·제미나이 보완) */
   if (path === lastTracked) return; lastTracked = path;
   trackUnique();
-  gc(g => g.count({ path, title: document.title }));
+  gc(g => g.count({ path, title: document.title.split(" | ")[0] }));   /* 204: 검색 제목이 길어져도 통계 이름은 그대로(효숲 유성) */
 }
 // 실제 사람 수: 휴대폰마다 하루 한 번, 한 달 한 번만 신호 (이 휴대폰에 날짜만 기억, 개인정보 없음)
 function trackUnique() {
@@ -747,7 +747,7 @@ const $view = document.getElementById("view");
 })();
 // 입력칸이 그대로 남은 경우에는 커서를 다시 옮기지 않음(옮기면 조합 중인 글자가 끊김)
 // 2026-11-13 대표 결정(가안): 개인 메일 주소를 화면에 보이지 않게 — 모든 문의·정보 수정 요청은 문의하기 화면(/inquiry/, 관리자 접수함)으로
-function inqUrl(kind, screen) { const gu = document.title.replace("효숲 ", ""); return "../inquiry/?kind=" + kind + "&gu=" + encodeURIComponent(gu) + (screen ? "&screen=" + encodeURIComponent(screen) : ""); }
+function inqUrl(kind, screen) { const gu = document.title.split(" | ")[0].replace("효숲 ", ""); return "../inquiry/?kind=" + kind + "&gu=" + encodeURIComponent(gu) + (screen ? "&screen=" + encodeURIComponent(screen) : ""); }
 function refocus(n, pos) { if (!n || document.activeElement === n) return; n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }
 let DATA = null;
 let installEvt = null;
@@ -1431,7 +1431,7 @@ function viewSchool(code) {
 // 다른 도시 아이랑 (사이트 링크만). 주소가 정해지면 url만 바꾸면 됨
 {{f.otherCities}}
 function otherCities() {
-  const me = document.title.replace("효숲 ", "").trim();
+  const me = document.title.split(" | ")[0].replace("효숲 ", "").trim();
   const mine = "{{f.sidoShort}}";
   const tabs = [["대전", "대전"]].filter(([s]) => OTHER_CITIES.some(([, , x]) => x === s));
   const tab = ([s, label]) => { const n = OTHER_CITIES.filter(([c, , x]) => x === s && c !== me).length; const on = s === mine;
@@ -2901,7 +2901,7 @@ function storeCard(x, tag) {
     <div style="font-size:11.5px;color:var(--muted);margin-top:8px">가게에서 직접 알려 준 할인이에요. 가기 전에 가게에 한 번 더 확인해 주세요.</div></div>`;
 }
 function viewDeals() {
-  const city = (DEALS && DEALS.city) || document.title.replace("효숲 ", "");
+  const city = (DEALS && DEALS.city) || document.title.split(" | ")[0].replace("효숲 ", "");
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">동네 할인</h1>
     <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}에서 아낄 수 있는 방법을 모았어요. 매일 아침 새로 받아 와요.<br><span style="font-size:12px">블로그·기사는 다음(카카오) 검색으로 찾은 <b>제목과 링크</b>만 보여 드려요. 내용은 글쓴 분의 원문에서 확인해 주세요.</span></p>
@@ -3051,7 +3051,7 @@ function deptLine(x) {
   return rest.length ? `${esc(rest.join("·"))} <span style="font-size:11px">(신고 과목)</span>` : "";
 }
 function viewHosp(keepFocus) {
-  const city = (HOSP && HOSP.city) || document.title.replace("효숲 ", "");
+  const city = (HOSP && HOSP.city) || document.title.split(" | ")[0].replace("효숲 ", "");
   const sos = `<a href="tel:119" onclick="trackEvent('병원-119')" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--coral-ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;min-height:52px;box-shadow:var(--shadow)">${ico3d("🚑", 34, 28)}<span style="flex:1">위급하면 바로 119에 전화하세요</span><span style="background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px">📞 119</span></a>`;
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">동네 병원</h1>
@@ -3133,7 +3133,7 @@ function bnCard(x) {
     ${[x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
 }
 function viewBene(keepFocus) {
-  const city = (BENE && BENE.city) || document.title.replace("효숲 ", "");
+  const city = (BENE && BENE.city) || document.title.split(" | ")[0].replace("효숲 ", "");
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">놓치기 쉬운 혜택</h1>
     <p style="font-size:13px;color:var(--muted);margin-top:4px">임신·출산부터 아이 키우는 집이 신청하면 받을 수 있는 혜택을 모았어요. 일주일마다 새로 받아 와요.</p>
@@ -3240,7 +3240,7 @@ function siteUrl() { return location.origin + location.pathname; }
 // 지인에게 알려주기: 휴대폰 공유창(카톡·문자 등), 안 되면 주소 복사
 function shareApp() {
   const url = siteUrl();
-  const data = { title: "효숲 {{name}}", text: "{{name}} 아이 학교 급식·일정, 도서관, 학원, 유치원, 행사를 한곳에서 보는 무료 서비스예요.", url };
+  const data = { title: "효숲 {{name}}", text: "{{name}} 학교 일정과 학원 정보를 한곳에서 보는 무료 서비스예요. 가입 없이 바로 써요.", url };
   trackEvent("지인-공유");
   if (navigator.share) { navigator.share(data).catch(() => {}); return; }
   (navigator.clipboard ? navigator.clipboard.writeText(data.text + "\n" + url) : Promise.reject()).then(() => toast("소개 글과 주소를 복사했어요. 카톡에 붙여 넣어 알려 주세요")).catch(() => toast(url));

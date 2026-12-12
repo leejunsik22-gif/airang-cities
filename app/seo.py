@@ -69,12 +69,15 @@ def page(c, key, path, title, desc, body, crumbs):
     """공통 틀: 제목·설명·주소 표준·앱으로 가기"""
     site = f"{BASE}/{key}"
     col = c["colors"]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [   # 204: 경로 표시(구조화 데이터)
+        {"@type": "ListItem", "position": i + 1, "name": t, **({"item": BASE + "/" + key + re.sub(r"\.html$", "", u)} if u else {})} for i, (t, u) in enumerate(crumbs)]}, ensure_ascii=False).replace("</", "<\\/")
     nav = " › ".join(f'<a href="{u}">{E(t)}</a>' if u else E(t) for t, u in crumbs)
     now = datetime.now(KST).strftime("%Y-%m-%d")
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{site}/{path}">
+<script type="application/ld+json">{ld}</script>
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{site}/{path}"><meta property="og:image" content="{site}/icon-512.png"><meta property="og:locale" content="ko_KR">
 <link rel="icon" href="/icon-192.png">
@@ -339,4 +342,9 @@ if __name__ == "__main__":
             + "".join(f"<sitemap><loc>{BASE}/{k}/sitemap.xml</loc><lastmod>{today}</lastmod></sitemap>\n" for k in CFG["cities"])
             + f"<sitemap><loc>{BASE}/entry/sitemap.xml</loc></sitemap>\n</sitemapindex>\n")
         open(os.path.join(ent, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/entry/sitemap.xml\n")
+        # 204(2026-12-12): 맨 위 주소(hyoforest.com/robots.txt·/sitemap.xml) — 검색 로봇은 맨 위 robots.txt 만 읽음. 입구·구 사이트맵을 모두 알려 줌
+        open(os.path.join(a.out, "sitemap.xml"), "w", encoding="utf-8").write(open(os.path.join(ent, "sitemap-all.xml"), encoding="utf-8").read())
+        open(os.path.join(a.out, "robots.txt"), "w", encoding="utf-8").write(
+            "User-agent: *\nAllow: /\nDisallow: /_list/\nDisallow: /api/\nDisallow: /inquiry/admin/\n"
+            f"Sitemap: {BASE}/sitemap.xml\n")
     print(f"검색용 페이지 {tot}개")
