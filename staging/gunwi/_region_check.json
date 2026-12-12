@@ -1,0 +1,87 @@
+{
+ "city": "군위",
+ "sido": "대구광역시",
+ "sgg": "군위군",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 15,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 15,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 14,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 14,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "실패",
+   "reason": "경고(다른 구·군 주소 또는 전화 지역번호 불일치) 36건 > 허용 2%",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 36,
+    "unknown": 0
+   },
+   "total": 36,
+   "samples": [
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "고려마취통증의학과의원",
+     "where": "군위읍 중앙길 100"
+    },
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "군위군군위읍용대보건진료소",
+     "where": "군위읍 용대2길 16"
+    },
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "군위군부계면대율보건진료소",
+     "where": "부계면 창평길 3-1"
+    },
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "군위군부계면보건지소",
+     "where": "부계면 창평길 3-1"
+    },
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "군위군산성면보건지소",
+     "where": "산성면 산성가음로 704"
+    }
+   ],
+   "quarantined": true
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

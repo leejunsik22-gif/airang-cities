@@ -1,0 +1,85 @@
+실행 허용 수집기: collect academies meals hospitals
+== collect
+남구 초등학교 11곳
+남구 중학교 6곳
+남구 고등학교 7곳
+  남대구초등학교: 학교 일정 1건
+  대구남덕초등학교: 학교 일정 30건
+  대구남도초등학교: 학교 일정 32건
+  대구남명초등학교: 학교 일정 34건
+  대구대덕초등학교: 학교 일정 32건
+  대구대명초등학교: 학교 일정 40건
+  대구대봉초등학교: 학교 일정 36건
+  대구봉덕초등학교: 학교 일정 34건
+  대구성명초등학교: 학교 일정 35건
+  대구영선초등학교: 학교 일정 30건
+  대구효명초등학교: 학교 일정 34건
+  경상중학교: 학교 일정 38건
+  경일여자중학교: 학교 일정 48건
+  경혜여자중학교: 학교 일정 41건
+  대구중학교: 학교 일정 45건
+  대명중학교: 학교 일정 39건
+  협성경복중학교: 학교 일정 28건
+  경북여자상업고등학교: 학교 일정 0건
+  경북예술고등학교: 학교 일정 45건
+  경상공업고등학교: 학교 일정 34건
+  경일여자고등학교: 학교 일정 63건
+  대구고등학교: 학교 일정 46건
+  대명고등학교: 학교 일정 37건
+  협성고등학교: 학교 일정 47건
+저장 완료: 주요 일정 826건, 공휴일 13건
+== academies
+1쪽: 259건 (전체 259)
+개원 학원·교습소 259곳 저장: {'구 미상': 259}
+동 모름: 3 곳
+수강료 공개: 113 곳
+== meals
+학교 24곳 중 24곳 확인 (실패 0), 식단 있는 학교 23곳
+== hospitals
+  병·의원 258곳 받음. 종류: {'의원': 117, '한의원': 63, '치과의원': 59, '요양병원': 7, '병원': 7, '종합병원': 3, '보건소': 1, '한방병원': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyName', 'dutyTel1', 'dutyTel3', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 72곳 (이름에 과가 있는 31곳 중 100% 포함)
+  진료과 소아청소년과 D002: 33곳 (이름에 과가 있는 4곳 중 100% 포함)
+  진료과 피부과 D005: 37곳 (이름에 과가 있는 2곳 중 100% 포함)
+  진료과 정형외과 D008: 35곳 (이름에 과가 있는 12곳 중 100% 포함)
+  진료과 산부인과 D011: 4곳 (이름에 과가 있는 4곳 중 100% 포함)
+  진료과 안과 D012: 16곳 (이름에 과가 있는 7곳 중 100% 포함)
+  진료과 이비인후과 D013: 32곳 (이름에 과가 있는 9곳 중 100% 포함)
+  진료과 가정의학과 D022: 28곳 (이름에 과가 있는 2곳 중 100% 포함)
+  의원 177곳, 병원 10곳
+  응급실 4곳
+  약국 108곳 (전화 있는 곳 108)
+  저장: 71 KB
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 24, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 259, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 299, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+대구남구(대구광역시 남구): 지역 검사 4파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (24건)
+  ✅ meals.json       공개 (23건)
+  ✅ academies.json   공개 (259건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ✅ hospitals.json   공개 (177건)
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+dgnamgu: 공개 4개 / 제외·미공개 10개 / 검사 실패 0개 
+임시 수집 완료: 대구남구 dgnamgu ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 452
+drwxr-xr-x 2 runner runner   4096 Dec 12 02:33 .
+drwxr-xr-x 6 runner runner   4096 Dec 12 02:31 ..
+-rw-r--r-- 1 runner runner    555 Dec 12 02:33 _precheck.json
+-rw-r--r-- 1 runner runner    815 Dec 12 02:33 _region_check.json
+-rw-r--r-- 1 runner runner  83293 Dec 12 02:33 academies.json
+-rw-r--r-- 1 runner runner  73275 Dec 12 02:33 hospitals.json
+-rw-r--r-- 1 runner runner 251743 Dec 12 02:33 latest.json
+-rw-r--r-- 1 runner runner  28911 Dec 12 02:33 meals.json

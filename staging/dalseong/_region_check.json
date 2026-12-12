@@ -1,0 +1,55 @@
+{
+ "city": "달성",
+ "sido": "대구광역시",
+ "sgg": "달성군",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 61,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 61,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 754,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 754,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 308,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 308,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "city": "달서",
+ "sido": "대구광역시",
+ "sgg": "달서구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 105,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 105,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1721,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 1722,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "동인간호학원",
+     "where": "대구광역시 남구 월배로 468 201호 (대명동, 한영유니죤빌딩)"
+    }
+   ]
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 947,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 947,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

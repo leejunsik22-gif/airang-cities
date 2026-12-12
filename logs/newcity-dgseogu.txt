@@ -1,0 +1,91 @@
+실행 허용 수집기: collect academies meals hospitals
+== collect
+서구 초등학교 16곳
+서구 중학교 8곳
+서구 고등학교 6곳
+  대구경운초등학교: 학교 일정 29건
+  대구내서초등학교: 학교 일정 36건
+  대구달서초등학교: 학교 일정 36건
+  대구달성초등학교: 학교 일정 33건
+  대구대성초등학교: 학교 일정 22건
+  대구두류초등학교: 학교 일정 34건
+  대구북비산초등학교: 학교 일정 31건
+  대구비산초등학교: 학교 일정 23건
+  대구서도초등학교: 학교 일정 34건
+  대구서부초등학교: 학교 일정 26건
+  대구서평초등학교: 학교 일정 31건
+  대구이현초등학교: 학교 일정 33건
+  대구인지초등학교: 학교 일정 36건
+  대구중리초등학교: 학교 일정 30건
+  대구평리초등학교: 학교 일정 37건
+  서대구초등학교: 학교 일정 30건
+  경운중학교: 학교 일정 36건
+  경일중학교: 학교 일정 0건
+  대구청라중학교: 학교 일정 45건
+  대평중학교: 학교 일정 42건
+  서남중학교: 학교 일정 35건
+  서대구중학교: 학교 일정 42건
+  중리중학교: 학교 일정 34건
+  평리중학교: 학교 일정 34건
+  경덕여자고등학교: 학교 일정 48건
+  계성고등학교: 학교 일정 37건
+  달성고등학교: 학교 일정 46건
+  대구과학기술고등학교: 학교 일정 44건
+  대구서부고등학교: 학교 일정 48건
+  대구제일고등학교: 학교 일정 48건
+저장 완료: 주요 일정 1008건, 공휴일 12건
+== academies
+1쪽: 248건 (전체 248)
+개원 학원·교습소 248곳 저장: {'구 미상': 248}
+동 모름: 2 곳
+수강료 공개: 76 곳
+== meals
+학교 30곳 중 30곳 확인 (실패 0), 식단 있는 학교 30곳
+== hospitals
+  병·의원 1116곳 받음. 종류: {'의원': 536, '치과의원': 264, '한의원': 238, '병원': 28, '요양병원': 21, '종합병원': 9, '한방병원': 7, '치과병원': 6, '조산원': 4, '보건소': 3}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 283곳 (이름에 과가 있는 114곳 중 99% 포함)
+  진료과 소아청소년과 D002: 160곳 (이름에 과가 있는 30곳 중 100% 포함)
+  진료과 피부과 D005: 172곳 (이름에 과가 있는 20곳 중 100% 포함)
+  진료과 정형외과 D008: 125곳 (이름에 과가 있는 52곳 중 100% 포함)
+  진료과 산부인과 D011: 40곳 (이름에 과가 있는 28곳 중 96% 포함)
+  진료과 안과 D012: 65곳 (이름에 과가 있는 31곳 중 100% 포함)
+  진료과 이비인후과 D013: 164곳 (이름에 과가 있는 50곳 중 98% 포함)
+  진료과 가정의학과 D022: 106곳 (이름에 과가 있는 15곳 중 80% 포함)
+  의원 803곳, 병원 43곳
+  응급실 10곳
+  약국 388곳 (전화 있는 곳 387)
+  저장: 314 KB
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 30, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 248, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 1244, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+대구서구(대구광역시 서구): 지역 검사 4파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (30건)
+  ✅ meals.json       공개 (30건)
+  ✅ academies.json   공개 (248건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ✅ hospitals.json   공개 (803건)
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+dgseogu: 공개 4개 / 제외·미공개 10개 / 검사 실패 0개 
+임시 수집 완료: 대구서구 dgseogu ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 752
+drwxr-xr-x 2 runner runner   4096 Dec 12 02:31 .
+drwxr-xr-x 5 runner runner   4096 Dec 12 02:29 ..
+-rw-r--r-- 1 runner runner    555 Dec 12 02:31 _precheck.json
+-rw-r--r-- 1 runner runner    817 Dec 12 02:31 _region_check.json
+-rw-r--r-- 1 runner runner  74426 Dec 12 02:31 academies.json
+-rw-r--r-- 1 runner runner 321761 Dec 12 02:31 hospitals.json
+-rw-r--r-- 1 runner runner 309281 Dec 12 02:31 latest.json
+-rw-r--r-- 1 runner runner  38000 Dec 12 02:31 meals.json
