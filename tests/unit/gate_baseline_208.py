@@ -62,5 +62,38 @@ def hosp(cl, ph, er=()):
 case("갱신: 의원은 그대로인데 약국 1곳 누락 → 목록별 비교로 보류", False, "hospitals.json", HOSP, hosp(R(29), R(6)), prev=hosp(R(29), R(7)), bl=dict(OK_BL, baseline=29))
 case("갱신: 응급실 1곳 → 0곳(설명 없음) → 보류", False, "hospitals.json", HOSP, hosp(R(29), R(7)), prev=hosp(R(29), R(7), R(1)), bl=dict(OK_BL, baseline=29))
 case("갱신: 응급실 0곳 그대로·나머지 같음 → 공개", True, "hospitals.json", HOSP, hosp(R(29), R(7)), prev=hosp(R(29), R(7)), bl=dict(OK_BL, baseline=29, zero_lists={"er": {"confirmed_at": "2026-12-12"}}))
+OFF_H = {"clinics": [f"C{i}" for i in range(29)], "pharm": [f"P{i}" for i in range(7)]}
+case("첫 공개(병원): 의원·약국만 공식 대조, 병원·응급실 기록 없음 → 보류", False, "hospitals.json", HOSP, hosp(R(29), R(7)), bl=dict(OK_BL, baseline=29, official_ids=OFF_H))
+case("첫 공개(병원): 4개 목록 모두 공식 대조 일치 → 공개", True, "hospitals.json", HOSP, dict(hosp(R(29), R(7)), hospitals=[]), bl=dict(OK_BL, baseline=29, official_ids=dict(OFF_H, hospitals=[], er=[])))
+dupH = hosp(R(29), R(7)); dupH["clinics"].append({"id": "C3", "n": "가상의원3(중복)"})
+case("같은 기관 ID 중복 → 보류", False, "hospitals.json", HOSP, dupH, prev=hosp(R(29), R(7)), bl=dict(OK_BL, baseline=29))
+
+# 실제 검문(gate.py main)이 만드는 상태 파일 — '공식 0곳' 표식 붙는 경우/안 붙는 경우
+import subprocess
+def run_gate(bl_entry):
+    with tempfile.TemporaryDirectory() as d:
+        inp, out = os.path.join(d, "in"), os.path.join(d, "out"); os.makedirs(inp); os.makedirs(out)
+        h = dict(hosp(R(29), R(7)), hospitals=[])
+        w(inp, "hospitals.json", h)
+        blp = w(d, "bl.json", {"cities": {"gunwi": {"hospitals.json": bl_entry}}})
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "gate.py"), "--city", "gunwi", "--in", inp, "--out", out, "--only", "hospitals.json", "--no-guard", "--changes", "", "--today", "2026-12-12", "--baselines", blp], capture_output=True, text=True)
+        st = json.load(open(os.path.join(out, "_status.json"), encoding="utf-8"))["files"]["hospitals.json"]
+        return st, r.stdout + r.stderr
+FULL = dict(OK_BL, baseline=29, official_ids=dict(OFF_H, hospitals=[], er=[]), zero_lists={"er": {"confirmed_at": "2026-12-12", "source": "가상"}})
+st, log = run_gate(FULL)
+ok1 = st.get("published") is True and st.get("zero_confirmed", {}).get("er", {}).get("confirmed_at") == "2026-12-12"
+print(f"[{'통과' if ok1 else '실패'}] 실제 검문: 승인·통과한 판 → 상태 파일에 응급실 '공식 0곳' 표식: {st.get('published')} {st.get('zero_confirmed')}")
+if not ok1: fails.append("gate 표식 붙음"); print(log[-800:])
+st2, log2 = run_gate(dict(FULL, approved_by=""))
+ok2 = "zero_confirmed" not in st2
+print(f"[{'통과' if ok2 else '실패'}] 실제 검문: 승인 기록 없음 → 표식 없음(앱은 '확인 중'): published={st2.get('published')} {st2.get('reason','')[:60]}")
+if not ok2: fails.append("gate 표식 없음")
+FULL3 = {k: v for k, v in FULL.items() if k != "zero_lists"}
+st3, _ = run_gate(FULL3)
+ok3 = st3.get("published") is True and "zero_confirmed" not in st3
+print(f"[{'통과' if ok3 else '실패'}] 실제 검문: 공개는 됐지만 '공식 0곳' 확인 기록 없음 → 표식 없음: published={st3.get('published')}")
+if not ok3: fails.append("gate 공개·표식 없음")
+if os.environ.get("GATE208_DUMP"):
+    json.dump({"confirmed": st, "unconfirmed": st3}, open(os.environ["GATE208_DUMP"], "w", encoding="utf-8"), ensure_ascii=False)
 print("결과:", "모두 통과" if not fails else f"실패 {len(fails)}건 {fails}")
 sys.exit(1 if fails else 0)

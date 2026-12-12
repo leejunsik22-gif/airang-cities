@@ -1,6 +1,13 @@
 /* 208(HYO-026·027, 대표 12-12 승인): 홈 문구 피트안 · 혜택 탭 숨김 · 응급실 0곳 안내 구분
    공개 상태(_status.json)와 병원 자료를 시험 안에서 가상으로 바꿔 각 경우를 확인한다(실제 자료·운영 변경 없음). */
 const { test, expect } = require("@playwright/test");
+const { execFileSync } = require("child_process"), os = require("os"), fs = require("fs"), path = require("path");
+/* 피트 HYO-028: 응급실 0곳 안내는 실제 검문(gate.py)이 만든 상태 파일 항목으로 시험 */
+function gateStatus() {
+  const f = path.join(os.tmpdir(), `gate208_${process.pid}.json`);
+  execFileSync("python3", [path.join(__dirname, "..", "unit", "gate_baseline_208.py")], { env: Object.assign({}, process.env, { GATE208_DUMP: f }), stdio: "pipe" });
+  return JSON.parse(fs.readFileSync(f, "utf8"));
+}
 
 async function noOutside(page) { await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()); }
 
@@ -56,14 +63,16 @@ async function erScreen(page, statusPatch) {
 
 test("208 응급실 0곳 — 공식 확인 표식 있으면 '등록된 응급실이 없어요(확인일)'", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "한 번만");
-  await erScreen(page, { "hospitals.json": { published: true, zero_confirmed: { er: { confirmed_at: "2026-12-12" } } } });
+  const G = gateStatus(); expect(G.confirmed.zero_confirmed.er.confirmed_at).toBe("2026-12-12");
+  await erScreen(page, { "hospitals.json": G.confirmed });
   await expect(page.locator(".er-first")).toContainText("응급상황은 먼저 119");
   await expect(page.locator(".er-zero")).toContainText("이 지역에 등록된 응급실이 없어요 (확인일 2026-12-12)");
 });
 
 test("208 응급실 0곳 — 표식 없으면(조회 실패 등) '확인 중'", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "한 번만");
-  await erScreen(page, {});
+  const G = gateStatus(); expect(G.unconfirmed.zero_confirmed).toBeUndefined();
+  await erScreen(page, { "hospitals.json": G.unconfirmed });
   await expect(page.locator(".er-first")).toContainText("응급상황은 먼저 119");
   await expect(page.locator(".er-zero")).toContainText("지역 응급실 정보 확인 중");
   await expect(page.locator(".er-zero")).not.toContainText("없어요");

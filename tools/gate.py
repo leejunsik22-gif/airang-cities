@@ -98,6 +98,10 @@ def keys_by_list(obj):
     return out
 
 
+# 208(피트 HYO-028): 첫 공개 때 반드시 공식 대조 기록이 있어야 하는 목록 — 의료는 4개 목록 모두
+REQUIRED_OFFICIAL = {"clinics": ["clinics", "hospitals", "er", "pharm"]}
+
+
 def baseline_check(obj, rule, bl, n, prev_path, path, today):
     """208 B안(HYO-024·026, 피트 HYO-027 보완 반영) → (reasons, notes)
     - 기준선 사용: 공식 목록 양방향 대조·대표 승인 기록 필수
@@ -115,11 +119,18 @@ def baseline_check(obj, rule, bl, n, prev_path, path, today):
         reasons.append(f"기준선 경보: {n}건 < 기준선 {b}의 경보선")
     cur = keys_by_list(obj)
     exp_miss, exp_extra = set(bl.get("explained_missing", [])), set(bl.get("explained_extra", []))
+    for lk, v in (obj.items() if isinstance(obj, dict) else []):   # 208(피트 HYO-028): 같은 기관 ID가 두 번 들어간 수집본 보류
+        if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
+            ks = [rec_key(r) for r in v]; dup = sorted({k for k in ks if k and ks.count(k) > 1})
+            if dup: reasons.append(f"{lk} 같은 기관 ID 중복 {len(dup)}개(예: {', '.join(dup[:3])})")
     has_prev = bool(prev_path and os.path.exists(prev_path))
     if not has_prev:
         off = bl.get("official_ids")
+        need = REQUIRED_OFFICIAL.get(rule.get("list"), [rule.get("list")])
         if not isinstance(off, dict) or not off:
             reasons.append("첫 공개: 승인된 공식 목록(official_ids) 기록 없음 → 보류")
+        elif [k for k in need if k not in off]:
+            reasons.append(f"첫 공개: 공식 목록 대조 기록이 없는 목록 {[k for k in need if k not in off]} → 보류(의료는 의원·병원·응급실·약국 모두 필요)")
         else:
             for lk, ids in off.items():
                 got, want = cur.get(lk, set()), set(map(str, ids))
@@ -206,7 +217,11 @@ def main():
     ap.add_argument("--approvals", default=os.path.join(os.path.dirname(HERE), "approvals", "reverify.json"), help="재검증 승인 기록(대표·피트가 적음)")
     ap.add_argument("--changes", default=os.path.join(os.path.dirname(HERE), "ops", "changes"), help="변경 기록 폴더(ops/changes/<구>.json). 빈칸이면 기록 안 함")
     ap.add_argument("--no-guard", action="store_true", help="변경 감지를 끈다(시험용)")
+    ap.add_argument("--baselines", default="", help="208: 작은 지역 기준선 파일(기본 tools/region_baselines.json, 시험용으로 바꿀 때만)")
     a = ap.parse_args()
+    if a.baselines:
+        global BASELINES
+        BASELINES = json.load(open(a.baselines, encoding="utf-8")).get("cities", {})
     excluded = a.city if city_sido(a.city) in set(POLICY.get("excluded_sido", [])) else ""
     if excluded:
         print(f"::error::{a.city}: 정책 제외 시·도({city_sido(a.city)}) — 공개하지 않음 (tools/safety_policy.json)")
