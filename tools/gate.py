@@ -15,6 +15,10 @@ KST = timezone(timedelta(hours=9))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = json.load(open(os.path.join(HERE, "data_rules.json"), encoding="utf-8"))
+try:   # 208(HYO-024·026 B안): 작은 지역 기준선 — 항목이 있는 지역·파일만 min_count 대신 기준선 규칙
+    BASELINES = json.load(open(os.path.join(HERE, "region_baselines.json"), encoding="utf-8")).get("cities", {})
+except Exception:
+    BASELINES = {}
 sys.path.insert(0, HERE)
 from change_guard import guard as change_guard  # noqa: E402  (변경 감지·재검증 보류, 024)
 try:
@@ -76,7 +80,58 @@ def expired(path, rule, today):
     return (today - d).days > vd, d
 
 
-def check(path, rule, prev_path, today):
+def names_of(obj, key):
+    v = obj.get(key) if isinstance(obj, dict) else None
+    if isinstance(v, list): return {str(r.get("n") or r.get("name") or "") for r in v if isinstance(r, dict)} - {""}
+    if isinstance(v, dict): return {str(k) for k in v}
+    return set()
+
+
+def vacation_like(path, obj, today):
+    """208 B안 5): 급식이 줄어든 이유가 방학인지 — 같은 폴더 latest.json 에서 학교 절반 이상이 급식 기간 직전 60일 안에 '방학' 일정"""
+    try:
+        L = json.load(open(os.path.join(os.path.dirname(path), "latest.json"), encoding="utf-8"))
+    except Exception:
+        return False
+    try: end = date.fromisoformat(str(obj.get("to") or obj.get("from") or today)[:10])
+    except Exception: end = today
+    lo = end - timedelta(days=60); sch = set(); hit = set()
+    for e in L.get("highlights", []) or []:
+        if not isinstance(e, dict): continue
+        sch.add(e.get("school"))
+        try: d = date.fromisoformat(str(e.get("date", ""))[:10])
+        except Exception: continue
+        if "방학" in str(e.get("name", "")) and lo <= d <= end + timedelta(days=1): hit.add(e.get("school"))
+    n = len(L.get("schools", []) or []) or len(sch)
+    return bool(n) and len(hit) * 2 >= n
+
+
+def baseline_check(obj, rule, bl, n, prev_path, path, today):
+    """208 B안: 기준선 규칙 → (reasons, notes)"""
+    reasons, notes = [], []
+    if not (bl.get("cross_checked") is True and bl.get("approved_by") and bl.get("confirmed_at")):
+        return ["기준선 미승인(공식 목록 양방향 대조·대표 승인 기록 필요) → 첫 공개 보류"], notes
+    b = int(bl.get("baseline", 0)); n = n or 0
+    if b == 0:
+        if not bl.get("zero_ok"): reasons.append("기준선 0인데 '공식 0곳 확인(zero_ok)' 기록 없음")
+    else:
+        alert = n < b * 0.5 or (b < 10 and n < max(1, b - 2))
+        if alert:
+            if rule.get("list") == "schools" and vacation_like(path, obj, today):
+                notes.append(f"급식 {n}곳(기준선 {b}) — 방학 기간으로 판단, 공개")
+            else:
+                reasons.append(f"기준선 경보: {n}건 < 기준선 {b}의 경보선")
+    if prev_path and os.path.exists(prev_path):
+        try:
+            gone = names_of(json.load(open(prev_path, encoding="utf-8")), rule.get("list")) - names_of(obj, rule.get("list")) - set(bl.get("explained_missing", []))
+            if gone and not notes:
+                reasons.append(f"직전 공개본 대비 설명 안 된 누락 {len(gone)}곳(예: {', '.join(sorted(gone)[:3])}) → 확인 전 새 판 보류")
+        except Exception:
+            pass
+    return reasons, notes
+
+
+def check(path, rule, prev_path, today, city_key=None, fn=None):
     """검사 결과 (ok, reasons, count)"""
     reasons = []
     try:
@@ -90,7 +145,11 @@ def check(path, rule, prev_path, today):
             reasons.append(f"필수 키 없음: {k}")
     n = count_of(obj, rule.get("list"))
     mn = rule.get("min_count")
-    if mn is not None and (n is None or n < mn):
+    bl = (BASELINES.get(city_key) or {}).get(fn) if city_key and fn else None
+    check.notes = []
+    if bl is not None:   # 208 B안: 기준선이 있는 작은 지역은 min_count 대신 기준선 규칙
+        rb, nb = baseline_check(obj, rule, bl, n, prev_path, path, today); reasons += rb; check.notes = nb
+    elif mn is not None and (n is None or n < mn):
         reasons.append(f"건수 부족: {n} < {mn}")
     uk = rule.get("updated_key")
     if uk:
@@ -102,7 +161,7 @@ def check(path, rule, prev_path, today):
             reasons.append(f"갱신일 오래됨: {d} ({(today - d).days}일 > {max_age}일)")
         elif (d - today).days > 1:
             reasons.append(f"갱신일이 미래: {d}")
-    if prev_path and os.path.exists(prev_path) and n is not None:
+    if prev_path and os.path.exists(prev_path) and n is not None and bl is None:   # 기준선 지역은 위에서 기관 단위로 비교
         try:
             pn = count_of(json.load(open(prev_path, encoding="utf-8")), rule.get("list"))
             ratio = RULES.get("max_drop_ratio", 0.5)
@@ -234,8 +293,11 @@ def main():
                     if gone: ent["excluded_records"] = gone; print(f"  ⊘ {fn:16} 기록 제외 {len(gone)}건 — {', '.join(gone)}")
                 except Exception as e:
                     print(f"  ⚠ {fn:16} 기록 제외 실패: {e}")
-            ok, rs, n = check(src, rule, dst, today)
+            ok, rs, n = check(src, rule, dst, today, a.city, fn)
             ent["count"] = n
+            if getattr(check, "notes", None): ent["note"] = "; ".join(check.notes); print(f"  ℹ {fn:16} {ent['note']}")
+            _bl = (BASELINES.get(a.city) or {}).get(fn) or {}
+            if _bl.get("zero_lists"): ent["zero_confirmed"] = _bl["zero_lists"]   # 208: 공식 0곳 확인(예: 응급실) → 앱이 '조회 실패'와 구분해 안내
             if ok:
                 if not a.dry_run:
                     shutil.copy(src, dst)

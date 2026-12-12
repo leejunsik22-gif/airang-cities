@@ -3244,9 +3244,12 @@ function viewHosp(keepFocus) {
     ${hsTab !== "er" ? `<label class="search lift" style="margin-top:6px">${icon.search}<input id="hq" placeholder="병원 이름·동네로 찾기" value="${esc(hsQ)}" aria-label="병원 이름 검색"></label>` : ""}`;
   const erNote = hsTab === "er" ? `<div class="er-first" style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#FFF1EE;color:#9A2E1F;font-size:13px;line-height:1.65"><b style="font-size:14.5px">응급상황은 먼저 119에 전화하세요.</b><br>지금 진료할 수 있는 응급실은 <a href="https://www.e-gen.or.kr/" target="_blank" rel="noopener" onclick="trackEvent('병원-응급의료포털')" style="color:#C42B1C;font-weight:800">응급의료포털(E-Gen) 응급실 찾기 ›</a>에서 확인하세요. 아래 목록은 <b>위치 참고용</b>이에요(진료 가능 여부·빈 병상은 알려 드리지 않아요). 아이가 밤·휴일에 아플 때 문 여는 <b>달빛어린이병원</b>도 응급의료포털에서 찾을 수 있어요.</div>` : "";
   const shown = list.slice(0, hsMore);
+  /* 208(HYO-024·026 B안 5): 응급실 0곳 — 공식 확인된 0곳과 조회 실패를 구분해 안내(맨 위 119·E-Gen 안내는 그대로) */
+  const erZ = hsTab === "er" && !list.length ? (((GATE || {})["hospitals.json"] || {}).zero_confirmed || {}).er : null;
+  const erZero = hsTab === "er" && !list.length && !hsQ && hsGu === "전체" ? `<div class="lift empty er-zero" style="margin-top:8px">${erZ ? `이 지역에 등록된 응급실이 없어요${erZ.confirmed_at ? ` (확인일 ${esc(erZ.confirmed_at)})` : ""}. 가까운 응급실은 위 응급의료포털에서 찾아 주세요.` : "지역 응급실 정보 확인 중이에요. 위 응급의료포털에서 찾아 주세요."}</div>` : "";
   const more = list.length > hsMore ? `<button class="btn btn-soft" style="width:100%;height:46px;font-size:14px" onclick="hsSet('more')">더 보기 (${list.length - hsMore}곳 더)</button>` : "";
   const nearNote = hsNear ? `<div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "";
-  $view.innerHTML = head + `<div style="display:flex;gap:8px;margin-top:16px">${seg}</div>` + filters + erNote +
+  $view.innerHTML = head + `<div style="display:flex;gap:8px;margin-top:16px">${seg}</div>` + filters + erNote + erZero +
     `<div style="font-size:12.5px;color:var(--muted);margin:12px 2px 8px">${list.length}곳${hsNear ? " · 가까운 순" : ""}</div>` + nearNote +
     (shown.map(x => hsRow(x, hsTab === "er")).join("") || `<div class="lift empty">조건에 맞는 곳이 없어요.</div>`) + more +
     `<div class="foot">⚠️ 진료 과목·진료 시간·휴진일은 바뀔 수 있어요. <b>가기 전에 꼭 병원에 전화로 확인해 주세요.</b><br>위급한 상황이면 바로 119에 전화하세요.<br>
