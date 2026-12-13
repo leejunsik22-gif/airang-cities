@@ -757,6 +757,10 @@ const NS = "{{key}}:";   // 2026-11-02: 5개 구가 한 주소(pages.dev) 아래
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(NS + k); localStorage.setItem(NS + k, v); } catch (e) { return null; } }
 /* 200(H-01 B안, 대표 지시 12-08): 아이 정보 입력·저장·옮기기를 쉰다. 기능 코드와 휴대폰에 이미 저장된 자료는 지우지 않고 그대로 둔다. 다시 켤 때는 false 로 바꾸고 3AI 검수를 다시 받는다. */
 const KID_OFF = true;
+/* 208e(2026-12-13 대표 결정 df0a48): 오픈판은 '우리 아이 알레르기' 기능을 완전히 끈다 — 화면·저장·읽기·표시·백업·복원 모두.
+   코드는 지우지 않고 이 스위치만 끔(개인정보보호위원회 답변·3AI 재검토·대표 결정 뒤 false 로 켤 수 있음).
+   기기에 예전 값(edu.al)이 남아 있어도 읽지도 보여 주지도 않는다(지우지도 않음 — 이용자 기기 자료를 앱이 마음대로 건드리지 않음). */
+const AL_OFF = true;
 function kidCanAdd(n) { return !KID_OFF && n < MAX_KIDS; }
 /* 200f(클로드 검수자 HYO-016 Q2): 아이 정보가 들어 있던 저장 키. 구 이름이 붙은 것(예: yuseong:edu.kids)과 옛 키(edu.kids) 모두 */
 const KID_KEYS = ["edu.kids", "edu.myEv", "edu.school"];
@@ -1350,8 +1354,8 @@ function alNames(a) { return String(a || "").split(/[.,\s]+/).map(Number).filter
 function alHit(a, al) { if (!al || !al.length) return []; return String(a || "").split(/[.,\s]+/).map(Number).filter(n => al.includes(n)); }
 function kidsAl(list) { return [...new Set([...list.flatMap(k => k.al || []), ...myAl()])]; }
 /* 205(2026-12-12 대표 승인·HYO-022 v2): 아이 이름·학교 없이 '알레르기 번호'만 이 휴대폰에 저장(edu.al). 서버·통계로 보내지 않음. 처음 쓸 때 안내 확인(edu.alOk) */
-function myAl() { try { const a = JSON.parse(store("edu.al") || "[]"); return Array.isArray(a) ? a.map(Number).filter(n => n >= 1 && n <= 19) : []; } catch (e) { return []; } }
-function alSheet() {
+function myAl() { if (AL_OFF) return []; try { const a = JSON.parse(store("edu.al") || "[]"); return Array.isArray(a) ? a.map(Number).filter(n => n >= 1 && n <= 19) : []; } catch (e) { return []; } }
+function alSheet() { if (AL_OFF) return;   /* 208e: 꺼짐 */
   closeSheet();
   const cur = new Set(myAl()), ok = store("edu.alOk") === "1";
   const chips = ALLERGY.slice(1).map((a, i) => { const n = i + 1, on = cur.has(n); return `<button class="btn ${on ? "btn-3d" : "btn-soft"}" aria-pressed="${on}" style="height:44px;font-size:13px;padding:0 10px" onclick="alToggle(${n})">${n} ${esc(a)}</button>`; }).join("");
@@ -1364,12 +1368,16 @@ function alSheet() {
     : `<div class="acts"><button class="btn btn-soft" onclick="closeSheet()">닫기</button><button class="btn btn-3d" onclick="store('edu.alOk','1');alSheet()">확인했어요, 고를게요</button></div>`}
   </div></div>`);
 }
-function alToggle(n) { const s2 = new Set(myAl()); s2.has(n) ? s2.delete(n) : s2.add(n); store("edu.al", JSON.stringify([...s2].sort((a, b) => a - b))); alSheet(); }
-function alClear() { try { localStorage.removeItem(NS + "edu.al"); localStorage.removeItem(NS + "edu.alOk"); } catch (e) {} closeSheet(); toast("이 휴대폰에서 지웠어요"); render(); }
+function alToggle(n) { if (AL_OFF) return; const s2 = new Set(myAl()); s2.has(n) ? s2.delete(n) : s2.add(n); store("edu.al", JSON.stringify([...s2].sort((a, b) => a - b))); alSheet(); }
+function alClear() {   /* 208e(d3cbb8): 지우기에 실패하면 '지웠어요'라고 하지 않는다 — 지운 뒤 다시 읽어 남아 있으면 실패 안내 */
+  let ok = true;
+  try { localStorage.removeItem(NS + "edu.al"); localStorage.removeItem(NS + "edu.alOk"); ok = localStorage.getItem(NS + "edu.al") === null && localStorage.getItem(NS + "edu.alOk") === null; } catch (e) { ok = false; }
+  closeSheet(); toast(ok ? "이 휴대폰에서 지웠어요" : "지우지 못했어요. 브라우저 설정에서 이 사이트 데이터를 지워 주세요"); render(); }
 function dishTap(ev, n, a) { ev.stopPropagation(); const names = alNames(a); toast(names.length ? `${n} · 식단표 표시: ${names.join(", ")}` : `${n} · 식단표에 알레르기 번호 표시 없음(안전 보증 아님)`); }
 function dishList(ds, small, al) { return ds.map(([n, a]) => { const hit = alHit(a, al);
   return `<span onclick="dishTap(event,'${jsq(n)}','${jsq(a || "")}')" style="display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:12px;cursor:pointer;background:${hit.length ? "#FFECEC" : "var(--ground, #F4F5FB)"};${hit.length ? "box-shadow:inset 0 0 0 1.5px #F2A3A3;color:#B42318;" : ""}font-size:${small ? 12 : 13}px;font-weight:600">${hit.length ? "⚠️ " : ""}${esc(n)}${a ? `<sup style="font-size:9px;color:${hit.length ? "#B42318" : "var(--muted)"};font-weight:${hit.length ? 800 : 500};margin-left:2px">${esc(a)}</sup>` : ""}</span>`; }).join(""); }
-function alLegend(al, kidId) { return `<p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 2px">작은 숫자는 학교 식단표에 적힌 알레르기 번호예요. <b>메뉴를 누르면</b> 번호 뜻이 보여요.${al && al.length ? ` <span style="color:#B42318;font-weight:700">⚠ 표시: 등록한 항목(${al.map(n => ALLERGY[n]).join("·")})이 학교 식단표에 표시돼 있어요.</span>` : ""} <a href="javascript:void 0" onclick="event.stopPropagation();alSheet()" style="color:var(--indigo);font-weight:700">우리 아이 알레르기 ${al && al.length ? "바꾸기" : "고르기"} ›</a></p><p class="al-warn" style="font-size:11.5px;color:#7A4B00;background:#FFF6E5;border-radius:10px;padding:7px 10px;line-height:1.6;margin:6px 0 2px">표시가 없어도 안전하다는 뜻은 아니에요. 재료 변경이나 조리 중 섞임 여부는 식사 전 학교·영양교사에게 확인하세요.</p>`; }
+function alLegend(al, kidId) { if (AL_OFF) al = [];   /* 208e: 꺼짐 — 등록 항목·고르기 링크 없음, 공통 안내만 */
+  return `<p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 2px">작은 숫자는 학교 식단표에 적힌 알레르기 번호예요. <b>메뉴를 누르면</b> 번호 뜻이 보여요.${al && al.length ? ` <span style="color:#B42318;font-weight:700">⚠ 표시: 등록한 항목(${al.map(n => ALLERGY[n]).join("·")})이 학교 식단표에 표시돼 있어요.</span>` : ""}${AL_OFF ? "" : ` <a href="javascript:void 0" onclick="event.stopPropagation();alSheet()" style="color:var(--indigo);font-weight:700">우리 아이 알레르기 ${al && al.length ? "바꾸기" : "고르기"} ›</a>`}</p><p class="al-warn" style="font-size:11.5px;color:#7A4B00;background:#FFF6E5;border-radius:10px;padding:7px 10px;line-height:1.6;margin:6px 0 2px">표시가 없어도 안전하다는 뜻은 아니에요. 재료 변경이나 조리 중 섞임 여부는 식사 전 학교·영양교사에게 확인하세요.</p>`; }
 function dayLabel(ymd) { const t = todayYmd(); if (ymd === t) return "오늘"; const d = new Date(ymd + "T00:00:00"), n = new Date(t + "T00:00:00"); if ((d - n) / 864e5 === 1) return "내일"; return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; }
 function homeMeals(ks) {
   if (!MEALS || gated("meals")) return "";   // 공식 원문 확인 전(보류)이면 급식 카드 숨김
@@ -1492,9 +1500,13 @@ function kidOldDelete() {
   kidDelAsk = false; toast("지웠어요"); render();
 }
 /* 205(2026-12-12 대표 지시): 휴대폰을 바꾸거나 기록을 지워도 되살릴 수 있게 '내 정보 백업·불러오기'. 서버를 거치지 않음(복사·파일 저장·붙여 넣기만).
-   담는 것: 알레르기 번호·저장한 것(별표)·관심 지역·학교급. 아이 정보(edu.kids 등)는 KID_OFF 동안 담지 않음. */
-const BK_KEYS = ["edu.al", "edu.alOk", "edu.favs", "edu.region", "edu.level"];
-function bkMake() { const o = { v: 1, app: "hyoforest", gu: NS.slice(0, -1), at: new Date().toISOString().slice(0, 10), d: {} }; BK_KEYS.forEach(k => { const v = store(k); if (v != null) o.d[k] = v; }); let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(c => { bin += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+   208e(2026-12-13 대표 결정 d2a2f0·7b87ee 21:37): 백업 코드는 평문이라 메신저 등으로 밖에 나갈 수 있다 →
+   담는 것은 관심 지역 + 저장한 장소 가운데 행사체험·도서관·지원혜택만. 알레르기 번호·학교급·학교/교육(학원)/건강(병원·약국) 장소는 담지도 받지도 않는다.
+   옛 백업 코드에 그런 값이 있어도 불러올 때 버린다. 아이 정보(edu.kids 등)는 담지 않음. */
+const BK_KEYS = ["edu.favs", "edu.region"];
+const BK_FAV_OK = ["ev", "event", "lib", "library", "bene"];   /* 행사체험·도서관·지원혜택(지원혜택은 기능 승인 때 재검토) */
+function bkFavs(v) { try { const a = JSON.parse(v); return Array.isArray(a) ? a.filter(f => f && typeof f === "object" && BK_FAV_OK.includes(f.t)) : null; } catch (e) { return null; } }
+function bkMake() { const o = { v: 1, app: "hyoforest", gu: NS.slice(0, -1), at: new Date().toISOString().slice(0, 10), d: {} }; BK_KEYS.forEach(k => { let v = store(k); if (v != null && k === "edu.favs") { const f = bkFavs(v); v = f && f.length ? JSON.stringify(f) : null; } if (v != null) o.d[k] = v; }); let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(c => { bin += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function bkApply(txt) {
   try {
     const m = String(txt || "").match(/HYOSUP1-([\w-]+)/); if (!m) return 0;
@@ -1504,8 +1516,11 @@ function bkApply(txt) {
     let n = 0;
     for (const [k, v] of Object.entries(o.d)) {
       if (!BK_KEYS.includes(k) || typeof v !== "string" || v.length > 30000 || /[<>`\\]/.test(v)) continue;
-      if (k === "edu.al") { try { const a = JSON.parse(v); if (!Array.isArray(a) || a.some(x => !(x >= 1 && x <= 19))) continue; } catch (e) { continue; } }
-      if (k === "edu.favs") { try { if (!Array.isArray(JSON.parse(v))) continue; } catch (e) { continue; } }
+      if (k === "edu.favs") {   /* 208e: 허용 종류만 받고, 이 기기에 이미 저장한 다른 것(학교·학원·병원)은 그대로 둠 */
+        const inF = bkFavs(v); if (!inF || !inF.length) continue;
+        const cur = favs(), keys = new Set(cur.map(x => x.k)); const add = inF.filter(f => !keys.has(f.k)).map(f => ({ k: String(f.k), t: f.t, id: f.id, n: String(f.n || ""), sub: String(f.sub || ""), route: String(f.route || ""), at: String(f.at || "") }));
+        store(k, JSON.stringify([...add, ...cur].slice(0, 100))); n++; continue;
+      }
       store(k, v); n++;
     }
     return n;
@@ -1516,7 +1531,7 @@ function bkSheet() {
   const code = bkMake();
   document.body.insertAdjacentHTML("beforeend", `<div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-label="내 정보 백업"><div class="grip"></div>
     <h2 style="font-size:19px;font-weight:800">내 정보 백업 · 불러오기</h2>
-    <p style="font-size:13px;line-height:1.65;margin-top:6px">알레르기 번호·저장한 것·관심 지역을 <b>백업 코드</b>로 보관해 두면, 휴대폰을 바꾸거나 인터넷 기록을 지워도 되살릴 수 있어요. 백업 코드는 효숲 서버로 보내지 않아요. <b>다른 사람에게 보내지 마세요.</b></p>
+    <p style="font-size:13px;line-height:1.65;margin-top:6px">관심 지역과 저장한 행사·도서관·혜택을 <b>백업 코드</b>로 보관해 두면, 휴대폰을 바꾸거나 인터넷 기록을 지워도 되살릴 수 있어요. 백업 코드는 효숲 서버로 보내지 않아요. <b>다른 사람에게 보내지 마세요.</b></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-3d" style="height:44px" onclick="bkCopy()">백업 코드 복사</button><button class="btn btn-soft" style="height:44px" onclick="bkFile()">파일로 저장</button></div>
     <h3 style="font-size:15px;font-weight:800;margin-top:16px">불러오기</h3>
     <textarea id="bkIn" rows="3" style="width:100%;margin-top:6px;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--line)" placeholder="백업 코드(HYOSUP1-로 시작)를 붙여 넣으세요" aria-label="백업 코드 붙여 넣기"></textarea>
@@ -1565,8 +1580,8 @@ function viewMy() {
       return `<div class="mgrid3">${open.map(tile).join("")}</div>` + (soon.length ? `<div class="soon-head"><h2 style="font-size:15px;font-weight:800;color:var(--muted)">준비 중</h2><span id="soon-note" style="font-size:12px;color:var(--muted)">공식 자료 확인 뒤 열어요</span></div><div class="mgrid3 mgrid-soon">${soon.map(tile).join("")}</div>` : "");
     })()}
     <div class="lift" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin-top:14px">${ico("shield", 20, "sage")}<div style="font-size:13px;color:var(--ink);line-height:1.65"><b>성범죄자 알림e(여성가족부)</b>는 본인 인증 뒤 우리 동네 공개 대상자를 볼 수 있어요.<br><span style="color:var(--muted)">공개 정보는 확인하는 데만 쓸 수 있고, 캡처해서 단톡방·카페·SNS에 올리면 처벌받을 수 있어요.</span></div></div>
-    <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px;cursor:pointer" onclick="alSheet()">${ico("heart", 22, "coral")}<div style="flex:1;min-width:0"><b>우리 아이 알레르기</b><div class="sub">${myAl().length ? esc(myAl().map(n => ALLERGY[n]).join("·")) + " · 급식표에 ⚠ 표시" : "번호만 이 휴대폰에 저장 · 급식표에 ⚠ 표시"}</div></div><span style="color:var(--muted)">›</span></div>
-    <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px;cursor:pointer" onclick="bkSheet()">${ico("shield", 22, "sage")}<div style="flex:1;min-width:0"><b>내 정보 백업 · 불러오기</b><div class="sub">휴대폰을 바꿔도 알레르기·저장한 것을 되살려요</div></div><span style="color:var(--muted)">›</span></div>
+    ${AL_OFF ? "" : `<div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px;cursor:pointer" onclick="alSheet()">${ico("heart", 22, "coral")}<div style="flex:1;min-width:0"><b>우리 아이 알레르기</b><div class="sub">${myAl().length ? esc(myAl().map(n => ALLERGY[n]).join("·")) + " · 급식표에 ⚠ 표시" : "번호만 이 휴대폰에 저장 · 급식표에 ⚠ 표시"}</div></div><span style="color:var(--muted)">›</span></div>`}
+    <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px;cursor:pointer" onclick="bkSheet()">${ico("shield", 22, "sage")}<div style="flex:1;min-width:0"><b>내 정보 백업 · 불러오기</b><div class="sub">휴대폰을 바꿔도 관심 지역·저장한 혜택을 되살려요</div></div><span style="color:var(--muted)">›</span></div>
     ${KID_OFF ? kidOffCard() : `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2><span style="font-size:12px;color:var(--muted)">${ks.length}/${MAX_KIDS}명</span></div>
       <div class="lift list">${kidRows || `<div class="empty">아직 등록한 아이가 없어요.</div>`}</div>
       ${kidCanAdd(ks.length) ? `<button class="btn btn-soft" style="width:100%;height:50px" onclick="go('kid/new')">+ 아이 추가</button>` : ""}
@@ -2629,9 +2644,10 @@ const PRIVACY_DRAFT = true;
    곁나루 설립 뒤에는 stage 를 "business" 로 바꾸고 biz 칸을 채운다(이 한 곳만 고치면 처리방침 전체가 바뀜). 빈칸은 화면에 노란 '확인 필요'로 보임. */
 const OPERATOR = {
   stage: "individual",          /* "individual" = 사업자등록 전 개인 운영 · "business" = 곁나루 설립 뒤 */
-  personName: "",               /* 운영자(대표) 성명 — 대표 확인 뒤 채움 */
+  personName: "",               /* 비워 둠 — 208e(2026-12-13 18:27 대표 결정 ac3605): 처리방침에는 회사 이름 '곁나루'만 적는다(개인 실명 표기 안 함) */
   brand: "곁나루",
-  contact: "",                  /* 보호책임자 연락처(전자우편 또는 전화) — 대표 결정 뒤 채움 */
+  privacyDept: "곁나루 개인정보 담당",   /* 208e(ac3605): 개인정보 보호법 제30조제1항제6호 '성명 또는 담당 부서의 명칭' */
+  contact: "hyoforest.kr@gmail.com",   /* 208e(ac3605): 보호 담당 연락처(효숲 전용 메일) */
   effective: "",                /* 시행일 */
   biz: { name: "", ceo: "", no: "", addr: "" }   /* 설립 뒤에만: 상호·대표자·사업자등록번호·주소 */
 };
@@ -2641,20 +2657,22 @@ function viewPrivacy() {
   const need = t => `<span style="background:#FFF3C4;padding:0 4px;border-radius:4px">〔${t}〕</span>`;
   const O = OPERATOR, isBiz = O.stage === "business";
   const v = (x, label) => x ? esc(x) : need(label);
-  const who = isBiz ? v(O.biz.name, "곁나루 상호") : v(O.personName, "운영자 성명");
+  const who = isBiz ? v(O.biz.name, "곁나루 상호") : (O.personName ? esc(O.personName) : esc(O.brand));   /* 208e: 실명 칸이 비면 운영 브랜드 이름 — '개인 〔운영자 성명〕' 문구가 나오지 않게 */
+  const brandOnly = !isBiz && !O.personName;
   $view.innerHTML = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:24px;font-weight:800;margin-top:14px">개인정보 처리방침</h1>
     ${PRIVACY_DRAFT ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF3C4;font-size:13px;line-height:1.6"><b>초안</b> — 운영 주체 정보와 법률 확인이 끝나면 확정해요. 노란 칸은 아직 확인 중이에요.</div>` : ""}
     ${T("들어가며", isBiz
       ? `<b>${who}</b>(이하 '곁나루')는 학부모 정보 서비스 <b>'효숲'</b>을 운영하면서 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다. 효숲은 곁나루가 운영하는 서비스 이름이며, 개인정보에 관한 책임은 운영 주체인 곁나루가 집니다.`
+      : brandOnly ? `학부모 정보 서비스 <b>'효숲'</b>은 <b>${who}</b>(이하 '운영자')가 운영해요. 운영자는 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다.<br><b>'${esc(O.brand)}'</b>는 사업자등록을 준비 중인 운영 브랜드예요. 아직 사업자등록·법인 설립 전이며, 등록하면 정식 이름으로 바꾸고 바꾸기 전에 알려 드려요.`
       : `학부모 정보 서비스 <b>'효숲'</b>은 <b>개인 ${who}</b>(이하 '운영자')이 운영해요. 운영자는 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다.<br><b>'${esc(O.brand)}'</b>는 운영 브랜드(준비 중인 이름)예요. 아직 사업자등록·법인 설립 전이라 회사가 아니며, 개인정보에 관한 책임은 운영자 본인이 집니다. ${esc(O.brand)}를 사업자 또는 법인으로 등록하면 운영 주체를 그 이름으로 바꾸고, 바꾸기 전에 알려 드려요.`)}
     ${T("1. 한눈에 보기", L(["회원가입이 없어요. 보호자의 이름·전화번호·이메일·주소를 묻지 않아요.", "<b>아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요.</b> 아이 정보 등록 기능은 쉬고 있어요.", "운영자 서버에는 '문의하기'에 직접 쓴 글(접수 180일 뒤 삭제 대상)과 도배 방지용으로 바꾼 접속 값(하루 뒤 삭제 대상)만 남아요.", "방문 통계는 해외 서비스 GoatCounter로 세요. 화면 이름 등 통계 서비스가 기본으로 받는 값만 가고, 아이 정보·검색어·학원 번호는 보내지 않아요."]))}
     ${T("2. 처리하는 정보·목적·보유 기간", L([
       "<b>기기 안 정보</b> — 관심 지역, 별표한 학교·학원, 화면 설정, 방문 날짜·횟수 기록(안내 창을 언제 보여 줄지 정하는 데 씀). 고른 지역 정보를 먼저 보여 주는 데만 써요. 운영자에게 보내지 않아요. 브라우저 데이터를 지울 때까지 보관.",
       "<b>문의하기</b> — 적은 글, 문의 종류, 고른 구, 문의를 연 화면 이름, 접수 시각, 처리 상태·처리 시각. 문의를 확인하고 정보·화면을 고치는 데 써요(연락처를 받지 않아 개별 답장은 드리지 못해요). 접수 180일 뒤 삭제 대상. <b>문의 글에 아이 이름·학교·건강 정보나 연락처를 적지 말아 주세요</b>(문의 화면에도 안내해요).",
       "<b>도배 방지</b> — 접속 주소(IP)를 비밀 값·그날 날짜와 섞어 복원할 수 없게 바꾼 값과 시각. 하루 뒤 삭제 대상(관리자 로그인 실패 기록은 1시간).",
-      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. <b>우리 아이 알레르기</b>는 이름·학교 없이 고른 번호(1~19)만 이 기기 브라우저에 저장하고, 서버·통계로 보내지 않아요. 같은 기기를 쓰는 다른 사람이 볼 수 있으니 공유 기기에서는 쓰지 않거나 '이 휴대폰에서 지우기'로 지워 주세요. <b>내 정보 백업</b> 코드·파일도 이 기기에서만 만들어지며 운영자에게 전달되지 않아요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
-    ${T("3. 만 14세 미만 아동의 정보", L(["만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두). 알레르기 번호는 보호자가 고르면 이 기기 안에만 저장되고 운영자는 받지 않아요.", "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
+      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. ${AL_OFF ? "" : "<b>우리 아이 알레르기</b>는 이름·학교 없이 고른 번호(1~19)만 이 기기 브라우저에 저장하고, 서버·통계로 보내지 않아요. 같은 기기를 쓰는 다른 사람이 볼 수 있으니 공유 기기에서는 쓰지 않거나 '이 휴대폰에서 지우기'로 지워 주세요. "}<b>내 정보 백업</b> 코드·파일도 이 기기에서만 만들어지며 운영자에게 전달되지 않아요. 백업에는 관심 지역과 저장한 행사·도서관·혜택만 담기고, 학교·학원·병원·약국 같은 장소와 건강 정보는 담기지 않아요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
+    ${T("3. 만 14세 미만 아동의 정보", L(["만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두)." + (AL_OFF ? "" : " 알레르기 번호는 보호자가 고르면 이 기기 안에만 저장되고 운영자는 받지 않아요."), "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
     ${T("4. 제3자 제공", L(["이용자의 개인정보를 제3자에게 제공하지 않아요."]))}
     ${T("5. 처리 위탁·국외 이전 " + need("법률 확인 중"), L(["Cloudflare, Inc.(미국 회사) — 화면 전달, 문의 서버·저장소. " + need("저장 지역"), "GoatCounter — 방문 통계(해외). " + need("운영 회사·국가"), "GitHub, Inc.(미국 회사) — 학교·학원 등 공공 자료 파일 전달", "Google LLC(미국 회사) — 화면 글꼴 파일 전달(fonts.googleapis.com). 글꼴을 받을 때 접속 주소 등이 전달될 수 있어요."]) + `<p style="font-size:13px;margin-top:8px">${need("국외 이전 세부: 나라·옮기는 항목·때와 방법·받는 회사·보관 기간·거부 방법")}</p>`)}
     ${T("6. 파기", "기한이 지난 문의·접속 값은 다음 문의가 접수되거나 관리자가 접수함을 열 때 서버가 다시 살릴 수 없게 지워요(실제로 지워지는 날은 조금 늦을 수 있어요). 기기 안 정보는 앱 안 지우기 단추나 브라우저 데이터 삭제로 지워요.")}
@@ -2666,13 +2684,17 @@ function viewPrivacy() {
          "운영 브랜드·서비스: " + esc(O.brand) + " · 효숲",
          "개인정보 보호책임자: " + v(O.personName, "성명 또는 부서") + " · 연락처 " + v(O.contact, "전자우편 또는 전화"),
          `그 밖의 문의: <a href="${inqUrl("use", "privacy")}">문의하기</a>`]
+      : brandOnly ? ["운영: " + who + "(사업자등록 준비 중인 운영 브랜드) — 사업자등록 전이라 사업자등록번호는 없어요 · 서비스 이름: 효숲",
+         "개인정보 보호책임자: " + esc(O.privacyDept || (O.brand + " 개인정보 담당")),
+         "보호책임자 연락처: " + v(O.contact, "전자우편 또는 전화") + " — 열람·정정·삭제·처리정지 요구와 고충을 받아요",
+         `그 밖의 문의: <a href="${inqUrl("use", "privacy")}">문의하기</a>(이름·연락처를 묻지 않아 개별 답장은 어려워요)`]
       : ["운영 주체(개인정보처리자): 개인 " + who + " — 사업자등록 전이라 사업자등록번호는 없어요",
          "운영 브랜드: " + esc(O.brand) + "(사업자등록·법인 설립 전) · 서비스 이름: 효숲",
          "개인정보 보호책임자: 운영자 " + who + " 본인",
          "보호책임자 연락처: " + v(O.contact, "전자우편 또는 전화") + " — 열람·정정·삭제·처리정지 요구와 고충을 받아요",
          `그 밖의 문의: <a href="${inqUrl("use", "privacy")}">문의하기</a>(이름·연락처를 묻지 않아 개별 답장은 어려워요)`]))}
     ${T("11. 권익 침해 구제", L(["개인정보침해 신고센터(한국인터넷진흥원) 국번 없이 118 · privacy.kisa.or.kr", "개인정보 분쟁조정위원회 1833-6972 · www.kopico.go.kr", "대검찰청 국번 없이 1301 · 경찰청 국번 없이 182"]))}
-    ${T("12. 변경", "이 처리방침은 " + v(O.effective, "시행일") + "부터 적용해요. 운영 주체가 개인에서 곁나루(사업자·법인)로 바뀌면 처리방침을 고쳐 미리 알려 드려요. 바뀌면 이용 안내로 알리고 이전 판을 함께 볼 수 있게 둬요.")}`;
+    ${T("12. 변경", "이 처리방침은 " + v(O.effective, "시행일") + "부터 적용해요. " + (brandOnly ? "곁나루가 사업자등록·법인 설립을 마치면" : "운영 주체가 개인에서 곁나루(사업자·법인)로 바뀌면") + " 처리방침을 고쳐 미리 알려 드려요. 바뀌면 이용 안내로 알리고 이전 판을 함께 볼 수 있게 둬요.")}`;
 }
 function viewAbout() {
   const sec = (t, body) => `<section class="section"><div class="sec-head"><h2 style="font-size:17px">${t}</h2></div><div class="lift card-pad" style="font-size:14px;line-height:1.75;color:var(--ink)">${body}</div></section>`;
