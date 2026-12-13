@@ -64,7 +64,19 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
     /* 2) 서버를 새 판으로 바꾸고 다시 열기(실제 갱신과 같은 순서: 화면 새로 받기 → 서비스워커 새로 설치 → 옛 저장본 지움 → 화면 다시 그림) */
     side = "new";
     await page.reload(); await page.waitForLoadState("networkidle");
-    await page.waitForFunction(() => caches.keys().then((k) => !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19")), null, { timeout: 30000 }).catch(() => {});
+    /* 208h(제미나이 HYO-032 권고·피트 운영 전 필수): 서비스워커 새 판 설치를 명시적으로 기다림 — 갱신 확인을 직접 부르고, 새 저장본이 생길 때까지(최대 30초) 기다림. 못 기다리면 실패로 본다(예전엔 오류를 삼킴). */
+    /* 앱이 새 서비스워커를 받으면 스스로 다시 열리므로(화면 이동), 확인은 이동이 끝날 때마다 다시 시도한다 */
+    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r && r.update())).catch(() => {});
+    let swOk = false;
+    for (let i = 0; i < 60 && !swOk; i++) {
+      try { const k = await page.evaluate(() => caches.keys()); swOk = !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19"); } catch (e) { /* 이동 중 */ }
+      if (!swOk) await page.waitForTimeout(500);
+      if (!swOk && i % 10 === 9) {   /* 5초마다: 실제 이용자처럼 다시 열고 갱신 확인을 다시 부름 */
+        await page.reload().catch(() => {}); await page.waitForLoadState("networkidle").catch(() => {});
+        await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r && r.update())).catch(() => {});
+      }
+    }
+    expect(swOk, "새 서비스워커 설치·옛 저장본 정리(30초 안)").toBe(true);
     await page.waitForTimeout(1500); await page.waitForLoadState("networkidle");
     const keys = await page.evaluate(() => caches.keys());
     expect(keys, "옛 저장본(v18) 지움").not.toContain("yuseong-app-v18");
