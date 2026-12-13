@@ -4,12 +4,14 @@ const { test, expect } = require("@playwright/test");
 const fs = require("fs"), path = require("path");
 const DATA = (g, f) => path.join(__dirname, "..", "..", "data", g, f);
 const only = (info) => test.skip(info.project.name !== "폰390", "한 번만");
-const FAKE_GC = "window.__gc=[];window.goatcounter={count:function(o){window.__gc.push(o)}};";
+const GCF = require("./_gcfake");
+const FAKE_GC = GCF.BODY;
 const L = JSON.parse(fs.readFileSync(DATA("yuseong", "latest.json"), "utf8"));
 const SCHOOL = L.schools.find((s) => s.code.trim() && s.level === "초등학교") || L.schools.find((s) => s.code.trim());
 const ACA = (() => { try { return JSON.parse(fs.readFileSync(DATA("yuseong", "academies.json"), "utf8")).academies[0]; } catch (e) { return null; } })();
 
 async function setup(page, rec) {
+  await GCF.collect(page);
   await page.route(/gc\.zgo\.at\/count\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: FAKE_GC }));
   await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
   if (rec) {
@@ -168,7 +170,7 @@ test("208i 지우기 3종 — 아이 한 명·모두 지우기·번호 잊음, �
   await page.goto("/yuseong/#my"); await page.waitForTimeout(300);
   await page.locator("button", { hasText: "잠금 번호 켜기" }).click(); await pad(page, "4321"); await pad(page, "4321"); await page.waitForTimeout(3000);
   await page.reload(); await page.waitForLoadState("networkidle"); await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
-  await page.locator("button", { hasText: "번호를 잊었어요" }).click(); await page.locator("button", { hasText: "한 번 더 누르면 지우고" }).click();
+  await page.locator("button", { hasText: "번호를 잊었어요" }).click(); await page.locator("button", { hasText: "모두 지우고 처음부터" }).click();
   await expect(page.locator("#toast")).toContainText("처음부터 다시");
   expect(Object.keys(await LS(page)).filter((k) => /yuseong:edu\.(kids|kidsLock|lockFail|lockUntil)$/.test(k))).toEqual([]);
 });
@@ -225,10 +227,10 @@ test("208i 화면·처리방침 안내 — 저장 위치·운영자는 못 봄·
   await setup(page);
   await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
   const my = await page.locator(".lock-card").innerText();
-  for (const w of ["이 휴대폰 브라우저 안에만", "받지도 볼 수도 없어요", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호를 켜 두기를 권해요", "아이 정보 모두 지우기"]) expect(my, w).toContain(w);
+  for (const w of ["이 휴대폰 브라우저 안에만", "서버로 보내거나 저장하지 않아요", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호를 켜 두기를 권해요", "아이 정보 모두 지우기"]) expect(my, w).toContain(w);
   await page.goto("/yuseong/#privacy"); await page.waitForTimeout(400);
   const t = await page.locator("#view").innerText();
-  for (const w of ["운영자는 아이 정보를 받지 않아요", "이 휴대폰 브라우저 안에만", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호", "아이 정보 모두 지우기", "참고용이며 안전을 보증하지 않아요", "AES-GCM"]) expect(t, w).toContain(w);
+  for (const w of ["서버로 보내거나 저장하지 않아요", "이 휴대폰 브라우저 안에만", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호", "아이 정보 모두 지우기", "참고용이며 안전을 보증하지 않아요", "AES-GCM"]) expect(t, w).toContain(w);
   for (const w of ["〔시행일〕"]) expect(t, "대표 결정 대기 칸은 그대로 표시").toContain(w);
 });
 
@@ -252,4 +254,100 @@ test("208i 계속 쉬는 기능 — 내 일정(자유 글)·옮기기 코드: �
     await page.evaluate(() => { try { openInstall(); } catch (e) {} }); await page.waitForTimeout(300);
     expect(await page.locator("body").innerText(), `${g} 설치 창 옮기기`).not.toContain("옮기기 코드");
   }
+});
+
+/* ───── 208i 보완(HYO-033 피트·제미나이 필수) ───── */
+test("208i 보완 — 캘린더 파일(.ics) 내보내기 꺼짐: 단추 없음·함수도 아무것도 만들지 않음", async ({ page }, info) => {
+  only(info); test.setTimeout(120000);
+  await setup(page);
+  await addKid(page);
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(300);
+  await page.locator("button", { hasText: "잠금 번호 켜기" }).click(); await pad(page, "1212"); await pad(page, "1212"); await page.waitForTimeout(3000);
+  const id = await page.evaluate(() => kids()[0].id);
+  await page.goto(`/yuseong/#kid/${id}`); await page.waitForTimeout(400);
+  await expect(page.locator("#view")).not.toContainText("캘린더에도 넣기");
+  let dl = 0; page.on("download", () => dl++);
+  await page.evaluate(() => { const b = []; const o = URL.createObjectURL; URL.createObjectURL = (x) => { b.push(x); return o(x); }; window.__blobs = b; if (kidForm && kidForm.acas[0]) { kidForm.acas[0].days = [1]; kidForm.acas[0].s = "15:00"; kidForm.acas[0].e = "16:00"; } acaToCalendar(0); });
+  await page.waitForTimeout(500);
+  expect(dl).toBe(0); expect(await page.evaluate(() => window.__blobs.length)).toBe(0);
+});
+
+test("208i 보완 — 잠금 켜기·끄기 중 저장 실패면 이전 상태로 되돌림(암호문·평문이 같이 남지 않음, 다시 열어도 같음)", async ({ page }, info) => {
+  only(info); test.setTimeout(150000);
+  await setup(page);
+  await addKid(page, { aca: false });
+  /* 켜기: 평문 지우기가 실패하도록 → 잠금 없음·평문 그대로 */
+  const r1 = await page.evaluate(async () => { const rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function (k) { if (/edu\.kids$/.test(k)) return; return rm.call(this, k); };
+    const ok = await lockSet("3434"); Storage.prototype.removeItem = rm; return ok; });
+  expect(r1).toBe(false);
+  await page.reload(); await page.waitForLoadState("networkidle");
+  let s = await LS(page); expect(s["yuseong:edu.kidsLock"], "실패한 켜기: 암호문 없음").toBeUndefined(); expect(s["yuseong:edu.kids"], "평문 그대로").toBeTruthy();
+  /* 정상 켜기 */
+  expect(await page.evaluate(() => lockSet("3434"))).toBe(true);
+  /* 끄기: 암호문 지우기가 실패하도록 → 평문을 다시 지우고 잠금 유지 */
+  const r2 = await page.evaluate(async () => { const rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function (k) { if (/edu\.kidsLock$/.test(k)) return; return rm.call(this, k); };
+    const ok = await lockOff(); Storage.prototype.removeItem = rm; return ok; });
+  expect(r2).toBe(false);
+  /* 끄기: 평문 쓰기가 실패하도록 */
+  const r3 = await page.evaluate(async () => { const st = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (/edu\.kids$/.test(k)) throw new Error("가상 실패"); return st.call(this, k, v); };
+    const ok = await lockOff(); Storage.prototype.setItem = st; return ok; });
+  expect(r3).toBe(false);
+  await page.reload(); await page.waitForLoadState("networkidle");
+  s = await LS(page); expect(s["yuseong:edu.kidsLock"], "실패한 끄기: 잠금 유지").toBeTruthy(); expect(s["yuseong:edu.kids"], "실패한 끄기: 평문 남지 않음").toBeUndefined();
+});
+
+test("208i 보완 — 자동 다시 잠김(화면 벗어남·5분 무동작)·'지금 잠그기'는 고치던 값도 비움·틀린 횟수는 새로 고침에도 유지", async ({ page }, info) => {
+  only(info); test.setTimeout(150000);
+  await setup(page);
+  await addKid(page, { aca: false });
+  await page.evaluate(() => lockSet("5656"));
+  /* 틀린 횟수 유지 */
+  await page.reload(); await page.waitForLoadState("networkidle");
+  await page.evaluate(async () => { await lockTry("0000"); await lockTry("0001"); });
+  await page.reload(); await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => store("edu.lockFail")), "틀린 횟수 새로 고침에도 남음").toBe("2");
+  /* 열기 → 화면 벗어남 → 잠김 */
+  expect(await page.evaluate(() => lockTry("5656"))).toBe(true);
+  await page.goto(`/yuseong/#kid/${await page.evaluate(() => kids()[0].id)}`); await page.waitForTimeout(300);
+  expect(await page.evaluate(() => !!kidForm)).toBe(true);
+  await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+  expect(await page.evaluate(() => ({ open: lockOpen(), mem: KIDS_MEM, form: kidForm })), "화면 벗어나면 잠김·메모리 비움").toEqual({ open: false, mem: null, form: null });
+  await page.evaluate(() => { delete document.visibilityState; });
+  /* '지금 잠그기'도 고치던 값 비움 */
+  expect(await page.evaluate(() => lockTry("5656"))).toBe(true);
+  await page.goto(`/yuseong/#kid/${await page.evaluate(() => kids()[0].id)}`); await page.waitForTimeout(300);
+  expect(await page.evaluate(() => { lockClose(); return { open: lockOpen(), form: kidForm }; })).toEqual({ open: false, form: null });
+  /* 5분 무동작 → 잠김(시계 앞당김) */
+  await page.clock.install();
+  expect(await page.evaluate(() => lockTry("5656"))).toBe(true);
+  await page.clock.fastForward(5 * 60 * 1000 + 1000);
+  expect(await page.evaluate(() => lockOpen()), "5분 무동작 뒤 잠김").toBe(false);
+});
+
+test("208i 보완 — 통계 격리 틀은 저장 칸·화면에 닿지 못함, 문의하기·서비스워커 저장본·주소에 아이 정보 0", async ({ page, context }, info) => {
+  only(info); test.setTimeout(150000);
+  const rec = { req: [], log: [] };
+  await setup(page, rec);
+  await addKid(page);
+  const k = await page.evaluate(() => kids()[0]);
+  /* 검색 글자가 주소에 남지 않음 */
+  expect(await page.evaluate(() => location.href)).not.toContain(encodeURIComponent(SCHOOL.name.slice(0, 2)));
+  /* 통계 틀 */
+  await page.goto("/yuseong/#home"); await page.waitForTimeout(1500);
+  const fr = page.frames().find((f) => f !== page.mainFrame() && f.url() === "about:srcdoc");
+  expect(fr, "통계 틀 있음").toBeTruthy();
+  const inside = await fr.evaluate(() => { const r = {}; try { r.ls = localStorage; } catch (e) { r.ls = "막힘"; } try { r.parentLs = parent.localStorage.length; } catch (e) { r.parentLs = "막힘"; } try { r.parentDoc = parent.document.title; } catch (e) { r.parentDoc = "막힘"; } return r; });
+  expect(inside).toEqual({ ls: null, parentLs: "막힘", parentDoc: "막힘" });
+  /* 문의하기: 마이 화면 링크 주소·보낸 본문에 아이 정보 없음 */
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  const hrefs = await page.evaluate(() => [...document.querySelectorAll("a[href*='inquiry'],[onclick*='inquiry']")].map((a) => a.getAttribute("href") || a.getAttribute("onclick")).join(" "));
+  let body = "";
+  await page.route(/\/api\/inquiry/, (r) => { body = r.request().postData() || ""; r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true,"ticket":1}' }); });
+  await page.goto(`/inquiry/?kind=use&gu=${encodeURIComponent("유성구")}&screen=${encodeURIComponent("마이")}`); await page.waitForLoadState("networkidle");
+  await page.fill("#body", "가상 문의 글입니다"); await page.locator("#send").click(); await page.waitForTimeout(800);
+  expect(body, "문의가 실제로 보내짐(가로챔)").toContain("가상 문의 글");
+  /* 서비스워커 저장본 */
+  const cached = await page.evaluate(async () => { let t = ""; for (const n of await caches.keys()) { const c = await caches.open(n); for (const q of await c.keys()) { t += q.url + "\n"; try { const r = await c.match(q); const ct = r.headers.get("content-type") || ""; if (/json|text|javascript/.test(ct)) t += (await r.text()).slice(0, 200000); } catch (e) {} } } return t; });
+  const all = [hrefs, body, cached, ...rec.req].join("\n");
+  for (const w of [k.id, "\"al\":[2,5]", ACA ? `"id":"${ACA.id}","n"` : "없음없음"]) expect(all, w)   /* 앱 코드 안의 키 이름(edu.kids)은 값이 아니므로 제외 */.not.toContain(w);
 });

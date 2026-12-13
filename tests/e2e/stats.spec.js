@@ -3,9 +3,11 @@
 const { test, expect } = require("@playwright/test");
 
 const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
-const FAKE = "window.__gc=[];window.goatcounter={count:function(o){window.__gc.push(o)}};";
+const GCF = require("./_gcfake");
+const FAKE = GCF.BODY;
 
 test.beforeEach(async ({ page }) => {
+  await GCF.collect(page);
   await page.route(/gc\.zgo\.at\/count\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: FAKE }));
   await page.route(/goatcounter\.com/, (r) => r.abort());          // 혹시 모를 실제 전송 차단
   await page.route(/raw\.githubusercontent\.com/, (r) => r.abort());
@@ -16,8 +18,14 @@ async function settle(page) { await page.waitForLoadState("networkidle"); await 
 for (const key of GU) {
   test(`${key}: 구별 통계 주소 분리`, async ({ page }) => {
     await page.goto(`/${key}/`);
-    const dest = await page.locator("script[data-goatcounter]").getAttribute("data-goatcounter");
-    expect(dest, "이 구 전용 통계 사이트").toBe(`https://${key}-edu-app.goatcounter.com/count`);
+    /* 208i: 통계 스크립트는 격리 틀(sandbox="allow-scripts", 같은 곳 권한 없음) 안에만 있음 */
+    await page.waitForSelector('iframe[title="방문 통계"]', { state: "attached" });
+    const fr = page.locator('iframe[title="방문 통계"]');
+    expect(await fr.getAttribute("sandbox"), "격리 틀").toBe("allow-scripts");
+    const doc = await fr.getAttribute("srcdoc");
+    expect(doc, "이 구 전용 통계 사이트").toContain(`data-goatcounter="https://${key}-edu-app.goatcounter.com/count"`);
+    expect(await page.locator("script[src*='gc.zgo.at']").count(), "이 화면에는 바깥 통계 스크립트 없음").toBe(0);
+    expect(await page.evaluate(() => typeof window.goatcounter), "이 화면에 통계 객체 없음").toBe("undefined");
   });
 }
 

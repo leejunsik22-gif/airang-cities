@@ -33,7 +33,7 @@ for (const [k, label, must] of [["fix", "정보 수정·오류 신고", "틀린 
   test(`화면에서 접수: ${label}`, async ({ page }) => {
     await page.setExtraHTTPHeaders({ "x-test-ip": ip(k) });
     await page.goto(`${B}/inquiry/`);
-    await expect(page.locator(".warn")).toHaveText("아이 이름·학교·건강 정보는 적지 말아 주세요.");
+    await expect(page.locator(".warn")).toHaveText("아이 이름·학교·학원·알레르기 같은 아이 정보는 적지 말아 주세요. 앱의 '우리 아이'에 고른 정보는 문의에 자동으로 붙지 않아요.");   /* 208i(피트 HYO-033) */
     await page.locator(`input[name=kind][value=${k}]`).check();
     if (must) await expect(page.locator("#body")).toHaveValue(new RegExp(must));
     await page.locator("#body").fill(`${tag()} ${label} 시험`);
