@@ -410,3 +410,49 @@ test("208i-p 처리방침 8번 확인 — 통계 스크립트(gc.zgo.at)를 막�
   }
   expect(errs).toEqual([]);
 });
+
+/* ───── 대표 갤럭시 확인(52385a·0225c2·95bd80) 가벼움 3건 ───── */
+test("가벼움1 — 캘린더 기능을 끈 뒤 '캘린더에 추가' 안내 문구가 어느 화면에도 없음", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  await addKid(page);
+  const id = await page.evaluate(() => kids()[0].id);
+  for (const h of ["#kid/new", `#kid/${id}`, "#acas", "#my", "#home"]) {
+    await page.goto("/yuseong/" + h); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    const t = await page.locator("body").innerText();
+    expect(t, h).not.toMatch(/캘린더에 추가|캘린더가 수업|캘린더에서 예전 일정/);
+  }
+  if (ACA) { await page.goto(`/yuseong/#aca/${ACA.id}`); await page.waitForTimeout(500); expect(await page.locator("body").innerText()).not.toMatch(/캘린더에 추가|캘린더가 수업/); }
+  const src = await (await page.request.get("/yuseong/")).text();
+  expect(src).not.toMatch(/캘린더에 추가<\/b>를 누르면/);
+});
+
+test("가벼움2 — 글자 300%에서 '홈으로' 단추가 낱말 중간('홈으 / 로')에서 끊기지 않음", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  await page.goto("/yuseong/#hosp"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(400);
+  const has = await page.locator(".soon-frame .actions button").count();
+  if (!has) { await page.evaluate(() => viewSoon("hosp")); }
+  await page.evaluate(() => { const els = [...document.querySelectorAll("body *")], px = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => { e.style.fontSize = px[i] * 3 + "px"; }); });
+  const r = await page.evaluate(() => [...document.querySelectorAll(".soon-frame .actions button, #view .btn")].filter((b) => /^(홈으로|동네 병원)$/.test(b.textContent.trim())).map((b) => {
+    const rg = document.createRange(); rg.selectNodeContents(b); const lines = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size;
+    return { t: b.textContent.trim(), wb: getComputedStyle(b).wordBreak, lines }; }));
+  expect(r.length, "단추 찾음").toBeGreaterThan(0);
+  for (const x of r) { expect(x.wb, x.t).toBe("keep-all"); if (x.t === "홈으로") expect(x.lines, "홈으로 한 줄").toBe(1); }
+});
+
+test("가벼움3 — 잠긴 마이 화면에는 '0/5명'·'아직 등록한 아이가 없어요'가 없고 '잠겨 있어요'만, 열면 다시 보임", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  await addKid(page, { aca: false });
+  await page.evaluate(() => lockSet("2580"));
+  await page.reload(); await page.waitForLoadState("networkidle");
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  const t = await page.locator("#view").innerText();
+  expect(t).toContain("아이 정보가 잠겨 있어요");
+  expect(t).not.toMatch(/\d\/5명|아직 등록한 아이가 없어요|\+ 아이 추가/);
+  expect(await page.evaluate(() => lockTry("2580"))).toBe(true);
+  await page.evaluate(() => render()); await page.waitForTimeout(200);
+  const t2 = await page.locator("#view").innerText();
+  expect(t2).toContain("1/5명"); expect(t2).toContain("첫째");
+});
