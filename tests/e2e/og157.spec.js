@@ -10,13 +10,15 @@ for (const path of ["/entry/", "/yuseong/", "/djdonggu/"]) {
     expect(og["og:title"]).toMatch(/^효숲 /);
     expect(og["og:description"]).not.toMatch(/병원|혜택|소아과|급식|도서관/);
     expect(og["og:image"]).toContain("og-hyoforest.png");
+    expect(og["og:image"], "204: 공유 그림은 전체 주소(https://hyoforest.com/…)").toMatch(/^https:\/\/hyoforest\.com\/entry\/img\/og-hyoforest\.png/);
+    const local = new URL(og["og:image"]).pathname + new URL(og["og:image"]).search;   /* 시험 서버에서 같은 파일을 연다 */
     const r = await page.evaluate(async (src) => {
       const im = new Image(); im.src = src; await im.decode();
       const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
       const x = c.getContext("2d"); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data;
       let green = 0, orange = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 1] > d[i] + 15 && d[i + 1] > d[i + 2]) green++; if (d[i] > 200 && d[i + 1] > 100 && d[i + 1] < 190 && d[i + 2] < 90) orange++; }
       return { w: im.naturalWidth, h: im.naturalHeight, green, orange };
-    }, og["og:image"]);
+    }, local);
     expect([r.w, r.h]).toEqual([1200, 630]);
     expect(r.green).toBeGreaterThan(2000);
     expect(r.orange).toBeLessThan(50);

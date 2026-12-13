@@ -52,16 +52,18 @@ test("검색: 실행 횟수는 세고, 검색어는 절대 보내지 않음", as
 test("메뉴 이동이 화면별로 집계됨(병원·혜택 등)", async ({ page }) => {
   await page.goto("/yuseong/");
   await settle(page);
-  for (const tab of ["hosp", "bene", "saved", "my"]) await page.locator(`nav.nav .navi[data-tab="${tab}"]`).tap();
+  const shown = [];   /* 208: 보류 메뉴(혜택) 탭은 숨김 — 보이는 탭만 누름 */
+  for (const tab of ["hosp", "bene", "saved", "my"]) { const t = page.locator(`nav.nav .navi[data-tab="${tab}"]`); if (await t.isVisible()) { await t.tap(); shown.push(tab); } }
   await settle(page);
   const paths = (await sent(page)).map((x) => x.path);
-  for (const p of ["/hosp", "/bene", "/saved", "/my"]) expect(paths, `${p} 화면 집계`).toContain(p);
+  expect(shown.length, "보이는 탭 3개 이상").toBeGreaterThanOrEqual(3);
+  for (const p of shown.map((t) => "/" + t)) expect(paths, `${p} 화면 집계`).toContain(p);
 });
 
 test("보낸 통계에 전화번호·주소 같은 개인정보 형태가 없음", async ({ page }) => {
   await page.goto("/yuseong/");
   await settle(page);
-  for (const tab of ["hosp", "bene", "my", "home"]) await page.locator(`nav.nav .navi[data-tab="${tab}"]`).tap();
+  for (const tab of ["hosp", "bene", "my", "home"]) { const t = page.locator(`nav.nav .navi[data-tab="${tab}"]`); if (await t.isVisible()) await t.tap(); }   /* 208: 숨긴 탭 제외 */
   await page.locator('form.search-v2 input[name="q"]').fill("010-1234-5678");   // 가상 번호
   await page.locator("form.search-v2 button[type=submit]").click();
   await settle(page);

@@ -125,7 +125,12 @@ test("학교급 설정이 새로고침 뒤에도 유지", async ({ page }) => {
 test("하단 메뉴 5개를 눌러 각 화면으로 이동", async ({ page }, info) => {
   await openGu(page, "yuseong");
   for (const tab of ["hosp", "bene", "saved", "my", "home"]) {
-    await page.locator(`nav.nav .navi[data-tab="${tab}"]`).tap();
+    const btn = page.locator(`nav.nav .navi[data-tab="${tab}"]`);
+    if (await btn.isHidden()) {   /* 208: 보류 메뉴(혜택) 탭은 숨김 — 주소로 들어가도 '준비 중' 화면 */
+      expect(tab, "숨김은 혜택 탭만").toBe("bene");
+      await page.goto(page.url().replace(/#.*$/, "") + "#bene"); await expect(page.locator("#view")).toContainText("준비 중"); continue;
+    }
+    await btn.tap();
     await expect(page, `메뉴 ${tab}`).toHaveURL(new RegExp(`#${tab}$`));
     await expect(page.locator("#view")).not.toBeEmpty();
   }

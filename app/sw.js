@@ -6,7 +6,7 @@ const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 const CACHE = "{{key}}-app-v50";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 {{#else}}
-const CACHE = "{{key}}-app-v18";
+const CACHE = "{{key}}-app-v19";   /* 202: B안(아이 정보 쉼) 반영 — 예전 저장본(아이 입력이 열린 화면)을 지우도록 판 올림 */
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 {{/if}}
 

@@ -1,0 +1,8 @@
+{
+  "_설명": "202 (피트 HYO-019 Q3 권고): H-01 B안(KID_OFF, 아이 정보 쉼) 동안만 쓰는 디자인 기준 v01. 원래 기준(design_baseline.json)은 고치지 않고 보존한다. 이 파일은 원래 기준 위에 덮어쓸 항목만 적는다. 대표 확정 전까지 '후보'.",
+  "상태": "후보 — 대표 확정 필요",
+  "적용조건": "화면 코드에 const KID_OFF = true; 일 때",
+  "kid_absent": true,
+  "kid_absent_설명": "'우리 아이 추가' 단추(.kidadd)와 kid/new 로 가는 단추가 홈에 하나도 없어야 합격 — 실패 항목을 지우는 것이 아니라 '나타나지 않음'을 새 합격 조건으로 삼는다.",
+  "layout_order": [".top3", ".hero-v3 h1", "form.search-v2", ".q-chips", ".home-menu"]
+}

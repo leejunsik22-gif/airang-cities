@@ -1,9 +1,10 @@
 // POST /api/inquiry — 이용자 문의 접수 v01후보 (2026-11-09). 메일 발송 없음, D1(INQ_DB)에 저장만.
-import { LIMITS, json, schema, purge, validate, ipHash, sameOrigin } from "../../_shared/inquiry.js";
+import { LIMITS, json, schema, purge, validate, ipHash, sameOrigin, saltUsable, SALT_MISSING_USER_MSG } from "../../_shared/inquiry.js";
 
 export async function onRequestPost({ request, env }) {
   const db = env.INQ_DB;
   if (!db) return json({ ok: false, msg: "지금은 문의를 받을 수 없어요. 잠시 뒤 다시 시도해 주세요." }, 503);
+  if (!saltUsable(env)) return json({ ok: false, msg: SALT_MISSING_USER_MSG }, 503);   /* 202b: 비밀값 없으면 접수 닫음 */
   if (!sameOrigin(request)) return json({ ok: false, msg: "이 화면에서만 보낼 수 있어요." }, 403);
   const len = Number(request.headers.get("content-length") || 0);
   if (len > 32768) return json({ ok: false, msg: "내용이 너무 길어요." }, 413);

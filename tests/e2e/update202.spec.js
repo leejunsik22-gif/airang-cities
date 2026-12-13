@@ -1,0 +1,98 @@
+/* 202 (피트 HYO-019 Q1): 예전 판(운영 main 8ed7d80, 아이 정보 입력 열림)을 쓰던 휴대폰이 새 판(B안)으로 갱신될 때
+   ① 갱신 과정의 모든 요청(주소·머리글·본문, 서비스워커가 보낸 것 포함)에 가상 아이 정보 0
+   ② 예전 앱 저장본(서비스워커 캐시 v18)이 지워지고, 인터넷이 끊겨도 새 판(아이 추가 없음)이 뜸
+   ③ 예전 기기 저장 아이 정보는 지우지도 보내지도 않음(이용자가 직접 지울 때까지 그대로)
+   가상 자료만 사용. 통계·글꼴·GitHub 원본 요청은 막고 기록만. 자체 서버(포트 8796)에서 옛 판/새 판을 바꿔 가며 띄움. */
+const { test, expect } = require("@playwright/test");
+const { execFileSync } = require("child_process");
+const fs = require("fs");
+const http = require("http");
+const path = require("path");
+const os = require("os");
+
+const ROOT = path.join(__dirname, "..", "..");
+const OLD_COMMIT = "8ed7d80";
+const PORT = 8796;
+const FAKE = /가상아이별명|가상일정제목|A123|7000000|가상학원/;
+const KIDS = JSON.stringify([{ id: "k1", name: "가상아이별명", code: "", grade: 2, gy: 2026, color: 0, al: [1], acas: [{ id: "A123", n: "가상학원" }] }]);
+const MYEV = JSON.stringify([{ id: "m1", kid: "k1", title: "가상일정제목", start: "2026-12-20", end: "", rep: "none" }]);
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".css": "text/css", ".jpg": "image/jpeg" };
+
+test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이 정보 0, 옛 저장본 지움", async ({ browser }, info) => {
+  test.skip(info.project.name !== "폰390", "한 번만");
+  test.setTimeout(240000);
+
+  /* 옛 판·새 판 만들기(유성만) */
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "u202-"));
+  const src = path.join(tmp, "src"); fs.mkdirSync(src);
+  execFileSync("bash", ["-c", `git -C "${ROOT}" archive ${OLD_COMMIT} app | tar -x -C "${src}"`]);
+  execFileSync("python3", [path.join(src, "app/build.py"), "--out", path.join(tmp, "old"), "--city", "yuseong"], { cwd: src, stdio: "ignore" });
+  execFileSync("python3", [path.join(ROOT, "app/build.py"), "--out", path.join(tmp, "new"), "--city", "yuseong"], { cwd: ROOT, stdio: "ignore" });
+  for (const v of ["old", "new"]) fs.cpSync(path.join(ROOT, "data", "yuseong"), path.join(tmp, v, "yuseong", "data"), { recursive: true });
+  expect(fs.readFileSync(path.join(tmp, "old/yuseong/index.html"), "utf8")).not.toContain("const KID_OFF = true;");
+  expect(fs.readFileSync(path.join(tmp, "new/yuseong/index.html"), "utf8")).toContain("const KID_OFF = true;");
+
+  let side = "old";
+  const server = http.createServer((q, s) => {
+    let p = decodeURIComponent(new URL(q.url, "http://x").pathname);
+    if (p.endsWith("/")) p += "index.html";
+    const f = path.join(tmp, side, path.normalize(p));
+    if (!f.startsWith(path.join(tmp, side)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
+    s.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream", "cache-control": "no-cache" });
+    fs.createReadStream(f).pipe(s);
+  });
+  await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
+  const BASE = `http://127.0.0.1:${PORT}/yuseong/`;
+
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", serviceWorkers: "allow" });
+  const sent = [];
+  await ctx.route(/gc\.zgo|goatcounter|raw\.github|fonts\./, (r) => r.abort());
+  ctx.on("request", async (q) => {
+    let h = ""; try { h = JSON.stringify(await q.allHeaders()); } catch (e) { h = JSON.stringify(q.headers()); }
+    sent.push({ side, line: decodeURIComponent(q.url()) + " " + h + " " + (q.postData() || "") });
+  });
+  const page = await ctx.newPage();
+  try {
+    /* 1) 옛 판으로 열고, 예전에 쓰던 것처럼 아이 정보가 저장된 상태를 만듦(가상) + 서비스워커 저장본 생김 */
+    await page.goto(BASE); await page.waitForLoadState("networkidle");
+    await page.evaluate(([k, m]) => { localStorage.setItem("yuseong:edu.kids", k); localStorage.setItem("yuseong:edu.myEv", m); localStorage.setItem("yuseong:edu.school", "7000000"); localStorage.setItem("yuseong:edu.installDone", "1"); }, [KIDS, MYEV]);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload(); await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => caches.keys()), "옛 판 저장본").toContain("yuseong-app-v18");
+    expect(await page.locator("#view").innerText(), "옛 판은 아이 이름이 보임(시험 준비 확인)").toContain("가상아이별명");
+
+    /* 2) 서버를 새 판으로 바꾸고 다시 열기(실제 갱신과 같은 순서: 화면 새로 받기 → 서비스워커 새로 설치 → 옛 저장본 지움 → 화면 다시 그림) */
+    side = "new";
+    await page.reload(); await page.waitForLoadState("networkidle");
+    await page.waitForFunction(() => caches.keys().then((k) => !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19")), null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(1500); await page.waitForLoadState("networkidle");
+    const keys = await page.evaluate(() => caches.keys());
+    expect(keys, "옛 저장본(v18) 지움").not.toContain("yuseong-app-v18");
+    expect(keys, "새 저장본(v19)").toContain("yuseong-app-v19");
+    for (const h of ["#home", "#my", "#kid/k1", "#kid/new", "#myev/m1", "#about", "#privacy"]) {
+      await page.goto(BASE + "?t=" + encodeURIComponent(h) + h); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+      const t = await page.locator("#view").innerText();
+      expect(t, `새 판 ${h} 아이 이름`).not.toContain("가상아이별명");
+      expect(t, `새 판 ${h} 아이 추가`).not.toContain("우리 아이 추가");
+    }
+
+    /* 3) 인터넷이 끊겨도 새 판이 뜸(옛 화면으로 돌아가지 않음) */
+    await ctx.setOffline(true);
+    await page.goto(BASE + "?t=off#home").catch(() => {}); await page.waitForTimeout(800);
+    const html = await page.content();
+    expect(html, "끊김 상태 새 판").toContain("const KID_OFF = true;");
+    expect(await page.locator("#view").innerText(), "끊김 상태 아이 추가 없음").not.toContain("우리 아이 추가");
+    await ctx.setOffline(false);
+
+    /* 4) 기기 자료는 그대로(이용자가 직접 지울 때까지) */
+    const kept = await page.evaluate(() => ({ k: localStorage.getItem("yuseong:edu.kids"), m: localStorage.getItem("yuseong:edu.myEv") }));
+    expect(kept.k && kept.m, "예전 기기 자료 보존(지우지 않음)").toBeTruthy();
+
+    /* 5) 갱신 뒤 모든 요청(주소·머리글·본문)에 가상 아이 정보 0 */
+    const after = sent.filter((x) => x.side === "new");
+    expect(after.length, "새 판 요청이 실제로 기록됨").toBeGreaterThan(5);
+    expect(after.filter((x) => FAKE.test(x.line)).map((x) => x.line.slice(0, 200)), "갱신 뒤 요청에 가상 아이 정보").toEqual([]);
+  } finally {
+    await ctx.close(); server.close(); fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
