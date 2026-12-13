@@ -382,3 +382,31 @@ test("208i 보완2 — 자동 잠김은 홈 화면 표시도 숨김·잠금 켠 
   const ref = await page.evaluate(() => { Object.defineProperty(document, "referrer", { value: "https://search.example.com/q?x=%EA%B0%80%EC%83%81", configurable: true }); GC_READY = false; GC_Q.length = 0; GC_PROXY.count({ path: "/home", title: "t" }); return GC_Q[0]; });
   expect(ref).toEqual({ path: "/home", title: "t", referrer: "https://search.example.com/" });
 });
+
+/* ───── 208i-p 처리방침(대표 결정 91cfd7 · 217 v02 · 218 v02) ───── */
+test("208i-p 처리방침 — 운영 주체 확인 칸·5번 위탁/국외 이전 세부·바깥 링크·8번 거부 방법, 시행일·초안 표시는 그대로", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  for (const g of ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"]) {
+    await page.goto(`/${g}/#privacy`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    const t = await page.locator("#view").innerText();
+    for (const w of ["개인 〔운영자 성명 — 대표 확인〕", "개인정보 보호책임자: 운영자 〔운영자 성명 — 대표 확인〕 본인", "hyoforest.kr@gmail.com",
+      "Cloudflare, Inc.(미국)", "미국 동부", "동부 북아메리카", "180일", "1일 뒤 삭제 대상", "'문의하기'를 쓰지 않으면", "〔법률 확인 중〕",
+      "GoatCounter", "아일랜드", "핀란드/독일", "최대 8시간", "GitHub, Inc.(미국", "Google LLC(미국", "GoatCounter·GitHub·Google로 가지 않아요",
+      "그 사이트의 처리방침을 따라요", "저장 거부 방법", "gc.zgo.at", "막아도 효숲은 그대로 쓸 수 있어요", "〔시행일〕", "초안"]) expect(t, `${g} ${w}`).toContain(w);
+    for (const w of ["〔저장 지역〕", "〔운영 회사·국가〕", "〔국외 이전 세부", "〔저장 거부 방법 안내 문구 확인〕", "곁나루 개인정보 담당"]) expect(t, `${g} ${w}`).not.toContain(w);
+  }
+});
+
+test("208i-p 처리방침 8번 확인 — 통계 스크립트(gc.zgo.at)를 막아도 효숲 홈·학교·학원·마이·아이 추가가 열림", async ({ page }, info) => {
+  only(info);
+  const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await page.route(/gc\.zgo\.at|goatcounter/, (r) => r.abort());
+  await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+  await page.addInitScript(() => { try { localStorage.setItem("yuseong:edu.installDone", "1"); } catch (e) {} });
+  for (const h of ["#home", "#schools", "#acas", "#my", "#kid/new"]) {
+    await page.goto("/yuseong/" + h); await page.waitForLoadState("networkidle"); await page.waitForTimeout(400);
+    expect((await page.locator("#view").innerText()).length, h).toBeGreaterThan(20);
+  }
+  expect(errs).toEqual([]);
+});

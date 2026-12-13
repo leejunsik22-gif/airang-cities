@@ -24,8 +24,9 @@ for (const key of GU) {
     else { expect(v).toContain("서버로 보내거나 저장하지 않아요"); expect(v).toContain("이 휴대폰 브라우저 안에만"); }
     expect(v).not.toContain("알레르기 확인 카드");
     /* 208e(대표 결정 ac3605 12-13 18:27): 실명 대신 회사 이름 '곁나루'만 — 성명 빈칸 문구 없음, 보호 담당·전용 메일 표시 */
-    expect(v).not.toContain("〔운영자 성명〕"); expect(v).not.toContain("개인 〔");
-    expect(v).toContain("곁나루 개인정보 담당"); expect(v).toContain("hyoforest.kr@gmail.com");
+    /* 208i-p(91cfd7): 대표 성명은 반영 직전 대표가 입력 — 지금은 노란 확인 칸 */
+    expect(v).toContain("개인 〔운영자 성명 — 대표 확인〕"); expect(v).not.toContain("곁나루 개인정보 담당");
+    expect(v).toContain("hyoforest.kr@gmail.com");
     expect(v).not.toContain("사업자등록번호 /");
     expect(await page.content()).not.toMatch(/leejunsik22@gmail|010-\d{3,4}-\d{4}/);
     const sent = await page.evaluate(() => (window.__gc || []).map((o) => o.path));

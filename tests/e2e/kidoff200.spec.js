@@ -167,18 +167,19 @@ test("200 지우기 범위: 5개 구·옛 키 모두 · 옛 키 복사 안 함 �
 
 
 /* 200h: 처리방침 운영 주체 표기 — 사업자등록 전 개인 운영(운영 주체 ≠ 운영 브랜드), 다른 사업 정보 없음, 빈칸은 '확인 필요' */
-test("200 처리방침 운영 주체: 곁나루 표기·보호 담당·전용 메일 (5개 구, 208e)", async ({ page }, info) => {
+test("200 처리방침 운영 주체: 개인 운영(대표 성명 확인 칸)·보호책임자 본인·전용 메일 (5개 구, 208i-p)", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "한 번만");
   await page.route(/goatcounter|gc\.zgo|raw\.github|fonts\./, (r) => r.abort());
   for (const g of GU) {
     await page.goto(`/${g}/?t=pp#privacy`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
     const t = await page.locator("#view").innerText();
-    /* 208e(대표 결정 ac3605): 운영 표기는 '곁나루'(사업자등록 준비 중 운영 브랜드)만, 실명·성명 빈칸 없음 */
-    expect(t, `${g} 운영 브랜드`).toContain("사업자등록 준비 중인 운영 브랜드");
+    /* 208i-p(대표 결정 91cfd7, ac3605 대체): 개인 운영 — 대표 실제 성명. 반영 직전 대표가 넣으므로 지금은 노란 확인 칸, '곁나루'로 대신 표시하지 않음 */
+    expect(t, `${g} 개인 운영 표기`).toContain("개인 〔운영자 성명 — 대표 확인〕");
     expect(t, `${g} 설립 전 표시`).toContain("사업자등록·법인 설립 전");
-    expect(t, `${g} 보호 담당`).toContain("개인정보 보호책임자: 곁나루 개인정보 담당");
+    expect(t, `${g} 보호책임자 = 운영자 본인`).toContain("개인정보 보호책임자: 운영자 〔운영자 성명 — 대표 확인〕 본인");
     expect(t, `${g} 연락처`).toContain("hyoforest.kr@gmail.com");
-    expect(t, `${g} 성명 빈칸 없음`).not.toMatch(/〔운영자 성명〕|개인 〔|〔전자우편 또는 전화〕/);
+    expect(t, `${g} 설립 뒤 변경 안내`).toContain("바꾸기 전에 미리 알려 드려요");
+    expect(t, `${g} 곁나루를 운영자로 대신 표시 안 함`).not.toMatch(/곁나루 개인정보 담당|사업자등록 준비 중인 운영 브랜드|〔전자우편 또는 전화〕/);
     expect(t, `${g} 분쟁조정 번호`).toContain("1833-6972");
     expect(t, `${g} 다른 사업 정보`).not.toMatch(/라그릴스|lagrills|용인|펜션|바베큐/i);
     expect(t, `${g} 법인처럼 보이는 표기`).not.toMatch(/\(주\)|주식회사|㈜/);
