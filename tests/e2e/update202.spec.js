@@ -64,7 +64,9 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
     /* 2) 서버를 새 판으로 바꾸고 다시 열기(실제 갱신과 같은 순서: 화면 새로 받기 → 서비스워커 새로 설치 → 옛 저장본 지움 → 화면 다시 그림) */
     side = "new";
     await page.reload(); await page.waitForLoadState("networkidle");
-    await page.waitForFunction(() => caches.keys().then((k) => !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19")), null, { timeout: 30000 }).catch(() => {});
+    /* 208h(제미나이 HYO-032 권고·피트 운영 전 필수): 서비스워커 새 판 설치를 명시적으로 기다림 — 갱신 확인을 직접 부르고, 새 저장본이 생길 때까지(최대 30초) 기다림. 못 기다리면 실패로 본다(예전엔 오류를 삼킴). */
+    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {}));
+    await page.waitForFunction(() => caches.keys().then((k) => !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19")), null, { timeout: 30000 });
     await page.waitForTimeout(1500); await page.waitForLoadState("networkidle");
     const keys = await page.evaluate(() => caches.keys());
     expect(keys, "옛 저장본(v18) 지움").not.toContain("yuseong-app-v18");
