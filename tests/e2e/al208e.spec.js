@@ -41,12 +41,12 @@ test("208e 백업 — 알레르기·학교급·학교/학원/병원 장소 제�
   await noOutside(page);
   await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle");
   const F = [{ k: "hosp:가상|주소", t: "hosp", id: "가상|주소", n: "가상의원" }, { k: "school:S1", t: "school", id: "S1", n: "가상초" }, { k: "aca:A1", t: "aca", id: "A1", n: "가상학원" }, { k: "bene:B1", t: "bene", id: "B1", n: "가상혜택" }];
-  await page.evaluate((F) => { store("edu.al", "[1,7]"); store("edu.alOk", "1"); store("edu.level", "elem"); store("edu.region", "yuseong"); store("edu.favs", JSON.stringify(F)); }, F);
+  await page.evaluate((F) => { store("edu.al", "[1,7]"); store("edu.alOk", "1"); store("edu.level", "elem"); store("edu.region", JSON.stringify({ gu: "유성구", dong: "봉명동" })); store("edu.favs", JSON.stringify(F)); }, F);
   const d = await page.evaluate(() => { const c = bkMake(); const b = c.slice(8).replace(/-/g, "+").replace(/_/g, "/"); const bin = atob(b + "===".slice((b.length + 3) % 4)); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (x) => x.charCodeAt(0)))).d; });
   expect(Object.keys(d).sort()).toEqual(["edu.favs", "edu.region"]);
   expect(JSON.parse(d["edu.favs"]).map((f) => f.t)).toEqual(["bene"]);
   /* 옛 형식 코드(알레르기·학교급·병원/학교 장소 포함)를 새 기기에 불러옴 */
-  const old = await page.evaluate((F) => { const o = { v: 1, app: "hyoforest", d: { "edu.al": "[1,7]", "edu.alOk": "1", "edu.level": "high", "edu.region": "yuseong", "edu.favs": JSON.stringify(F) } }; let b = ""; new TextEncoder().encode(JSON.stringify(o)).forEach((c) => { b += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }, F);
+  const old = await page.evaluate((F) => { const o = { v: 1, app: "hyoforest", d: { "edu.al": "[1,7]", "edu.alOk": "1", "edu.level": "high", "edu.region": JSON.stringify({ gu: "유성구", dong: "" }), "edu.favs": JSON.stringify(F) } }; let b = ""; new TextEncoder().encode(JSON.stringify(o)).forEach((c) => { b += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }, F);
   await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith(NS)).forEach((k) => localStorage.removeItem(k)));
   await page.evaluate((c) => bkLoad(c), old); await page.waitForTimeout(300);
   expect(await page.evaluate(() => store("edu.al"))).toBeNull();
@@ -163,4 +163,41 @@ test("208f 급식(가상 식단 자료) — 알레르기 꺼짐: 식단표 공�
   await expect(page.locator("#view")).not.toContainText("등록한 항목");
   expect(await page.locator("#view span:has-text('⚠️')").count(), "개인 ⚠ 표시 0").toBe(0);
   expect(await page.locator("#view sup", { hasText: "2" }).count(), "식단표 공통 번호는 보임").toBeGreaterThan(0);
+});
+
+/* ───── 208g: 피트 HYO-031 보완 ───── */
+test("208g 백업 — 범위 밖 값(관심 지역·저장 이름·경로)이 섞인 옛 백업은 그 값만 버림, 내보내기도 같은 검사", async ({ page }, info) => {
+  only(info);
+  await noOutside(page);
+  await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle");
+  const mk = (d) => page.evaluate((d) => { const o = { v: 1, app: "hyoforest", d }; let b = ""; new TextEncoder().encode(JSON.stringify(o)).forEach((c) => { b += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }, d);
+  const good = { k: "bene:B1", t: "bene", id: "B1", n: "가상혜택", route: "bene", at: "2026-12-13" };
+  const bads = [
+    { k: "bene:B2", t: "bene", id: "B2", n: "가상<img src=x>", route: "bene" },
+    { k: "bene:B3", t: "bene", id: "B3", n: "가상혜택3", route: "school/7451058" },
+    { k: "bene:B4", t: "bene", id: "B4", n: "가상혜택4", route: "javascript:alert(1)" },
+    { k: "bene:B5", t: "bene", id: "B5", n: "x".repeat(81), route: "bene" },
+    { k: "bene:WRONG", t: "bene", id: "B6", n: "가상혜택6", route: "bene" },
+    { k: "bene:B7", t: "bene", id: "B7", n: "가상혜택7", route: "bene", at: "어제" }];
+  for (const [region, want] of [[JSON.stringify({ gu: "유성구", dong: "봉명동" }), { gu: "유성구", dong: "봉명동" }], [JSON.stringify({ gu: "<b>", dong: "" }), null], [JSON.stringify({ gu: "유성구", dong: "봉명동", extra: "가상" }), null], ["\"문자열\"", null], [JSON.stringify({ gu: "유성구", dong: "가상동<>" }), null]]) {
+    await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith(NS)).forEach((k) => localStorage.removeItem(k)));
+    const code = await mk({ "edu.region": region, "edu.favs": JSON.stringify([good, ...bads]) });
+    await page.evaluate((c) => bkApply(c), code);
+    expect(await page.evaluate(() => { const v = store("edu.region"); return v ? JSON.parse(v) : null; }), region).toEqual(want);
+    expect(await page.evaluate(() => favs().map((f) => f.id))).toEqual(["B1"]);
+  }
+  /* 내보내기: 기기에 이상한 관심 지역·저장이 있어도 백업 코드에는 안 담김 */
+  const d = await page.evaluate((bads) => { store("edu.region", JSON.stringify({ gu: "<b>", dong: "" })); store("edu.favs", JSON.stringify(bads)); const c = bkMake(); const b = c.slice(8).replace(/-/g, "+").replace(/_/g, "/"); const bin = atob(b + "===".slice((b.length + 3) % 4)); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (x) => x.charCodeAt(0)))).d; }, bads);
+  expect(d).toEqual({});
+  /* 숫자 id 저장도 정상 처리 */
+  const n = await page.evaluate(() => { store("edu.favs", JSON.stringify([{ k: "bene:12", t: "bene", id: 12, n: "가상혜택12", route: "bene" }])); return bkFavs(store("edu.favs")); });
+  expect(n).toEqual([{ k: "bene:12", t: "bene", id: "12", n: "가상혜택12", route: "bene", at: "" }]);
+});
+
+test("208g 옛 아이 정보 지우기 — 저장 목록 조회 오류도 실패로 안내", async ({ page }, info) => {
+  only(info);
+  await noOutside(page);
+  await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle");
+  await page.evaluate(() => { localStorage.setItem(NS + "edu.kids", "[{\"name\":\"가상\"}]"); kidDelAsk = true; const real = Object.keys; Object.keys = function (o) { if (o === localStorage) throw new Error("가상 조회 오류"); return real.apply(this, arguments); }; try { kidOldDelete(); } finally { Object.keys = real; } });
+  await expect(page.locator("#toast")).toContainText("지우지 못했어요");
 });
