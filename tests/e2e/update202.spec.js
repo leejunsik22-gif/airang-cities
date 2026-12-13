@@ -30,7 +30,7 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
   execFileSync("python3", [path.join(ROOT, "app/build.py"), "--out", path.join(tmp, "new"), "--city", "yuseong"], { cwd: ROOT, stdio: "ignore" });
   for (const v of ["old", "new"]) fs.cpSync(path.join(ROOT, "data", "yuseong"), path.join(tmp, v, "yuseong", "data"), { recursive: true });
   expect(fs.readFileSync(path.join(tmp, "old/yuseong/index.html"), "utf8")).not.toContain("const KID_OFF = true;");
-  expect(fs.readFileSync(path.join(tmp, "new/yuseong/index.html"), "utf8")).toContain("const KID_OFF = true;");
+  expect(fs.readFileSync(path.join(tmp, "new/yuseong/index.html"), "utf8")).toContain("const KID_OFF = false;");   /* 208i: 아이 정보 켬(4f4cc8) */
 
   let side = "old";
   const server = http.createServer((q, s) => {
@@ -85,20 +85,20 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
       await page.goto(BASE + "?t=" + encodeURIComponent(h) + h); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
       const t = await page.locator("#view").innerText();
       expect(t, `새 판 ${h} 아이 이름`).not.toContain("가상아이별명");
-      expect(t, `새 판 ${h} 아이 추가`).not.toContain("우리 아이 추가");
     }
 
     /* 3) 인터넷이 끊겨도 새 판이 뜸(옛 화면으로 돌아가지 않음) */
     await ctx.setOffline(true);
     await page.goto(BASE + "?t=off#home").catch(() => {}); await page.waitForTimeout(800);
     const html = await page.content();
-    expect(html, "끊김 상태 새 판").toContain("const KID_OFF = true;");
-    expect(await page.locator("#view").innerText(), "끊김 상태 아이 추가 없음").not.toContain("우리 아이 추가");
+    expect(html, "끊김 상태 새 판").toContain("const KID_OFF = false;");
+    expect(await page.locator("#view").innerText(), "끊김 상태 예전 아이 이름 안 보임").not.toContain("가상아이별명");
     await ctx.setOffline(false);
 
     /* 4) 기기 자료는 그대로(이용자가 직접 지울 때까지) */
     const kept = await page.evaluate(() => ({ k: localStorage.getItem("yuseong:edu.kids"), m: localStorage.getItem("yuseong:edu.myEv") }));
     expect(kept.k && kept.m, "예전 기기 자료 보존(지우지 않음)").toBeTruthy();
+    expect(kept.k, "208i: 아이는 남고 이름은 기기에서 정리됨").not.toContain("가상아이별명");
 
     /* 5) 갱신 뒤 모든 요청(주소·머리글·본문)에 가상 아이 정보 0 */
     const after = sent.filter((x) => x.side === "new");

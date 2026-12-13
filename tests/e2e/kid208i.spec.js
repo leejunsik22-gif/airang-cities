@@ -1,0 +1,255 @@
+/* 208i(2026-12-14 대표 결정 4f4cc8 · 지침 개정 · 우편함 44a8ae) — 아이 추가(그림+색, 글자 입력 없음)·아이별 알레르기·잠금 번호 암호화
+   가상 자료만 사용. 시험 학교·학원은 시험 data/ 의 공개 목록에서 고름. 통계(GoatCounter)는 가짜로 받아 보낸 이름만 기록. */
+const { test, expect } = require("@playwright/test");
+const fs = require("fs"), path = require("path");
+const DATA = (g, f) => path.join(__dirname, "..", "..", "data", g, f);
+const only = (info) => test.skip(info.project.name !== "폰390", "한 번만");
+const FAKE_GC = "window.__gc=[];window.goatcounter={count:function(o){window.__gc.push(o)}};";
+const L = JSON.parse(fs.readFileSync(DATA("yuseong", "latest.json"), "utf8"));
+const SCHOOL = L.schools.find((s) => s.code.trim() && s.level === "초등학교") || L.schools.find((s) => s.code.trim());
+const ACA = (() => { try { return JSON.parse(fs.readFileSync(DATA("yuseong", "academies.json"), "utf8")).academies[0]; } catch (e) { return null; } })();
+
+async function setup(page, rec) {
+  await page.route(/gc\.zgo\.at\/count\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: FAKE_GC }));
+  await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+  if (rec) {
+    page.on("request", (q) => rec.req.push(decodeURIComponent(q.url()) + " " + JSON.stringify(q.headers()) + " " + (q.postData() || "")));
+    page.on("console", (m) => rec.log.push(m.type() + " " + m.text()));
+    page.on("pageerror", (e) => rec.log.push("pageerror " + e.message));
+  }
+  await page.addInitScript(() => { try { localStorage.setItem("yuseong:edu.installDone", "1"); } catch (e) {} });
+}
+const LS = (page) => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
+
+/* 아이 한 명 넣기(화면 조작): 그림·색·학교·학년·알레르기(선택)·학원(선택) */
+async function addKid(page, { pic = 2, color = 3, al = [2, 5], aca = true } = {}) {
+  await page.goto("/yuseong/#kid/new"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+  await page.locator(".kid-pics button").nth(pic).click();
+  await page.locator(".kid-colors button").nth(color).click();
+  await page.fill("#kq", SCHOOL.name.replace(/\s/g, "").slice(0, 4)); await page.waitForTimeout(400);
+  await page.locator(`button.school[onclick*="pickKidSchool('${SCHOOL.code}')"]`).first().click(); await page.waitForTimeout(300);
+  await page.locator(`button[onclick="pickGrade(2)"]`).click();
+  for (const n of al) await page.locator(`button[onclick="pickAl(${n})"]`).click();
+  if (aca && ACA) { await page.fill("#aq", ACA.n.replace(/\s/g, "").slice(0, 4)); await page.waitForTimeout(600); await page.locator(`button[onclick*="pickAca('${ACA.id}')"]`).first().click(); await page.waitForTimeout(300); }
+  await page.locator("button", { hasText: "등록하기" }).click(); await page.waitForTimeout(500);
+}
+async function pad(page, pin) { for (const d of pin) { await page.locator(`#sheet .lp-key[aria-label="${d}"]`).click(); } }
+
+test("208i 아이 추가 — 글자로 적는 칸 없음(검색칸만, 검색어는 저장 안 됨), 저장 모양은 허용 칸만, 이름 대신 그림+순서", async ({ page }, info) => {
+  only(info); test.setTimeout(120000);
+  await setup(page);
+  await page.goto("/yuseong/#kid/new"); await page.waitForLoadState("networkidle");
+  const inputs = await page.locator("#view input, #view textarea, #view [contenteditable]").evaluateAll((els) => els.map((e) => ({ id: e.id, type: e.type || e.tagName })));
+  expect(inputs.map((x) => x.id).sort(), "아이 추가 화면의 입력칸은 학교·학원 검색칸뿐").toEqual(["aq", "kq"].filter((id) => inputs.some((x) => x.id === id)).sort());
+  expect(inputs.every((x) => ["kq", "aq"].includes(x.id))).toBe(true);
+  await expect(page.locator("#view")).not.toContainText("이름(별명)");
+  await addKid(page);
+  const s = await LS(page);
+  const kids = JSON.parse(s["yuseong:edu.kids"]);
+  expect(kids.length).toBe(1);
+  expect(Object.keys(kids[0]).sort()).toEqual(["acas", "al", "code", "color", "grade", "gy", "id", "pic"]);
+  expect(kids[0]).toMatchObject({ pic: 2, color: 3, code: SCHOOL.code, grade: 2, al: [2, 5] });
+  for (const a of kids[0].acas) expect(Object.keys(a).sort(), "잠금 없으면 요일·시간 없음").toEqual(["id", "n", "r"]);
+  expect(JSON.stringify(s), "검색어가 어디에도 저장되지 않음").not.toContain(SCHOOL.name.replace(/\s/g, "").slice(0, 4) + "\"");
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(500);
+  await expect(page.locator("#view")).toContainText("🦊 첫째");
+  /* 잠금 없을 때 학원 요일·시간 칸 대신 안내 */
+  await page.goto(`/yuseong/#kid/${kids[0].id}`); await page.waitForTimeout(500);
+  if (ACA) { await expect(page.locator(".aca-nolock").first()).toContainText("잠금 번호"); expect(await page.locator("#view select").count()).toBe(0); }
+});
+
+test("208i 옛 자료 — 이름 글자가 든 옛 아이 정보는 이름을 읽지·보여 주지 않음, 허용 밖 칸은 저장 때 버림", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  await page.addInitScript((code) => { localStorage.setItem("yuseong:edu.kids", JSON.stringify([{ id: "k1", name: "가상아이이름", code, grade: 3, gy: 2026, color: 1, al: [1, 99], memo: "가상메모", acas: [{ id: "A1", n: "가상학원", days: [1], s: "15:00", e: "16:00" }] }])); }, SCHOOL.code);
+  await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(500);
+  await expect(page.locator("body")).not.toContainText("가상아이이름");
+  const k = await page.evaluate(() => kids()[0]);
+  expect(k.name).toMatch(/첫째$/); expect(k.al).toEqual([1]); expect(k.memo).toBeUndefined(); expect(k.acas[0].s, "잠금 없으면 시간 읽지 않음").toBeUndefined();
+  /* 208i: 앱을 여는 것만으로 기기 안 예전 자료의 이름·메모·잠금 없는 시간이 정리됨(아이 자체는 남음) */
+  const raw = JSON.parse((await LS(page))["yuseong:edu.kids"]);
+  expect(raw.length).toBe(1);
+  expect(JSON.stringify(raw)).not.toMatch(/가상아이이름|가상메모|15:00|"name"/);
+});
+
+test("208i 유출 — 아이 추가·알레르기·잠금 과정의 모든 요청·통계 이름·콘솔에 아이 정보 0", async ({ page }, info) => {
+  only(info); test.setTimeout(180000);
+  const rec = { req: [], log: [] };
+  await setup(page, rec);
+  await addKid(page);
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(500);
+  await page.locator("button", { hasText: "잠금 번호 켜기" }).click(); await pad(page, "2468"); await pad(page, "2468"); await page.waitForTimeout(3000);
+  const k = await page.evaluate(() => kids()[0]);
+  await page.goto(`/yuseong/#kid/${k.id}`); await page.waitForTimeout(500);
+  if (ACA) { await page.locator(`button[onclick="toggleAcaDay(0,2)"]`).click(); await page.selectOption('select[data-at="s"][data-i="0"]', "15:30"); await page.selectOption('select[data-at="e"][data-i="0"]', "16:40"); await page.locator("button", { hasText: "저장하기" }).click(); await page.waitForTimeout(2500); }
+  await page.goto("/yuseong/#home"); await page.waitForTimeout(800);
+  const gc = await page.evaluate(() => (window.__gc || []).map((o) => JSON.stringify(o)));
+  const all = [...rec.req, ...gc, ...rec.log].join("\n");
+  for (const w of [k.id, "[2,5]", "2,5", "15:30", "16:40", "2468", "kidsLock", "edu.kids", ACA ? ACA.id : "없음없음"]) expect(all, `요청·통계·콘솔에 ${w}`).not.toContain(w);
+  expect(rec.req.filter((r) => / \{[^}]*\} \S/.test(r) && /POST/.test(r)).length, "본문 있는 요청 0").toBe(0);
+  info.attach("통계 이름", { body: gc.join("\n"), contentType: "text/plain" });
+});
+
+test("208i 잠금 — 암호화 저장(평문 사본 없음)·다시 열면 잠김·틀린 번호 5번 뒤 대기·맞는 번호로 열림·요일·시간 저장·잠금 끄면 시간 지움", async ({ page }, info) => {
+  only(info); test.setTimeout(180000);
+  await setup(page);
+  await addKid(page, { aca: true });
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  await page.locator("button", { hasText: "잠금 번호 켜기" }).click();
+  await pad(page, "1357"); await pad(page, "9999");
+  await expect(page.locator("#sheet .lp-msg")).toContainText("두 번 누른 번호가 달라요");
+  await pad(page, "1357"); await pad(page, "1357"); await page.waitForTimeout(3000);
+  let s = await LS(page);
+  expect(s["yuseong:edu.kids"], "평문 사본 지움").toBeUndefined();
+  const lock = JSON.parse(s["yuseong:edu.kidsLock"]);
+  expect(Object.keys(lock).sort()).toEqual(["alg", "ct", "it", "iv", "salt", "v"]);
+  expect(lock.it).toBeGreaterThanOrEqual(310000);
+  /* 공개 자료 저장본(edu.data 등 학교 목록)에는 학교 코드가 원래 있으므로 빼고, 나머지 저장 칸 전부를 본다 */
+  const mine = Object.entries(s).filter(([k]) => !/edu\.(data|acaData|kinData|hospData|meal|cache)/i.test(k));
+  expect(JSON.stringify(mine), "저장 공간(공개 자료 제외)에 평문 학교 코드·알레르기·번호 없음").not.toMatch(new RegExp(`${SCHOOL.code}|\\[2,5\\]|1357`));
+  /* 다시 열면 잠김 */
+  await page.reload(); await page.waitForLoadState("networkidle"); await page.waitForTimeout(500);
+  expect(await page.evaluate(() => kids().length)).toBe(0);
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  await expect(page.locator(".lock-card")).toContainText("아이 정보가 잠겨 있어요");
+  /* 틀린 번호 5번 → 대기 */
+  await page.evaluate(() => lockPad("open"));   /* 열기 판은 틀려도 닫히지 않음 → 같은 판에서 5번 */
+  for (let i = 0; i < 5; i++) { await pad(page, "0000"); await expect(page.locator("#sheet .lp-msg")).toContainText(i < 4 ? `(${i + 1}/5)` : "5번 틀려서", { timeout: 15000 }); }
+  await expect(page.locator("#sheet .lp-msg")).toContainText("5번 틀려서");
+  expect(await page.locator("#sheet .lp-key").first().isDisabled()).toBe(true);
+  expect(await page.evaluate(() => lockTry("1357")), "대기 중엔 맞는 번호도 거절").toBe("wait");
+  /* 대기 끝(가상으로 시각 지남) → 맞는 번호로 열림 */
+  await page.evaluate(() => { store("edu.lockUntil", String(Date.now() - 1)); closeSheet(); lockPad("open"); });
+  await pad(page, "1357"); await page.waitForTimeout(3000);
+  expect(await page.evaluate(() => kids().length)).toBe(1);
+  /* 잠금 켠 동안만 요일·시간 저장(암호문 안) */
+  if (ACA) {
+    const id = await page.evaluate(() => kids()[0].id);
+    await page.goto(`/yuseong/#kid/${id}`); await page.waitForTimeout(400);
+    await page.locator(`button[onclick="toggleAcaDay(0,1)"]`).click(); await page.selectOption('select[data-at="s"][data-i="0"]', "17:00"); await page.selectOption('select[data-at="e"][data-i="0"]', "18:00");
+    await page.locator("button", { hasText: "저장하기" }).click(); await page.waitForTimeout(2500);
+    expect(await page.evaluate(() => kids()[0].acas[0])).toMatchObject({ days: [1], s: "17:00", e: "18:00" });
+    expect(JSON.stringify(await LS(page))).not.toContain("17:00");
+    /* 잠금 끄기 → 평문으로 돌아가되 요일·시간은 지움 */
+    await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+    await page.locator("button", { hasText: "잠금 끄기" }).click(); await page.waitForTimeout(800);
+    s = await LS(page);
+    expect(s["yuseong:edu.kidsLock"]).toBeUndefined();
+    expect(s["yuseong:edu.kids"]).not.toMatch(/17:00|"days"/);
+  }
+});
+
+test("208i 지우기 3종 — 아이 한 명·모두 지우기·번호 잊음, 실패하면 성공 알림 없음", async ({ page }, info) => {
+  only(info); test.setTimeout(150000);
+  await setup(page);
+  await addKid(page, { aca: false }); await addKid(page, { pic: 0, color: 1, aca: false });
+  /* 1) 한 명 — 저장 실패를 가상으로 일으키면 실패 안내 */
+  let ks = await page.evaluate(() => kids().map((k) => k.id));
+  await page.goto(`/yuseong/#kid/${ks[0]}`); await page.waitForTimeout(400);
+  await page.evaluate(() => { window.__set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (/edu\.kids$/.test(k)) return; return window.__set.call(this, k, v); }; });
+  await page.locator("button", { hasText: "삭제" }).first().click(); await page.locator("button", { hasText: "한 번 더" }).first().click();
+  await expect(page.locator("#toast")).toContainText("지우지 못했어요");
+  await page.evaluate(() => { Storage.prototype.setItem = window.__set; });
+  await page.goto(`/yuseong/#kid/${ks[0]}`); await page.waitForTimeout(400);
+  await page.locator("button", { hasText: "삭제" }).first().click(); await page.locator("button", { hasText: "한 번 더" }).first().click();
+  await expect(page.locator("#toast")).toContainText("삭제했어요");
+  expect(await page.evaluate(() => kids().length)).toBe(1);
+  /* 2) 모두 지우기 — 실패 가상 → 실패 안내, 정상 → 지움 */
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  await page.evaluate(() => { window.__rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function () {}; });
+  await page.locator(".kid-wipe").click(); await page.locator(".kid-wipe").click();
+  await expect(page.locator("#toast")).toContainText("지우지 못했어요");
+  await page.evaluate(() => { Storage.prototype.removeItem = window.__rm; });
+  await page.locator(".kid-wipe").click(); await page.locator(".kid-wipe").click();
+  await expect(page.locator("#toast")).toContainText("모두 지웠어요");
+  expect(Object.keys(await LS(page)).filter((k) => /yuseong:edu\.(kids|kidsLock)$/.test(k))).toEqual([]);
+  /* 3) 번호 잊음 — 잠근 뒤 다시 열고 '잊었어요' 두 번 */
+  await addKid(page, { aca: false });
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(300);
+  await page.locator("button", { hasText: "잠금 번호 켜기" }).click(); await pad(page, "4321"); await pad(page, "4321"); await page.waitForTimeout(3000);
+  await page.reload(); await page.waitForLoadState("networkidle"); await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  await page.locator("button", { hasText: "번호를 잊었어요" }).click(); await page.locator("button", { hasText: "한 번 더 누르면 지우고" }).click();
+  await expect(page.locator("#toast")).toContainText("처음부터 다시");
+  expect(Object.keys(await LS(page)).filter((k) => /yuseong:edu\.(kids|kidsLock|lockFail|lockUntil)$/.test(k))).toEqual([]);
+});
+
+test("208i 백업·옮기기 — 아이 정보·알레르기·잠금 자료는 백업 코드에 없고, 옮기기 코드는 쉼·받지도 않음", async ({ page }, info) => {
+  only(info); test.setTimeout(120000);
+  await setup(page);
+  await addKid(page, { aca: false });
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(300);
+  await page.locator("button", { hasText: "잠금 번호 켜기" }).click(); await pad(page, "1111"); await pad(page, "1111"); await page.waitForTimeout(3000);
+  const r = await page.evaluate(() => { store("edu.region", JSON.stringify({ gu: "유성구", dong: "" })); const c = bkMake(); const b = c.slice(8).replace(/-/g, "+").replace(/_/g, "/"); const bin = atob(b + "===".slice((b.length + 3) % 4)); return { d: JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (x) => x.charCodeAt(0)))).d, move: moveCode(), off: MOVE_OFF }; });
+  expect(Object.keys(r.d).sort()).toEqual(["edu.region"]);
+  expect(JSON.stringify(r.d)).not.toMatch(/kids|kidsLock|edu\.al|lock/);
+  expect(r.off).toBe(true); expect(r.move).toBe("");
+  /* 아이 정보를 담은 옛 백업 코드·옮기기 코드는 받지 않음 */
+  await page.evaluate(() => kidWipe());
+  const evil = await page.evaluate((code) => { const o = { v: 1, app: "hyoforest", d: { "edu.kids": JSON.stringify([{ id: "k9", pic: 1, code }]), "edu.kidsLock": "{}", "edu.al": "[1]" } }; let b = ""; new TextEncoder().encode(JSON.stringify(o)).forEach((c) => { b += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }, SCHOOL.code);
+  expect(await page.evaluate((c) => bkApply(c), evil)).toBe(0);
+  const mv = await page.evaluate((code) => { let b = ""; new TextEncoder().encode(JSON.stringify({ "edu.kids": JSON.stringify([{ id: "k9", pic: 1, code }]) })).forEach((c) => { b += String.fromCharCode(c); }); return moveApply(btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")); }, SCHOOL.code);
+  expect(mv).toBe(false);
+  expect(Object.keys(await LS(page)).filter((k) => /edu\.(kids|kidsLock|al)$/.test(k))).toEqual([]);
+});
+
+test("208i 회귀 — 옛(구 구분 없는) 아이·알레르기 키는 복사하지 않음, 다른 구로 옮겨 가도 아이 정보가 복제되지 않음", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  await page.addInitScript(() => { if (!sessionStorage.getItem("r208i")) { sessionStorage.setItem("r208i", "1"); localStorage.clear(); localStorage.setItem("edu.kids", "[{\"id\":\"k1\",\"name\":\"가상\"}]"); localStorage.setItem("edu.al", "[1]"); localStorage.setItem("edu.installDone", "1"); } });
+  await page.goto("/yuseong/"); await page.waitForLoadState("networkidle");
+  let s = await LS(page);
+  expect(s["yuseong:edu.kids"]).toBeUndefined(); expect(s["yuseong:edu.al"]).toBeUndefined(); expect(s["yuseong:edu.installDone"]).toBe("1");
+  await addKid(page, { aca: false });
+  await page.goto("/djdonggu/#my"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(400);
+  expect(await page.evaluate(() => kids().length), "동구에는 유성 아이가 보이지 않음").toBe(0);
+  s = await LS(page);
+  expect(Object.keys(s).filter((k) => /:edu\.kids$/.test(k)), "구 이름이 붙은 아이 정보는 유성구 것 하나뿐").toEqual(["yuseong:edu.kids"]);
+  expect(s["edu.kids"], "예전 키는 옮기지도 자동으로 지우지도 않음(그대로 남음)").toContain("가상");
+  /* '아이 정보 모두 지우기'는 5개 구·예전 키까지 지움(200f 와 같은 범위) */
+  expect(await page.evaluate(() => kidWipe())).toBe(true);
+  expect(Object.keys(await LS(page)).filter((k) => /(^|:)edu\.(kids|kidsLock|school|myEv|lockFail|lockUntil)$/.test(k))).toEqual([]);
+});
+
+test("208i 외부 스크립트 — 홈·마이·아이 추가 화면의 스크립트는 같은 곳(+통계)뿐", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  for (const h of ["#home", "#my", "#kid/new", "#privacy"]) {
+    await page.goto("/yuseong/" + h); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    const ext = await page.evaluate(() => [...document.scripts].map((s) => s.src).filter((u) => u && new URL(u).origin !== location.origin && !/^https:\/\/gc\.zgo\.at\//.test(u)));
+    expect(ext, h).toEqual([]);
+  }
+});
+
+test("208i 화면·처리방침 안내 — 저장 위치·운영자는 못 봄·같은 휴대폰 사용자·지우는 법·잠금 권장·알레르기 참고용", async ({ page }, info) => {
+  only(info);
+  await setup(page);
+  await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+  const my = await page.locator(".lock-card").innerText();
+  for (const w of ["이 휴대폰 브라우저 안에만", "받지도 볼 수도 없어요", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호를 켜 두기를 권해요", "아이 정보 모두 지우기"]) expect(my, w).toContain(w);
+  await page.goto("/yuseong/#privacy"); await page.waitForTimeout(400);
+  const t = await page.locator("#view").innerText();
+  for (const w of ["운영자는 아이 정보를 받지 않아요", "이 휴대폰 브라우저 안에만", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호", "아이 정보 모두 지우기", "참고용이며 안전을 보증하지 않아요", "AES-GCM"]) expect(t, w).toContain(w);
+  for (const w of ["〔시행일〕"]) expect(t, "대표 결정 대기 칸은 그대로 표시").toContain(w);
+});
+
+test("208i 계속 쉬는 기능 — 내 일정(자유 글)·옮기기 코드: 화면·단추·#move 받기 없음 (5개 구)", async ({ page }, info) => {
+  only(info); test.setTimeout(120000);
+  await setup(page);
+  for (const g of ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"]) {
+    await page.addInitScript((gg) => { try { localStorage.setItem(gg + ":edu.installDone", "1"); } catch (e) {} }, g);
+    await page.goto(`/${g}/#home`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+    expect(await page.locator("#view [onclick*=\"myev/new\"]").count(), `${g} 내 일정 추가 단추`).toBe(0);
+    for (const h of ["#myev/new", "#myev/m1"]) {
+      await page.goto(`/${g}/?t=${encodeURIComponent(h)}${h}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+      expect(await page.locator("#view input, #view textarea").count(), `${g} ${h} 입력칸`).toBe(0);
+    }
+    const mv = Buffer.from(JSON.stringify({ "edu.kids": JSON.stringify([{ id: "z9", pic: 1 }]) })).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    await page.goto(`/${g}/?t=mv#move=${mv}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(400);
+    const r = await page.evaluate(() => ({ hash: location.hash, k: localStorage.getItem(NS + "edu.kids"), code: moveCode() }));
+    expect(r.hash, `${g} 주소의 옮기기 코드 지움`).not.toContain("move=");
+    expect(r.k, `${g} 옮기기 적용 안 됨`).toBeNull();
+    expect(r.code, `${g} 옮기기 코드 만들기`).toBe("");
+    await page.evaluate(() => { try { openInstall(); } catch (e) {} }); await page.waitForTimeout(300);
+    expect(await page.locator("body").innerText(), `${g} 설치 창 옮기기`).not.toContain("옮기기 코드");
+  }
+});

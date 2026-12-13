@@ -17,7 +17,9 @@ for (const key of GU) {
     expect(v).toContain("초안");
     for (let i = 1; i <= 12; i++) expect(v, `${i}번 항목`).toMatch(new RegExp(`${i}\\. `));
     expect(v).toContain("곁나루"); expect(v).toContain("효숲");
-    expect(v).toContain("아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요");  /* 200: B안 문구 */
+    /* 200: B안 문구 → 208i(대표 결정 4f4cc8): 아이 정보는 기기에만, 운영자는 받지 않음 */
+    if (/const KID_OFF = true;/.test(require("fs").readFileSync(require("path").resolve(__dirname, "../../app/index.html"), "utf8"))) expect(v).toContain("아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요");
+    else { expect(v).toContain("운영자는 아이 정보를 받지 않아요"); expect(v).toContain("이 휴대폰 브라우저 안에만"); }
     expect(v).not.toContain("알레르기 확인 카드");
     /* 208e(대표 결정 ac3605 12-13 18:27): 실명 대신 회사 이름 '곁나루'만 — 성명 빈칸 문구 없음, 보호 담당·전용 메일 표시 */
     expect(v).not.toContain("〔운영자 성명〕"); expect(v).not.toContain("개인 〔");

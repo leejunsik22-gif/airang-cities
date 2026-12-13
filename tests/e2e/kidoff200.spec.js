@@ -3,6 +3,7 @@
    ⑤ #move 옮기기 코드는 받지 않고 주소에서도 지움 ⑥ 바깥 요청에 가상 아이 정보 0 ⑦ 이용자가 두 번 눌렀을 때만 지워짐 ⑧ 좁은 화면 넘침 없음.
    가상 자료만 사용. 통계·외부 글꼴은 막고 요청 주소만 기록. */
 const { test, expect } = require("@playwright/test");
+const KO = require("./_kidoff");   /* 208i: 아이 정보를 다시 켬(KID_OFF=false) — 차단 확인 시험은 쉼, kid208i 가 대신 확인 */
 const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
 const FAKE = "가상아이별명";
 const KIDS = JSON.stringify([{ id: "k1", name: FAKE, code: "", grade: 2, gy: 2026, color: 0, al: [1], acas: [{ id: "A123", n: "가상학원" }] }]);
@@ -10,6 +11,7 @@ const MYEV = JSON.stringify([{ id: "m1", kid: "k1", title: "가상일정제목",
 
 test("200 아이 정보 입력·저장·옮기기 차단 · 예전 자료 보존 (5개 구)", async ({ page, request }, info) => {
   test.skip(info.project.name !== "폰390", "한 번만");
+  test.skip(!KO.KID_OFF, "208i: 아이 정보 켬(대표 결정 4f4cc8) — kid208i 시험이 대신 확인");
   test.setTimeout(300000);
   const sent = [];
   await page.route(/gc\.zgo|goatcounter|raw\.github|fonts\./, (r) => { sent.push(decodeURIComponent(r.request().url())); r.abort(); });
@@ -150,8 +152,13 @@ test("200 지우기 범위: 5개 구·옛 키 모두 · 옛 키 복사 안 함 �
   expect(gc, "통계 값에 가상 아이 정보").not.toMatch(/가상아이별명|가상일정제목|A123|7000000/);
   await page.goto(`/yuseong/#my`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
   expect(await page.locator("#view").innerText()).toContain("대전 5개 구 모두 포함");
-  await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(200);
-  await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(300);
+  if (KO.KID_OFF) {
+    await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(200);
+    await page.getByRole("button", { name: "이 휴대폰에서 지우기" }).click(); await page.waitForTimeout(300);
+  } else {   /* 208i: 켠 상태에서는 '아이 정보 모두 지우기'가 같은 범위(5개 구·옛 키)를 지움 */
+    await page.locator(".kid-wipe").click(); await page.waitForTimeout(200);
+    await page.locator(".kid-wipe").click(); await page.waitForTimeout(300);
+  }
   const left = await page.evaluate(() => Object.keys(localStorage).filter((k) => /(^|:)edu\.(kids|myEv|school)$/.test(k)));
   expect(left, "남은 아이 정보 키").toEqual([]);
   expect(await page.evaluate(() => localStorage.getItem("edu.region")), "아이 정보가 아닌 값은 그대로").toBe("x");

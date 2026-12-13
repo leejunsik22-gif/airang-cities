@@ -9,13 +9,14 @@ const DATA = (g, f) => path.join(__dirname, "..", "..", "data", g, f);
 async function noOutside(page) { await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()); }
 const only = (info) => test.skip(info.project.name !== "폰390", "한 번만");
 
-test("208e 알레르기 꺼짐 — 기기에 가상 값이 있어도 읽지·보여 주지 않음, 요청 0건, 값은 그대로", async ({ page }, info) => {
+test("208e→208i 기기 단위 알레르기(edu.al) 꺼짐 — 기기에 가상 값이 있어도 읽지·보여 주지 않음, 요청 0건, 값은 그대로", async ({ page }, info) => {
   only(info); test.setTimeout(120000);
   const reqs = []; page.on("request", (q) => reqs.push(decodeURIComponent(q.url()) + " " + (q.postData() || "")));
   await noOutside(page);
   await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle");
   await page.evaluate(() => { localStorage.setItem(NS + "edu.installDone", "1"); store("edu.al", "[2,5]"); store("edu.alOk", "1"); });
-  expect(await page.evaluate(() => AL_OFF)).toBe(true);
+  /* 208i(대표 결정 4f4cc8): 아이별 알레르기는 켬(AL_OFF=false). 205의 '기기 하나에 하나' 알레르기(edu.al)는 계속 꺼 둠(AL_DEVICE_OFF) */
+  expect(await page.evaluate(() => AL_DEVICE_OFF)).toBe(true);
   for (const h of ["#my", "#home", "#privacy"]) {
     await page.goto("/yuseong/" + h); await page.waitForTimeout(700);
     expect(await page.evaluate(() => myAl())).toEqual([]);

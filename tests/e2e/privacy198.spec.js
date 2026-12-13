@@ -36,8 +36,8 @@ test("198 진짜 통계 스크립트 — 아이·학원·알레르기·개인 �
     const SC = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", g, "latest.json"), "utf8")).schools.find((x) => /초등학교$/.test(x.name));
     picked.push(a1.id, a2.id); scs.push(SC.code);
     /* 1. 등록: 별명·학교·학년·알레르기 2개·학원 → 저장 */
-    await page.goto(`/${g}/#kid/new`); await page.waitForSelector("#kname");
-    await page.fill("#kname", NAME);
+    await page.goto(`/${g}/#kid/new`); await page.waitForSelector(".kid-pics");
+    await page.locator(".kid-pics button").nth(3).click(); await page.waitForTimeout(200);   /* 208i: 이름 칸 없음 → 그림 고르기 */
     await page.fill("#kq", SC.name); await page.waitForTimeout(400);
     await page.locator(`[onclick^="pickKidSchool"]`).first().click(); await page.waitForTimeout(300);
     await page.locator(`[onclick^="pickGrade"]`).first().click(); await page.waitForTimeout(300);
@@ -45,30 +45,21 @@ test("198 진짜 통계 스크립트 — 아이·학원·알레르기·개인 �
     await page.fill("#aq", a1.n); await page.waitForTimeout(400);
     await page.locator(`#ares [onclick^="pickAca"]`).first().click();
     await page.locator(`button[onclick^="saveKid"]`).first().click(); await page.waitForTimeout(900);
-    const kid = await page.evaluate((nm) => (JSON.parse(localStorage.getItem(NS + "edu.kids") || "[]").find((k) => k.name === nm) || {}).id, NAME);
+    const kid = await page.evaluate(() => (JSON.parse(localStorage.getItem(NS + "edu.kids") || "[]").slice(-1)[0] || {}).id);   /* 208i: 이름 없이 저장 — 마지막 아이 */
     expect(kid, "아이 저장됨").toBeTruthy();
     /* 2. 수정: 학원 추가 */
-    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector("#kname");
+    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector(".kid-pics");
     await page.fill("#aq", a2.n); await page.waitForTimeout(400);
     await page.locator(`#ares [onclick^="pickAca"]`).first().click();
     await page.locator(`button[onclick^="saveKid"]`).first().click(); await page.waitForTimeout(900);
-    /* 3. 개인 일정 등록 → 수정 → 삭제 */
-    await page.goto(`/${g}/#myev/new`); await page.waitForSelector("#mytitle");
-    await page.fill("#mytitle", EVT); await page.locator('input[type="date"]').first().fill("2026-12-24"); await page.waitForTimeout(300);
-    await page.locator(`button[onclick^="saveMyEv"]`).first().click(); await page.waitForTimeout(900);
-    const evId = await page.evaluate((t) => (myEvents().find((e) => e.title === t) || {}).id, EVT);
-    expect(evId, "개인 일정 저장됨").toBeTruthy();
-    await page.goto(`/${g}/#myev/${evId}`); await page.waitForSelector("#mytitle");
-    await page.fill("#mytitle", EVT2); await page.locator(`button[onclick^="saveMyEv"]`).first().click(); await page.waitForTimeout(900);
-    await page.goto(`/${g}/#myev/${evId}`); await page.waitForSelector("#mytitle");
-    await page.locator(`button[onclick^="delMyEv"]`).first().click(); await page.waitForTimeout(900);
+    /* 3. 개인 일정(자유 글) — 208i: 계속 쉼(MYEV_OFF), kid208i 가 화면·단추 없음을 확인 */
     /* 4. 재접속 */
     await page.evaluate(() => localStorage.removeItem(NS + "edu.acaReported"));
     await page.goto(`/${g}/#home`); await page.reload(); await page.waitForLoadState("networkidle"); await page.waitForTimeout(900);
     /* 5. 아이 화면 학원·학교 보기, 삭제 */
     await page.goto(`/${g}/#aca/${a1.id}`); await page.waitForTimeout(700);
     await page.goto(`/${g}/#school/${SC.code}`); await page.waitForTimeout(700);
-    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector("#kname");
+    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector(".kid-pics");
     await page.locator(`button[onclick^="deleteKid"]`).first().click(); await page.waitForTimeout(900);
   }
   await page.waitForTimeout(1500);
