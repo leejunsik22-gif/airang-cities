@@ -764,10 +764,11 @@ const AL_OFF = true;
 function kidCanAdd(n) { return !KID_OFF && n < MAX_KIDS; }
 /* 200f(클로드 검수자 HYO-016 Q2): 아이 정보가 들어 있던 저장 키. 구 이름이 붙은 것(예: yuseong:edu.kids)과 옛 키(edu.kids) 모두 */
 const KID_KEYS = ["edu.kids", "edu.myEv", "edu.school"];
+const AL_KEYS = ["edu.al", "edu.alOk"];   /* 208f(피트 HYO-030): 알레르기 기능이 꺼진 동안 옛 키 옮기기에서도 읽지·복사하지 않음 */
 // 예전 저장값(구 구분 없음, 시범 운영 초기 등록분) → 처음 여는 구로 한 번만 복사. 원본 키는 지우지 않는다(되돌리기 가능).
 (function migrateLegacy() { try {
   if (localStorage.getItem("airang.nsMigrated")) return;   // 이미 어느 구로 옮김
-  const legacy = Object.keys(localStorage).filter(k => k.startsWith("edu.") && !k.includes(":") && !(KID_OFF && KID_KEYS.includes(k)));   /* 200f: 쉬는 동안 아이 정보는 복사하지 않음 */
+  const legacy = Object.keys(localStorage).filter(k => k.startsWith("edu.") && !k.includes(":") && !(KID_OFF && KID_KEYS.includes(k)) && !(AL_OFF && AL_KEYS.includes(k)));   /* 200f: 쉬는 동안 아이 정보는 복사하지 않음 · 208f: 알레르기 꺼진 동안 알레르기 키도 */
   if (!legacy.length) return;
   legacy.forEach(k => { if (localStorage.getItem(NS + k) === null) localStorage.setItem(NS + k, localStorage.getItem(k)); });
   localStorage.setItem("airang.nsMigrated", NS + new Date().toISOString().slice(0, 10));
@@ -1496,8 +1497,9 @@ function kidOffCard() {
 let kidDelAsk = false;
 function kidOldDelete() {
   if (!kidDelAsk) { kidDelAsk = true; toast("한 번 더 누르면 이 휴대폰에서 지워요. 되돌릴 수 없어요"); return; }
-  try { kidOldKeys().forEach(k => localStorage.removeItem(k)); } catch (e) {}
-  kidDelAsk = false; toast("지웠어요"); render();
+  let ok = true;   /* 208f(피트 HYO-030): 지운 뒤 다시 확인해 남아 있으면 성공이라고 하지 않음 */
+  try { const ks = kidOldKeys(); ks.forEach(k => localStorage.removeItem(k)); ok = ks.every(k => localStorage.getItem(k) === null); } catch (e) { ok = false; }
+  kidDelAsk = false; toast(ok ? "지웠어요" : "지우지 못했어요. 브라우저 설정에서 이 사이트 데이터를 지워 주세요"); render();
 }
 /* 205(2026-12-12 대표 지시): 휴대폰을 바꾸거나 기록을 지워도 되살릴 수 있게 '내 정보 백업·불러오기'. 서버를 거치지 않음(복사·파일 저장·붙여 넣기만).
    208e(2026-12-13 대표 결정 d2a2f0·7b87ee 21:37): 백업 코드는 평문이라 메신저 등으로 밖에 나갈 수 있다 →
@@ -1505,7 +1507,9 @@ function kidOldDelete() {
    옛 백업 코드에 그런 값이 있어도 불러올 때 버린다. 아이 정보(edu.kids 등)는 담지 않음. */
 const BK_KEYS = ["edu.favs", "edu.region"];
 const BK_FAV_OK = ["ev", "event", "lib", "library", "bene"];   /* 행사체험·도서관·지원혜택(지원혜택은 기능 승인 때 재검토) */
-function bkFavs(v) { try { const a = JSON.parse(v); return Array.isArray(a) ? a.filter(f => f && typeof f === "object" && BK_FAV_OK.includes(f.t)) : null; } catch (e) { return null; } }
+function bkFavs(v) {   /* 208f(피트 HYO-030): 허용 종류만, 그리고 담는 칸도 k·t·id·n·route·at 로 제한(sub 등 다른 칸·덧붙은 값은 버림) */
+  const S = (x, n) => String(x == null ? "" : x).slice(0, n);
+  try { const a = JSON.parse(v); return Array.isArray(a) ? a.filter(f => f && typeof f === "object" && BK_FAV_OK.includes(f.t)).map(f => ({ k: S(f.k, 200), t: f.t, id: S(f.id, 200), n: S(f.n, 100), route: S(f.route, 200), at: S(f.at, 10) })).filter(f => f.k === f.t + ":" + f.id) : null; } catch (e) { return null; } }
 function bkMake() { const o = { v: 1, app: "hyoforest", gu: NS.slice(0, -1), at: new Date().toISOString().slice(0, 10), d: {} }; BK_KEYS.forEach(k => { let v = store(k); if (v != null && k === "edu.favs") { const f = bkFavs(v); v = f && f.length ? JSON.stringify(f) : null; } if (v != null) o.d[k] = v; }); let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(c => { bin += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function bkApply(txt) {
   try {
@@ -1518,8 +1522,10 @@ function bkApply(txt) {
       if (!BK_KEYS.includes(k) || typeof v !== "string" || v.length > 30000 || /[<>`\\]/.test(v)) continue;
       if (k === "edu.favs") {   /* 208e: 허용 종류만 받고, 이 기기에 이미 저장한 다른 것(학교·학원·병원)은 그대로 둠 */
         const inF = bkFavs(v); if (!inF || !inF.length) continue;
-        const cur = favs(), keys = new Set(cur.map(x => x.k)); const add = inF.filter(f => !keys.has(f.k)).map(f => ({ k: String(f.k), t: f.t, id: f.id, n: String(f.n || ""), sub: String(f.sub || ""), route: String(f.route || ""), at: String(f.at || "") }));
-        store(k, JSON.stringify([...add, ...cur].slice(0, 100))); n++; continue;
+        const cur = favs(), keys = new Set(cur.map(x => x.k)); const room = Math.max(0, 100 - cur.length);   /* 208f: 이미 저장한 것은 그대로, 남은 자리만 채움(밀어내지 않음) */
+        const add = inF.filter(f => !keys.has(f.k)).slice(0, room).map(f => Object.assign({ sub: "" }, f));
+        if (!add.length) continue;
+        store(k, JSON.stringify([...cur, ...add])); n++; continue;
       }
       store(k, v); n++;
     }
