@@ -391,7 +391,7 @@ test("208i-p 처리방침 — 운영 주체 확인 칸·5번 위탁/국외 이�
     await page.goto(`/${g}/#privacy`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
     const t = await page.locator("#view").innerText();
     for (const w of ["개인 〔운영자 성명 — 대표 확인〕", "개인정보 보호책임자: 운영자 〔운영자 성명 — 대표 확인〕 본인", "hyoforest.kr@gmail.com",
-      "Cloudflare, Inc.(미국)", "미국 동부", "동부 북아메리카", "180일", "1일 뒤 삭제 대상", "'문의하기'를 쓰지 않으면", "〔법률 확인 중〕",
+      "Cloudflare, Inc.(미국)", "북아메리카 동부(Cloudflare 지역 표기: 동부 북아메리카)", "180일", "1일 뒤 삭제 대상", "'문의하기'를 쓰지 않으면", "〔법률 확인 중〕",
       "GoatCounter", "아일랜드", "핀란드/독일", "최대 8시간", "GitHub, Inc.(미국", "Google LLC(미국", "GoatCounter·GitHub·Google로 가지 않아요",
       "그 사이트의 처리방침을 따라요", "저장 거부 방법", "gc.zgo.at", "막아도 효숲은 그대로 쓸 수 있어요", "〔시행일〕", "초안"]) expect(t, `${g} ${w}`).toContain(w);
     for (const w of ["〔저장 지역〕", "〔운영 회사·국가〕", "〔국외 이전 세부", "〔저장 거부 방법 안내 문구 확인〕", "곁나루 개인정보 담당"]) expect(t, `${g} ${w}`).not.toContain(w);
@@ -455,4 +455,32 @@ test("가벼움3 — 잠긴 마이 화면에는 '0/5명'·'아직 등록한 아�
   await page.evaluate(() => render()); await page.waitForTimeout(200);
   const t2 = await page.locator("#view").innerText();
   expect(t2).toContain("1/5명"); expect(t2).toContain("첫째");
+});
+
+/* ───── HYO-035(피트 필수 안전): 평문·암호문이 함께 남고 평문 삭제가 계속 실패할 때 ───── */
+test("HYO-035 — 남은 평문을 계속 못 지워도 화면은 암호문만 쓰고, 경고·'모두 지우기' 안내, 지우기 실패도 실패 안내", async ({ page }, info) => {
+  only(info); test.setTimeout(150000);
+  await setup(page);
+  await addKid(page, { aca: false });
+  await page.evaluate(() => lockSet("1470"));
+  /* 평문 사본을 다른 값(학년 5)으로 심고, 이후 모든 '아이 정보 지우기'가 실패하도록(removeItem 무시·setItem 예외) */
+  await page.evaluate(() => localStorage.setItem(NS + "edu.kids", JSON.stringify([{ id: "kLEFT", pic: 4, color: 1, code: "", grade: 5, gy: 2026, al: [9], acas: [] }])));
+  await page.addInitScript(() => { const rm = Storage.prototype.removeItem, st = Storage.prototype.setItem;
+    Storage.prototype.removeItem = function (k) { if (/edu\.(kids|kidsLock)$/.test(k)) return; return rm.call(this, k); };
+    Storage.prototype.setItem = function (k, v) { if (/edu\.kids$/.test(k)) throw new Error("가상 실패"); return st.call(this, k, v); }; });
+  await page.reload(); await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => ({ left: kidLeftover(), flag: KID_LEFTOVER, kids: kids().length })), "남음 감지·잠긴 동안 아무것도 안 읽음").toEqual({ left: true, flag: true, kids: 0 });
+  await expect(page.locator("#toast")).toContainText("안전하게 정리하지 못했어요", { timeout: 6000 });
+  await page.goto("/yuseong/#my"); await page.waitForTimeout(400);
+  await expect(page.locator(".kid-leftover")).toContainText("'모두 지우기'를 눌러 주세요");
+  await expect(page.locator(".kid-wipe")).toBeVisible();
+  /* 열어도 쓰는 것은 암호문 값(학년 2)뿐, 평문(kLEFT·학년 5·알레르기 9)은 안 쓰임 */
+  expect(await page.evaluate(() => lockTry("1470"))).toBe(true);
+  const k = await page.evaluate(() => kids());
+  expect(k.map((x) => x.id)).not.toContain("kLEFT"); expect(k[0].grade).toBe(2); expect(k[0].al).toEqual([2, 5]);
+  await page.evaluate(() => render()); await page.waitForTimeout(200);
+  await expect(page.locator(".kid-leftover")).toBeVisible();
+  /* 모두 지우기도 실패 → 실패 안내(성공 알림 없음) */
+  await page.locator(".kid-wipe").click(); await page.locator(".kid-wipe").click();
+  await expect(page.locator("#toast")).toContainText("지우지 못했어요");
 });

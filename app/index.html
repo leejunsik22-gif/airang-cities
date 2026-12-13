@@ -955,11 +955,14 @@ function saveKids(list) {
 }
 /* 208i: 예전 판에서 저장된 아이 정보(이름·별명·잠금 없이 저장된 학원 요일·시간 등)가 남아 있으면,
    앱을 열 때 허용 칸만 남기고 다시 저장(아이 자체는 지우지 않음). 잠금이 켜져 있으면 손대지 않음(암호문). */
-let KID_SCRUBBED = false;
+let KID_SCRUBBED = false, KID_LEFTOVER = false;
+/* HYO-035(피트 필수): 잠금(암호문)이 있는데 평문 사본이 남아 지워지지 않는지. 확인 자체가 실패해도 '남음'으로 본다.
+   남아 있어도 화면은 암호문(잠금)만 쓰고 평문은 읽지 않으며, 마이 화면·알림으로 '모두 지우기'를 안내한다 */
+function kidLeftover() { if (KID_OFF || !lockOn()) return false; try { return localStorage.getItem(NS + KEY_KIDS) !== null; } catch (e) { return true; } }
 function kidScrub() {
   if (KID_OFF) return;
   /* 208i(피트 HYO-034): 잠금(암호문)이 있으면 평문은 읽지 않으며, 전환 실패로 평문이 남아 있으면 열 때마다 지운다 */
-  if (lockOn()) { try { if (localStorage.getItem(NS + KEY_KIDS) !== null) localStorage.removeItem(NS + KEY_KIDS); } catch (e) {} return; }
+  if (lockOn()) { try { if (localStorage.getItem(NS + KEY_KIDS) !== null) localStorage.removeItem(NS + KEY_KIDS); } catch (e) {} KID_LEFTOVER = kidLeftover(); return; }
   try { const raw = store(KEY_KIDS); if (!raw) return; let list = JSON.parse(raw); if (!Array.isArray(list)) list = [];
     const clean = JSON.stringify(list.map(k => kidClean(k, false)).filter(Boolean).slice(0, MAX_KIDS));
     if (clean !== raw) { store(KEY_KIDS, clean); KID_SCRUBBED = store(KEY_KIDS) === clean; } } catch (e) {}
@@ -1716,14 +1719,15 @@ function bkFileIn(inp) { const f = inp.files && inp.files[0]; if (!f || f.size >
 let LP = null;   /* { mode: "set"|"confirm"|"open", pin, first } */
 function kidLockCard() {
   if (KID_OFF) return "";
+  const left = kidLeftover() ? `<div class="kid-leftover" role="alert" style="margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#8A1C1C;font-size:13px;line-height:1.6"><b>이 휴대폰에서 아이 정보를 안전하게 정리하지 못했어요.</b> 아래 '모두 지우기'를 눌러 주세요. 지우지 못하면 브라우저 설정에서 이 사이트 데이터를 지워 주세요.</div>` : "";
   const note = `<p class="lock-note" style="font-size:12px;color:var(--muted);line-height:1.6;margin:8px 2px 0">아이 정보는 <b>이 휴대폰 브라우저 안에만</b> 있어요. 효숲은 '우리 아이'에서 고른 값을 서버로 보내거나 저장하지 않아요. 같은 휴대폰을 쓰는 다른 사람은 볼 수 있으니 <b>잠금 번호를 켜 두기를 권해요</b>(4자리 잠금은 같은 휴대폰을 잠깐 보는 사람을 막는 용도예요. 열어 둔 뒤 화면을 벗어나거나 5분 동안 쓰지 않으면 다시 잠겨요). 백업 코드·옮기기에는 아이 정보가 담기지 않아요.</p>`;
   const wipe = `<button class="btn btn-soft kid-wipe" style="width:100%;height:44px;margin-top:8px;font-size:13px;color:var(--coral-ink)" onclick="kidWipeAsk()">${kidWipeArm ? "한 번 더 누르면 이 휴대폰의 아이 정보를 모두 지워요({{f.sidoAll}} 모두 포함 · 되돌릴 수 없어요)" : "이 휴대폰에서 아이 정보 모두 지우기 ({{f.sidoAll}} 모두 포함)"}</button>`;
   if (!lockOn()) return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px"><b>🔒 잠금 번호 (선택)</b><div style="font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6">4자리 번호로 아이 정보를 암호화해 저장해요. 학원 <b>요일·시간</b>은 잠금을 켜야 저장돼요.</div>
       <button class="btn btn-3d" style="width:100%;height:44px;margin-top:10px;font-size:14px" onclick="lockPad('set')">잠금 번호 켜기</button>${wipe}${note}</div>`;
-  if (!lockOpen()) return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px"><b>🔒 아이 정보가 잠겨 있어요</b>
+  if (!lockOpen()) return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px">${left}<b>🔒 아이 정보가 잠겨 있어요</b>${left ? wipe : ""}
       <button class="btn btn-3d" style="width:100%;height:44px;margin-top:10px;font-size:14px" onclick="lockPad('open')">번호 넣고 열기</button>
       <button class="btn btn-soft" style="width:100%;height:44px;margin-top:8px;font-size:13px;color:var(--coral-ink)" onclick="lockForgot()">${kidWipeArm ? "한 번 더 누르면 이 휴대폰의 아이 정보를 모두 지우고 처음부터 다시 넣어요({{f.sidoAll}} 모두 · 되돌릴 수 없어요)" : "번호를 잊었어요 (지우고 다시 입력)"}</button>${note}</div>`;
-  return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px"><b>🔒 잠금 켜짐 · 열려 있음</b><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-soft" style="flex:1;height:42px;font-size:13px" onclick="lockClose();render()">지금 잠그기</button><button class="btn btn-soft" style="flex:1;height:42px;font-size:13px" onclick="lockOffAsk()">잠금 끄기</button></div>${wipe}${note}</div>`;
+  return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px">${left}<b>🔒 잠금 켜짐 · 열려 있음</b><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-soft" style="flex:1;height:42px;font-size:13px" onclick="lockClose();render()">지금 잠그기</button><button class="btn btn-soft" style="flex:1;height:42px;font-size:13px" onclick="lockOffAsk()">잠금 끄기</button></div>${wipe}${note}</div>`;
 }
 function lockPad(mode) {
   closeSheet(); LP = { mode, pin: "", first: "" };
@@ -2913,7 +2917,7 @@ function viewPrivacy() {
     ${T("3. 만 14세 미만 아동의 정보", L([(KID_OFF ? "만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두)." : "운영자는 만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요. 보호자가 '우리 아이'에 고른 학교·학년·학원·시간·급식 알레르기 번호는 보호자 휴대폰 안에만 남고 운영자에게 전달되지 않아요."), "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
     ${T("4. 제3자 제공", L(["이용자의 개인정보를 제3자에게 제공하지 않아요."]))}
     ${T("5. 처리 위탁·국외 이전 " + need("법률 확인 중"), L([
-      "<b>Cloudflare, Inc.(미국)</b> — 효숲 화면 전달과 '문의하기' 글 보관을 맡겨요. 보관 장소: 미국 동부(문의 저장소 지역 '동부 북아메리카'). 옮기는 항목: 문의 글·문의 종류·고른 구·문의를 연 화면 이름·접수 시각, 도배 방지용으로 바꾼 접속 값. 때·방법: 화면을 열 때와 문의를 보낼 때 인터넷으로 전송. 보관 기간: 문의 접수 180일 뒤 삭제 대상, 바꾼 접속 값 1일 뒤 삭제 대상. 거부 방법: '문의하기'를 쓰지 않으면 문의 글은 옮겨지지 않아요(화면 전달 때의 접속 정보는 서비스 이용에 꼭 필요해요).",
+      "<b>Cloudflare, Inc.(미국)</b> — 효숲 화면 전달과 '문의하기' 글 보관을 맡겨요. 보관 장소: 북아메리카 동부(Cloudflare 지역 표기: 동부 북아메리카). 옮기는 항목: 문의 글·문의 종류·고른 구·문의를 연 화면 이름·접수 시각, 도배 방지용으로 바꾼 접속 값. 때·방법: 화면을 열 때와 문의를 보낼 때 인터넷으로 전송. 보관 기간: 문의 접수 180일 뒤 삭제 대상, 바꾼 접속 값 1일 뒤 삭제 대상. 거부 방법: '문의하기'를 쓰지 않으면 문의 글은 옮겨지지 않아요(화면 전달 때의 접속 정보는 서비스 이용에 꼭 필요해요).",
       "<b>이용자 브라우저가 직접 접속하는 해외 서비스</b>(접속 주소 등 접속 정보만 전달돼요) — GoatCounter(방문 통계, 아일랜드에서 운영·핀란드/독일 서버, 접속 주소(IP)는 메모리에서 최대 8시간 처리한 뒤 버리고 저장하지 않음) · GitHub, Inc.(미국, 학교·학원 등 공공 자료 파일) · Google LLC(미국, 화면 글꼴 파일)",
       "아이 정보('우리 아이'에 고른 값)와 문의 글은 GoatCounter·GitHub·Google로 가지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">네이버 지도·검색, 정부 사이트 같은 바깥 링크는 누르면 그 사이트로 이동하며, 그 뒤의 정보 처리는 그 사이트의 처리방침을 따라요.</p>`)}
     ${T("6. 파기", "기한이 지난 문의·접속 값은 다음 문의가 접수되거나 관리자가 접수함을 열 때 서버가 다시 살릴 수 없게 지워요(실제로 지워지는 날은 조금 늦을 수 있어요). 기기 안 정보는 앱 안 지우기 단추나 브라우저 데이터 삭제로 지워요.")}
@@ -3839,6 +3843,7 @@ window.addEventListener("appinstalled", () => { installEvt = null; store("edu.in
 document.querySelectorAll(".navi").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 window.addEventListener("hashchange", render);
 kidScrub();   /* 208i: 예전 판의 아이 이름 등 허용 밖 칸을 기기에서 정리 */
+if (KID_LEFTOVER) setTimeout(() => toast("이 휴대폰에서 아이 정보를 안전하게 정리하지 못했어요. 마이 화면에서 '모두 지우기'를 눌러 주세요"), 2500);
 if (KID_SCRUBBED) setTimeout(() => toast("새 판 안내: 예전에 적은 아이 이름·별명은 이 휴대폰에서 지웠어요. 아이 정보(학교·학년 등)는 그대로예요"), 1500);   /* 피트 HYO-033: 첫 갱신 때 알림 */
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; render(); });
 
