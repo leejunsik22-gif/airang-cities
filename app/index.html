@@ -1498,7 +1498,11 @@ let kidDelAsk = false;
 function kidOldDelete() {
   if (!kidDelAsk) { kidDelAsk = true; toast("한 번 더 누르면 이 휴대폰에서 지워요. 되돌릴 수 없어요"); return; }
   let ok = true;   /* 208f(피트 HYO-030): 지운 뒤 다시 확인해 남아 있으면 성공이라고 하지 않음 */
-  try { const ks = kidOldKeys(); ks.forEach(k => localStorage.removeItem(k)); ok = ks.every(k => localStorage.getItem(k) === null); } catch (e) { ok = false; }
+  try {   /* 208g(피트 HYO-031): 목록 조회 자체가 실패하면(저장 공간 접근 오류) 빈 목록이 아니라 실패로 본다 */
+    const all = Object.keys(localStorage);
+    const ks = all.filter(k => KID_KEYS.some(x => k === x || k.endsWith(":" + x))).filter(k => { const v = localStorage.getItem(k); return !!v && v !== "[]"; });
+    ks.forEach(k => localStorage.removeItem(k)); ok = ks.every(k => localStorage.getItem(k) === null);
+  } catch (e) { ok = false; }
   kidDelAsk = false; toast(ok ? "지웠어요" : "지우지 못했어요. 브라우저 설정에서 이 사이트 데이터를 지워 주세요"); render();
 }
 /* 205(2026-12-12 대표 지시): 휴대폰을 바꾸거나 기록을 지워도 되살릴 수 있게 '내 정보 백업·불러오기'. 서버를 거치지 않음(복사·파일 저장·붙여 넣기만).
@@ -1507,10 +1511,24 @@ function kidOldDelete() {
    옛 백업 코드에 그런 값이 있어도 불러올 때 버린다. 아이 정보(edu.kids 등)는 담지 않음. */
 const BK_KEYS = ["edu.favs", "edu.region"];
 const BK_FAV_OK = ["ev", "event", "lib", "library", "bene"];   /* 행사체험·도서관·지원혜택(지원혜택은 기능 승인 때 재검토) */
-function bkFavs(v) {   /* 208f(피트 HYO-030): 허용 종류만, 그리고 담는 칸도 k·t·id·n·route·at 로 제한(sub 등 다른 칸·덧붙은 값은 버림) */
-  const S = (x, n) => String(x == null ? "" : x).slice(0, n);
-  try { const a = JSON.parse(v); return Array.isArray(a) ? a.filter(f => f && typeof f === "object" && BK_FAV_OK.includes(f.t)).map(f => ({ k: S(f.k, 200), t: f.t, id: S(f.id, 200), n: S(f.n, 100), route: S(f.route, 200), at: S(f.at, 10) })).filter(f => f.k === f.t + ":" + f.id) : null; } catch (e) { return null; } }
-function bkMake() { const o = { v: 1, app: "hyoforest", gu: NS.slice(0, -1), at: new Date().toISOString().slice(0, 10), d: {} }; BK_KEYS.forEach(k => { let v = store(k); if (v != null && k === "edu.favs") { const f = bkFavs(v); v = f && f.length ? JSON.stringify(f) : null; } if (v != null) o.d[k] = v; }); let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(c => { bin += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function bkFavs(v) {   /* 208f(피트 HYO-030): 허용 종류만, 담는 칸도 k·t·id·n·route·at 로 제한(sub 등 다른 칸·덧붙은 값은 버림)
+     208g(피트 HYO-031): 값도 형식 검사 — 범위 밖 값이 있는 항목은 통째로 버림(내보내기·불러오기 모두) */
+  const BAD = /[<>`\\\u0000-\u001f]/;
+  const ok = f => f && typeof f === "object" && BK_FAV_OK.includes(f.t)
+    && typeof f.id === "string" && f.id.length > 0 && f.id.length <= 120 && !BAD.test(f.id) && f.k === f.t + ":" + f.id
+    && typeof f.n === "string" && f.n.length > 0 && f.n.length <= 80 && !BAD.test(f.n)
+    && (f.route == null || f.route === "" || (typeof f.route === "string" && f.route.length <= 120 && new RegExp("^" + f.t + "(/[^\\s<>`\\\\]*)?$").test(f.route)))
+    && (f.at == null || f.at === "" || /^\d{4}-\d{2}-\d{2}$/.test(String(f.at)));
+  try { const a = JSON.parse(v); return Array.isArray(a) ? a.map(f => f && typeof f === "object" && typeof f.id === "number" && isFinite(f.id) ? Object.assign({}, f, { id: String(f.id) }) : f).filter(ok).map(f => ({ k: f.k, t: f.t, id: f.id, n: f.n, route: f.route || "", at: f.at || "" })) : null; } catch (e) { return null; } }   /* 숫자 id 는 글자로 */
+function bkRegion(v) {   /* 208g(피트 HYO-031): 관심 지역은 {gu, dong} 형식·한글 구/군·동/읍/면 이름만(아니면 담지도 받지도 않음) */
+  try { const r = JSON.parse(v); if (!r || typeof r !== "object" || Array.isArray(r)) return null;
+    const keys = Object.keys(r); if (keys.some(k => k !== "gu" && k !== "dong")) return null;
+    const gu = r.gu == null ? "" : r.gu, dong = r.dong == null ? "" : r.dong;
+    if (typeof gu !== "string" || typeof dong !== "string") return null;
+    if (gu && !(GUS.includes(gu) || /^[가-힣]{1,6}(구|군)$/.test(gu))) return null;
+    if (dong && !/^[가-힣0-9]{1,10}(동|읍|면|가|리)$/.test(dong)) return null;
+    return JSON.stringify({ gu, dong }); } catch (e) { return null; } }
+function bkMake() { const o = { v: 1, app: "hyoforest", gu: NS.slice(0, -1), at: new Date().toISOString().slice(0, 10), d: {} }; BK_KEYS.forEach(k => { let v = store(k); if (v != null && k === "edu.favs") { const f = bkFavs(v); v = f && f.length ? JSON.stringify(f) : null; } if (v != null && k === "edu.region") v = bkRegion(v); if (v != null) o.d[k] = v; }); let bin = ""; new TextEncoder().encode(JSON.stringify(o)).forEach(c => { bin += String.fromCharCode(c); }); return "HYOSUP1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function bkApply(txt) {
   try {
     const m = String(txt || "").match(/HYOSUP1-([\w-]+)/); if (!m) return 0;
@@ -1519,7 +1537,7 @@ function bkApply(txt) {
     if (!o || o.app !== "hyoforest" || typeof o.d !== "object") return 0;
     let n = 0;
     for (const [k, v] of Object.entries(o.d)) {
-      if (!BK_KEYS.includes(k) || typeof v !== "string" || v.length > 30000 || /[<>`\\]/.test(v)) continue;
+      if (!BK_KEYS.includes(k) || typeof v !== "string" || v.length > 30000 || (k !== "edu.favs" && /[<>`\\]/.test(v))) continue;   /* 208g: 저장 목록은 항목마다 검사(bkFavs) — 나쁜 항목만 버림 */
       if (k === "edu.favs") {   /* 208e: 허용 종류만 받고, 이 기기에 이미 저장한 다른 것(학교·학원·병원)은 그대로 둠 */
         const inF = bkFavs(v); if (!inF || !inF.length) continue;
         const cur = favs(), keys = new Set(cur.map(x => x.k)); const room = Math.max(0, 100 - cur.length);   /* 208f: 이미 저장한 것은 그대로, 남은 자리만 채움(밀어내지 않음) */
@@ -1527,6 +1545,7 @@ function bkApply(txt) {
         if (!add.length) continue;
         store(k, JSON.stringify([...cur, ...add])); n++; continue;
       }
+      if (k === "edu.region") { const r = bkRegion(v); if (!r) continue; store(k, r); n++; continue; }   /* 208g */
       store(k, v); n++;
     }
     return n;
