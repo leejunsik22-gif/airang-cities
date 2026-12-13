@@ -654,7 +654,8 @@ window.addEventListener("message", e => {
 });
 const GC_PROXY = { count(o) {
   const m = { path: String(o.path || ""), title: String(o.title || "") }; if (o.event) m.event = true;
-  if (document.referrer && !/^https?:\/\/[^/]*(hyoforest|airang)/.test(document.referrer)) m.referrer = document.referrer;
+  /* 208i(피트 HYO-034): 들어온 곳은 주소 전체가 아니라 도메인 이름만 */
+  try { const h = document.referrer ? new URL(document.referrer).hostname : ""; if (h && !/(hyoforest|airang)/.test(h) && h !== location.hostname) m.referrer = "https://" + h + "/"; } catch (e) {}
   if (GC_READY) GC_FRAME.contentWindow.postMessage({ gc: m }, "*"); else if (GC_Q.length < 50) GC_Q.push(m);
 } };
 function gc(fn) {
@@ -955,10 +956,12 @@ function saveKids(list) {
    앱을 열 때 허용 칸만 남기고 다시 저장(아이 자체는 지우지 않음). 잠금이 켜져 있으면 손대지 않음(암호문). */
 let KID_SCRUBBED = false;
 function kidScrub() {
-  if (KID_OFF || lockOn()) return;
+  if (KID_OFF) return;
+  /* 208i(피트 HYO-034): 잠금(암호문)이 있으면 평문은 읽지 않으며, 전환 실패로 평문이 남아 있으면 열 때마다 지운다 */
+  if (lockOn()) { try { if (localStorage.getItem(NS + KEY_KIDS) !== null) localStorage.removeItem(NS + KEY_KIDS); } catch (e) {} return; }
   try { const raw = store(KEY_KIDS); if (!raw) return; let list = JSON.parse(raw); if (!Array.isArray(list)) list = [];
     const clean = JSON.stringify(list.map(k => kidClean(k, false)).filter(Boolean).slice(0, MAX_KIDS));
-    if (clean !== raw) { store(KEY_KIDS, clean); KID_SCRUBBED = true; } } catch (e) {}
+    if (clean !== raw) { store(KEY_KIDS, clean); KID_SCRUBBED = store(KEY_KIDS) === clean; } } catch (e) {}
 }
 function kids() {
   if (KID_OFF) return [];   /* 200: 저장된 자료는 읽지도 쓰지도 않음(지우지 않음) */
@@ -996,7 +999,7 @@ async function lockSet(pin) {   /* 잠금 켜기: 지금 아이 정보를 암호
   /* 208i(피트 HYO-033 필수): 평문 사본이 안 지워지면 암호문·평문이 둘 다 남지 않게 잠금 켜기를 되돌림(평문은 그대로, 잠금 없음) */
   let gone = false; try { localStorage.removeItem(NS + KEY_KIDS); gone = localStorage.getItem(NS + KEY_KIDS) === null; } catch (e) { gone = false; }
   if (!gone) { try { localStorage.removeItem(NS + LOCK_KEY); } catch (e) {} KIDS_MEM = null; LOCK_CK = null; return false; }
-  return true;
+  lockIdleKick(); return true;
 }
 async function lockTry(pin) {   /* 잠금 풀기 → true / false / "wait" */
   if (!lockOn()) return false;
@@ -1020,7 +1023,7 @@ function lockClose() {   /* 208i(피트 HYO-033): 키·아이 정보뿐 아니�
 }
 /* 208i(제미나이 HYO-033 필수): 자동 다시 잠김 — 화면을 벗어나면(다른 앱·탭·화면 꺼짐) 바로, 화면에 있어도 5분 동안 손대지 않으면 */
 const LOCK_IDLE = 5 * 60 * 1000; let lockIdleT = 0;
-function lockAuto(why) { if (!lockOpen()) return; lockClose(); try { if (/^#(kid|my)/.test(location.hash) || !location.hash) render(); } catch (e) {} if (why === "idle") toast("5분 동안 쓰지 않아 아이 정보를 다시 잠갔어요"); }
+function lockAuto(why) { if (!lockOpen()) return; lockClose(); try { closeSheet(); render(); } catch (e) {}   /* 208i(피트 HYO-034): 홈·학교 화면 등 어느 화면이든 다시 그려 아이 정보·알레르기 표시를 숨김 */ if (why === "idle") toast("5분 동안 쓰지 않아 아이 정보를 다시 잠갔어요"); }
 function lockIdleKick() { clearTimeout(lockIdleT); if (lockOpen()) lockIdleT = setTimeout(() => lockAuto("idle"), LOCK_IDLE); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") lockAuto("hidden"); });
 window.addEventListener("pagehide", () => lockAuto("hidden"));

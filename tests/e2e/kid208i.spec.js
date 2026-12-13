@@ -351,3 +351,34 @@ test("208i 보완 — 통계 격리 틀은 저장 칸·화면에 닿지 못함, 
   const all = [hrefs, body, cached, ...rec.req].join("\n");
   for (const w of [k.id, "\"al\":[2,5]", ACA ? `"id":"${ACA.id}","n"` : "없음없음"]) expect(all, w)   /* 앱 코드 안의 키 이름(edu.kids)은 값이 아니므로 제외 */.not.toContain(w);
 });
+
+/* ───── 208i 보완 2(피트 HYO-034, 3AI 재검수 횟수 끝 — 클로드 자체 시험만) ───── */
+test("208i 보완2 — 자동 잠김은 홈 화면 표시도 숨김·잠금 켠 직후부터 5분 타이머·전환 실패로 둘 다 남아도 열 때 평문 지움·들어온 곳은 도메인만", async ({ page }, info) => {
+  only(info); test.setTimeout(150000);
+  await setup(page);
+  await addKid(page, { aca: false });
+  await page.clock.install();
+  await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => lockSet("7878"))).toBe(true);
+  await page.goto("/yuseong/#home"); await page.waitForTimeout(300);
+  /* 잠금 켠 직후 아무것도 안 해도 5분 뒤 잠김 */
+  await page.clock.fastForward(5 * 60 * 1000 + 1000);
+  expect(await page.evaluate(() => lockOpen()), "켠 직후 무동작 5분").toBe(false);
+  await expect(page.locator("#view")).toContainText("잠김");
+  /* 홈에서 열고 → 화면 벗어남 → 홈 화면이 잠김 표시로 바뀜 */
+  expect(await page.evaluate(() => lockTry("7878"))).toBe(true);
+  await page.evaluate(() => render()); await page.waitForTimeout(200);
+  await expect(page.locator("#view")).not.toContainText("우리 아이 정보 잠김");
+  await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); delete document.visibilityState; });
+  await expect(page.locator("#view")).toContainText("우리 아이 정보 잠김");
+  /* 끄기 중 두 삭제 모두 실패 → 평문·암호문 공존 → 다시 열면 평문 지움(암호문만 남음) */
+  expect(await page.evaluate(() => lockTry("7878"))).toBe(true);
+  const r = await page.evaluate(async () => { const rm = Storage.prototype.removeItem; Storage.prototype.removeItem = function () {}; const ok = await lockOff(); Storage.prototype.removeItem = rm; return { ok, both: !!localStorage.getItem(NS + "edu.kids") && !!localStorage.getItem(NS + "edu.kidsLock") }; });
+  expect(r).toEqual({ ok: false, both: true });
+  await page.reload(); await page.waitForLoadState("networkidle");
+  const s = await LS(page);
+  expect(s["yuseong:edu.kids"], "다시 열면 남은 평문 지움").toBeUndefined(); expect(s["yuseong:edu.kidsLock"]).toBeTruthy();
+  /* 들어온 곳: 도메인만 */
+  const ref = await page.evaluate(() => { Object.defineProperty(document, "referrer", { value: "https://search.example.com/q?x=%EA%B0%80%EC%83%81", configurable: true }); GC_READY = false; GC_Q.length = 0; GC_PROXY.count({ path: "/home", title: "t" }); return GC_Q[0]; });
+  expect(ref).toEqual({ path: "/home", title: "t", referrer: "https://search.example.com/" });
+});
