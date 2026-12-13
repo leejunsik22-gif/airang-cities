@@ -74,6 +74,11 @@ def tokens(city):
     t["f.sidoShort"] = sido
     t["f.sidoFull"] = SIDOS[sido][0]
     t["f.sgg"] = c.get("sgg", c["name"] + SIDOS[sido][2])
+    # 205: 시·도 지역번호(regions/<태그>.json 의 sido.tel) · '대전 5개 구' 같은 시·도 묶음 이름
+    _rg = _load_json(os.path.join(os.path.dirname(HERE), "regions", f"{SIDOS[sido][1]}.json"), {})
+    t["f.tel"] = (_rg.get("sido") or {}).get("tel", "042" if sido == "대전" else "")
+    _same = [v for v in CFG["cities"].values() if v.get("sido") == sido]
+    t["f.sidoAll"] = f"{sido} {len(_same)}개 " + ("구·군" if any(v["name"].endswith("군") for v in _same) else SIDOS[sido][2])
     # 다른 도시 둘러보기: [이름, 주소, 시도] — 경기도 → 서울, 시도 안에서는 가나다순
     oc = sorted(CFG["cities"].items(), key=lambda kv: (SIDO_ORDER.index(kv[1].get("sido", "경기")), kv[1]["name"]))
     # 164: 같은 사이트 안 이동은 상대 주소(/구/) — 지금 보고 있는 주소(hyoforest.com·pages.dev) 그대로 넘어가 휴대폰 저장 정보(관심 학원 등)가 이어지게

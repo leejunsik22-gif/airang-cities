@@ -3,6 +3,7 @@
    ① 앱이 통계 함수에 넘긴 값 전체(모든 칸) ② 이 페이지가 바깥 주소로 보낸 요청 전체(주소·본문)를 모아 검사한다.
    가상 자료만 쓰고, 바깥 요청은 모두 막아 실제로는 아무것도 나가지 않는다. */
 const { test, expect } = require("@playwright/test");
+const KO = require("./_kidoff");
 const fs = require("fs"), path = require("path");
 const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
 const NAME = "가상아이별명Z";
@@ -10,6 +11,7 @@ const NAME = "가상아이별명Z";
 const OK_PATH = /^\/(|home|about|acas|ad|admin|bene|books|deals|elite|events|hosp|jobs|kinders|library|my|news|premium|region|saved|schools|sports|find|myev|move|기타|kid\/new|kid\/edit|aca|school|kinder)$/;
 
 test("197 아이 등록·학원 추가·수정·삭제·재접속 — 통계 값 전체와 바깥 요청에 아이 정보 0건 (5개 구)", async ({ page }, info) => {
+      test.skip(KO.KID_OFF, KO.WHY);
   test.skip(info.project.name !== "폰390", "한 번만");
   test.setTimeout(360000);
   const outside = [];

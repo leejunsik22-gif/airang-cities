@@ -106,7 +106,7 @@ def guard(city, fn, new_path, prev_path, today=None, review_dir="", approvals_pa
         rep["guard"] = f"읽기 실패: {e}"
         return rep
     keyf, meaning, simple = rule["key"], rule.get("meaning", []), rule.get("simple", [])
-    policy = rule.get("on_meaning_change", "exclude")           # blank | exclude
+    policy = rule.get("on_meaning_change", "exclude")           # blank | exclude | show(205)
     rm_policy = rule.get("removed", "exclude")                  # exclude | apply
     outage_min, outage_ratio = int(rule.get("removed_outage_min", 5)), float(rule.get("removed_outage_ratio", 0.03))
     rep["outage"] = {"suspected": False, "reason": "", "lists": []}
@@ -225,6 +225,8 @@ def guard(city, fn, new_path, prev_path, today=None, review_dir="", approvals_pa
             it["status"] = "적용(승인 반영)"; it["verify_result"] = "승인 반영"; it["approved_by"] = a.get("by", ""); it["approved_at"] = a.get("approved_at", ""); C["approved"] += 1
         elif a:
             it["status"] = "적용(기각 — 원래 값 유지·표시 해제)"; it["verify_result"] = "기각(기존값 유지)"; it["_keep_old"] = True; C["approved"] += 1
+        elif policy == "show":   # 205(2026-12-12 대표 승인·HYO-022): 공공 원자료의 정상 변경은 새 값을 그대로 공개하고 '정보 바뀜(날짜)' 표시만 — 기한·자동 숨김 없음
+            it["status"] = "적용(새 값 공개 · 정보 바뀜 표시)"; it["why"] = f"{', '.join(it['fields'])} 변경 — 원자료 새 값 공개, 바뀐 날짜 표시"; it["verify_result"] = "새 값 공개"; it["_chg"] = True; C["flagged"] += 1
         elif today > due:
             it["status"] = f"비공개(보류 만료 — {due} 까지 확인 없음)"; it["why"] = f"{', '.join(it['fields'])} 변경 감지 {first} → {recon}일 안에 공식 확인 없음 → 공개 제외"; it["verify_result"] = "보류 만료 비공개"; C["held"] += 1; C["expired"] += 1; C["excluded"] += 1
         elif policy == "blank":
@@ -252,7 +254,11 @@ def guard(city, fn, new_path, prev_path, today=None, review_dir="", approvals_pa
                     continue
                 kk = it.get("new_key", it["key"])
                 if it["kind"] == "변경" and it["meaning"]:
-                    if it.get("_keep_old"):
+                    if it.get("_chg"):
+                        r = {k: v for k, v in it["_new"].items() if k not in ("rv", "chg")}
+                        r["chg"] = {"f": [f for f in it["fields"] if f in meaning or f in keyf], "since": it["first_seen"]}
+                        repl[kk] = r
+                    elif it.get("_keep_old"):
                         repl[kk] = {k: v for k, v in it["_old"].items() if k != "rv"}
                     elif it.get("_flag"):
                         r = {k: v for k, v in it["_old"].items() if k != "rv"}

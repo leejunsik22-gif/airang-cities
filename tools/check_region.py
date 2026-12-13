@@ -29,7 +29,7 @@ NONGEO_TEL = re.compile(r"^(0?50|010|070|1[5-9]\d\d|080)")
 def me():
     c = city.CITIES[city.CITY]; s = city.SIDOS[c["sido"]]
     return {"key": city.CITY, "sido": c["sido"], "full": s["full"], "sgg": c["area"], "lat": c["lat"], "lon": c["lon"],
-            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]]}
+            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]]}
 
 
 def text_judge(txt, M, need_sgg=True):
@@ -58,6 +58,12 @@ def geo_judge(rec, M):
         return "other"
     t = str(rec.get("t", "")).replace("-", "")
     if M["tel"] and t and not NONGEO_TEL.match(t) and not t.startswith(M["tel"].replace("-", "")):
+        # 208(HYO-026 피트·제미나이): 편입 지역의 옛 지역번호(군위 054)는 그 구·군에만, 주소가 그 구·군 읍·면으로 확인될 때만 정상.
+        # 지역번호만으로 소재지를 판정하지 않는다(좌표 범위 + 주소 둘 다 맞아야 함).
+        for pre, cond in (M.get("tel_extra") or {}).items():
+            addr = str(rec.get("a", "") or rec.get("addr", ""))
+            if t.startswith(pre.replace("-", "")) and addr and re.search(cond.get("addr_re", "(?!)"), addr):
+                return "ok"
         return "warn"   # 좌표는 우리 지역인데 전화 지역번호가 다름(원천 자료 오류 가능) — 경고로만 센다
     return "ok"
 

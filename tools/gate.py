@@ -15,6 +15,10 @@ KST = timezone(timedelta(hours=9))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = json.load(open(os.path.join(HERE, "data_rules.json"), encoding="utf-8"))
+try:   # 208(HYO-024·026 B안): 작은 지역 기준선 — 항목이 있는 지역·파일만 min_count 대신 기준선 규칙
+    BASELINES = json.load(open(os.path.join(HERE, "region_baselines.json"), encoding="utf-8")).get("cities", {})
+except Exception:
+    BASELINES = {}
 sys.path.insert(0, HERE)
 from change_guard import guard as change_guard  # noqa: E402  (변경 감지·재검증 보류, 024)
 try:
@@ -76,7 +80,83 @@ def expired(path, rule, today):
     return (today - d).days > vd, d
 
 
-def check(path, rule, prev_path, today):
+def rec_key(r):
+    """기관 단위 비교 열쇠: 공식 기관 ID(id) 우선, 없으면 이름|주소"""
+    if not isinstance(r, dict): return ""
+    return str(r.get("id") or "") or (str(r.get("n") or r.get("name") or "") + "|" + str(r.get("a") or r.get("address") or ""))
+
+
+def keys_by_list(obj):
+    """208 보완(피트 HYO-027): 파일 안 목록마다(의원·병원·약국·응급실 따로) 기관 열쇠 모음. 급식은 학교 코드."""
+    out = {}
+    if not isinstance(obj, dict): return out
+    for k, v in obj.items():
+        if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
+            out[k] = {rec_key(r) for r in v} - {"", "|"}
+        elif k == "schools" and isinstance(v, dict):
+            out[k] = {str(x) for x in v}
+    return out
+
+
+# 208(피트 HYO-028): 첫 공개 때 반드시 공식 대조 기록이 있어야 하는 목록 — 의료는 4개 목록 모두
+REQUIRED_OFFICIAL = {"clinics": ["clinics", "hospitals", "er", "pharm"]}
+
+
+def baseline_check(obj, rule, bl, n, prev_path, path, today):
+    """208 B안(HYO-024·026, 피트 HYO-027 보완 반영) → (reasons, notes)
+    - 기준선 사용: 공식 목록 양방향 대조·대표 승인 기록 필수
+    - 첫 공개(직전 공개본 없음): 승인된 공식 목록(official_ids, 목록별)과 수집본을 다시 양방향 대조 — 설명 안 된 빠짐·더함이 있으면 보류
+    - 경보선(50%·기준선<10이면 −2)은 보류 사유일 뿐 통과 조건이 아님
+    - 갱신: 직전 공개본과 목록별 기관 ID 비교 — 설명 안 된 누락 1곳부터 보류
+    - 급식은 방학 예외 없음(학교·날짜·끼니 예정 자료 없이는 판단 불가 → 보류, 직전본은 유효기간까지 유지)"""
+    reasons, notes = [], []
+    if not (bl.get("cross_checked") is True and bl.get("approved_by") and bl.get("confirmed_at")):
+        return ["기준선 미승인(공식 목록 양방향 대조·대표 승인 기록 필요) → 첫 공개 보류"], notes
+    b = int(bl.get("baseline", 0)); n = n or 0
+    if b == 0:
+        if not bl.get("zero_ok"): reasons.append("기준선 0인데 '공식 0곳 확인(zero_ok)' 기록 없음")
+    elif n < b * 0.5 or (b < 10 and n < max(1, b - 2)):
+        reasons.append(f"기준선 경보: {n}건 < 기준선 {b}의 경보선")
+    cur = keys_by_list(obj)
+    exp_miss, exp_extra = set(bl.get("explained_missing", [])), set(bl.get("explained_extra", []))
+    for lk in REQUIRED_OFFICIAL.get(rule.get("list"), [rule.get("list")]):   # 208(피트 HYO-029): 목록 키가 빠졌거나 형식이 깨졌으면 '0곳'과 구분해 보류
+        v = obj.get(lk) if isinstance(obj, dict) else None
+        if v is None: reasons.append(f"{lk} 목록 없음(키 누락 — 공식 0곳과 다름) → 보류")
+        elif lk == "schools" and isinstance(v, dict): pass
+        elif not isinstance(v, list): reasons.append(f"{lk} 목록 형식 오류({type(v).__name__}) → 보류")
+        else:
+            bad = sum(1 for r in v if not isinstance(r, dict) or rec_key(r) in ("", "|"))
+            if bad: reasons.append(f"{lk} 형식이 깨졌거나 식별값 없는 행 {bad}개 → 보류")
+    for lk, v in (obj.items() if isinstance(obj, dict) else []):   # 208(피트 HYO-028): 같은 기관 ID가 두 번 들어간 수집본 보류
+        if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
+            ks = [rec_key(r) for r in v]; dup = sorted({k for k in ks if k and ks.count(k) > 1})
+            if dup: reasons.append(f"{lk} 같은 기관 ID 중복 {len(dup)}개(예: {', '.join(dup[:3])})")
+    has_prev = bool(prev_path and os.path.exists(prev_path))
+    if not has_prev:
+        off = bl.get("official_ids")
+        need = REQUIRED_OFFICIAL.get(rule.get("list"), [rule.get("list")])
+        if not isinstance(off, dict) or not off:
+            reasons.append("첫 공개: 승인된 공식 목록(official_ids) 기록 없음 → 보류")
+        elif [k for k in need if k not in off]:
+            reasons.append(f"첫 공개: 공식 목록 대조 기록이 없는 목록 {[k for k in need if k not in off]} → 보류(의료는 의원·병원·응급실·약국 모두 필요)")
+        else:
+            for lk, ids in off.items():
+                got, want = cur.get(lk, set()), set(map(str, ids))
+                miss, extra = want - got - exp_miss, got - want - exp_extra
+                if miss: reasons.append(f"첫 공개 대조({lk}): 공식 목록에 있으나 수집 안 됨 {len(miss)}곳(예: {', '.join(sorted(miss)[:3])})")
+                if extra: reasons.append(f"첫 공개 대조({lk}): 공식 목록에 없는 수집 {len(extra)}곳(예: {', '.join(sorted(extra)[:3])})")
+    else:
+        try:
+            prev = keys_by_list(json.load(open(prev_path, encoding="utf-8")))
+            for lk, pk in prev.items():
+                gone = pk - cur.get(lk, set()) - exp_miss
+                if gone: reasons.append(f"직전 공개본 대비 {lk} 설명 안 된 누락 {len(gone)}곳(예: {', '.join(sorted(gone)[:3])}) → 확인 전 새 판 보류")
+        except Exception as e:
+            reasons.append(f"직전 공개본 비교 실패: {e}")
+    return reasons, notes
+
+
+def check(path, rule, prev_path, today, city_key=None, fn=None):
     """검사 결과 (ok, reasons, count)"""
     reasons = []
     try:
@@ -90,7 +170,11 @@ def check(path, rule, prev_path, today):
             reasons.append(f"필수 키 없음: {k}")
     n = count_of(obj, rule.get("list"))
     mn = rule.get("min_count")
-    if mn is not None and (n is None or n < mn):
+    bl = (BASELINES.get(city_key) or {}).get(fn) if city_key and fn else None
+    check.notes = []
+    if bl is not None:   # 208 B안: 기준선이 있는 작은 지역은 min_count 대신 기준선 규칙
+        rb, nb = baseline_check(obj, rule, bl, n, prev_path, path, today); reasons += rb; check.notes = nb
+    elif mn is not None and (n is None or n < mn):
         reasons.append(f"건수 부족: {n} < {mn}")
     uk = rule.get("updated_key")
     if uk:
@@ -102,7 +186,7 @@ def check(path, rule, prev_path, today):
             reasons.append(f"갱신일 오래됨: {d} ({(today - d).days}일 > {max_age}일)")
         elif (d - today).days > 1:
             reasons.append(f"갱신일이 미래: {d}")
-    if prev_path and os.path.exists(prev_path) and n is not None:
+    if prev_path and os.path.exists(prev_path) and n is not None and bl is None:   # 기준선 지역은 위에서 기관 단위로 비교
         try:
             pn = count_of(json.load(open(prev_path, encoding="utf-8")), rule.get("list"))
             ratio = RULES.get("max_drop_ratio", 0.5)
@@ -141,7 +225,11 @@ def main():
     ap.add_argument("--approvals", default=os.path.join(os.path.dirname(HERE), "approvals", "reverify.json"), help="재검증 승인 기록(대표·피트가 적음)")
     ap.add_argument("--changes", default=os.path.join(os.path.dirname(HERE), "ops", "changes"), help="변경 기록 폴더(ops/changes/<구>.json). 빈칸이면 기록 안 함")
     ap.add_argument("--no-guard", action="store_true", help="변경 감지를 끈다(시험용)")
+    ap.add_argument("--baselines", default="", help="208: 작은 지역 기준선 파일(기본 tools/region_baselines.json, 시험용으로 바꿀 때만)")
     a = ap.parse_args()
+    if a.baselines:
+        global BASELINES
+        BASELINES = json.load(open(a.baselines, encoding="utf-8")).get("cities", {})
     excluded = a.city if city_sido(a.city) in set(POLICY.get("excluded_sido", [])) else ""
     if excluded:
         print(f"::error::{a.city}: 정책 제외 시·도({city_sido(a.city)}) — 공개하지 않음 (tools/safety_policy.json)")
@@ -220,12 +308,32 @@ def main():
                 print(f"  ❌ {fn:16} 의미 변경 과다 — {g['file_hold_reason']} → 이전본 유지")
                 status[fn] = ent
                 continue
-            ok, rs, n = check(src, rule, dst, today)
+            if rule.get("exclude_records") and not a.dry_run:   # 205(2026-12-12): 공식 자료끼리 값이 어긋난 기관 등은 확인 전까지 이 기록만 공개 제외(검색·상세·전화 모두)
+                try:
+                    J = json.load(open(src, encoding="utf-8")); gone = []
+                    for xr in rule["exclude_records"]:
+                        if xr.get("city") and xr["city"] != a.city: continue   # 205: 그 구·군 기록만(다른 지역 같은 이름 보호)
+                        L = J.get(xr.get("list", rule.get("list")))
+                        if isinstance(L, list):
+                            keep_l = [r for r in L if not (isinstance(r, dict) and r.get("n") == xr.get("n"))]
+                            if len(keep_l) != len(L): gone.append(xr.get("n"))
+                            J[xr.get("list", rule.get("list"))] = keep_l
+                    json.dump(J, open(src, "w", encoding="utf-8"), ensure_ascii=False)
+                    if gone: ent["excluded_records"] = gone; print(f"  ⊘ {fn:16} 기록 제외 {len(gone)}건 — {', '.join(gone)}")
+                except Exception as e:
+                    print(f"  ⚠ {fn:16} 기록 제외 실패: {e}")
+            ok, rs, n = check(src, rule, dst, today, a.city, fn)
             ent["count"] = n
+            if getattr(check, "notes", None): ent["note"] = "; ".join(check.notes); print(f"  ℹ {fn:16} {ent['note']}")
+            _bl = (BASELINES.get(a.city) or {}).get(fn) or {}
             if ok:
                 if not a.dry_run:
                     shutil.copy(src, dst)
                 ent.update(published=True, auto_check="통과", reason="검사 통과")
+                if _bl.get("zero_lists") and _bl.get("cross_checked") is True and _bl.get("approved_by"):   # 208(피트 HYO-027): 승인·검문 통과한 판에만 '공식 0곳' 표식
+                    try: _J = json.load(open(src, encoding="utf-8"))
+                    except Exception: _J = {}
+                    ent["zero_confirmed"] = {k: v for k, v in _bl["zero_lists"].items() if isinstance(_J.get(k), list) and not _J.get(k)}
                 print(f"  ✅ {fn:16} 공개 ({n}건)")
             else:
                 failed.append(fn)

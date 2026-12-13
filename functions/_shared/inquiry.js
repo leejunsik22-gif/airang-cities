@@ -59,10 +59,20 @@ export function validate(input) {
   return { ok: true, value: { kind: TYPES[kindKey], body, reply: "", gu: clip(input.gu, 20), screen: clip(input.screen, 40) } };
 }
 
+/* 202: HASH_SALT 가 빠졌을 때 공개된 고정값("dev-only")을 쓰면 저장된 값에서 접속 주소(IP)를 거꾸로 맞혀 볼 수 있었다.
+   202b(피트 HYO-019 Q2): 운영판은 HASH_SALT(16자 이상) 등록이 필수 — 없으면 문의 접수·관리자 로그인을 안전하게 닫는다(503).
+   시험판만 ALLOW_RANDOM_SALT="1" 일 때 서버가 켜질 때 만드는 무작위 값(저장·출력 안 함)을 쓴다. 효숲 정보 열람 화면은 이 값과 상관없이 그대로 열린다. */
+const FALLBACK_SALT = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
+export function saltReady(env) { return typeof (env && env.HASH_SALT) === "string" && env.HASH_SALT.trim().length >= 16; }
+export function saltUsable(env) { return saltReady(env) || (env && env.ALLOW_RANDOM_SALT === "1"); }
+export const SALT_MISSING_USER_MSG = "지금은 문의를 받을 수 없어요. 잠시 뒤 다시 시도해 주세요.";
+export const SALT_MISSING_ADMIN_MSG = "보안 비밀값(HASH_SALT)이 등록되지 않아 문의 접수와 관리자 로그인을 닫아 두었어요. Cloudflare 비밀 값에 16자 이상으로 등록해 주세요.";
 export async function ipHash(request, env) {
+  if (!saltUsable(env)) throw new Error("HASH_SALT 미등록");   /* 호출하는 쪽에서 먼저 saltUsable 로 막는다 — 여기 오면 코드 잘못 */
   const ip = request.headers.get("cf-connecting-ip") || "local";
   const day = new Date().toISOString().slice(0, 10);          // 날마다 바뀌는 값을 섞어 하루 넘게 추적 불가
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${env.HASH_SALT || "dev-only"}|${day}|${ip}`));
+  const salt = saltReady(env) ? env.HASH_SALT.trim() : FALLBACK_SALT;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}|${day}|${ip}`));
   return [...new Uint8Array(buf)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
