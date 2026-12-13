@@ -302,6 +302,7 @@ h2{font-size:var(--fs-h2);font-weight:800;letter-spacing:-.3px}
 .soon-frame p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
 .soon-frame .src{margin-top:12px;font-size:12.5px;color:var(--muted)}
 .soon-frame .actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn{word-break:keep-all;overflow-wrap:break-word}   /* 대표 갤럭시 확인(가벼움 2): 글자 300%에서 '홈으 / 로'처럼 낱말 중간에서 끊기지 않게 */
 /* 저장(즐겨찾기) */
 .fav-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;flex:0 0 auto;font:inherit}
 .fav-btn.on{background:var(--gold-bg);border-color:var(--gold-soft);color:var(--gold-ink)}
@@ -1810,8 +1811,8 @@ function viewMy() {
     <div class="lift" style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin-top:14px">${ico("shield", 20, "sage")}<div style="font-size:13px;color:var(--ink);line-height:1.65"><b>성범죄자 알림e(여성가족부)</b>는 본인 인증 뒤 우리 동네 공개 대상자를 볼 수 있어요.<br><span style="color:var(--muted)">공개 정보는 확인하는 데만 쓸 수 있고, 캡처해서 단톡방·카페·SNS에 올리면 처벌받을 수 있어요.</span></div></div>
     ${AL_OFF || AL_DEVICE_OFF ? "" : `<div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px;cursor:pointer" onclick="alSheet()">${ico("heart", 22, "coral")}<div style="flex:1;min-width:0"><b>우리 아이 알레르기</b><div class="sub">${myAl().length ? esc(myAl().map(n => ALLERGY[n]).join("·")) + " · 급식표에 ⚠ 표시" : "번호만 이 휴대폰에 저장 · 급식표에 ⚠ 표시"}</div></div><span style="color:var(--muted)">›</span></div>`}
     <div class="lift" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px;cursor:pointer" onclick="bkSheet()">${ico("shield", 22, "sage")}<div style="flex:1;min-width:0"><b>내 정보 백업 · 불러오기</b><div class="sub">휴대폰을 바꿔도 관심 지역·저장한 혜택을 되살려요</div></div><span style="color:var(--muted)">›</span></div>
-    ${KID_OFF ? kidOffCard() : `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2><span style="font-size:12px;color:var(--muted)">${ks.length}/${MAX_KIDS}명</span></div>
-      <div class="lift list">${kidRows || `<div class="empty">아직 등록한 아이가 없어요.</div>`}</div>
+    ${KID_OFF ? kidOffCard() : `<section class="section" style="margin-top:0"><div class="sec-head"><h2>우리 아이</h2>${lockOn() && !lockOpen() ? "" : `<span style="font-size:12px;color:var(--muted)">${ks.length}/${MAX_KIDS}명</span>`}</div>
+      ${lockOn() && !lockOpen() ? "" : `<div class="lift list">${kidRows || `<div class="empty">아직 등록한 아이가 없어요.</div>`}</div>`}
       ${kidCanAdd(ks.length) ? `<button class="btn btn-soft" style="width:100%;height:50px" onclick="go('kid/new')">+ 아이 추가</button>` : ""}
       ${kidLockCard()}
     </section>`}
@@ -2290,11 +2291,11 @@ function viewKid(arg, pre) {
       ${kidForm.acas.length < 10 ? `<label class="search lift">${icon.search}<input id="aq" placeholder="학원 이름 검색 (예: 수학, 태권도)" value="${esc(kidForm.aq)}" aria-label="학원 이름 검색"></label>
       <div class="lift list" id="ares"></div>` : ""}
 {{#if yongin}}
-      <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">교육청에 등록된 {{f.sgg}} 학원·교습소 목록에서 골라요. 요일·시간을 넣고 <b>📅 캘린더에 추가</b>를 누르면 휴대폰 캘린더가 수업 시작·끝 10분 전에 알려 줘요. 시간이 바뀌면 캘린더에서 예전 일정을 지우고 다시 추가해 주세요.<br>학원 정보는 접속한 본인 휴대폰에만 저장돼요.</p></section>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">교육청에 등록된 {{f.sgg}} 학원·교습소 목록에서 골라요. 수업 요일·시간은 잠금 번호를 켰을 때만 저장돼요.<br>학원 정보는 접속한 본인 휴대폰에만 저장돼요.</p></section>
     <button class="btn btn-3d" style="width:100%;height:54px;margin-top:24px;font-size:15px" onclick="saveKid('${editing ? editing.id : ""}')">${editing ? "저장하기" : "등록하기"}</button>
     ${editing ? `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:12px;color:var(--coral-ink)" onclick="deleteKid('${editing.id}')">${kidForm.arm ? "한 번 더 누르면 삭제돼요" : "이 아이 삭제"}</button>` : ""}`;
 {{#else}}
-      <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">교육청에 등록된 {{f.sgg}} 학원·교습소 목록에서 골라요. 요일·시간을 넣고 <b>📅 캘린더에 추가</b>를 누르면 휴대폰 캘린더가 수업 시작·끝 10분 전에 알려 줘요. 시간이 바뀌면 캘린더에서 예전 일정을 지우고 다시 추가해 주세요.<br>학원 정보는 접속한 본인 휴대폰에만 저장돼요.</p></section>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">교육청에 등록된 {{f.sgg}} 학원·교습소 목록에서 골라요. 수업 요일·시간은 잠금 번호를 켰을 때만 저장돼요.<br>학원 정보는 접속한 본인 휴대폰에만 저장돼요.</p></section>
     <button class="btn btn-3d" style="width:100%;height:54px;margin-top:24px;font-size:15px" onclick="saveKid('${jsq(editing ? editing.id : "")}')">${editing ? "저장하기" : "등록하기"}</button>
     ${editing ? `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:12px;color:var(--coral-ink)" onclick="deleteKid('${jsq(editing.id)}')">${kidForm.arm ? "한 번 더 누르면 삭제돼요" : "이 아이 삭제"}</button>` : ""}`;
 {{/if}}
