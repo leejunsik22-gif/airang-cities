@@ -29,7 +29,8 @@ test("198 진짜 통계 스크립트 — 아이·학원·알레르기·개인 �
   for (const g of GU) {
     await page.goto(`/${g}/`); await page.waitForLoadState("networkidle");
     await page.evaluate(() => { localStorage.setItem(NS + "edu.installDone", "1"); });
-    await page.waitForFunction(() => window.goatcounter && typeof window.goatcounter.count === "function", null, { timeout: 15000 });
+    await page.waitForSelector('iframe[title="방문 통계"]', { state: "attached", timeout: 15000 });   /* 208i: 통계 스크립트는 격리 틀 안에서만 */
+    await page.waitForFunction(() => true);
     const AC = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", g, "academies.json"), "utf8")).academies;
     const uniq = AC.filter((a) => AC.filter((b) => b.n === a.n).length === 1);
     const [a1, a2] = [uniq[0], uniq[1]].map((a) => ({ id: a.id, n: a.n }));

@@ -500,7 +500,7 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 .svc-soon{display:inline-flex;align-items:center;font-size:12.5px;color:var(--muted);background:var(--ivory-2);border-radius:10px;padding:0 10px;min-height:30px}
 @media (min-width:700px){.topscape .img-tag{right:max(14px,calc(50% - 410px));white-space:nowrap;max-width:calc(100% - 28px)}}   /* 2026-11-09: 넓은 PC에서 AI 표기가 화면 오른쪽 끝에서 잘리던 것 → 본문(820px) 오른쪽 끝에 맞춤 */
 </style>
-<script data-goatcounter="https://{{key}}-edu-app.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
+<!-- 208i(피트 HYO-033): 통계 스크립트는 이 화면에서 직접 돌리지 않고, 저장 칸에 닿을 수 없는 격리 틀(sandbox iframe) 안에서만 돌린다 — gcFrame() -->
 </head>
 <body>
 <div class="bg"></div>
@@ -633,7 +633,35 @@ function dataFetch(name) {
 // 접속 통계 (GoatCounter · 쿠키/개인정보 없음)
 let lastTracked = "";
 const NOCOUNT = /[?&]nocount=1/.test(location.search);   // 관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
-function gc(fn, tries = 0) { if (store("edu.admin") || NOCOUNT) return; if (window.goatcounter && window.goatcounter.count) fn(window.goatcounter); else if (tries < 20) setTimeout(() => gc(fn, tries + 1), 500); }
+/* 208i(피트 HYO-033 필수): 아이 정보가 이 브라우저 저장 칸에 있으므로, 바깥 통계 스크립트(gc.zgo.at)는 이 화면과 같은 곳에서 돌리지 않는다.
+   sandbox="allow-scripts"(같은 곳 권한 없음) 틀 안에서만 돌려 저장 칸·화면 내용에 닿을 수 없게 하고, 보낼 값(화면 이름·제목·이벤트 여부·들어온 곳)만 메시지로 넘긴다. */
+const GC_EP = "https://{{key}}-edu-app.goatcounter.com/count";
+let GC_FRAME = null, GC_READY = false; const GC_Q = [];
+function gcFrame() {
+  if (GC_FRAME || !document.body) return;
+  const f = document.createElement("iframe");
+  f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "방문 통계";
+  f.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden;left:-9999px";
+  f.srcdoc = '<!doctype html><meta charset="utf-8"><script>Object.defineProperty(window,"localStorage",{value:null});try{Object.defineProperty(document,"referrer",{value:""})}catch(e){}'
+    + 'window.goatcounter={allow_frame:true,no_onload:true};addEventListener("message",function(e){if(e.source!==parent||!e.data||!e.data.gc)return;var d=e.data.gc,n=0;'
+    + '(function t(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count(d)}else if(n++<20)setTimeout(t,500)})()});parent.postMessage({gcReady:1},"*")<\/script>'
+    + '<script data-goatcounter="' + GC_EP + '" async src="https://gc.zgo.at/count.js"><\/script>';
+  document.body.appendChild(f); GC_FRAME = f;
+}
+window.addEventListener("message", e => {
+  if (!GC_FRAME || e.source !== GC_FRAME.contentWindow || !e.data || !e.data.gcReady) return;
+  GC_READY = true; GC_Q.splice(0).forEach(m => GC_FRAME.contentWindow.postMessage({ gc: m }, "*"));
+});
+const GC_PROXY = { count(o) {
+  const m = { path: String(o.path || ""), title: String(o.title || "") }; if (o.event) m.event = true;
+  if (document.referrer && !/^https?:\/\/[^/]*(hyoforest|airang)/.test(document.referrer)) m.referrer = document.referrer;
+  if (GC_READY) GC_FRAME.contentWindow.postMessage({ gc: m }, "*"); else if (GC_Q.length < 50) GC_Q.push(m);
+} };
+function gc(fn) {
+  if (store("edu.admin") || NOCOUNT) return;
+  if (window.goatcounter && window.goatcounter.count) return fn(window.goatcounter);   /* 시험에서 가짜 통계를 이 화면에 직접 심은 경우만 */
+  gcFrame(); fn(GC_PROXY);
+}
 /* 197: 통계로 보내는 화면 이름 허용 목록. 아이 번호·검색어·내 일정 번호·옮기기 코드는 화면 이름만 남기고,
    목록에 없는 주소는 '기타'로 보낸다. 학원·학교·유치원·도서관 상세도 번호 없이 종류 이름만 보낸다(197b). */
 const VIEW_NAMES = new Set(["", "home", "about", "acas", "ad", "admin", "bene", "books", "deals", "elite", "events", "hosp", "jobs", "kinders", "library", "my", "news", "premium", "region", "saved", "schools", "sports", "find", "myev", "move", "privacy"]);  /* 200b: 처리방침 화면 이름 */
@@ -925,11 +953,12 @@ function saveKids(list) {
 }
 /* 208i: 예전 판에서 저장된 아이 정보(이름·별명·잠금 없이 저장된 학원 요일·시간 등)가 남아 있으면,
    앱을 열 때 허용 칸만 남기고 다시 저장(아이 자체는 지우지 않음). 잠금이 켜져 있으면 손대지 않음(암호문). */
+let KID_SCRUBBED = false;
 function kidScrub() {
   if (KID_OFF || lockOn()) return;
   try { const raw = store(KEY_KIDS); if (!raw) return; let list = JSON.parse(raw); if (!Array.isArray(list)) list = [];
     const clean = JSON.stringify(list.map(k => kidClean(k, false)).filter(Boolean).slice(0, MAX_KIDS));
-    if (clean !== raw) store(KEY_KIDS, clean); } catch (e) {}
+    if (clean !== raw) { store(KEY_KIDS, clean); KID_SCRUBBED = true; } } catch (e) {}
 }
 function kids() {
   if (KID_OFF) return [];   /* 200: 저장된 자료는 읽지도 쓰지도 않음(지우지 않음) */
@@ -964,8 +993,10 @@ async function lockSet(pin) {   /* 잠금 켜기: 지금 아이 정보를 암호
   store(LOCK_KEY, JSON.stringify({ v: 1, alg: "PBKDF2-SHA256/AES-GCM-256", it: LOCK_ITER, salt: u8b64(salt), iv: "", ct: "" }));
   KIDS_MEM = now.map(k => kidClean(k, true)).filter(Boolean);
   try { await lockWrite(KIDS_MEM); } catch (e) { try { localStorage.removeItem(NS + LOCK_KEY); } catch (e2) {} KIDS_MEM = null; LOCK_CK = null; return false; }
-  try { localStorage.removeItem(NS + KEY_KIDS); } catch (e) {}
-  return store(KEY_KIDS) === null;
+  /* 208i(피트 HYO-033 필수): 평문 사본이 안 지워지면 암호문·평문이 둘 다 남지 않게 잠금 켜기를 되돌림(평문은 그대로, 잠금 없음) */
+  let gone = false; try { localStorage.removeItem(NS + KEY_KIDS); gone = localStorage.getItem(NS + KEY_KIDS) === null; } catch (e) { gone = false; }
+  if (!gone) { try { localStorage.removeItem(NS + LOCK_KEY); } catch (e) {} KIDS_MEM = null; LOCK_CK = null; return false; }
+  return true;
 }
 async function lockTry(pin) {   /* 잠금 풀기 → true / false / "wait" */
   if (!lockOn()) return false;
@@ -975,24 +1006,38 @@ async function lockTry(pin) {   /* 잠금 풀기 → true / false / "wait" */
     const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64u8(o.iv) }, key, b64u8(o.ct));
     const list = JSON.parse(new TextDecoder().decode(pt));
     KIDS_MEM = (Array.isArray(list) ? list : []).map(k => kidClean(k, true)).filter(Boolean); LOCK_CK = key;
-    store(LOCK_FAIL, "0"); store(LOCK_UNTIL, "0"); return true;
+    store(LOCK_FAIL, "0"); store(LOCK_UNTIL, "0"); lockIdleKick(); return true;
   } catch (e) {
     const n = (+store(LOCK_FAIL) || 0) + 1; store(LOCK_FAIL, String(n));
     if (n >= LOCK_MAX) { store(LOCK_UNTIL, String(Date.now() + LOCK_WAIT)); store(LOCK_FAIL, "0"); }
     return false;
   }
 }
-function lockClose() { KIDS_MEM = null; LOCK_CK = null; }
+function lockClose() {   /* 208i(피트 HYO-033): 키·아이 정보뿐 아니라 고치던 화면 값(kidForm)도 메모리에서 비움 */
+  const was = !!LOCK_CK; KIDS_MEM = null; LOCK_CK = null;
+  if (was && typeof kidForm !== "undefined") kidForm = null;
+  return was;
+}
+/* 208i(제미나이 HYO-033 필수): 자동 다시 잠김 — 화면을 벗어나면(다른 앱·탭·화면 꺼짐) 바로, 화면에 있어도 5분 동안 손대지 않으면 */
+const LOCK_IDLE = 5 * 60 * 1000; let lockIdleT = 0;
+function lockAuto(why) { if (!lockOpen()) return; lockClose(); try { if (/^#(kid|my)/.test(location.hash) || !location.hash) render(); } catch (e) {} if (why === "idle") toast("5분 동안 쓰지 않아 아이 정보를 다시 잠갔어요"); }
+function lockIdleKick() { clearTimeout(lockIdleT); if (lockOpen()) lockIdleT = setTimeout(() => lockAuto("idle"), LOCK_IDLE); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") lockAuto("hidden"); });
+window.addEventListener("pagehide", () => lockAuto("hidden"));
+["pointerdown", "keydown", "scroll", "touchstart"].forEach(ev => window.addEventListener(ev, lockIdleKick, { passive: true }));
 async function lockOff() {   /* 잠금 끄기(열린 상태에서만): 요일·시간은 빼고 보통 저장으로 */
   if (!lockOpen()) return false;
-  const plain = KIDS_MEM.map(k => kidClean(k, false)).filter(Boolean);
-  store(KEY_KIDS, JSON.stringify(plain)); if (store(KEY_KIDS) !== JSON.stringify(plain)) return false;
-  try { localStorage.removeItem(NS + LOCK_KEY); } catch (e) { return false; }
-  lockClose(); return store(LOCK_KEY) === null;
+  const plain = KIDS_MEM.map(k => kidClean(k, false)).filter(Boolean), txt = JSON.stringify(plain);
+  /* 208i(피트 HYO-033 필수): 평문을 쓰고 → 암호문을 지우고 → 둘 다 확인. 어느 단계든 실패하면 평문을 지워 '잠금 켜짐' 상태로 되돌림 */
+  const back = () => { try { localStorage.removeItem(NS + KEY_KIDS); } catch (e) {} return false; };
+  try { localStorage.setItem(NS + KEY_KIDS, txt); if (localStorage.getItem(NS + KEY_KIDS) !== txt) return back(); } catch (e) { return back(); }
+  let gone = false; try { localStorage.removeItem(NS + LOCK_KEY); gone = localStorage.getItem(NS + LOCK_KEY) === null; } catch (e) { gone = false; }
+  if (!gone) return back();
+  lockClose(); return true;
 }
 function kidWipe() {   /* 지우기(아이 정보 모두 · 번호를 잊었을 때): 이 인터넷 창 안의 아이 정보·잠금 자료 전부.
      208i: 200f 와 같은 범위 — 지금 구만이 아니라 5개 구·예전(구 구분 없던) 키까지. 지운 뒤 다시 읽어 확인, 목록 조회 실패도 실패로 봄 */
-  const ks = [KEY_KIDS, LOCK_KEY, LOCK_FAIL, LOCK_UNTIL, "edu.school", "edu.myEv"];
+  const ks = [KEY_KIDS, LOCK_KEY, LOCK_FAIL, LOCK_UNTIL, "edu.school", "edu.myEv", "edu.al", "edu.alOk"];   /* 208i(피트 HYO-033): 205의 기기 단위 알레르기 값도 함께 */
   let hit;
   try { hit = Object.keys(localStorage).filter(k => ks.some(x => k === x || k.endsWith(":" + x))); hit.forEach(k => localStorage.removeItem(k)); } catch (e) { return false; }
   lockClose();
@@ -1667,13 +1712,13 @@ function bkFileIn(inp) { const f = inp.files && inp.files[0]; if (!f || f.size >
 let LP = null;   /* { mode: "set"|"confirm"|"open", pin, first } */
 function kidLockCard() {
   if (KID_OFF) return "";
-  const note = `<p class="lock-note" style="font-size:12px;color:var(--muted);line-height:1.6;margin:8px 2px 0">아이 정보는 <b>이 휴대폰 브라우저 안에만</b> 있어요. 효숲(운영자)은 받지도 볼 수도 없어요. 같은 휴대폰을 쓰는 다른 사람은 볼 수 있으니 <b>잠금 번호를 켜 두기를 권해요</b>. 백업 코드·옮기기에는 아이 정보가 담기지 않아요.</p>`;
+  const note = `<p class="lock-note" style="font-size:12px;color:var(--muted);line-height:1.6;margin:8px 2px 0">아이 정보는 <b>이 휴대폰 브라우저 안에만</b> 있어요. 효숲은 '우리 아이'에서 고른 값을 서버로 보내거나 저장하지 않아요. 같은 휴대폰을 쓰는 다른 사람은 볼 수 있으니 <b>잠금 번호를 켜 두기를 권해요</b>(4자리 잠금은 같은 휴대폰을 잠깐 보는 사람을 막는 용도예요. 열어 둔 뒤 화면을 벗어나거나 5분 동안 쓰지 않으면 다시 잠겨요). 백업 코드·옮기기에는 아이 정보가 담기지 않아요.</p>`;
   const wipe = `<button class="btn btn-soft kid-wipe" style="width:100%;height:44px;margin-top:8px;font-size:13px;color:var(--coral-ink)" onclick="kidWipeAsk()">${kidWipeArm ? "한 번 더 누르면 이 휴대폰의 아이 정보를 모두 지워요({{f.sidoAll}} 모두 포함 · 되돌릴 수 없어요)" : "이 휴대폰에서 아이 정보 모두 지우기 ({{f.sidoAll}} 모두 포함)"}</button>`;
   if (!lockOn()) return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px"><b>🔒 잠금 번호 (선택)</b><div style="font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6">4자리 번호로 아이 정보를 암호화해 저장해요. 학원 <b>요일·시간</b>은 잠금을 켜야 저장돼요.</div>
       <button class="btn btn-3d" style="width:100%;height:44px;margin-top:10px;font-size:14px" onclick="lockPad('set')">잠금 번호 켜기</button>${wipe}${note}</div>`;
   if (!lockOpen()) return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px"><b>🔒 아이 정보가 잠겨 있어요</b>
       <button class="btn btn-3d" style="width:100%;height:44px;margin-top:10px;font-size:14px" onclick="lockPad('open')">번호 넣고 열기</button>
-      <button class="btn btn-soft" style="width:100%;height:44px;margin-top:8px;font-size:13px;color:var(--coral-ink)" onclick="lockForgot()">${kidWipeArm ? "한 번 더 누르면 지우고 처음부터 다시 넣어요" : "번호를 잊었어요 (지우고 다시 입력)"}</button>${note}</div>`;
+      <button class="btn btn-soft" style="width:100%;height:44px;margin-top:8px;font-size:13px;color:var(--coral-ink)" onclick="lockForgot()">${kidWipeArm ? "한 번 더 누르면 이 휴대폰의 아이 정보를 모두 지우고 처음부터 다시 넣어요({{f.sidoAll}} 모두 · 되돌릴 수 없어요)" : "번호를 잊었어요 (지우고 다시 입력)"}</button>${note}</div>`;
   return `<div class="lift lock-card" style="padding:14px 16px;margin-top:10px"><b>🔒 잠금 켜짐 · 열려 있음</b><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-soft" style="flex:1;height:42px;font-size:13px" onclick="lockClose();render()">지금 잠그기</button><button class="btn btn-soft" style="flex:1;height:42px;font-size:13px" onclick="lockOffAsk()">잠금 끄기</button></div>${wipe}${note}</div>`;
 }
 function lockPad(mode) {
@@ -2214,7 +2259,7 @@ function viewKid(arg, pre) {
   const sc = kidForm.code && DATA.schools.find(s => s.code === kidForm.code);
   $view.innerHTML = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">${editing ? "아이 정보 수정" : "아이 추가"}</h1>
-    <p style="font-size:13px;color:var(--muted);margin:6px 0 0">이름은 적지 않아요. <b>그림과 색</b>으로 아이를 구분해요. 고른 정보는 <b>이 휴대폰 안에만</b> 저장되고 효숲(운영자)은 받지도 볼 수도 없어요.</p>
+    <p style="font-size:13px;color:var(--muted);margin:6px 0 0">이름은 적지 않아요. <b>그림과 색</b>으로 아이를 구분해요. 고른 정보는 <b>이 휴대폰 안에만</b> 저장되고, 효숲은 고른 값을 서버로 보내거나 저장하지 않아요.</p>
     <section class="section"><div class="sec-head"><h2>그림</h2></div>
       <div class="kid-pics" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px">${KID_PICS.map(([e, n], i) => `<button class="btn ${kidForm.pic === i ? "btn-3d" : "btn-soft"}" aria-pressed="${kidForm.pic === i}" aria-label="${n}" style="height:52px;font-size:24px;min-width:0;padding:0" onclick="kidForm.pic=${i};const y=scrollY;render();scrollTo(0,y)">${e}</button>`).join("")}</div></section>
     <section class="section"><div class="sec-head"><h2>색</h2></div>
@@ -2287,14 +2332,17 @@ function acaTimeBox(a, i) {
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">${WEEK.map(([d], j) => `<button class="btn ${days.includes(j) ? "btn-3d" : "btn-soft"}" style="height:36px;padding:0;font-size:13px" onclick="toggleAcaDay(${i},${j})">${d}</button>`).join("")}</div>
     <div style="font-size:12px;font-weight:800;margin:12px 0 6px 2px">⏰ 수업 시간</div>
     <div style="display:flex;gap:8px;align-items:flex-end">${tin("s", "시작")}<span style="padding-bottom:12px;color:var(--muted)">~</span>${tin("e", "끝")}</div>
-    <button class="btn btn-soft" style="width:100%;height:42px;margin-top:10px;font-size:13px;color:var(--indigo)" onclick="acaToCalendar(${i})">📅 휴대폰 캘린더에도 넣기 (10분 전 알림)</button>
+    ${ICS_OFF ? "" : `<button class="btn btn-soft" style="width:100%;height:42px;margin-top:10px;font-size:13px;color:var(--indigo)" onclick="acaToCalendar(${i})">📅 휴대폰 캘린더에도 넣기 (10분 전 알림)</button>`}
   </div>`;
 }
 function toggleAcaDay(i, j) { const a = kidForm.acas[i]; if (!a) return; const y = window.scrollY; a.days = a.days || []; a.days = a.days.includes(j) ? a.days.filter(x => x !== j) : [...a.days, j].sort(); render(); window.scrollTo(0, y); }
 function icsTime(d, hm) { const [h, m] = hm.split(":").map(Number); const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(h)}${p(m)}00`; }
 function addMin(hm, n) { const [h, m] = hm.split(":").map(Number); const t = (h * 60 + m + n + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
 function icsEsc(s) { return String(s).replace(/[\\;,]/g, c => "\\" + c).replace(/\n/g, "\\n"); }
+/* 208i(피트 HYO-033 필수): 캘린더 파일(.ics)은 학원 이름·요일·시간을 평문으로 만들고, 캘린더 계정 동기화로 다른 기기에 퍼질 수 있어 이번 오픈에서는 끔 */
+const ICS_OFF = true;
 function acaToCalendar(i) {
+  if (ICS_OFF) return;
   const a = kidForm.acas[i]; if (!a) return;
   document.querySelectorAll(`select[data-i="${i}"]`).forEach(el => { a[el.dataset.at] = el.value; });
   if (!a.days || !a.days.length) { toast("수업 요일을 골라 주세요"); return; }
@@ -2854,12 +2902,12 @@ function viewPrivacy() {
       ? `<b>${who}</b>(이하 '곁나루')는 학부모 정보 서비스 <b>'효숲'</b>을 운영하면서 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다. 효숲은 곁나루가 운영하는 서비스 이름이며, 개인정보에 관한 책임은 운영 주체인 곁나루가 집니다.`
       : brandOnly ? `학부모 정보 서비스 <b>'효숲'</b>은 <b>${who}</b>(이하 '운영자')가 운영해요. 운영자는 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다.<br><b>'${esc(O.brand)}'</b>는 사업자등록을 준비 중인 운영 브랜드예요. 아직 사업자등록·법인 설립 전이며, 등록하면 정식 이름으로 바꾸고 바꾸기 전에 알려 드려요.`
       : `학부모 정보 서비스 <b>'효숲'</b>은 <b>개인 ${who}</b>(이하 '운영자')이 운영해요. 운영자는 이용자의 개인정보를 보호하고 고충을 처리하기 위해 이 처리방침을 둡니다.<br><b>'${esc(O.brand)}'</b>는 운영 브랜드(준비 중인 이름)예요. 아직 사업자등록·법인 설립 전이라 회사가 아니며, 개인정보에 관한 책임은 운영자 본인이 집니다. ${esc(O.brand)}를 사업자 또는 법인으로 등록하면 운영 주체를 그 이름으로 바꾸고, 바꾸기 전에 알려 드려요.`)}
-    ${T("1. 한눈에 보기", L(["회원가입이 없어요. 보호자의 이름·전화번호·이메일·주소를 묻지 않아요.", (KID_OFF ? "<b>아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요.</b> 아이 정보 등록 기능은 쉬고 있어요." : "<b>운영자는 아이 정보를 받지 않아요.</b> '우리 아이'에 고른 정보(그림·색, 학교·학년·학원·수업 요일·시간, 급식 알레르기 번호)는 <b>이 휴대폰 브라우저 안에만</b> 저장되고 서버·통계·광고·백업 코드로 보내지 않아요. 이름·생년월일·사진·연락처는 묻지 않아요(글자 입력 칸이 없어요)."), "운영자 서버에는 '문의하기'에 직접 쓴 글(접수 180일 뒤 삭제 대상)과 도배 방지용으로 바꾼 접속 값(하루 뒤 삭제 대상)만 남아요.", "방문 통계는 해외 서비스 GoatCounter로 세요. 화면 이름 등 통계 서비스가 기본으로 받는 값만 가고, 아이 정보·검색어·학원 번호는 보내지 않아요."]))}
+    ${T("1. 한눈에 보기", L(["회원가입이 없어요. 보호자의 이름·전화번호·이메일·주소를 묻지 않아요.", (KID_OFF ? "<b>아이 정보(이름·별명·학교·학년·알레르기·학원 등)를 받지 않아요.</b> 아이 정보 등록 기능은 쉬고 있어요." : "<b>효숲은 '우리 아이'에서 고른 값을 서버로 보내거나 저장하지 않아요.</b> '우리 아이'에 고른 정보(그림·색, 학교·학년·학원·수업 요일·시간, 급식 알레르기 번호)는 <b>이 휴대폰 브라우저 안에만</b> 저장되고 서버·통계·광고·백업 코드로 보내지 않아요. 이름·생년월일·사진·연락처는 묻지 않아요(글자 입력 칸이 없어요)."), "운영자 서버에는 '문의하기'에 직접 쓴 글(접수 180일 뒤 삭제 대상)과 도배 방지용으로 바꾼 접속 값(하루 뒤 삭제 대상)만 남아요.", "방문 통계는 해외 서비스 GoatCounter로 세요. 화면 이름 등 통계 서비스가 기본으로 받는 값만 가고, 아이 정보·검색어·학원 번호는 보내지 않아요."]))}
     ${T("2. 처리하는 정보·목적·보유 기간", L([
       "<b>기기 안 정보</b> — 관심 지역, 별표한 학교·학원, 화면 설정, 방문 날짜·횟수 기록(안내 창을 언제 보여 줄지 정하는 데 씀). 고른 지역 정보를 먼저 보여 주는 데만 써요. 운영자에게 보내지 않아요. 브라우저 데이터를 지울 때까지 보관.",
       "<b>문의하기</b> — 적은 글, 문의 종류, 고른 구, 문의를 연 화면 이름, 접수 시각, 처리 상태·처리 시각. 문의를 확인하고 정보·화면을 고치는 데 써요(연락처를 받지 않아 개별 답장은 드리지 못해요). 접수 180일 뒤 삭제 대상. <b>문의 글에 아이 이름·학교·건강 정보나 연락처를 적지 말아 주세요</b>(문의 화면에도 안내해요).",
       "<b>도배 방지</b> — 접속 주소(IP)를 비밀 값·그날 날짜와 섞어 복원할 수 없게 바꾼 값과 시각. 하루 뒤 삭제 대상(관리자 로그인 실패 기록은 1시간).",
-      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 운영자가 받지도 볼 수도 없어요. ${KID_OFF ? "" : "<b>우리 아이</b> 정보(그림·색, 학교·학년·학원, 잠금을 켠 경우 수업 요일·시간, 급식 알레르기 번호)는 이 기기 브라우저에만 저장돼요. 급식 알레르기 표시는 참고용이며 안전을 보증하지 않아요. <b>같은 휴대폰을 쓰는 다른 사람이 볼 수 있으니 잠금 번호(4자리, 암호화 저장)를 켜 두기를 권해요.</b> 마이 화면의 '아이 정보 모두 지우기'나 브라우저 데이터 삭제로 지울 수 있어요. 잠금 번호를 잊으면 되살릴 수 없어 지우고 다시 넣어야 해요. "}${AL_OFF || AL_DEVICE_OFF ? "" : "<b>우리 아이 알레르기</b>는 이름·학교 없이 고른 번호(1~19)만 이 기기 브라우저에 저장하고, 서버·통계로 보내지 않아요. 같은 기기를 쓰는 다른 사람이 볼 수 있으니 공유 기기에서는 쓰지 않거나 '이 휴대폰에서 지우기'로 지워 주세요. "}<b>내 정보 백업</b> 코드·파일도 이 기기에서만 만들어지며 운영자에게 전달되지 않아요. 백업에는 관심 지역과 저장한 행사·도서관·혜택만 담기고, 학교·학원·병원·약국 같은 장소와 건강 정보는 담기지 않아요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
+      "<b>방문 통계</b> — 연 화면 이름, 들어온 곳(이전 페이지 주소), 화면 너비, 자동 방문(로봇) 여부 등 통계 서비스가 기본으로 받는 값. 검색어·아이 정보·학원 번호는 보내지 않아요."]) + `<p style="font-size:13px;color:var(--muted);margin-top:8px">기기 안 정보는 효숲 서버로 보내지 않아요. ${KID_OFF ? "" : "<b>우리 아이</b> 정보(그림·색, 학교·학년·학원, 잠금을 켠 경우 수업 요일·시간, 급식 알레르기 번호)는 이 기기 브라우저에만 저장돼요. 급식 알레르기 표시는 참고용이며 안전을 보증하지 않아요. <b>같은 휴대폰을 쓰는 다른 사람이 볼 수 있으니 잠금 번호(4자리, 암호화 저장)를 켜 두기를 권해요.</b> 마이 화면의 '아이 정보 모두 지우기'나 브라우저 데이터 삭제로 지울 수 있어요. 잠금 번호를 잊으면 되살릴 수 없어 지우고 다시 넣어야 해요. "}${AL_OFF || AL_DEVICE_OFF ? "" : "<b>우리 아이 알레르기</b>는 이름·학교 없이 고른 번호(1~19)만 이 기기 브라우저에 저장하고, 서버·통계로 보내지 않아요. 같은 기기를 쓰는 다른 사람이 볼 수 있으니 공유 기기에서는 쓰지 않거나 '이 휴대폰에서 지우기'로 지워 주세요. "}<b>내 정보 백업</b> 코드·파일도 이 기기에서만 만들어지며 운영자에게 전달되지 않아요. 백업에는 관심 지역과 저장한 행사·도서관·혜택만 담기고, 학교·학원·병원·약국 같은 장소와 건강 정보는 담기지 않아요. 예전에 아이 정보 등록 기능을 쓰셨다면 그 정보는 이 기기에만 남아 있고, 마이 화면의 '이 휴대폰에서 지우기'로 직접 지울 수 있어요.</p>`)}
     ${T("3. 만 14세 미만 아동의 정보", L([(KID_OFF ? "만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요(이름·학교·학년·건강 정보 모두)." : "운영자는 만 14세 미만 아동을 포함해 아이의 개인정보를 받지 않아요. 보호자가 '우리 아이'에 고른 학교·학년·학원·시간·급식 알레르기 번호는 보호자 휴대폰 안에만 남고 운영자에게 전달되지 않아요."), "아이 정보를 다루는 기능을 다시 열 때는 법정대리인 동의와 확인, 민감정보 별도 동의, 안전조치를 먼저 갖추고 이 처리방침을 고친 뒤 알려 드려요."]))}
     ${T("4. 제3자 제공", L(["이용자의 개인정보를 제3자에게 제공하지 않아요."]))}
     ${T("5. 처리 위탁·국외 이전 " + need("법률 확인 중"), L(["Cloudflare, Inc.(미국 회사) — 화면 전달, 문의 서버·저장소. " + need("저장 지역"), "GoatCounter — 방문 통계(해외). " + need("운영 회사·국가"), "GitHub, Inc.(미국 회사) — 학교·학원 등 공공 자료 파일 전달", "Google LLC(미국 회사) — 화면 글꼴 파일 전달(fonts.googleapis.com). 글꼴을 받을 때 접속 주소 등이 전달될 수 있어요."]) + `<p style="font-size:13px;margin-top:8px">${need("국외 이전 세부: 나라·옮기는 항목·때와 방법·받는 회사·보관 기간·거부 방법")}</p>`)}
@@ -3789,6 +3837,7 @@ window.addEventListener("appinstalled", () => { installEvt = null; store("edu.in
 document.querySelectorAll(".navi").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 window.addEventListener("hashchange", render);
 kidScrub();   /* 208i: 예전 판의 아이 이름 등 허용 밖 칸을 기기에서 정리 */
+if (KID_SCRUBBED) setTimeout(() => toast("새 판 안내: 예전에 적은 아이 이름·별명은 이 휴대폰에서 지웠어요. 아이 정보(학교·학년 등)는 그대로예요"), 1500);   /* 피트 HYO-033: 첫 갱신 때 알림 */
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; render(); });
 
 async function loadSeats() {

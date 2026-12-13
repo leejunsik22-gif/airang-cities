@@ -137,7 +137,8 @@ test("200 검색 설명에 비공개 메뉴 이름 없음 (입구·5개 구·앱
 test("200 지우기 범위: 5개 구·옛 키 모두 · 옛 키 복사 안 함 · 통계 값에 아이 정보 0", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "한 번만");
   test.setTimeout(180000);
-  await page.route(/gc\.zgo\.at\/count\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "window.__gc=[];window.goatcounter={count:function(o){window.__gc.push(JSON.stringify(o))}};" }));
+  await page.route(/gc\.zgo\.at\/count\.js/, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: require("./_gcfake").BODY }));
+  await require("./_gcfake").collect(page);
   await page.route(/goatcounter\.com|raw\.github|fonts\./, (r) => r.abort());
   await page.goto(`/yuseong/`); await page.waitForLoadState("networkidle");
   /* 옛 키(구 구분 없음)와 다른 구 키를 심음 — 아직 옮긴 표시는 없는 상태로 */
@@ -147,7 +148,7 @@ test("200 지우기 범위: 5개 구·옛 키 모두 · 옛 키 복사 안 함 �
   const mig = await page.evaluate(() => ({ kids: localStorage.getItem("yuseong:edu.kids"), myev: localStorage.getItem("yuseong:edu.myEv"), sc: localStorage.getItem("yuseong:edu.school"), region: localStorage.getItem("yuseong:edu.region") }));
   expect(mig, "쉬는 동안 옛 아이 키는 복사 안 함(다른 값은 복사)").toEqual({ kids: null, myev: null, sc: null, region: "x" });
   for (const r of ["home", "my", "kid/new", "myev/new", "schools", "acas", "about", "privacy"]) { await page.goto(`/yuseong/?t=${r}#${r}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300); }
-  const gc = await page.evaluate(() => (window.__gc || []).join("\n"));
+  const gc = await page.evaluate(() => (window.__gc || []).map((o) => JSON.stringify(o)).join("\n"));
   expect(gc.length, "가짜 통계가 실제로 불림").toBeGreaterThan(0);
   expect(gc, "통계 값에 가상 아이 정보").not.toMatch(/가상아이별명|가상일정제목|A123|7000000/);
   await page.goto(`/yuseong/#my`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
