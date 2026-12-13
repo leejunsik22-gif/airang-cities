@@ -658,7 +658,7 @@ const GC_PROXY = { count(o) {
   if (GC_READY) GC_FRAME.contentWindow.postMessage({ gc: m }, "*"); else if (GC_Q.length < 50) GC_Q.push(m);
 } };
 function gc(fn) {
-  if (store("edu.admin") || NOCOUNT) return;
+  if (store("edu.admin") || NOCOUNT || !GC_EP) return;   /* 시험 주소는 GC_EP 를 비워 통계를 세지 않음 */
   if (window.goatcounter && window.goatcounter.count) return fn(window.goatcounter);   /* 시험에서 가짜 통계를 이 화면에 직접 심은 경우만 */
   gcFrame(); fn(GC_PROXY);
 }
