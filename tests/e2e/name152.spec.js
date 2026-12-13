@@ -14,7 +14,7 @@ test("152 이름: 5개 구 홈 제목·머리글이 '효숲 + 구 이름'(지금
   for (const [g, nm] of Object.entries(GUS)) {
     await page.goto(`/${g}/`);
     await expect(page.locator(".brand-round").first()).toContainText("효숲", { timeout: 10000 });
-    expect(await page.title(), g).toBe(`효숲 ${nm}`);
+    expect((await page.title()).split(" | ")[0], g).toBe(`효숲 ${nm}`);   /* 204: 검색 제목 뒤에 " | 대전 ○○구 학교 일정·학원 정보" 가 붙음 — 앞부분 이름은 그대로 */
     expect(visible(await page.locator("body").innerText()), g).not.toContain("아이랑");
   }
 });
@@ -32,7 +32,7 @@ test("152 이름: 이용 안내·앱 설치 안내·업데이트 소식", async 
 test("152 이름: 입구·문의하기·관리자 화면·앱 설치 이름(manifest)", async ({ page, request }, info) => {
   test.skip(info.project.name !== "폰390", "글자 확인은 한 폭에서");
   await page.goto("/entry/"); await page.waitForTimeout(800);
-  expect(await page.title()).toBe("효숲 대전");
+  expect((await page.title()).split(" | ")[0]).toBe("효숲 대전");   /* 204 */
   expect(await page.locator("body").innerText()).not.toContain("아이랑");
   for (const p of ["/inquiry/", "/inquiry/admin/"]) {
     await page.goto(B + p); await page.waitForTimeout(800);
