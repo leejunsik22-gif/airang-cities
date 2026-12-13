@@ -30,8 +30,8 @@ test("197 아이 등록·학원 추가·수정·삭제·재접속 — 통계 값
     const SC = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "data", g, "latest.json"), "utf8")).schools.find((x) => /초등학교$/.test(x.name));
     picked.push(a1.id, a2.id); scs.push(SC.code);
     /* 1. 새 아이 등록 + 학원 1개 + 저장 버튼 */
-    await page.goto(`/${g}/#kid/new`); await page.waitForSelector("#kname");
-    await page.fill("#kname", NAME);
+    await page.goto(`/${g}/#kid/new`); await page.waitForSelector(".kid-pics");
+    await page.locator(".kid-pics button").nth(3).click(); await page.waitForTimeout(200);   /* 208i: 이름 칸 없음 → 그림 고르기 */
     await page.fill("#kq", SC.name); await page.waitForTimeout(400);
     await page.locator(`[onclick^="pickKidSchool"]`).first().click(); await page.waitForTimeout(300);
     await page.locator(`[onclick^="pickGrade"]`).first().click(); await page.waitForTimeout(300);
@@ -39,10 +39,10 @@ test("197 아이 등록·학원 추가·수정·삭제·재접속 — 통계 값
     await page.locator(`#ares [onclick^="pickAca"]`).first().click();
     await page.locator(`button[onclick^="saveKid"]`).first().click(); await page.waitForTimeout(800);
     await pull(g, "등록");
-    const kid = await page.evaluate((nm) => (JSON.parse(localStorage.getItem(NS + "edu.kids") || "[]").find((k) => k.name === nm) || {}).id, NAME);
+    const kid = await page.evaluate(() => (JSON.parse(localStorage.getItem(NS + "edu.kids") || "[]").slice(-1)[0] || {}).id);   /* 208i: 이름 없이 저장 — 마지막 아이 */
     expect(kid, "아이 저장됨").toBeTruthy();
     /* 2. 수정: 학원 하나 더 + 저장 */
-    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector("#kname");
+    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector(".kid-pics");
     await page.fill("#aq", a2.n); await page.waitForTimeout(400);
     await page.locator(`#ares [onclick^="pickAca"]`).first().click();
     await page.locator(`button[onclick^="saveKid"]`).first().click(); await page.waitForTimeout(800);
@@ -52,7 +52,7 @@ test("197 아이 등록·학원 추가·수정·삭제·재접속 — 통계 값
     await page.goto(`/${g}/#home`); await page.reload(); await page.waitForLoadState("networkidle"); await page.waitForTimeout(800);
     await pull(g, "재접속");
     /* 4. 삭제 */
-    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector("#kname");
+    await page.goto(`/${g}/#kid/${kid}`); await page.waitForSelector(".kid-pics");
     await page.locator(`button[onclick^="deleteKid"]`).first().click(); await page.waitForTimeout(800);
     await pull(g, "삭제");
     /* 5. 화면 이름 규칙 직접 실행: 옮기기 코드·검색어·일정 번호·모르는 주소 */
