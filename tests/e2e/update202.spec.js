@@ -71,6 +71,10 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
     for (let i = 0; i < 60 && !swOk; i++) {
       try { const k = await page.evaluate(() => caches.keys()); swOk = !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19"); } catch (e) { /* 이동 중 */ }
       if (!swOk) await page.waitForTimeout(500);
+      if (!swOk && i % 10 === 9) {   /* 5초마다: 실제 이용자처럼 다시 열고 갱신 확인을 다시 부름 */
+        await page.reload().catch(() => {}); await page.waitForLoadState("networkidle").catch(() => {});
+        await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r && r.update())).catch(() => {});
+      }
     }
     expect(swOk, "새 서비스워커 설치·옛 저장본 정리(30초 안)").toBe(true);
     await page.waitForTimeout(1500); await page.waitForLoadState("networkidle");
