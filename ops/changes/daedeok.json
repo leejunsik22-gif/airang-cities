@@ -5,6 +5,92 @@
  "runs": [
   {
    "checked_at": "2026-12-14",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 1,
+    "simple": 0,
+    "unchanged": 258,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 1,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "clinics",
+     "key": "수플란트치과의원|송촌북로36번길 24, 은상빌딩 4층",
+     "name": "수플란트치과의원",
+     "kind": "변경",
+     "fields": [
+      "h",
+      "t"
+     ],
+     "before": {
+      "n": "수플란트치과의원",
+      "a": "송촌북로36번길 24, 은상빌딩 4층",
+      "h": [
+       "09301830",
+       "09301830",
+       "09301830",
+       "09302000",
+       "09301830",
+       "08301400",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "050-71333-2894"
+     },
+     "after": {
+      "n": "수플란트치과의원",
+      "a": "송촌북로36번길 24, 은상빌딩 4층",
+      "h": [
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001300",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-626-2877"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-14",
+     "due": "2026-12-21",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h, t 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-14",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-14",
    "file": "academies.json",
    "label": "학원",
    "source_org": "나이스 교육정보 개방포털",
