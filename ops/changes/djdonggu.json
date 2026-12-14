@@ -11,6 +11,73 @@
    "source_url": "https://www.data.go.kr",
    "guard": "적용",
    "counts": {
+    "added": 2,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 362,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "er",
+     "key": "대전한국병원|동서대로 1672",
+     "name": "대전한국병원",
+     "kind": "추가",
+     "fields": [],
+     "before": null,
+     "after": {
+      "n": "대전한국병원",
+      "a": "동서대로 1672",
+      "k": "지역응급의료기관",
+      "t": "042-606-1000"
+     },
+     "meaning": false,
+     "status": "적용(추가)",
+     "file": "hospitals.json",
+     "city": "djdonggu",
+     "checked_at": "2026-12-14",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "er",
+     "key": "대전화병원|동대전로 39",
+     "name": "대전화병원",
+     "kind": "추가",
+     "fields": [],
+     "before": null,
+     "after": {
+      "n": "대전화병원",
+      "a": "동대전로 39",
+      "k": "응급실운영신고기관",
+      "t": "042-620-7575"
+     },
+     "meaning": false,
+     "status": "적용(추가)",
+     "file": "hospitals.json",
+     "city": "djdonggu",
+     "checked_at": "2026-12-14",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
     "added": 0,
     "removed": 0,
     "meaning": 0,
