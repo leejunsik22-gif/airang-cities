@@ -8,7 +8,7 @@ for (const path of ["/entry/", "/yuseong/", "/djdonggu/"]) {
     await page.goto(path);
     const og = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map((m) => [m.getAttribute("property"), m.getAttribute("content")])));
     expect(og["og:title"]).toMatch(/^효숲 /);
-    expect(og["og:description"]).not.toMatch(/병원|혜택|소아과|급식|도서관/);
+    expect(og["og:description"]).not.toMatch(/혜택|소아과|도서관/);   /* 235: 급식·병원 공개 */
     expect(og["og:image"]).toContain("og-hyoforest.png");
     expect(og["og:image"], "204: 공유 그림은 전체 주소(https://hyoforest.com/…)").toMatch(/^https:\/\/hyoforest\.com\/entry\/img\/og-hyoforest\.png/);
     const local = new URL(og["og:image"]).pathname + new URL(og["og:image"]).search;   /* 시험 서버에서 같은 파일을 연다 */
