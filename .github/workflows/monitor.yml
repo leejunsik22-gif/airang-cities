@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "15 * * * *"
   workflow_dispatch:
+  # 224(대표 승인 2026-12-14): GitHub 매시간 예약이 하루 2번쯤만 돌아 감시가 15시간 멈춘 일 → 수집이 끝날 때마다 한 번 더 감시.
+  # workflow_run 은 기본 가지에 있는 이 파일 기준으로만 동작(기본 가지를 main 으로 바꾼 뒤부터 효과).
+  workflow_run:
+    workflows: ["daily (도시별 하루 수집)", "hospitals (동네 병원 — 의원·병원·응급실)", "weather (도시별 날씨)"]
+    types: [completed]
 permissions:
   contents: write
   actions: read
