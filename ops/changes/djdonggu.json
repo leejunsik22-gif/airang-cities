@@ -11,6 +11,110 @@
    "source_url": "https://www.data.go.kr",
    "guard": "적용",
    "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 364,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "academies.json",
+   "label": "학원",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 1,
+    "simple": 0,
+    "unchanged": 358,
+    "approved": 0,
+    "held": 1,
+    "excluded": 1,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "academies",
+     "key": "3000016849",
+     "name": "플랫폼문해력학원",
+     "kind": "변경",
+     "fields": [
+      "n"
+     ],
+     "before": {
+      "id": "3000016849",
+      "n": "플랫폼뮤지컬학원",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 동구 은어송로 55 (가오동), 4층"
+     },
+     "after": {
+      "id": "3000016849",
+      "n": "플랫폼문해력학원",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 동구 은어송로 55 (가오동), 4층"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-13",
+     "due": "2026-12-27",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "n 변경 감지 — 공식 확인 전 비공개(기한 2026-12-27)",
+     "file": "academies.json",
+     "city": "djdonggu",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "latest.json",
+   "label": "학교·학사일정",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 44,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
     "added": 2,
     "removed": 0,
     "meaning": 0,
