@@ -1252,7 +1252,7 @@ function viewHome() {
 {{#else}}
   const addrNote = "";  // {{name}}은 주소 변경 안내 없음
 {{/if}}
-  $view.innerHTML = `${hero}${addrNote}${homeUpdated()}${homeSearch()}${homeQuick()}${homeMenu()}${mine}${homeSaved()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${homeWeekend()}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
+  $view.innerHTML = `${hero}${addrNote}${homeUpdated()}${homeGuide()}${homeSearch()}${homeQuick()}${homeMenu()}${mine}${homeSaved()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${homeWeekend()}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
 // ---------- 통합 검색 (2026-11-02 디자인 통합: 첫 화면에 검색을 가장 위로) ----------
@@ -1829,9 +1829,10 @@ function viewMy() {
     <section class="section"><div class="sec-head"><h2>정보</h2></div>
       <div class="lift card-pad">
         <div class="row"><span>시범 운영 시작</span><span class="val">2026년 11월 2일</span></div>
+        <div class="row"><span>정식 운영 시작</span><span class="val">2026년 12월 14일</span></div>
         <div class="row"><span>개발</span><span class="val">효숲 팀</span></div>
         <div class="row"><span>마지막 업데이트</span><span class="val">${esc(DATA.updated_at)}</span></div>
-        <div class="row" onclick="adminTap()" style="cursor:default;user-select:none"><span>버전</span><span class="val">${APP_VER} (시범 운영)</span></div>
+        <div class="row" onclick="adminTap()" style="cursor:default;user-select:none"><span>버전</span><span class="val">${APP_VER}</span></div>
         <div class="row" onclick="go('news')" style="cursor:pointer"><span>업데이트 소식${newsUnseen() ? ' <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;background:var(--gold-bg);color:var(--gold-ink);font-size:10px;font-weight:800;vertical-align:2px">NEW</span>' : ""}</span><span class="val" style="color:var(--indigo);font-weight:700">${esc(newsDate(NEWS[0].d))} ›</span></div>
         <div class="row"><span>문의·정보 수정 요청</span><a class="val" href="${inqUrl('use', '마이')}" style="color:var(--indigo);font-weight:700;text-decoration:none">문의하기 ›</a></div>
         <div class="row" onclick="go('about')" style="cursor:pointer"><span>이용 안내 · 개인정보</span><span class="val" style="color:var(--indigo);font-weight:700">보기 ›</span></div>
@@ -2815,6 +2816,10 @@ function viewElite() {
 // ---------- 이용 안내 · 개인정보 ----------
 // ---------- 업데이트 소식 (날짜별) ----------
 const NEWS = [
+  { sido: "대전", d: "2026-12-14", v: "1.1.0", t: "효숲이 정식으로 문을 열었어요", items: [
+    "🌳 대전 5개 구의 학교 일정·급식·학원·병원 정보를 공식 자료로 모아 보여 드려요.",
+    "📖 처음 쓰는 방법과 자주 묻는 질문을 '이용 안내'에 모았어요.",
+    "✅ 틀린 정보는 문의하기로 알려 주세요. 이름·연락처는 묻지 않아요."] },
   { sido: "대전", d: "2026-11-23", v: "1.0.66", t: "아이랑 대전이 '효숲'으로 이름을 바꿨어요", items: [
     "🌳 새 이름은 효숲이에요. 어르신·부모·아이 세 세대가 함께 자라는 숲이라는 뜻이에요.",
     "✅ 학교 일정·학원 정보와 쓰는 방법은 그대로예요. 홈 화면에 추가해 두셨다면 이름만 바뀌어 보여요."] },
@@ -2828,7 +2833,7 @@ if (!NEWS.length) NEWS.push({ d: "2026-12-15", v: "1.1.0", t: "효숲 {{name}} �
 
 function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}월 ${dd}일`; }
 // 새 버전으로 바뀐 걸 홈 맨 위에 한 번 알려 줌 (닫거나 소식을 보면 사라짐)
-const APP_VER = "1.0.66";
+const APP_VER = "1.1.0";   /* 233: 정식 운영 — 처음 쓰는 방법·자주 묻는 질문 */
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
 (function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
@@ -2938,16 +2943,35 @@ function viewPrivacy() {
     ${T("11. 권익 침해 구제", L(["개인정보침해 신고센터(한국인터넷진흥원) 국번 없이 118 · privacy.kisa.or.kr", "개인정보 분쟁조정위원회 1833-6972 · www.kopico.go.kr", "대검찰청 국번 없이 1301 · 경찰청 국번 없이 182"]))}
     ${T("12. 변경", "이 처리방침은 " + v(O.effective, "시행일") + "부터 적용해요. " + "운영 주체가 개인에서 곁나루(사업자·법인)로 바뀌면" + " 처리방침을 고쳐 미리 알려 드려요. 바뀌면 이용 안내로 알리고 이전 판을 함께 볼 수 있게 둬요.")}`;
 }
+/* 233: 자주 묻는 질문 — FAQ v04(12-08)를 지금 운영 기능과 대조해 고침(급식·병원 공개, 우리 아이 기기 저장 208i). 확인 안 된 기능은 넣지 않음 */
+function FAQ_ITEMS() {
+  return [
+    ["효숲은 어떤 서비스인가요?", `{{f.sidoShort}}에서 아이를 키우는 가족을 위한 동네 정보 서비스예요. 지금은 <b>${esc(openSvcText())}</b> 정보를 볼 수 있어요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요(홈의 '준비 중' 표시).`],
+    ["돈을 내야 하나요? 가입해야 하나요?", "아니요. 회원가입이나 결제 없이 무료로 쓸 수 있어요."],
+    ["앱을 설치해야 하나요?", "휴대폰·컴퓨터 인터넷 창에서 hyoforest.com 으로 바로 열려요. 휴대폰은 마이의 <b>앱처럼 쓰기</b>로 홈 화면에 아이콘을 만들 수 있어요(앱 장터에서 받는 앱은 아니에요)."],
+    ["정보는 믿을 수 있나요?", "기관이 공개한 공식 자료를 자동으로 모아요. 화면 아래에 출처와 업데이트 날짜를 적어 두었어요. 학사일정·수업 시간·진료 시간처럼 중요한 내용은 학교·학원·병원에 직접 한 번 더 확인해 주세요."],
+    ...(KID_OFF ? [["아이 정보를 넣어야 하나요?", "아니요. 효숲은 아이 정보를 받지 않아요. 학교와 학원은 누구나 바로 찾아볼 수 있어요."]] : [
+      ["'우리 아이'에 넣은 정보는 어디에 저장되나요?", "넣는 것은 <b>선택</b>이에요. 그림·색, 학교·학년·학원, 급식 알레르기 번호를 고를 수 있고 이름·생년월일·사진·연락처는 받지 않아요. 고른 값은 <b>이 휴대폰 브라우저 안에만</b> 저장되고 효숲 서버로 보내지 않아요. 같은 휴대폰을 쓰는 사람이 볼 수 있으니 마이의 <b>잠금 번호</b>를 권해요."],
+      ["아이 정보를 지우고 싶어요.", "마이 화면의 <b>이 휴대폰에서 아이 정보 모두 지우기</b>를 누르면 돼요. 브라우저 데이터를 지워도 함께 지워져요."]]),
+    ...(AL_OFF ? [] : [["급식 알레르기 표시는 어떻게 보나요?", "'우리 아이'에서 알레르기 번호를 고르면 급식 식단의 같은 번호에 참고 표시가 붙어요. 학교가 올린 식단의 알레르기 번호를 그대로 보여 주는 <b>참고용</b>이라 안전을 보증하지 않아요. 정확한 재료는 학교에 확인해 주세요."]]),
+    ...(gated("hosp") ? [] : [["병원 정보는 어떻게 보나요?", "홈의 <b>병원·건강</b>이나 아래 <b>동네병원</b> 탭에서 볼 수 있어요. 진료 과목·시간·휴진은 바뀔 수 있으니 <b>가기 전에 전화로 확인</b>해 주세요. 효숲은 병원을 추천하지 않아요. 위급할 때는 바로 <b>119</b>에 연락해 주세요."]]),
+    ["☆로 저장한 것은 어디서 보나요?", "화면 아래 <b>저장</b> 탭에 모여요. 저장한 것도 이 휴대폰 안에만 있어요."],
+    ["휴대폰을 바꾸면 어떻게 하나요?", `마이의 <b>내 정보 백업 · 불러오기</b>로 관심 지역과 저장한 것을 옮길 수 있어요.${KID_OFF ? "" : " 아이 정보는 백업에 담기지 않으니 새 휴대폰에서 다시 넣어 주세요."}`],
+    ["다른 구 정보도 볼 수 있나요?", "오른쪽 위 <b>📍 지역 버튼</b>이나 마이의 <b>다른 도시 둘러보기</b>에서 바꿀 수 있어요."],
+    ["틀린 정보를 알리고 싶어요.", "화면의 <b>문의하기</b>로 알려 주세요. 이름·연락처는 묻지 않으니 문의 글에도 개인정보는 적지 말아 주세요."],
+    ["광고가 있나요?", "지금은 광고가 없어요. 넣게 되면 '광고' 표시를 분명히 붙여요."],
+  ];
+}
 function viewAbout() {
   const sec = (t, body) => `<section class="section"><div class="sec-head"><h2 style="font-size:17px">${t}</h2></div><div class="lift card-pad" style="font-size:14px;line-height:1.75;color:var(--ink)">${body}</div></section>`;
   const li = a => `<ul style="margin:0;padding-left:18px">${a.map(x => `<li style="margin:4px 0">${x}</li>`).join("")}</ul>`;
   $view.innerHTML = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">이용 안내</h1>
-    <p style="font-size:13px;color:var(--muted);margin:6px 0 0">2026년 11월 · 시범 운영</p>
+    <p style="font-size:13px;color:var(--muted);margin:6px 0 0">2026년 12월 14일 · 정식 운영</p>
 {{#if yongin}}
     ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, {{name}} 시민 한 사람이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>학교 일정과 학원 정보</b>를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
 {{#else}}
-    ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 효숲 팀이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>학교 일정과 학원 정보</b>를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
+    ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 효숲 팀이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>${esc(openSvcText())}</b> 정보를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
 {{/if}}
     ${sec("효숲 이야기", `<b>효(孝)</b> — 부모와 어르신을 아끼고 섬기는 마음이에요.<br><b>숲</b> — 나무 한 그루가 아니라 여러 그루가 함께 자라는 곳이에요.<br>그래서 <b>효숲</b>은 어르신·부모·아이 세 세대가 서로 기대어 함께 자라는 숲이라는 뜻이에요. 로고의 세 그루 나무도 세 세대를 나타내요. 영문 이름은 Hyo Forest예요.`)}${"" /* 155: 03 전달 메모 v2의 이름 뜻(대표 확정). 소개 문구 초안은 대표 확정 전이라 넣지 않음 */}
     ${sec("무료로 운영해요", li(["모든 기능을 <b>무료</b>로 제공해요. 회원가입이나 결제가 없어요.", "{{f.sgg}}청, 교육청 등 <b>공공기관이 운영하는 서비스가 아니에요.</b> 개인이 공공 자료를 모아 보여 드리는 서비스예요."]))}
@@ -2966,13 +2990,21 @@ function viewAbout() {
 {{#elif suwon}}
       "나이스 교육정보 개방포털, 유치원 알리미, 도서관 정보나루, {{name}}문화재단, 경기아트센터, 공연예술통합전산망(KOPIS), 한국관광공사, 경기도교육청 구인구직, 경기육아종합지원센터 등 <b>공공 자료</b>를 하루에 한두 번 자동으로 가져와요.",
 {{#elif nojobs}}
-      "나이스 교육정보 개방포털(학교 기본정보·학사일정·학원·교습소) 등 <b>공공 자료</b>를 자동으로 가져와요. 다른 자료는 원문 확인을 마친 뒤 출처와 함께 차례로 열어요.",
+      "나이스 교육정보 개방포털(학교 기본정보·학사일정·급식·학원·교습소), 국립중앙의료원 병·의원·약국 정보(공공데이터포털) 등 <b>공공 자료</b>를 자동으로 가져와요. 다른 자료는 원문 확인을 마친 뒤 출처와 함께 차례로 열어요.",
 {{#else}}
       "나이스 교육정보 개방포털, 건강보험심사평가원, 복지로, 기상청, 유치원 알리미, 도서관 정보나루, 한국관광공사 등 <b>공공 자료</b>를 하루에 한두 번 자동으로 가져와요.",
 {{/if}}
       "원래 자료에 늦게 반영되거나 틀린 내용이 있을 수 있어요. 학사일정, 접수 마감, 입학 전형처럼 중요한 내용은 <b>꼭 학교나 기관의 원문</b>을 함께 확인해 주세요.",
       "이 정보를 믿고 생긴 손해에 대해서는 책임지기 어려워요. 각 자료의 저작권은 해당 기관에 있어요."]))}
-    ${sec("시범 운영 중이에요", `지금은 테스트 단계라 <b>버그나 틀린 정보가 있을 수 있어요.</b> 너그러이 양해 부탁드려요.<br>불편한 점이나 바라는 기능은 아래 문의하기로 알려 주시면 빠르게 고칠게요.<div style="margin-top:10px"><a href="${inqUrl('use', '이용 안내')}" style="font-weight:700;color:var(--indigo)">문의하기 ›</a></div>`)}
+    ${sec("쓰는 방법", li([
+      "오른쪽 위 <b>📍 지역 버튼</b>에서 우리 구와 학교급(초등·중등 등)을 골라요.",
+      "홈의 <b>학교·급식</b>, <b>교육·학원</b>, <b>병원·건강</b> 칸을 눌러 정보를 봐요. 다른 메뉴는 <b>전체보기</b>에 있어요.",
+      "찾는 학교·학원·병원이 있으면 홈의 <b>검색칸</b>에 이름을 넣고 <b>찾기</b>를 눌러요.",
+      "자주 보는 곳은 카드의 <b>☆</b>를 눌러 저장해요. 화면 아래 <b>저장</b> 탭에 모여요.",
+      ...(KID_OFF ? [] : ["<b>우리 아이 추가</b>(홈 또는 마이)를 하면 아이별 학교 일정·학원·급식을 홈에서 한눈에 볼 수 있어요. 아이 정보는 이 휴대폰 안에만 저장돼요."]),
+      "휴대폰 홈 화면에 아이콘을 만들어 두려면 마이의 <b>앱처럼 쓰기</b>를 눌러요."]))}
+    ${sec("자주 묻는 질문", FAQ_ITEMS().map(([q, a]) => `<details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="font-weight:800;cursor:pointer;list-style-position:outside">${q}</summary><div style="margin-top:6px;font-size:13.5px;line-height:1.7">${a}</div></details>`).join(""))}
+    ${sec("틀린 정보를 알려 주세요", `공식 자료를 그대로 보여 드리지만, 원래 자료가 늦게 바뀌거나 틀린 경우가 있어요.<br>틀린 정보나 불편한 점, 바라는 기능은 아래 <b>문의하기</b>로 알려 주세요. 이름·연락처는 묻지 않아요.<div style="margin-top:10px"><a href="${inqUrl('use', '이용 안내')}" style="font-weight:700;color:var(--indigo)">문의하기 ›</a></div>`)}
     <div class="foot">이 안내는 서비스가 바뀌면 함께 고쳐질 수 있어요.</div>`;
 }
 
@@ -3827,6 +3859,25 @@ function installGuide() {
     <button class="btn btn-3d" style="width:100%;height:52px;margin-top:12px;font-size:15px" onclick="openInstall()">📲 앱처럼 쓰기</button></div>`;
 }
 // 홈 화면 안내 카드 (누르면 바로 안내 창)
+/* 233(대표 지시 2026-12-14 17:54·피트 권고): 처음 쓰는 방법 카드. 닫으면 이 브라우저에서 다시 안 보임(edu.guideHide — 이 기기에만, 서버·통계로 보내지 않음) */
+function openSvcText() { const on = GATE ? SVC_LIST.filter(([r]) => !gated(r)).map(x => x[1]) : []; return on.length ? on.join("·") : "학교 일정·학원"; }
+/* 233: 닫음 표시는 구와 상관없이 이 브라우저 한 곳(hyoforest.guideHide)에만 — 다른 구에서 다시 뜨지 않게 */
+function guideHidden() { try { return localStorage.getItem("hyoforest.guideHide") === "1"; } catch (e) { return false; } }
+function hideGuide() { try { localStorage.setItem("hyoforest.guideHide", "1"); } catch (e) {} render(); }
+function homeGuide() {
+  if (guideHidden()) return "";
+  const step = (n, t) => `<li style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">${n}</span><span style="min-width:0">${t}</span></li>`;
+  return `<section class="section" id="first-guide"><div class="lift" style="padding:14px 16px">
+    <div style="display:flex;align-items:center;gap:8px"><b style="flex:1;min-width:0;font-size:15px">처음 오셨나요? 이렇게 써 보세요</b>
+    <button onclick="hideGuide()" aria-label="처음 쓰는 방법 닫기" style="border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:4px 2px">×</button></div>
+    <ol style="list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;line-height:1.6">
+      ${step(1, "오른쪽 위 <b>📍 지역 버튼</b>에서 우리 구와 학교급(초등·중등 등)을 골라요.")}
+      ${step(2, "<b>학교·급식</b>, <b>교육·학원</b>, <b>병원·건강</b> 칸을 눌러 정보를 봐요. 찾는 곳이 있으면 <b>검색칸</b>에 이름을 넣어요.")}
+      ${step(3, "자주 보는 곳은 <b>☆</b>를 눌러 저장해요. 아래 <b>저장</b> 탭에 모여요.")}
+      ${KID_OFF ? "" : step(4, "<b>우리 아이 추가</b>를 하면 아이별 학교 일정·학원·급식을 한눈에 볼 수 있어요. 아이 정보는 이 휴대폰 안에만 저장돼요.")}
+    </ol>
+    <a href="javascript:void(0)" onclick="go('about')" style="display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--indigo)">자주 묻는 질문 보기 ›</a></div></section>`;
+}
 function homeInstall() {
   const d = devInfo();
   if (d.standalone) return moveCard();
