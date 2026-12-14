@@ -1,7 +1,8 @@
 // POST /api/inquiry — 이용자 문의 접수 v01후보 (2026-11-09). 메일 발송 없음, D1(INQ_DB)에 저장만.
 import { LIMITS, json, schema, purge, validate, ipHash, sameOrigin, saltUsable, SALT_MISSING_USER_MSG } from "../../_shared/inquiry.js";
+import { notifyNewInquiry } from "../../_shared/notify.js";   /* 226: 새 문의 알림(고정 문구, 바인딩 없으면 꺼짐) */
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const db = env.INQ_DB;
   if (!db) return json({ ok: false, msg: "지금은 문의를 받을 수 없어요. 잠시 뒤 다시 시도해 주세요." }, 503);
   if (!saltUsable(env)) return json({ ok: false, msg: SALT_MISSING_USER_MSG }, 503);   /* 202b: 비밀값 없으면 접수 닫음 */
@@ -29,6 +30,9 @@ export async function onRequestPost({ request, env }) {
   const r = await db.prepare("INSERT INTO inquiries (kind,body,reply,gu,screen,state,created_at,updated_at) VALUES (?,?,?,?,?,'새 문의',?,?)")
     .bind(x.kind, x.body, x.reply, x.gu, x.screen, now, now).run();
   await db.prepare("INSERT INTO inquiry_rate (ip_hash,at) VALUES (?,?)").bind(ip, now).run();
+  /* 226: 알림은 접수 응답을 기다리게 하지 않음 — 실패해도 접수 성공 */
+  const note = notifyNewInquiry(env, db, now);
+  if (typeof waitUntil === "function") waitUntil(note); else await note;
   return json({ ok: true, ticket: r.meta.last_row_id });
 }
 
