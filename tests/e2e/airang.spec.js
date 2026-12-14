@@ -54,18 +54,18 @@ for (const [key, name] of Object.entries(GU)) {
 
 // 2. 확정 로고와 한글 글꼴 -----------------------------------------------------
 test("제목·로고 글꼴 지정과 실제 불러오기", async ({ page }) => {
-  const fontReq = [];
-  page.on("requestfailed", (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) fontReq.push(r.url()); });
+  const fontReq = [], selfFont = [];   // 231: 글꼴 자체 제공 — Google 글꼴 서버 요청 0건이어야 함
+  page.on("request", (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) fontReq.push(r.url()); if (/\/fonts\/files\/.+\.woff2$/.test(r.url())) selfFont.push(r.url()); });
   await openGu(page, "yuseong");
   const fam = await page.locator(".hero-v3 h1").first().evaluate((e) => getComputedStyle(e).fontFamily);
   expect(fam, "제목 글꼴 지정").toMatch(/^"?Gothic A1/);
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(() => [...document.fonts].filter((f) => /Gothic A1/.test(f.family) && f.status === "loaded").length);
-  if (fontReq.length) {
-    test.info().annotations.push({ type: "실기기 확인", description: "이 검사 환경에서 Google Fonts 접속이 막혀 글꼴 실제 로딩은 판정 불가 — 갤럭시에서 확인" });
-    test.skip(true, "글꼴 서버 접속 차단(검사 환경)");
-  }
+  expect(fontReq, "Google 글꼴 서버 요청(231 이후 0건)").toEqual([]);
+  expect(selfFont.length, "자체 제공 글꼴 파일을 실제로 받음").toBeGreaterThan(0);
   expect(loaded, "Gothic A1 실제 로딩").toBeGreaterThan(0);
+  const noto = await page.evaluate(() => [...document.fonts].filter((f) => /Noto Sans KR/.test(f.family) && f.status === "loaded").length);
+  expect(noto, "Noto Sans KR 실제 로딩").toBeGreaterThan(0);
 });
 
 // 3. 사진 로딩·표시 크기·얼굴 영역 ------------------------------------------
