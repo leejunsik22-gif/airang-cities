@@ -34,13 +34,18 @@ export async function notifyNewInquiry(env, db, now, deps = {}) {
   try {
     const sender = env && env.INQ_NOTIFY;
     if (!sender || typeof sender.send !== "function" || env.INQ_NOTIFY_OFF === "1") return "off";
-    await db.prepare("CREATE TABLE IF NOT EXISTS inquiry_notify (at INTEGER NOT NULL)").run();
-    await db.prepare("INSERT INTO inquiry_notify (at) VALUES (?)").bind(now).run();
+    /* 226b(피트 HYO-037): 결과(st)를 남겨 관리자가 알림 실패·한도를 셀 수 있게 — 개인정보 없음(시각·결과 글자만).
+       한도는 일부러 "시도" 기준(실패·한도 건 포함)으로 센다: 도배·비용 방지 우선. 하루 지난 기록은 다음 알림 때 지움(정확히 24시간 뒤가 아닐 수 있음). */
+    await db.prepare("CREATE TABLE IF NOT EXISTS inquiry_notify (at INTEGER NOT NULL, st TEXT NOT NULL DEFAULT 'try')").run();
+    await db.prepare("INSERT INTO inquiry_notify (at, st) VALUES (?, 'try')").bind(now).run();
     const n = (await db.prepare("SELECT COUNT(*) AS n FROM inquiry_notify WHERE at>?").bind(now - 3600000).first()).n;
     await db.prepare("DELETE FROM inquiry_notify WHERE at<?").bind(now - 86400000).run();
-    if (n > NOTIFY.perHour) return "limited";
+    const mark = (st) => db.prepare("UPDATE inquiry_notify SET st=? WHERE at=? AND st='try'").bind(st, now).run().catch(() => {});
+    if (n > NOTIFY.perHour) { await mark("limited"); return "limited"; }
     const EmailMessage = deps.EmailMessage || (await import("cloudflare:email")).EmailMessage;
-    await sender.send(new EmailMessage(NOTIFY.from, NOTIFY.to, buildMime(now)));
+    try { await sender.send(new EmailMessage(NOTIFY.from, NOTIFY.to, buildMime(now))); }
+    catch (e) { await mark("error"); return "error"; }
+    await mark("sent");
     return "sent";
   } catch (e) {
     return "error";

@@ -12,6 +12,7 @@ function mkDB() {
       if (/INSERT INTO inquiries/.test(sql)) { t.inquiries.push(args); return { meta: { last_row_id: t.inquiries.length } }; }
       if (/INSERT INTO inquiry_rate/.test(sql)) t.rate.push(args[1]);
       if (/INSERT INTO inquiry_notify/.test(sql)) t.notify.push(args[0]);
+      if (/UPDATE inquiry_notify/.test(sql)) (t.st = t.st || {})[args[1]] = args[0];
       if (/DELETE FROM inquiry_notify/.test(sql)) t.notify = t.notify.filter((x) => x >= args[0]);
       return { meta: {} };
     },
@@ -55,6 +56,11 @@ const envBase = { HASH_SALT: "가상-솔트-0123456789abc" };
   ok(s.sent.length === NOTIFY.perHour && out.filter((x) => x === "limited").length === 10 - NOTIFY.perHour, `한 시간 10건 → ${NOTIFY.perHour}통만, 나머지 '한도'`);
   const later = await notifyNewInquiry(env, db, t0 + 3600000 + 20000, { EmailMessage: FakeEM });
   ok(later === "sent", "한 시간 지난 뒤 다시 보냄"); }
+
+/* 5b) 결과 기록(개인정보 없이 시각·결과만) */
+{ const db = mkDB(), s1 = mkSender(), s2 = mkSender(true); const t0 = Date.now();
+  await notifyNewInquiry({ INQ_NOTIFY: s1 }, db, t0, { EmailMessage: FakeEM }); await notifyNewInquiry({ INQ_NOTIFY: s2 }, db, t0 + 1, { EmailMessage: FakeEM });
+  ok(db.t.st && db.t.st[t0] === "sent" && db.t.st[t0 + 1] === "error", "결과 기록: 보냄·실패를 시각별로 남김(관리자 확인용)"); }
 
 /* 6) 끄기 스위치 */
 { const db = mkDB(), s = mkSender(); ok((await notifyNewInquiry({ INQ_NOTIFY: s, INQ_NOTIFY_OFF: "1" }, db, Date.now(), { EmailMessage: FakeEM })) === "off" && s.sent.length === 0, "INQ_NOTIFY_OFF=1 → 보내지 않음"); }
