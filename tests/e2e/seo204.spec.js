@@ -4,7 +4,7 @@ const { test, expect } = require("@playwright/test");
 const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 const GU = ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"];
-const BAD = /급식|병원|소아과|혜택|도서관|유치원|행사/;
+const BAD = /소아과|혜택|도서관|유치원|행사/;   /* 235: 급식·병원은 12-14 정식 공개 — 검색 문구에 허용 */
 const pick = (t, re) => (t.match(re) || [])[1] || "";
 
 for (const u of ["/entry/", ...GU.map((g) => `/${g}/`)]) {
@@ -12,7 +12,7 @@ for (const u of ["/entry/", ...GU.map((g) => `/${g}/`)]) {
     test.skip(info.project.name !== "폰390", "한 번만");
     const t = await (await request.get(u)).text();
     const title = pick(t, /<title>([^<]*)<\/title>/);
-    expect(title).toMatch(/^효숲 .+ \| .*학교 일정·학원 정보$/);
+    expect(title).toMatch(/^효숲 .+ \| .*학교 일정·급식·학원·병원 정보$/   /* 235 */);
     expect(title).not.toMatch(BAD);
     expect(pick(t, /<meta name="description" content="([^"]*)"/)).not.toMatch(BAD);
     expect(pick(t, /<link rel="canonical" href="([^"]*)"/)).toBe(`https://hyoforest.com${u}`);

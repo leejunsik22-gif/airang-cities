@@ -19,12 +19,13 @@ for (const z of [1.7, 2, 3, 3.5, 4]) {
   });
 }
 
-test("153 입구 문구: 공개된 메뉴(학교 일정·학원)만, 병원·혜택 없음", async ({ page }, info) => {
+test("153·235 입구 문구: 공개된 메뉴(학교 일정·급식·학원·병원)만, 혜택·도서관 없음", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "글자 확인은 한 폭에서");
   await page.route(/goatcounter\.com|gc\.zgo\.at|raw\.githubusercontent\.com/, (r) => r.abort());
   await page.goto("/entry/"); await page.waitForTimeout(800);
   const fam = await page.locator(".fam").innerText();
   expect(fam).toContain("학교 일정");
   expect(fam).toContain("학원");
-  expect(fam).not.toMatch(/병원|혜택|급식|도서관/);
+  expect(fam).toContain("급식"); expect(fam).toContain("병원");   /* 235: 12-14 정식 운영 — 급식·병원 공개 */
+  expect(fam).not.toMatch(/혜택|도서관|유치원/);
 });
