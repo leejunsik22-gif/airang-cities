@@ -79,14 +79,19 @@
    "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
    "source_url": "https://www.data.go.kr",
    "checked_at": "2026-12-14",
-   "published": false,
-   "count": null,
-   "reason": "수집 파일 없음·공개본도 없음",
-   "auto_check": "",
+   "published": true,
+   "count": 356,
+   "reason": "검사 통과",
+   "auto_check": "통과",
    "official_verify": "확인 완료",
    "verified_at": "2026-12-12",
    "verified_by": "완화 기준(대표 승인 12-12, HYO-022): 국립중앙의료원 원자료 그대로 공개 + 방문 전 전화 확인 안내 · 앱=원자료 10/10(11-09) · 두 공식 자료 주소 53/53·전화 52/53(11-10)",
-   "valid_days": 30
+   "valid_days": 30,
+   "excluded_records": [
+    "도안누리소아청소년과의원"
+   ],
+   "updated": "2026-12-14",
+   "region_check": "통과"
   },
   "benefits.json": {
    "label": "혜택",
@@ -95,14 +100,15 @@
    "source_url": "https://www.bokjiro.go.kr",
    "checked_at": "2026-12-14",
    "published": false,
-   "count": null,
-   "reason": "공개 보류: 공식기관 원문 확인 부분 확인 (자동 검사 수집 없음) — 표본 대조 후 official_verify 갱신 필요",
-   "auto_check": "수집 없음",
+   "count": 120,
+   "reason": "공개 보류: 공식기관 원문 확인 부분 확인 (자동 검사 통과) — 표본 대조 후 official_verify 갱신 필요",
+   "auto_check": "통과",
    "official_verify": "부분 확인",
    "verified_at": "2026-11-02",
    "verified_by": "클로드 표본 3건(복지로) — 전화·대상·기한 결손",
    "valid_days": 30,
-   "hold": true
+   "hold": true,
+   "region_check": "통과"
   },
   "weather.json": {
    "label": "날씨·미세먼지",
