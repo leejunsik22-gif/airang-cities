@@ -11,6 +11,206 @@
    "source_url": "https://www.data.go.kr",
    "guard": "적용",
    "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 530,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "academies.json",
+   "label": "학원",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 4,
+    "simple": 0,
+    "unchanged": 1194,
+    "approved": 0,
+    "held": 4,
+    "excluded": 4,
+    "flagged": 0,
+    "expired": 3,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "academies",
+     "key": "3000022901",
+     "name": "미래엔영어아센트잉글리시영어교습소",
+     "kind": "변경",
+     "fields": [
+      "a"
+     ],
+     "before": {
+      "id": "3000022901",
+      "n": "미래엔영어아센트잉글리시영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 봉명로 93 (봉명동,도안6단지 센트럴시티)"
+     },
+     "after": {
+      "id": "3000022901",
+      "n": "미래엔영어아센트잉글리시영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 봉명로 93 상가동 206호 (봉명동,도안6단지 센트럴시티)"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-13",
+     "due": "2026-12-27",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "a 변경 감지 — 공식 확인 전 비공개(기한 2026-12-27)",
+     "file": "academies.json",
+     "city": "yuseong",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    },
+    {
+     "list": "academies",
+     "key": "3000013539",
+     "name": "반듯한곡선진수학수학전문학원",
+     "kind": "변경",
+     "fields": [
+      "a"
+     ],
+     "before": {
+      "id": "3000013539",
+      "n": "반듯한곡선진수학수학전문학원",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 전민로38번길 50 3층 (전민동)"
+     },
+     "after": {
+      "id": "3000013539",
+      "n": "반듯한곡선진수학수학전문학원",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 전민로38번길 50 3층, 4층 (전민동)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-29",
+     "due": "2026-12-13",
+     "status": "비공개(보류 만료 — 2026-12-13 까지 확인 없음)",
+     "why": "a 변경 감지 2026-11-29 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "yuseong",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    },
+    {
+     "list": "academies",
+     "key": "3000020992",
+     "name": "삼성영어셀레나물빛영어교습소",
+     "kind": "변경",
+     "fields": [
+      "n"
+     ],
+     "before": {
+      "id": "3000020992",
+      "n": "갑천힐스테이트리드인독서국어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 도안동로 422 상가2동 5호 (원신흥동,갑천1BL 트리풀시티 힐스테이트)"
+     },
+     "after": {
+      "id": "3000020992",
+      "n": "삼성영어셀레나물빛영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 도안동로 422 상가2동 5호 (원신흥동,갑천1BL 트리풀시티 힐스테이트)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-29",
+     "due": "2026-12-13",
+     "status": "비공개(보류 만료 — 2026-12-13 까지 확인 없음)",
+     "why": "n 변경 감지 2026-11-29 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "yuseong",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    },
+    {
+     "list": "academies",
+     "key": "3000013626",
+     "name": "윤선생우리집앞영어교실전민세종영어교습소",
+     "kind": "변경",
+     "fields": [
+      "n"
+     ],
+     "before": {
+      "id": "3000013626",
+      "n": "더브릿지잉글리쉬영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 유성대로 1741 세종아파트상가 111호 (전민동, 세종아파트)"
+     },
+     "after": {
+      "id": "3000013626",
+      "n": "윤선생우리집앞영어교실전민세종영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 유성구 유성대로 1741 세종아파트상가 111호 (전민동, 세종아파트)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-29",
+     "due": "2026-12-13",
+     "status": "비공개(보류 만료 — 2026-12-13 까지 확인 없음)",
+     "why": "n 변경 감지 2026-11-29 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "yuseong",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "latest.json",
+   "label": "학교·학사일정",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 83,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
     "added": 1,
     "removed": 0,
     "meaning": 0,
