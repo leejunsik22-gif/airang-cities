@@ -231,7 +231,7 @@ test("208i 화면·처리방침 안내 — 저장 위치·운영자는 못 봄·
   await page.goto("/yuseong/#privacy"); await page.waitForTimeout(400);
   const t = await page.locator("#view").innerText();
   for (const w of ["서버로 보내거나 저장하지 않아요", "이 휴대폰 브라우저 안에만", "같은 휴대폰을 쓰는 다른 사람", "잠금 번호", "아이 정보 모두 지우기", "참고용이며 안전을 보증하지 않아요", "AES-GCM"]) expect(t, w).toContain(w);
-  for (const w of ["〔시행일〕"]) expect(t, "대표 결정 대기 칸은 그대로 표시").toContain(w);
+  expect(t, "219 확정: 시행일 채움").toContain("2026년 12월 14일부터 적용해요"); expect(t, "219 확정: 노란 확인 칸 없음").not.toContain("〔");
 });
 
 test("208i 계속 쉬는 기능 — 내 일정(자유 글)·옮기기 코드: 화면·단추·#move 받기 없음 (5개 구)", async ({ page }, info) => {
@@ -384,17 +384,17 @@ test("208i 보완2 — 자동 잠김은 홈 화면 표시도 숨김·잠금 켠 
 });
 
 /* ───── 208i-p 처리방침(대표 결정 91cfd7 · 217 v02 · 218 v02) ───── */
-test("208i-p 처리방침 — 운영 주체 확인 칸·5번 위탁/국외 이전 세부·바깥 링크·8번 거부 방법, 시행일·초안 표시는 그대로", async ({ page }, info) => {
+test("208i-p 처리방침 — 운영 주체 확인 칸·5번 위탁/국외 이전 세부·바깥 링크·8번 거부 방법, 219 확정판(성명·시행일 채움, 초안 띠·법률 확인 중 표시 없음)", async ({ page }, info) => {
   only(info);
   await setup(page);
   for (const g of ["djdonggu", "djjunggu", "djseogu", "yuseong", "daedeok"]) {
     await page.goto(`/${g}/#privacy`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
     const t = await page.locator("#view").innerText();
-    for (const w of ["개인 〔운영자 성명 — 대표 확인〕", "개인정보 보호책임자: 운영자 〔운영자 성명 — 대표 확인〕 본인", "hyoforest.kr@gmail.com",
-      "Cloudflare, Inc.(미국)", "북아메리카 동부(Cloudflare 지역 표기: 동부 북아메리카)", "180일", "1일 뒤 삭제 대상", "'문의하기'를 쓰지 않으면", "〔법률 확인 중〕",
+    for (const w of ["개인 이준식", "개인정보 보호책임자: 운영자 이준식 본인", "hyoforest.kr@gmail.com",
+      "Cloudflare, Inc.(미국)", "북아메리카 동부(Cloudflare 지역 표기: 동부 북아메리카)", "180일", "1일 뒤 삭제 대상", "'문의하기'를 쓰지 않으면",
       "GoatCounter", "아일랜드", "핀란드/독일", "최대 8시간", "GitHub, Inc.(미국", "Google LLC(미국", "GoatCounter·GitHub·Google로 가지 않아요",
-      "그 사이트의 처리방침을 따라요", "저장 거부 방법", "gc.zgo.at", "막아도 효숲은 그대로 쓸 수 있어요", "〔시행일〕", "초안"]) expect(t, `${g} ${w}`).toContain(w);
-    for (const w of ["〔저장 지역〕", "〔운영 회사·국가〕", "〔국외 이전 세부", "〔저장 거부 방법 안내 문구 확인〕", "곁나루 개인정보 담당"]) expect(t, `${g} ${w}`).not.toContain(w);
+      "그 사이트의 처리방침을 따라요", "저장 거부 방법", "gc.zgo.at", "막아도 효숲은 그대로 쓸 수 있어요", "2026년 12월 14일부터 적용해요"]) expect(t, `${g} ${w}`).toContain(w);
+    for (const w of ["〔저장 지역〕", "〔운영 회사·국가〕", "〔국외 이전 세부", "〔저장 거부 방법 안내 문구 확인〕", "곁나루 개인정보 담당", "〔", "초안", "법률 확인 중"]) expect(t, `${g} ${w}`).not.toContain(w);
   }
 });
 

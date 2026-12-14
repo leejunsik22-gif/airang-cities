@@ -71,8 +71,9 @@ test("208e→208i-p 처리방침 — 개인 운영 성명 확인 칸·전용 메
   await page.goto("/yuseong/#privacy"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(500);
   const t = await page.locator("#view").innerText();
   /* 208i-p(91cfd7): 개인 운영·대표 성명 확인 칸·보호책임자 본인 */
-  for (const w of ["곁나루", "〔운영자 성명 — 대표 확인〕", "hyoforest.kr@gmail.com"]) expect(t, w).toContain(w);
-  for (const w of ["곁나루 개인정보 담당", "사업자등록 준비 중인 운영 브랜드", "전자우편 또는 전화", "곁나루 상호", "라그릴스", "펜션", "용인", "우리 아이 알레르기", "알레르기 번호는 보호자가"]) expect(t, w).not.toContain(w);
+  /* 219: 운영 반영 — 대표 성명 확정 */
+  for (const w of ["곁나루", "개인 이준식", "hyoforest.kr@gmail.com"]) expect(t, w).toContain(w);
+  for (const w of ["곁나루 개인정보 담당", "사업자등록 준비 중인 운영 브랜드", "전자우편 또는 전화", "곁나루 상호", "〔운영자 성명 — 대표 확인〕", "라그릴스", "펜션", "용인", "우리 아이 알레르기", "알레르기 번호는 보호자가"]) expect(t, w).not.toContain(w);
 });
 
 test("208e 알레르기 지우기 — 실패하면 '지웠어요' 대신 실패 안내", async ({ page }, info) => {

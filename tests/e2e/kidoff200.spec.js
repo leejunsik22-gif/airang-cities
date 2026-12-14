@@ -174,9 +174,9 @@ test("200 처리방침 운영 주체: 개인 운영(대표 성명 확인 칸)·�
     await page.goto(`/${g}/?t=pp#privacy`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
     const t = await page.locator("#view").innerText();
     /* 208i-p(대표 결정 91cfd7, ac3605 대체): 개인 운영 — 대표 실제 성명. 반영 직전 대표가 넣으므로 지금은 노란 확인 칸, '곁나루'로 대신 표시하지 않음 */
-    expect(t, `${g} 개인 운영 표기`).toContain("개인 〔운영자 성명 — 대표 확인〕");
+    expect(t, `${g} 개인 운영 표기`).toContain("개인 이준식");   /* 219 확정 */
     expect(t, `${g} 설립 전 표시`).toContain("사업자등록·법인 설립 전");
-    expect(t, `${g} 보호책임자 = 운영자 본인`).toContain("개인정보 보호책임자: 운영자 〔운영자 성명 — 대표 확인〕 본인");
+    expect(t, `${g} 보호책임자 = 운영자 본인`).toContain("개인정보 보호책임자: 운영자 이준식 본인");
     expect(t, `${g} 연락처`).toContain("hyoforest.kr@gmail.com");
     expect(t, `${g} 설립 뒤 변경 안내`).toContain("바꾸기 전에 미리 알려 드려요");
     expect(t, `${g} 곁나루를 운영자로 대신 표시 안 함`).not.toMatch(/곁나루 개인정보 담당|사업자등록 준비 중인 운영 브랜드|〔전자우편 또는 전화〕/);

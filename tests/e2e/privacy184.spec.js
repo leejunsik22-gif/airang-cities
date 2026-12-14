@@ -16,7 +16,7 @@ for (const key of GU) {
     await page.goto(`/${key}/#about`); await settle(page);
     await page.getByRole("button", { name: "개인정보 처리방침 전체 보기" }).click(); await settle(page);
     const v = await page.locator("#view").innerText();
-    expect(v).toContain("초안");
+    expect(v).not.toContain("초안"); expect(v).not.toContain("〔");   /* 219: 확정판 — 초안 띠·노란 확인 칸 없음 */
     for (let i = 1; i <= 12; i++) expect(v, `${i}번 항목`).toMatch(new RegExp(`${i}\\. `));
     expect(v).toContain("곁나루"); expect(v).toContain("효숲");
     /* 200: B안 문구 → 208i(대표 결정 4f4cc8): 아이 정보는 기기에만, 운영자는 받지 않음 */
@@ -25,7 +25,7 @@ for (const key of GU) {
     expect(v).not.toContain("알레르기 확인 카드");
     /* 208e(대표 결정 ac3605 12-13 18:27): 실명 대신 회사 이름 '곁나루'만 — 성명 빈칸 문구 없음, 보호 담당·전용 메일 표시 */
     /* 208i-p(91cfd7): 대표 성명은 반영 직전 대표가 입력 — 지금은 노란 확인 칸 */
-    expect(v).toContain("개인 〔운영자 성명 — 대표 확인〕"); expect(v).not.toContain("곁나루 개인정보 담당");
+    expect(v).toContain("개인 이준식"); expect(v).not.toContain("곁나루 개인정보 담당");
     expect(v).toContain("hyoforest.kr@gmail.com");
     expect(v).not.toContain("사업자등록번호 /");
     expect(await page.content()).not.toMatch(/leejunsik22@gmail|010-\d{3,4}-\d{4}/);
