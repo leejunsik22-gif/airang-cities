@@ -29,6 +29,144 @@
   },
   {
    "checked_at": "2026-12-14",
+   "file": "academies.json",
+   "label": "학원",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 2,
+    "simple": 0,
+    "unchanged": 482,
+    "approved": 0,
+    "held": 2,
+    "excluded": 2,
+    "flagged": 0,
+    "expired": 2,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "academies",
+     "key": "3000014812",
+     "name": "그로브영어교습소",
+     "kind": "변경",
+     "fields": [
+      "n"
+     ],
+     "before": {
+      "id": "3000014812",
+      "n": "프렌잉글리시태평리치영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 중구 수침로111번길 11 301호 (태평동)"
+     },
+     "after": {
+      "id": "3000014812",
+      "n": "그로브영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 중구 수침로111번길 11 301호 (태평동)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-15",
+     "due": "2026-11-29",
+     "status": "비공개(보류 만료 — 2026-11-29 까지 확인 없음)",
+     "why": "n 변경 감지 2026-11-15 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    },
+    {
+     "list": "academies",
+     "key": "3000012440",
+     "name": "청명에페보스(EPHEBOS)독서실",
+     "kind": "변경",
+     "fields": [
+      "n",
+      "a"
+     ],
+     "before": {
+      "id": "3000012440",
+      "n": "타임스터디프리미엄독서실",
+      "r": "독서실",
+      "a": "대전광역시 중구 태평로 32 3층 일부 (유천동)"
+     },
+     "after": {
+      "id": "3000012440",
+      "n": "청명에페보스(EPHEBOS)독서실",
+      "r": "독서실",
+      "a": "대전광역시 중구 태평로 32 3층 301호(유천동)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-29",
+     "due": "2026-12-13",
+     "status": "비공개(보류 만료 — 2026-12-13 까지 확인 없음)",
+     "why": "n, a 변경 감지 2026-11-29 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "latest.json",
+   "label": "학교·학사일정",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 55,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 414,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
    "file": "hospitals.json",
    "label": "의원·응급·약국",
    "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
