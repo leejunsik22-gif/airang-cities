@@ -148,7 +148,7 @@ def build(city, out):
         if f == "index.html":
             c0 = CFG["cities"][city]; sgg = c0.get("sgg") or c0["name"]
             gu = sgg if sgg.startswith(c0.get("sido", "")) else f'{c0.get("sido", "")} {sgg}'.strip()
-            txt = seo_head(txt, f"{BASE}/{city}/", f"효숲 {c0['name']} | {gu} 학교 일정·학원 정보")
+            txt = seo_head(txt, f"{BASE}/{city}/", f"효숲 {c0['name']} | {gu} 학교 일정·급식·학원·병원 정보")
         if f == "index.html" and NAVER.get(city):                                     # 네이버 서치어드바이저 소유확인 (도시마다 다름 → app/naver.json)
             txt = txt.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="naver-site-verification" content="{NAVER[city]}" />', 1)
         if f == "index.html" and tokens(city).get("f.season"):
@@ -188,7 +188,7 @@ def build_entry(out):
         if cs:
             # 164: 링크 글자를 공개 중인 메뉴(학원·학교 일정)로 — 유치원(공개 전)·소아과(홍보 금지어) 뺌
             g += f'<p>{label}</p>' + "".join(f'<a href="{BASE}/{k}/guide/">{c.get("sgg") or c["name"] + SIDOS[sd][2]} 학원·학교 일정</a>' for k, c in cs)
-    src = seo_head(src, f"{BASE}/entry/", "효숲 대전 | 대전 5개 구 학교 일정·학원 정보", [
+    src = seo_head(src, f"{BASE}/entry/", "효숲 대전 | 대전 5개 구 학교 일정·급식·학원·병원 정보", [
         {"@context": "https://schema.org", "@type": "WebSite", "name": "효숲", "alternateName": "효숲 대전", "url": f"{BASE}/entry/", "inLanguage": "ko-KR"},
         {"@context": "https://schema.org", "@type": "Organization", "name": "효숲", "url": BASE, "logo": f"{BASE}/entry/icon-512.png"}])
     if NAVER.get("entry"):   # 204: 입구에도 네이버 소유 확인 칸(코드는 대표 계정에서 발급 → app/naver.json "entry")
