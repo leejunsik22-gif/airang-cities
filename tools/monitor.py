@@ -166,9 +166,26 @@ def main():
             add("run_missing", "장애", "P3", f"'{name}' 자동 작업 실행 기록 없음", f"최근 실행 목록에 없음 — 일정이 꺼져 있거나 기본 가지에 워크플로가 없음(예상 간격 {cad}시간)", url=f"https://github.com/{WF_REPO[name]}/actions")
             continue
         hs = hours_since(r["last_at"], now)
+        if name == "cf-apps" and hs is not None and hs > cad:
+            # 234(대표 승인 2026-12-15 06:20): cf-apps 는 앱 화면이 바뀌었을 때만 의미가 있다(자료는 앱이 GitHub 에서 직접 읽음).
+            # 마지막 성공 배포 뒤에 운영 가지의 화면 코드(app/·functions/, airang-stats allsite/) 변경이 없으면 '오래 안 돎'은 경고하지 않는다.
+            last_change = ""
+            for _repo, _path, _br in ((CITIES_REPO, "app", "main"), (CITIES_REPO, "functions", "main"), (STATS_REPO, "allsite", "main")):
+                _st, _c = F.json(f"{API}/repos/{_repo}/commits?sha={_br}&path={_path}&per_page=1")
+                if _st == 200 and _c:
+                    _d = ((_c[0].get("commit") or {}).get("committer") or {}).get("date", "")
+                    if _d > last_change: last_change = _d
+                elif _st != 200:
+                    last_change = "?"; break
+            if last_change and last_change != "?" and r["last_success_at"] and last_change <= r["last_success_at"]:
+                r["up_to_date"] = True
+                hs = None
+            elif last_change and last_change != "?":
+                r["pending_change_at"] = last_change
         if hs is not None and hs > cad:
             r["overdue"] = True
-            add("run_missing", "장애", "P2", f"'{name}' 자동 작업이 {hs:.0f}시간째 돌지 않음", f"예상 간격 {cad}시간 — 마지막 실행 {r['last_at']} ({r['last_conclusion']})", url=r["last_url"])
+            _why = f" · 마지막 배포 뒤 화면 코드 변경 {r['pending_change_at']} — 운영에 아직 안 올라갔을 수 있음" if r.get("pending_change_at") else ""
+            add("run_missing", "장애", "P2", f"'{name}' 자동 작업이 {hs:.0f}시간째 돌지 않음", f"예상 간격 {cad}시간 — 마지막 실행 {r['last_at']} ({r['last_conclusion']}){_why}", url=r["last_url"])
         if r["last_conclusion"] in ("failure", "timed_out", "cancelled") and (not r["last_success_at"] or r["last_success_at"] < r["last_at"]):
             add("run_failed", "장애", "P1", f"'{name}' 마지막 실행 실패({r['last_conclusion']})", f"{r['last_at']} — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)", url=r["last_url"])
     checks.append(f"자동 작업 {len(runs)}종")
