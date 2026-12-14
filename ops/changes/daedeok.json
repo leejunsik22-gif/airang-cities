@@ -13,6 +13,177 @@
    "counts": {
     "added": 0,
     "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 259,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "academies.json",
+   "label": "학원",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 3,
+    "simple": 0,
+    "unchanged": 294,
+    "approved": 0,
+    "held": 3,
+    "excluded": 3,
+    "flagged": 0,
+    "expired": 3,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "academies",
+     "key": "3000013684",
+     "name": "모여모여댄스스포츠학원",
+     "kind": "변경",
+     "fields": [
+      "n",
+      "a"
+     ],
+     "before": {
+      "id": "3000013684",
+      "n": "송촌스포츠댄스학원",
+      "r": "기예(대)",
+      "a": "대전광역시 대덕구 동춘당로 83 3층 (송촌동)"
+     },
+     "after": {
+      "id": "3000013684",
+      "n": "모여모여댄스스포츠학원",
+      "r": "기예(대)",
+      "a": "대전광역시 대덕구 덕암로221번길 2 2층 201호(덕암동)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-15",
+     "due": "2026-11-29",
+     "status": "비공개(보류 만료 — 2026-11-29 까지 확인 없음)",
+     "why": "n, a 변경 감지 2026-11-15 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    },
+    {
+     "list": "academies",
+     "key": "3000012315",
+     "name": "잉글리쉬볼케이노영어학원",
+     "kind": "변경",
+     "fields": [
+      "n",
+      "a"
+     ],
+     "before": {
+      "id": "3000012315",
+      "n": "잉글리쉬볼케이노어학원",
+      "r": "국제화",
+      "a": "대전광역시 대덕구 계족산로81번길 74 401호 (송촌동)"
+     },
+     "after": {
+      "id": "3000012315",
+      "n": "잉글리쉬볼케이노영어학원",
+      "r": "국제화",
+      "a": "대전광역시 대덕구 선비마을로5번길 9 (송촌동) 201호"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-22",
+     "due": "2026-12-06",
+     "status": "비공개(보류 만료 — 2026-12-06 까지 확인 없음)",
+     "why": "n, a 변경 감지 2026-11-22 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    },
+    {
+     "list": "academies",
+     "key": "3000014232",
+     "name": "트랜스영어교습소",
+     "kind": "변경",
+     "fields": [
+      "n"
+     ],
+     "before": {
+      "id": "3000014232",
+      "n": "솔루션수학교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 대덕구 동춘당로94번길 11-21 301호 (송촌동, 송촌은혜프라자)"
+     },
+     "after": {
+      "id": "3000014232",
+      "n": "트랜스영어교습소",
+      "r": "입시.검정 및 보습",
+      "a": "대전광역시 대덕구 동춘당로94번길 11-21 301호 (송촌동, 송촌은혜프라자)"
+     },
+     "meaning": true,
+     "first_seen": "2026-11-22",
+     "due": "2026-12-06",
+     "status": "비공개(보류 만료 — 2026-12-06 까지 확인 없음)",
+     "why": "n 변경 감지 2026-11-22 → 14일 안에 공식 확인 없음 → 공개 제외",
+     "verify_result": "보류 만료 비공개",
+     "file": "academies.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-14",
+     "source_org": "나이스 교육정보 개방포털",
+     "source_url": "https://open.neis.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "latest.json",
+   "label": "학교·학사일정",
+   "source_org": "나이스 교육정보 개방포털",
+   "source_url": "https://open.neis.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 38,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
+  {
+   "checked_at": "2026-12-14",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
     "meaning": 1,
     "simple": 0,
     "unchanged": 258,
@@ -127352,127 +127523,6 @@
      "file": "latest.json",
      "city": "daedeok",
      "checked_at": "2026-12-04",
-     "source_org": "나이스 교육정보 개방포털",
-     "source_url": "https://open.neis.go.kr"
-    }
-   ]
-  },
-  {
-   "checked_at": "2026-12-03",
-   "file": "academies.json",
-   "label": "학원",
-   "source_org": "나이스 교육정보 개방포털",
-   "source_url": "https://open.neis.go.kr",
-   "guard": "적용",
-   "counts": {
-    "added": 0,
-    "removed": 0,
-    "meaning": 3,
-    "simple": 0,
-    "unchanged": 294,
-    "approved": 0,
-    "held": 3,
-    "excluded": 3,
-    "flagged": 0,
-    "expired": 1,
-    "reverted": 0,
-    "outage_kept": 0
-   },
-   "file_hold_reason": "",
-   "items": [
-    {
-     "list": "academies",
-     "key": "3000013684",
-     "name": "모여모여댄스스포츠학원",
-     "kind": "변경",
-     "fields": [
-      "n",
-      "a"
-     ],
-     "before": {
-      "id": "3000013684",
-      "n": "송촌스포츠댄스학원",
-      "r": "기예(대)",
-      "a": "대전광역시 대덕구 동춘당로 83 3층 (송촌동)"
-     },
-     "after": {
-      "id": "3000013684",
-      "n": "모여모여댄스스포츠학원",
-      "r": "기예(대)",
-      "a": "대전광역시 대덕구 덕암로221번길 2 2층 201호(덕암동)"
-     },
-     "meaning": true,
-     "first_seen": "2026-11-15",
-     "due": "2026-11-29",
-     "status": "비공개(보류 만료 — 2026-11-29 까지 확인 없음)",
-     "why": "n, a 변경 감지 2026-11-15 → 14일 안에 공식 확인 없음 → 공개 제외",
-     "verify_result": "보류 만료 비공개",
-     "file": "academies.json",
-     "city": "daedeok",
-     "checked_at": "2026-12-03",
-     "source_org": "나이스 교육정보 개방포털",
-     "source_url": "https://open.neis.go.kr"
-    },
-    {
-     "list": "academies",
-     "key": "3000012315",
-     "name": "잉글리쉬볼케이노영어학원",
-     "kind": "변경",
-     "fields": [
-      "n",
-      "a"
-     ],
-     "before": {
-      "id": "3000012315",
-      "n": "잉글리쉬볼케이노어학원",
-      "r": "국제화",
-      "a": "대전광역시 대덕구 계족산로81번길 74 401호 (송촌동)"
-     },
-     "after": {
-      "id": "3000012315",
-      "n": "잉글리쉬볼케이노영어학원",
-      "r": "국제화",
-      "a": "대전광역시 대덕구 선비마을로5번길 9 (송촌동) 201호"
-     },
-     "meaning": true,
-     "first_seen": "2026-11-22",
-     "due": "2026-12-06",
-     "status": "비공개(의미 변경 — 공식 확인 전)",
-     "why": "n, a 변경 감지 — 공식 확인 전 비공개(기한 2026-12-06)",
-     "file": "academies.json",
-     "city": "daedeok",
-     "checked_at": "2026-12-03",
-     "source_org": "나이스 교육정보 개방포털",
-     "source_url": "https://open.neis.go.kr"
-    },
-    {
-     "list": "academies",
-     "key": "3000014232",
-     "name": "트랜스영어교습소",
-     "kind": "변경",
-     "fields": [
-      "n"
-     ],
-     "before": {
-      "id": "3000014232",
-      "n": "솔루션수학교습소",
-      "r": "입시.검정 및 보습",
-      "a": "대전광역시 대덕구 동춘당로94번길 11-21 301호 (송촌동, 송촌은혜프라자)"
-     },
-     "after": {
-      "id": "3000014232",
-      "n": "트랜스영어교습소",
-      "r": "입시.검정 및 보습",
-      "a": "대전광역시 대덕구 동춘당로94번길 11-21 301호 (송촌동, 송촌은혜프라자)"
-     },
-     "meaning": true,
-     "first_seen": "2026-11-22",
-     "due": "2026-12-06",
-     "status": "비공개(의미 변경 — 공식 확인 전)",
-     "why": "n 변경 감지 — 공식 확인 전 비공개(기한 2026-12-06)",
-     "file": "academies.json",
-     "city": "daedeok",
-     "checked_at": "2026-12-03",
      "source_org": "나이스 교육정보 개방포털",
      "source_url": "https://open.neis.go.kr"
     }
