@@ -526,7 +526,7 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 <nav class="nav glass" aria-label="주요 메뉴">
   <button class="navi" data-tab="home"><span class="ic">{{icon:home}}</span>홈</button>
   <button class="navi" data-tab="hosp"><span class="ic">{{icon:hospital}}</span>동네병원</button>
-  <button class="navi" data-tab="bene"><span class="ic">{{icon:gift}}</span>혜택</button>
+  <button class="navi" data-tab="bene" hidden><span class="ic">{{icon:gift}}</span>혜택</button>   <!-- 243: 처음엔 숨김 — 자료를 불러온 뒤 혜택이 공개된 경우에만 보임(불러오는 동안 잠깐 보이던 현상) -->
   <button class="navi" data-tab="saved"><span class="ic">{{icon:star}}</span>저장</button>
   <button class="navi" data-tab="my"><span class="ic">{{icon:grid}}</span>마이</button>
 </nav>
