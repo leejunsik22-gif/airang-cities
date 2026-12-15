@@ -407,7 +407,7 @@ const q = new URLSearchParams(location.search).get("near");
 const qc = CITIES.find(x => x[0] === q); if (qc) tab = qc[6];
 render(q);
 </script>
-<script>document.getElementById("chips").innerHTML = [["school", "학교 일정"], ["pencil", "학원"]].map(([i, t]) => `<span>${ico(i, 16, "none")} ${t}</span>`).join("");
+<script>document.getElementById("chips").innerHTML = [["school", "학교 일정"], ["rice", "급식"], ["pencil", "학원"], ["hospital", "병원"]].map(([i, t]) => `<span>${ico(i, 16, "none")} ${t}</span>`).join("");
 document.getElementById("loc-ic").innerHTML = ico("pin", 18, "none", "#fff");
 document.querySelectorAll(".ih").forEach(e => e.innerHTML = ico("city", 16, "none"));</script>
 <script>
