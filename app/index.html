@@ -2147,17 +2147,31 @@ function viewRegion() {
   $view.innerHTML = `<button class="back glass" onclick="go('home')" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">학교급 · 지역 설정</h1>
     <p style="font-size:13px;color:var(--muted);margin:6px 0 0">고른 학교급과 지역의 학교·일정만 모아서 보여드려요.</p>
+    ${GUS.length ? "" : cityPick()}
     <section class="section"><div class="sec-head"><h2>학교급</h2></div>
       <div style="display:flex;gap:8px">${LEVELS.map(([k, label]) => {
         const on = level() === k; const n = DATA.schools.filter(s => levelOf(s) === k).length;
         return `<button class="btn ${on ? "btn-3d" : "btn-soft"}" style="flex:1;min-width:0;flex-direction:column;height:64px;gap:2px" onclick="pickLevel('${k}')"><span>${label}</span><span style="font-size:11px;font-weight:500;opacity:.85">${n}곳</span></button>`;
       }).join("")}</div></section>
-    <section class="section"><div class="sec-head"><h2>구</h2></div>
-      <div style="display:flex;gap:8px">${guBtn("", "전체")}${GUS.map(g => guBtn(g, g)).join("")}</div></section>
+    ${GUS.length ? `<section class="section"><div class="sec-head"><h2>구</h2></div>
+      <div style="display:flex;gap:8px">${guBtn("", "전체")}${GUS.map(g => guBtn(g, g)).join("")}</div></section>` : ""}
     ${dongs}
     <button class="btn btn-3d" style="width:100%;height:54px;margin-top:28px;font-size:15px" onclick="go('home')">이 지역으로 보기 · ${esc(regionLabel())}</button>`;
 }
 function pickGu(gu) { setRegion(gu, ""); render(); }
+/* 240: 다른 구로 바꾸기 — 같은 시·도의 다른 구 앱 주소(/구/)로 같은 창에서 이동. 저장 정보는 구마다 따로(NS)라 옮기거나 지우지 않음 */
+function cityShort(n) { return n.replace(/^{{f.sidoShort}} /, "").replace(/^(유성|대덕)$/, "$1구"); }
+function cityPick() {
+  const me = "{{name}}", mine = "{{f.sidoShort}}";
+  const ORDER = ["/djdonggu/", "/djjunggu/", "/djseogu/", "/yuseong/", "/daedeok/"];   /* 대전 행정 순서(동·중·서·유성·대덕) — 다른 시·도는 원래 순서 */
+  const list = OTHER_CITIES.filter(([, , x]) => x === mine).sort((p, q) => (ORDER.indexOf(p[1]) + 1 || 99) - (ORDER.indexOf(q[1]) + 1 || 99));
+  if (list.length < 2) return "";
+  return `<section class="section" id="city-pick"><div class="sec-head"><h2>구 바꾸기</h2></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${list.map(([n, u]) => n === me
+        ? `<button class="btn btn-3d" style="flex:1 1 30%;min-width:0;height:auto;min-height:50px;white-space:normal;flex-direction:column;gap:0;padding:6px 4px;opacity:1" aria-current="true" disabled><span>${esc(cityShort(n))}</span><span style="font-size:11px;font-weight:500;opacity:.85">지금 보는 구</span></button>`
+        : `<a class="btn btn-soft" style="flex:1 1 30%;min-width:0;height:auto;min-height:50px;white-space:normal;text-decoration:none" href="${u}" onclick="trackEvent('구바꾸기-${esc(cityShort(n))}')">${esc(cityShort(n))}</a>`).join("")}</div>
+      <p style="font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.6">다른 구로 가도 이 구에 저장한 별표·관심 지역${KID_OFF ? "" : "·우리 아이"} 정보는 그대로 남아 있어요. 구마다 따로 저장돼요.</p></section>`;
+}
 function pickLevel(k) { store(KEY_LEVEL, k); const r = region(); if (r.dong && !levelSchools().some(s => s.gu === r.gu && dongOf(s) === r.dong)) setRegion(r.gu, ""); render(); }
 function pickDong(d) { setRegion(region().gu, d); render(); }
 
