@@ -125,10 +125,25 @@ def build_city(key, out, data):
         p = os.path.join(root, path)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         pretty = re.sub(r"(index)?\.html$", "", path)   # Cloudflare Pages는 .html 없는 주소로 보여 줌
+        body = body + src_line(path)   # 247: 검색용 안내 페이지마다 출처·확인일(앱 화면과 같은 기준)
         doc = page(c, key, pretty, title, desc, body, crumbs)
         doc = re.sub(r'(href="/guide/[^"]*?)\.html"', r'\1"', doc)
         open(p, "w", encoding="utf-8").write(doc)
         pages.append(pretty)
+
+    # 247: 페이지별 원자료 — _status.json 의 출처·확인일. 소아과 페이지는 245 에서 따로 넣으므로 여기서 뺌
+    try: _st = (json.load(open(os.path.join(data, key, "_status.json"), encoding="utf-8")) or {}).get("files") or {}
+    except Exception: _st = {}
+    SRC_OF = (("guide/academy/", "academies.json"), ("guide/winter", "latest.json"), ("guide/school-start", "latest.json"),
+              ("guide/kinder", "kinder.json"), ("guide/library", "libs.json"), ("guide/events", "events.json"))
+    def src_line(path):
+        f = next((fn for pre, fn in SRC_OF if path.startswith(pre)), None)
+        info = _st.get(f) if f else None
+        if not info or not info.get("source_org"):
+            return ""
+        return (f'<p class="sub" style="margin-top:12px">출처: {E(info["source_org"])}'
+                + (f' · 확인일 {E(info["checked_at"])}' if info.get("checked_at") else "")
+                + '. 정보는 바뀔 수 있으니 해당 기관에 꼭 다시 확인해 주세요.</p>')
 
     home = ("효숲 " + nm, "/guide/")
     aca = (load(data, key, "academies") or {}).get("academies") or []
