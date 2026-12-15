@@ -215,12 +215,16 @@ def build_city(key, out, data):
         late = [x for x in peds if any(s and len(s) == 8 and s[4:6] >= "20" for s in (x.get("h") or [])[:5])]
         sun = [x for x in peds if len(x.get("h") or []) > 6 and x["h"][6]]
         rows = "".join(f"<tr><td><b>{E(x['n'])}</b><div class='sub'>{E(x.get('a'))}</div></td><td>{hrs(x.get('h'))}</td></tr>" for x in sorted(peds, key=lambda x: (x not in late, x not in sun, x['n'])))
-        write("guide/pediatrics.html", f"{sgg} 소아과 {len(peds)}곳 · 야간·일요일 진료 | 효숲 {nm}",
-              f"{sgg} 소아청소년과 {len(peds)}곳의 진료 시간. 저녁 8시 넘어 여는 곳 {len(late)}곳, 일요일에 여는 곳 {len(sun)}곳을 먼저 보여 드려요.",
-              f"""<h1>{E(sgg)} 소아청소년과 {len(peds)}곳 진료 시간</h1>
-<p class="lead">저녁 8시 넘어 여는 곳 {len(late)}곳, 일요일에 여는 곳 {len(sun)}곳을 위에 보여 드려요. 위급하면 바로 <b>119</b>에 전화하세요.</p>
-<div class="kpi"><div>소아청소년과<b>{len(peds)}곳</b></div><div>야간(20시 이후)<b>{len(late)}곳</b></div><div>일요일 진료<b>{len(sun)}곳</b></div></div>
-<div class="card"><table><tr><th>병원</th><th>진료 시간</th></tr>{rows}</table></div>""", [home, ("소아과", None)])
+        # 245: 진료과목에 소아청소년과가 등록된 의원·병원 수 — '소아과 ○곳'(전문 병원 수처럼 읽힘) 대신 정확한 이름 + 출처·확인일 + 방문 전 전화 확인
+        try: _hs = json.load(open(os.path.join(data, key, "_status.json"), encoding="utf-8"))["files"]["hospitals.json"]
+        except Exception: _hs = {}
+        src = f'<p class="sub" style="margin-top:12px">출처: {E(_hs.get("source_org") or "국립중앙의료원 병·의원·약국 정보")} · 확인일 {E(_hs.get("checked_at") or "")}. 진료 시간은 바뀔 수 있으니 가기 전에 꼭 전화로 확인해 주세요.</p>'
+        write("guide/pediatrics.html", f"{sgg} 소아청소년과 진료 병의원 {len(peds)}곳 · 야간·일요일 | 효숲 {nm}",
+              f"{sgg}에서 소아청소년과 진료를 하는 의원·병원 {len(peds)}곳의 진료 시간. 저녁 8시 넘어 여는 곳 {len(late)}곳, 일요일에 여는 곳 {len(sun)}곳을 먼저 보여 드려요.",
+              f"""<h1>{E(sgg)} 소아청소년과 진료 병의원 {len(peds)}곳 진료 시간</h1>
+<p class="lead">진료과목에 소아청소년과가 등록된 의원·병원이에요(소아청소년과 전문 병원만 모은 것은 아니에요). 저녁 8시 넘어 여는 곳 {len(late)}곳, 일요일에 여는 곳 {len(sun)}곳을 위에 보여 드려요. 위급하면 바로 <b>119</b>에 전화하세요.</p>
+<div class="kpi"><div>소아청소년과 진료<b>{len(peds)}곳</b></div><div>야간(20시 이후)<b>{len(late)}곳</b></div><div>일요일 진료<b>{len(sun)}곳</b></div></div>
+<div class="card"><table><tr><th>병원</th><th>진료 시간</th></tr>{rows}</table></div>{src}""", [home, ("소아청소년과 진료", None)])
 
     # ── 행사
     today = datetime.now(KST).strftime("%Y-%m-%d")
