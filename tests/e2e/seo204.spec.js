@@ -36,7 +36,14 @@ test("204 맨 위 robots.txt·sitemap.xml·검색용 페이지 경로 표시", a
   const sm = fs.readFileSync(path.join(out, "sitemap.xml"), "utf8");
   for (const g of [...GU, "entry"]) expect(sm).toContain(`<loc>https://hyoforest.com/${g}/sitemap.xml</loc>`);
   const all = GU.map((g) => fs.readFileSync(path.join(out, g, "sitemap.xml"), "utf8")).join("");
-  expect(all).not.toMatch(/guide\/(kinder|library|pediatrics|events)/);   /* 공개 전 메뉴 안내 페이지는 사이트맵에 없음 */
+  expect(all).not.toMatch(/guide\/(kinder|library|events)/);   /* 공개 전 메뉴 안내 페이지는 사이트맵에 없음 */
+  /* 244: 병원(소아과 안내)은 12-15 정식 오픈 때 공개 — 병원 자료가 공개(검문 통과)된 구에서만 사이트맵에 있어야 함 */
+  for (const gu of GU) {
+    const st = JSON.parse(fs.readFileSync(path.join("data", gu, "_status.json"), "utf8"));
+    const open = !!(st.files && st.files["hospitals.json"] && st.files["hospitals.json"].published) && fs.existsSync(path.join("data", gu, "hospitals.json"));
+    const smg = fs.readFileSync(path.join(out, gu, "sitemap.xml"), "utf8");
+    if (!open) expect(smg, `${gu} 병원 미공개`).not.toMatch(/guide\/pediatrics/);
+  }
   const g = fs.readFileSync(path.join(out, "yuseong", "guide", "academy", "math.html"), "utf8");
   const ld = JSON.parse(pick(g, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/));
   expect(ld["@type"]).toBe("BreadcrumbList");
