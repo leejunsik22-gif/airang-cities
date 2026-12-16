@@ -366,7 +366,7 @@ function icoE(e, px = 24, tint = "navy") { const n = EMOJI_ICON[e]; return n ? i
 const CITIES = /*CITIES*/[];   // build.py 가 cities.json 으로 채움
 const url = k => `/${k}/`;   // 같은 사이트 안의 /도시키/ (Cloudflare 무료 주소)
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-function pick(k) { store.set("airang.city", k); }
+function pick(k) { store.set("airang.city", k); entryCount({ path: "입구-선택-" + k, title: "입구-선택", event: true }); }   /* 248: 어느 구를 골랐는지(구 이름만) */
 const TABS = [["대전", "대전"], ["etc", "다른 지역"]];
 const ASK = document.querySelector(".soon .ask").href;
 let tab = (CITIES.find(x => x[0] === store.get("airang.city")) || [])[6] || "대전";
@@ -428,5 +428,45 @@ function openHelp(k){
 }
 function closeHelp(){ const b = document.getElementById("help-sheet"); if (b) { b.remove(); if (helpLast) helpLast.focus(); } }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(); });
+</script>
+<script>
+/* 248 (2026-12-17 대표 지시): 입구 화면 방문 세기 — 블로그·검색으로 들어와 구를 고르지 않고 나간 사람도 세기 위해.
+   구 화면(208i)과 같은 방식: 이 주소(hyoforest.com)의 저장 칸에는 구 화면의 아이 정보가 있으므로, 바깥 통계 스크립트(gc.zgo.at)는
+   sandbox="allow-scripts" 틀 안에서만 돌린다(저장 칸·화면 내용에 닿지 못함). 보내는 값: 화면 이름·이벤트 여부·들어온 곳(도메인 이름만).
+   쿠키·개인정보 없음. 운영 주소(hyoforest.com)에서만 세고, 시험 주소·?nocount=1·관리자 기기(edu.admin)는 세지 않는다. */
+const ENTRY_GC = "https://hyoforest-daejeon.goatcounter.com/count";
+const ENTRY_ON = /^(www\.)?hyoforest\.com$/.test(location.hostname) && !/[?&]nocount=1/.test(location.search) && (() => {
+  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } } catch (e) {} return true; })();
+let EGC_F = null, EGC_READY = false; const EGC_Q = [];
+function entryCount(o) {
+  if (!ENTRY_ON) return;
+  const m = { path: String(o.path || ""), title: String(o.title || "") }; if (o.event) m.event = true;
+  try { const h = document.referrer ? new URL(document.referrer).hostname : ""; if (h && !/(hyoforest|airang)/.test(h)) m.referrer = "https://" + h + "/"; } catch (e) {}
+  if (!EGC_F && document.body) {
+    const f = document.createElement("iframe");
+    f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "방문 통계";
+    f.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden;left:-9999px";
+    f.srcdoc = '<!doctype html><meta charset="utf-8"><script>Object.defineProperty(window,"localStorage",{value:null});try{Object.defineProperty(document,"referrer",{value:""})}catch(e){}'
+      + 'window.goatcounter={allow_frame:true,no_onload:true};addEventListener("message",function(e){if(e.source!==parent||!e.data||!e.data.gc)return;var d=e.data.gc,n=0;'
+      + '(function t(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count(d)}else if(n++<20)setTimeout(t,500)})()});parent.postMessage({gcReady:1},"*")<\/script>'
+      + '<script data-goatcounter="' + ENTRY_GC + '" async src="https://gc.zgo.at/count.js"><\/script>';
+    document.body.appendChild(f); EGC_F = f;
+  }
+  if (EGC_READY) EGC_F.contentWindow.postMessage({ gc: m }, "*"); else if (EGC_Q.length < 20) EGC_Q.push(m);
+}
+window.addEventListener("message", e => {
+  if (!EGC_F || e.source !== EGC_F.contentWindow || !e.data || !e.data.gcReady) return;
+  EGC_READY = true; EGC_Q.splice(0).forEach(m => EGC_F.contentWindow.postMessage({ gc: m }, "*"));
+});
+(function () {
+  if (!ENTRY_ON) return;
+  entryCount({ path: "/입구", title: "효숲 입구" });
+  const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   /* 한국 날짜 */
+  if (store.get("entry:uDay") !== d) {
+    entryCount({ path: "입구-하루", title: "입구-하루", event: true });
+    entryCount({ path: store.get("entry:uDay") ? "입구-다시" : "입구-새로", title: "입구-사람", event: true });
+    store.set("entry:uDay", d);   /* 날짜만 기억 — 하루 한 번만 사람 수로 셈 */
+  }
+})();
 </script>
 </body></html>
