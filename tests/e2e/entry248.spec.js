@@ -46,3 +46,19 @@ test("248 시험 주소·nocount·관리자 기기는 세지 않음", async ({ p
   await page.waitForTimeout(2000);
   expect(await page.evaluate(() => window.__c.length)).toBe(0);
 });
+
+test("248 피트 보완: 아이 정보가 저장돼 있어도 보내는 값에 섞이지 않고, 정해진 이름만 나감", async ({ page, baseURL }) => {
+  await page.addInitScript(() => {   // 가상 아이 정보(구 화면이 같은 주소 저장 칸에 두는 형태 흉내)
+    try { localStorage.setItem("djseogu:edu.kids", JSON.stringify([{ ic: "곰", school: "가상초등학교", aca: "가상수학", allergy: [1, 5] }])); localStorage.setItem("djseogu:edu.kidlock", "가상잠금"); } catch (e) {}
+  });
+  await openAsProd(page, baseURL);
+  await expect.poll(() => page.evaluate(() => window.__c.length), { timeout: 8000 }).toBeGreaterThanOrEqual(3);
+  await page.evaluate(() => { pick("djseogu"); pick("../../x?y=1"); });
+  await page.waitForTimeout(1500);
+  const c = await page.evaluate(() => window.__c.map((x) => x.stub));
+  const all = JSON.stringify(c);
+  for (const w of ["가상초등학교", "가상수학", "가상잠금", "kids", "allergy", "?", "x?y"]) expect(all).not.toContain(w);
+  const allowed = new Set(["/입구", "입구-하루", "입구-새로", "입구-다시", "입구-선택-djseogu"]);
+  for (const x of c) expect(allowed.has(x.path)).toBe(true);
+  expect(c.map((x) => x.path)).toContain("입구-선택-djseogu");
+});

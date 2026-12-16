@@ -366,7 +366,7 @@ function icoE(e, px = 24, tint = "navy") { const n = EMOJI_ICON[e]; return n ? i
 const CITIES = /*CITIES*/[];   // build.py 가 cities.json 으로 채움
 const url = k => `/${k}/`;   // 같은 사이트 안의 /도시키/ (Cloudflare 무료 주소)
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-function pick(k) { store.set("airang.city", k); entryCount({ path: "입구-선택-" + k, title: "입구-선택", event: true }); }   /* 248: 어느 구를 골랐는지(구 이름만) */
+function pick(k) { store.set("airang.city", k); if (CITIES.some(x => x[0] === k)) entryCount({ path: "입구-선택-" + k, title: "입구-선택", event: true }); }   /* 248: 어느 구를 골랐는지(열린 구 이름만) */   /* 248: 어느 구를 골랐는지(구 이름만) */
 const TABS = [["대전", "대전"], ["etc", "다른 지역"]];
 const ASK = document.querySelector(".soon .ask").href;
 let tab = (CITIES.find(x => x[0] === store.get("airang.city")) || [])[6] || "대전";
@@ -438,8 +438,11 @@ const ENTRY_GC = "https://hyoforest-daejeon.goatcounter.com/count";
 const ENTRY_ON = /^(www\.)?hyoforest\.com$/.test(location.hostname) && !/[?&]nocount=1/.test(location.search) && (() => {
   try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } } catch (e) {} return true; })();
 let EGC_F = null, EGC_READY = false; const EGC_Q = [];
+const ENTRY_PATHS = new Set(["/입구", "입구-하루", "입구-새로", "입구-다시"]);   /* 248(피트 보완): 보내는 이름은 이 목록 + 입구-선택-<열린 구>만 */
 function entryCount(o) {
   if (!ENTRY_ON) return;
+  const ok = ENTRY_PATHS.has(o.path) || (/^입구-선택-[a-z]+$/.test(o.path || "") && CITIES.some(x => "입구-선택-" + x[0] === o.path));
+  if (!ok) return;
   const m = { path: String(o.path || ""), title: String(o.title || "") }; if (o.event) m.event = true;
   try { const h = document.referrer ? new URL(document.referrer).hostname : ""; if (h && !/(hyoforest|airang)/.test(h)) m.referrer = "https://" + h + "/"; } catch (e) {}
   if (!EGC_F && document.body) {
