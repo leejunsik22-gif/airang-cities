@@ -1,6 +1,6 @@
 {
  "region": "유성구",
- "updated_at": "2026-12-16 00:09:38",
+ "updated_at": "2026-12-16 18:20:19",
  "period": {
   "from": "20261216",
   "to": "20270214"
@@ -3774,7 +3774,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-08",
-   "name": "방학식",
+   "name": "졸업식",
    "holiday": false
   },
   {
@@ -3782,7 +3782,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-08",
-   "name": "졸업식",
+   "name": "방학식",
    "holiday": false
   },
   {
@@ -3918,16 +3918,16 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-09",
-   "name": "졸업식",
-   "holiday": false
+   "name": "겨울방학",
+   "holiday": true
   },
   {
    "school": "대전과학고등학교",
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-09",
-   "name": "겨울방학",
-   "holiday": true
+   "name": "졸업식",
+   "holiday": false
   },
   {
    "school": "대전관평중학교",
@@ -5974,7 +5974,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-13",
-   "name": "1,2학년 겨울방학",
+   "name": "겨울방학",
    "holiday": true
   },
   {
@@ -5982,7 +5982,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-13",
-   "name": "겨울방학",
+   "name": "1,2학년 겨울방학",
    "holiday": true
   },
   {
@@ -16942,7 +16942,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-02-01",
-   "name": "졸업",
+   "name": "겨울방학",
    "holiday": true
   },
   {
@@ -16950,7 +16950,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-02-01",
-   "name": "겨울방학",
+   "name": "졸업",
    "holiday": true
   },
   {
@@ -29419,12 +29419,12 @@
    "events": [
     {
      "date": "2027-01-08",
-     "name": "종업식",
+     "name": "졸업식",
      "holiday": false
     },
     {
      "date": "2027-01-08",
-     "name": "졸업식",
+     "name": "종업식",
      "holiday": false
     },
     {
@@ -30819,12 +30819,12 @@
     },
     {
      "date": "2027-02-05",
-     "name": "종업식",
+     "name": "졸업식",
      "holiday": false
     },
     {
      "date": "2027-02-05",
-     "name": "졸업식",
+     "name": "종업식",
      "holiday": false
     },
     {
@@ -37326,13 +37326,13 @@
     },
     {
      "date": "2027-01-09",
-     "name": "졸업식",
-     "holiday": false
+     "name": "겨울방학",
+     "holiday": true
     },
     {
      "date": "2027-01-09",
-     "name": "겨울방학",
-     "holiday": true
+     "name": "졸업식",
+     "holiday": false
     },
     {
      "date": "2027-01-10",
@@ -38106,12 +38106,12 @@
     },
     {
      "date": "2027-01-13",
-     "name": "1,2학년 겨울방학",
+     "name": "겨울방학",
      "holiday": true
     },
     {
      "date": "2027-01-13",
-     "name": "겨울방학",
+     "name": "1,2학년 겨울방학",
      "holiday": true
     },
     {
@@ -38906,12 +38906,12 @@
     },
     {
      "date": "2027-02-01",
-     "name": "졸업",
+     "name": "겨울방학",
      "holiday": true
     },
     {
      "date": "2027-02-01",
-     "name": "겨울방학",
+     "name": "졸업",
      "holiday": true
     },
     {
@@ -40511,12 +40511,12 @@
     },
     {
      "date": "2027-01-08",
-     "name": "방학식",
+     "name": "졸업식",
      "holiday": false
     },
     {
      "date": "2027-01-08",
-     "name": "졸업식",
+     "name": "방학식",
      "holiday": false
     },
     {
