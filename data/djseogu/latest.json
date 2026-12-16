@@ -1,6 +1,6 @@
 {
  "region": "서구",
- "updated_at": "2026-12-16 00:02:22",
+ "updated_at": "2026-12-16 18:16:40",
  "period": {
   "from": "20261216",
   "to": "20270214"
@@ -4010,7 +4010,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-07",
-   "name": "3학년 졸업",
+   "name": "겨울 방학",
    "holiday": true
   },
   {
@@ -4018,7 +4018,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-07",
-   "name": "겨울 방학",
+   "name": "3학년 졸업",
    "holiday": true
   },
   {
@@ -24034,7 +24034,7 @@
    "level": "초등학교",
    "gu": "",
    "date": "2027-02-11",
-   "name": "6학년 졸업식",
+   "name": "겨울 ·학년말방학식",
    "holiday": false
   },
   {
@@ -24042,7 +24042,7 @@
    "level": "초등학교",
    "gu": "",
    "date": "2027-02-11",
-   "name": "겨울 ·학년말방학식",
+   "name": "6학년 졸업식",
    "holiday": false
   },
   {
@@ -28763,12 +28763,12 @@
    "events": [
     {
      "date": "2027-02-11",
-     "name": "6학년 졸업식",
+     "name": "겨울 ·학년말방학식",
      "holiday": false
     },
     {
      "date": "2027-02-11",
-     "name": "겨울 ·학년말방학식",
+     "name": "6학년 졸업식",
      "holiday": false
     },
     {
@@ -34737,12 +34737,12 @@
    "events": [
     {
      "date": "2026-12-18",
-     "name": "졸업식",
+     "name": "종업식",
      "holiday": false
     },
     {
      "date": "2026-12-18",
-     "name": "종업식",
+     "name": "졸업식",
      "holiday": false
     },
     {
@@ -41731,12 +41731,12 @@
     },
     {
      "date": "2027-01-07",
-     "name": "3학년 졸업",
+     "name": "겨울 방학",
      "holiday": true
     },
     {
      "date": "2027-01-07",
-     "name": "겨울 방학",
+     "name": "3학년 졸업",
      "holiday": true
     },
     {
@@ -42350,13 +42350,13 @@
     },
     {
      "date": "2027-01-25",
-     "name": "학생부 교차 점검",
-     "holiday": false
+     "name": "겨울방학",
+     "holiday": true
     },
     {
      "date": "2027-01-25",
-     "name": "겨울방학",
-     "holiday": true
+     "name": "학생부 교차 점검",
+     "holiday": false
     },
     {
      "date": "2027-01-26",
@@ -42474,43 +42474,48 @@
    "dong": "월평동",
    "events": [
     {
-     "date": "2026-12-16",
-     "name": "2학기 기말고사",
-     "holiday": false
-    },
-    {
-     "date": "2026-12-17",
-     "name": "2학기 기말고사",
-     "holiday": false
-    },
-    {
      "date": "2026-12-18",
      "name": "2학기 기말고사",
      "holiday": false
     },
     {
+     "date": "2026-12-21",
+     "name": "2학기 기말고사",
+     "holiday": false
+    },
+    {
      "date": "2026-12-22",
-     "name": "교과융합프로젝트활동",
+     "name": "2학기 기말고사",
      "holiday": false
     },
     {
      "date": "2026-12-23",
-     "name": "교과융합프로젝트활동",
+     "name": "2학기 기말고사",
      "holiday": false
     },
     {
      "date": "2026-12-24",
-     "name": "교과융합프로젝트활동",
-     "holiday": false
-    },
-    {
-     "date": "2026-12-28",
-     "name": "동아리 페스티벌",
+     "name": "2학기 기말고사",
      "holiday": false
     },
     {
      "date": "2026-12-29",
      "name": "서원 축제",
+     "holiday": false
+    },
+    {
+     "date": "2026-12-29",
+     "name": "교과융합프로젝트활동",
+     "holiday": false
+    },
+    {
+     "date": "2026-12-30",
+     "name": "동아리박람회",
+     "holiday": false
+    },
+    {
+     "date": "2026-12-30",
+     "name": "교과융합프로젝트활동",
      "holiday": false
     },
     {
