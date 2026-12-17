@@ -347,4 +347,10 @@ if __name__ == "__main__":
         open(os.path.join(a.out, "robots.txt"), "w", encoding="utf-8").write(
             "User-agent: *\nAllow: /\nDisallow: /_list/\nDisallow: /api/\nDisallow: /inquiry/admin/\n"
             f"Sitemap: {BASE}/sitemap.xml\n")
+        # 249: IndexNow 확인 파일(맨 위 /<열쇠>.txt) — 검색엔진이 '이 사이트 주인이 보낸 알림'인지 확인하는 공개용 값
+        kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "indexnow_key.txt")
+        if os.path.isfile(kf):
+            key = open(kf, encoding="utf-8").read().strip()
+            if re.fullmatch(r"[a-zA-Z0-9-]{8,128}", key):
+                open(os.path.join(a.out, key + ".txt"), "w", encoding="utf-8").write(key)
     print(f"검색용 페이지 {tot}개")
