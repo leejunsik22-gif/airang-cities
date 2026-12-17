@@ -7,6 +7,16 @@
    "state": "장애",
    "city": "",
    "title": "'weather' 마지막 실행 실패(cancelled)",
+   "since": "2026-12-17 12:13",
+   "resolved_at": "2026-12-17 17:37",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
+   "city": "",
+   "title": "'weather' 마지막 실행 실패(cancelled)",
    "since": "2026-12-16 22:53",
    "resolved_at": "2026-12-17 04:04",
    "how": "자동(감시에서 사라짐)"
