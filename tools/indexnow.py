@@ -17,13 +17,14 @@ KEY = open(os.path.join(HERE, "..", "app", "indexnow_key.txt"), encoding="utf-8"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 MAX = 10000
 PROD_HOSTS = {"hyoforest.com"}   # 249(피트 보완): 운영 도메인만
-# 249(피트 보완): 날짜만 바뀐 페이지는 "바뀐 것"으로 보지 않음 — 지문 만들 때 날짜 모양을 지움
-DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?|\d{4}\.\s?\d{1,2}\.\s?\d{1,2}\.?|\d{4}년\s?\d{1,2}월\s?\d{1,2}일|\d{1,2}월\s?\d{1,2}일")
+# 249(피트 재검수 보완): '갱신 시각 표시'만 지문에서 뺀다(마지막 갱신·확인일·기준일 뒤 날짜). 본문 날짜(방학·졸업식 등)는 그대로 → 일정이 바뀌면 알림
+_D = r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?|\d{4}\.\s?\d{1,2}\.\s?\d{1,2}\.?|\d{4}년\s?\d{1,2}월\s?\d{1,2}일"
+DATE_RE = re.compile(r"(마지막 갱신|확인일|기준일|갱신일|업데이트)\s*[:·]?\s*(?:" + _D + ")")
 
 
 def fingerprint(path):
     t = open(path, "rb").read().decode("utf-8", "replace")
-    return hashlib.sha256(DATE_RE.sub("", t).encode()).hexdigest()[:16]
+    return hashlib.sha256(DATE_RE.sub(r"\1", t).encode()).hexdigest()[:16]
 
 
 def site_base():
