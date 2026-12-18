@@ -30,5 +30,222 @@
    "note": "복지로 원문과 같음 — 수집 오류, 원래 값 유지"
   }
  ],
- "items": []
+ "items": [
+  {
+   "city": "daedeok",
+   "file": "academies.json",
+   "key": "3000013684",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "daedeok",
+   "file": "academies.json",
+   "key": "3000012315",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "daedeok",
+   "file": "academies.json",
+   "key": "3000014232",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djdonggu",
+   "file": "academies.json",
+   "key": "3000016849",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djjunggu",
+   "file": "academies.json",
+   "key": "3000014812",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djjunggu",
+   "file": "academies.json",
+   "key": "3000012440",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000012027",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "9801",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000011083",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000010248",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000021370",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000011263",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000013155",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "2959",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000024927",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000013924",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000022839",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000021051",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000012242",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "djseogu",
+   "file": "academies.json",
+   "key": "3000011867",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "yuseong",
+   "file": "academies.json",
+   "key": "3000022901",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "yuseong",
+   "file": "academies.json",
+   "key": "3000013539",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "yuseong",
+   "file": "academies.json",
+   "key": "3000020992",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  },
+  {
+   "city": "yuseong",
+   "file": "academies.json",
+   "key": "3000013626",
+   "result": "승인",
+   "approved_at": "2026-12-18",
+   "by": "대표",
+   "note": "252 · 나이스 acaInsTiInfo 원문 대조 2026-12-18(우편함 33fcb8) · 피트 통과 b7e29a"
+  }
+ ]
 }
