@@ -1,0 +1,55 @@
+{
+ "city": "대구남구",
+ "sido": "대구광역시",
+ "sgg": "남구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 24,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 24,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 259,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 259,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 299,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 299,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

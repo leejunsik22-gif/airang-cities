@@ -1,0 +1,62 @@
+{
+ "city": "군위",
+ "sido": "대구광역시",
+ "sgg": "군위군",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 15,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 15,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 14,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 14,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 35,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 36,
+   "samples": [
+    {
+     "list": "pharm",
+     "judge": "warn",
+     "name": "우리약국",
+     "where": "동서길 37"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}
