@@ -1,0 +1,19 @@
+name: check-257 (대구 비공개 수집본 ↔ 나이스 원문 읽기 전용 대조 — 시험 가지 전용)
+# 2026-12-20 대표 지시(12-19 23:55 "권장 순서대로 바로 진행"): 학원 표본 20 + 군위 14(양방향) + 학교 3 + 급식 8. 조회만, data/·main·배포 변경 없음.
+on:
+  push:
+    branches: [daegu-staging-257]
+    paths: [".github/workflows/check-257.yml", "tools/qa/check257_*"]
+permissions:
+  contents: read
+jobs:
+  look:
+    if: github.ref == 'refs/heads/daegu-staging-257'
+    runs-on: ubuntu-latest
+    env:
+      NEIS_KEY: ${{ secrets.NEIS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/qa/check257_neis.py
+      - uses: actions/upload-artifact@v4
+        with: { name: check257_result, path: check257_result.json, retention-days: 30 }
