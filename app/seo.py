@@ -127,6 +127,7 @@ def build_city(key, out, data):
         pretty = re.sub(r"(index)?\.html$", "", path)   # Cloudflare Pages는 .html 없는 주소로 보여 줌
         doc = page(c, key, pretty, title, desc, body, crumbs)
         doc = re.sub(r'(href="/guide/[^"]*?)\.html"', r'\1"', doc)
+        doc = re.sub(r'href="/(?!/)', f'href="/{key}/', doc)   # 255: 효숲은 hyoforest.com/<구>/ 아래에 있으므로 내부 링크·아이콘에 구 경로를 붙임(전에는 /guide/… 가 사이트 맨 위를 가리켜 404)
         open(p, "w", encoding="utf-8").write(doc)
         pages.append(pretty)
 
@@ -272,7 +273,7 @@ def build_city(key, out, data):
               f"""<h1>{E(sgg)} 겨울방학 언제? 학교별 방학 날짜</h1>
 <p class="lead">학교가 나이스(NEIS)에 올린 학사일정으로 {len(win)}개 학교의 겨울방학 시작일을 모았어요. 학교 사정으로 바뀔 수 있으니 가정통신문도 꼭 확인해 주세요.</p>
 <div class="kpi"><div>일정이 나온 학교<b>{len(win)}곳</b></div><div>가장 빠른 방학<b>{mdw(ds[0])}</b></div><div>가장 많은 날<b>{mdw(top[0])} · {top[1]}곳</b></div></div><p class="sub">1월에 방학하는 학교는 일정이 올라오는 대로 매일 더해져요.</p>
-{secs}{evh}{sph}<p class="sub">도서관 겨울 독서교실·방학 특강은 <a href="/guide/library.html">도서관 안내</a>에서 가까운 곳을 찾아 문의해 보세요.</p>""", [home, ("겨울방학", None)])
+{secs}{evh}{sph}{('<p class="sub">도서관 겨울 독서교실·방학 특강은 <a href="/guide/library.html">도서관 안내</a>에서 가까운 곳을 찾아 문의해 보세요.</p>') if libs else ''}""", [home, ("겨울방학", None)])
 
     # ── 초등학교 입학 준비 (해마다 같은 흐름 + 우리 동네 초등학교 목록)
     els = sorted([sc for sc in schs if sc.get("level") == "초등학교"], key=lambda sc: (sc.get("gu", ""), sc.get("dong", ""), sc["name"]))
