@@ -48,3 +48,4 @@ for m in ids["meals"]:
     print("급식", m["code"], json.dumps(ml[m["code"]]["official"], ensure_ascii=False)[:300], err)
 out["meals"] = ml
 json.dump(out, open("check257_result.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("RESULT_JSON " + json.dumps(out, ensure_ascii=False))
