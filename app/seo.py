@@ -65,6 +65,20 @@ def won(n):
     return f"{n:,}원" if n else ""
 
 
+def fix_links(doc, key):
+    """255 v02: 효숲은 hyoforest.com/<구>/ 아래에 있다. 사이트 안 주소(맨 앞 '/' 하나)로 시작하는 href·src 를
+    큰따옴표·작은따옴표 모두 /<구>/… 로 바꾸고, 안내 페이지(/guide/…)의 .html 은 뗀다.
+    https://·//·#·상대 주소·JSON 안 주소는 건드리지 않는다(전에는 /guide/… 가 사이트 맨 위를 가리켜 404)."""
+    def one(m):
+        attr, q, path = m.group(1), m.group(2), m.group(3)
+        if path.startswith("/" + key + "/") or path == "/" + key:
+            return m.group(0)
+        if path.startswith("/guide/"):
+            path = re.sub(r"\.html(?=$|[#?])", "", path)
+        return f"{attr}={q}/{key}{path}{q}"
+    return re.sub(r"""(?<=\s)(href|src)=(["'])(/(?!/)[^"'<>]*)\2""", one, doc)
+
+
 def page(c, key, path, title, desc, body, crumbs):
     """공통 틀: 제목·설명·주소 표준·앱으로 가기"""
     site = f"{BASE}/{key}"
@@ -126,8 +140,7 @@ def build_city(key, out, data):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         pretty = re.sub(r"(index)?\.html$", "", path)   # Cloudflare Pages는 .html 없는 주소로 보여 줌
         doc = page(c, key, pretty, title, desc, body, crumbs)
-        doc = re.sub(r'(href="/guide/[^"]*?)\.html"', r'\1"', doc)
-        doc = re.sub(r'href="/(?!/)', f'href="/{key}/', doc)   # 255: 효숲은 hyoforest.com/<구>/ 아래에 있으므로 내부 링크·아이콘에 구 경로를 붙임(전에는 /guide/… 가 사이트 맨 위를 가리켜 404)
+        doc = fix_links(doc, key)
         open(p, "w", encoding="utf-8").write(doc)
         pages.append(pretty)
 
