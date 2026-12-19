@@ -435,8 +435,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(
    sandbox="allow-scripts" 틀 안에서만 돌린다(저장 칸·화면 내용에 닿지 못함). 보내는 값: 화면 이름·이벤트 여부·들어온 곳(도메인 이름만).
    쿠키·개인정보 없음. 운영 주소(hyoforest.com)에서만 세고, 시험 주소·?nocount=1·관리자 기기(edu.admin)는 세지 않는다. */
 const ENTRY_GC = "https://hyoforest-daejeon.goatcounter.com/count";
+try { if (/[?&]nocount=1/.test(location.search)) localStorage.setItem("hyo.nocount", "1"); if (/[?&]nocount=0/.test(location.search)) localStorage.removeItem("hyo.nocount"); } catch (e) {}   /* 256 */
 const ENTRY_ON = /^(www\.)?hyoforest\.com$/.test(location.hostname) && !/[?&]nocount=1/.test(location.search) && (() => {
-  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } } catch (e) {} return true; })();
+  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } if (localStorage.getItem("hyo.nocount") === "1") return false; } catch (e) {} return true; })();   /* 256: 통계 제외 기기 기억 */
 let EGC_F = null, EGC_READY = false; const EGC_Q = [];
 const ENTRY_PATHS = new Set(["/입구", "입구-하루", "입구-새로", "입구-다시"]);   /* 248(피트 보완): 보내는 이름은 이 목록 + 입구-선택-<열린 구>만 */
 function entryCount(o) {
