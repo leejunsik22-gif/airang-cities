@@ -66,17 +66,34 @@ def won(n):
 
 
 def fix_links(doc, key):
-    """255 v02: 효숲은 hyoforest.com/<구>/ 아래에 있다. 사이트 안 주소(맨 앞 '/' 하나)로 시작하는 href·src 를
-    큰따옴표·작은따옴표 모두 /<구>/… 로 바꾸고, 안내 페이지(/guide/…)의 .html 은 뗀다.
-    https://·//·#·상대 주소·JSON 안 주소는 건드리지 않는다(전에는 /guide/… 가 사이트 맨 위를 가리켜 404)."""
-    def one(m):
-        attr, q, path = m.group(1), m.group(2), m.group(3)
-        if path.startswith("/" + key + "/") or path == "/" + key:
-            return m.group(0)
-        if path.startswith("/guide/"):
-            path = re.sub(r"\.html(?=$|[#?])", "", path)
-        return f"{attr}={q}/{key}{path}{q}"
-    return re.sub(r"""(?<=\s)(href|src)=(["'])(/(?!/)[^"'<>]*)\2""", one, doc)
+    """255 v03: 효숲은 hyoforest.com/<구>/ 아래에 있다.
+    - 바꾸는 곳: HTML 태그 안의 href·src 속성 값만(<script>·<style>·주석·본문 글자·JSON-LD 는 그대로).
+    - 바꾸는 값: 사이트 안 주소(맨 앞 '/' 하나)만. https://·//·#·상대 주소·이미 /<구>/ 인 주소는 그대로.
+    - 경로 부분에만 /<구> 를 붙이고, /guide/… 의 .html 을 떼며, ?쿼리·#앵커는 원문 그대로 둔다.
+    - 따옴표 "·'·없음, = 앞뒤 공백 모두 처리. (전에는 /guide/… 가 사이트 맨 위를 가리켜 404)"""
+    attr_re = re.compile(r"""(?P<pre>(?<=[\s"'/])(?:href|src)\s*=\s*)(?:"(?P<d>[^"]*)"|'(?P<s>[^']*)'|(?P<u>[^\s"'=<>`]+))""", re.I)
+    def fix_url(u):
+        if not u.startswith("/") or u.startswith("//"):
+            return u
+        cut = min([i for i in (u.find("?"), u.find("#")) if i >= 0] or [len(u)])
+        path, rest = u[:cut], u[cut:]
+        if path == "/" + key or path.startswith("/" + key + "/"):
+            return u
+        if path.startswith("/guide/") and path.endswith(".html"):
+            path = path[:-5]
+        return "/" + key + path + rest
+    def one_attr(m):
+        q = '"' if m.group("d") is not None else ("'" if m.group("s") is not None else "")
+        v = m.group("d") if q == '"' else (m.group("s") if q == "'" else m.group("u"))
+        return m.group("pre") + q + fix_url(v) + q
+    def one_tag(m):
+        return attr_re.sub(one_attr, m.group(0))
+    out, pos = [], 0
+    for blk in re.finditer(r"<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->", doc, re.S | re.I):
+        out.append(re.sub(r"<[A-Za-z][^<>]*>", one_tag, doc[pos:blk.start()]))
+        out.append(blk.group(0)); pos = blk.end()
+    out.append(re.sub(r"<[A-Za-z][^<>]*>", one_tag, doc[pos:]))
+    return "".join(out)
 
 
 def page(c, key, path, title, desc, body, crumbs):
