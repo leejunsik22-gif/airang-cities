@@ -1,7 +1,7 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2026-12-19 17:03",
- "checked_at_utc": "2026-12-19T08:03:56Z",
+ "checked_at": "2026-12-19 23:25",
+ "checked_at_utc": "2026-12-19T14:25:52Z",
  "ok": true,
  "summary": {
   "장애": 0,
@@ -20,7 +20,7 @@
    "detail": "워크플로는 등록·활성 상태이나 아직 실행 이력이 없음 — 예정 간격 192시간 안에 첫 실행 확인(병원은 매주 월 04:50 KST)",
    "url": "",
    "since": "2026-12-18 17:30",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   },
   {
    "id": "reverify_pending:djseogu",
@@ -32,7 +32,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djseogu/_reverify.json",
    "since": "2026-11-15 06:41",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   },
   {
    "id": "hold:daedeok",
@@ -44,7 +44,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   },
   {
    "id": "hold:djdonggu",
@@ -56,7 +56,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   },
   {
    "id": "hold:djjunggu",
@@ -68,7 +68,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   },
   {
    "id": "hold:djseogu",
@@ -80,7 +80,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   },
   {
    "id": "hold:yuseong",
@@ -92,7 +92,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-19 17:03"
+   "last_seen": "2026-12-19 23:25"
   }
  ],
  "recovered": [
@@ -197,18 +197,7 @@
    "how": "자동(감시에서 사라짐)"
   }
  ],
- "resolved_now": [
-  {
-   "id": "run_failed:-",
-   "kind": "run_failed",
-   "state": "장애",
-   "city": "",
-   "title": "'weather' 마지막 실행 실패(cancelled)",
-   "since": "2026-12-19 11:04",
-   "resolved_at": "2026-12-19 17:03",
-   "how": "자동(감시에서 사라짐)"
-  }
- ],
+ "resolved_now": [],
  "cities": {
   "djdonggu": {
    "name": "동구",
@@ -318,10 +307,10 @@
  },
  "runs": {
   "weather": {
-   "last_at": "2026-12-19T08:01:20Z",
+   "last_at": "2026-12-19T14:21:52Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/50462861887",
-   "last_success_at": "2026-12-19T08:01:20Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/50498328359",
+   "last_success_at": "2026-12-19T14:21:52Z",
    "overdue": false
   },
   "daily": {
@@ -332,10 +321,10 @@
    "overdue": false
   },
   "cf-apps": {
-   "last_at": "2026-12-19T04:54:59Z",
+   "last_at": "2026-12-19T11:51:40Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/50445877062",
-   "last_success_at": "2026-12-19T04:54:59Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/50483917245",
+   "last_success_at": "2026-12-19T11:51:40Z",
    "overdue": false
   }
  },
@@ -343,8 +332,8 @@
   "default": "main",
   "app_branch": "main",
   "lag": false,
-  "default_head_at": "2026-12-19T08:03:38Z",
-  "app_head_at": "2026-12-19T08:03:38Z"
+  "default_head_at": "2026-12-19T14:25:37Z",
+  "app_head_at": "2026-12-19T14:25:37Z"
  },
  "customer_view": {
   "app_branch": "main",
