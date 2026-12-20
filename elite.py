@@ -74,11 +74,16 @@ def kind_of(r, sido=""):
         return "자사고(전국)"
     if (sido, short) in REGIONAL:
         return "자사고(광역)"
-    if name.endswith("외국어고등학교") or (hs == "특목고" and "외국어" in line):
+    # 259(12-20 나이스 실호출 확인): 이름만 보고 분류하면 '공군항공과학고'(산업수요 맞춤형)·'울산스포츠과학고'(체육계열)·
+    # '전남생명과학고'(산업수요 맞춤형)·'전남미래국제고'(일반고)·광주 '국제고등학교'(일반고 사립)가 섞였다.
+    # → 특목고일 때만, 그리고 특목고 계열 값이 있으면 그 계열과 맞을 때만 분류한다(계열 값이 비어 있으면 이름으로).
+    def fits(word):
+        return hs == "특목고" and (not line or word in line)
+    if fits("외국어") and (name.endswith("외국어고등학교") or "외국어" in line):
         return "외고"
-    if name.endswith("국제고등학교") or (hs == "특목고" and "국제" in line):
+    if fits("국제") and (name.endswith("국제고등학교") or "국제" in line):
         return "국제고"
-    if name.endswith("과학고등학교") or (hs == "특목고" and "과학" in line):
+    if fits("과학") and (name.endswith("과학고등학교") or "과학" in line):
         return "과학고"
     return ""
 
