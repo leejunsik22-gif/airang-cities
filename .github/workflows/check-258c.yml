@@ -2,7 +2,7 @@ name: check-258c (나이스 학원 행정구역 이름 확인 — 청주·인천
 on:
   push:
     branches: [regions-staging-258c]
-    paths: [".github/workflows/check-258c.yml"]
+    paths: [".github/workflows/check-258c.yml"]  # 258d: 충남·경남·전북 교육청 코드·학원 행정구역 이름 확인
 permissions:
   contents: read
 jobs:
@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEIS_KEY: ${{ secrets.NEIS_KEY }}
+      ZONE_ONLY: N10,S10,P10
     steps:
       - uses: actions/checkout@v4
       - run: python3 -u tools/qa/check258_zone.py
