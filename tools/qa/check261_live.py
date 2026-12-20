@@ -28,8 +28,11 @@ for g in GU:
     h = json.load(open(f"data/{g}/hospitals.json", encoding="utf-8"))
     pick = [("의원", x) for x in random.sample([c for c in h["clinics"] if c.get("id")], 2)] + [("병원", x) for x in random.sample([c for c in h.get("hospitals", []) if c.get("id")], min(1, len(h.get("hospitals", []))))] + [("응급실", x) for x in [c for c in h.get("er", []) if c.get("id")][:1]]
     for kind, c in pick:
-        t = get("https://apis.data.go.kr/B552657/HsptlAsembySearchService/getHsptlBassInfoInqire", {"serviceKey": WK, "HPID": c["id"], "_type": "json"})
-        try: it = json.loads(t)["response"]["body"]["items"]["item"]; it = it[0] if isinstance(it, list) else it
+        # 261 v02: 기관 기본정보 조회(getHsptlBassInfoInqire)는 우리 키로 403 → 수집기와 같은 목록 조회에 이름(QN)을 넣고 기관 ID로 고름
+        t = get("https://apis.data.go.kr/B552657/HsptlAsembySearchService/getHsptlMdcncListInfoInqire", {"serviceKey": WK, "Q0": "대전광역시", "QN": c["n"], "numOfRows": 50, "pageNo": 1, "_type": "json"})
+        try:
+            it = json.loads(t)["response"]["body"]["items"]["item"]; it = it if isinstance(it, list) else [it]
+            it = [x for x in it if x.get("hpid") == c["id"]][0]
         except Exception: out["hosp"].append({"gu": g, "kind": kind, "id": c["id"], "n": c.get("n"), "result": "원문 없음", "raw": t[:100]}); continue
         hh = ["".join([str(it.get(f"dutyTime{i}s", "") or ""), str(it.get(f"dutyTime{i}c", "") or "")]) if it.get(f"dutyTime{i}s") and it.get(f"dutyTime{i}c") else "" for i in range(1, 9)]
         out["hosp"].append({"gu": g, "kind": kind, "id": c["id"], "n": c.get("n"), "name_same": norm(c.get("n")) == norm(it.get("dutyName")), "tel_same": re.sub(r"\D", "", c.get("t") or "") == re.sub(r"\D", "", it.get("dutyTel1") or ""), "hours_same": (c.get("h") or [""] * 8) == hh, "tel": [c.get("t"), it.get("dutyTel1")], "hours": [c.get("h"), hh] if (c.get("h") or [""] * 8) != hh else None})
