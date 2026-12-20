@@ -19,9 +19,9 @@ KEY = os.environ.get("NEIS_KEY", "")
 URL = "https://open.neis.go.kr/hub/acaInsTiInfo"
 
 
-def fetch_page(page):
+def fetch_page(page, zone=None):
     params = {"KEY": KEY, "Type": "json", "pIndex": page, "pSize": 1000,
-              "ATPT_OFCDC_SC_CODE": SIDO["neis"], "ADMST_ZONE_NM": C.get("aca_zone", AREA)}
+              "ATPT_OFCDC_SC_CODE": SIDO["neis"], "ADMST_ZONE_NM": zone or AREA}
     url = URL + "?" + urllib.parse.urlencode(params)
     for i in range(3):
         try:
@@ -134,14 +134,28 @@ def fill_dong(lst, city):
 def main():
     if not KEY:
         raise SystemExit("NEIS_KEY가 없습니다. 저장소 Secrets에 NEIS_KEY를 넣어 주세요.")
-    rows, page = [], 1
-    while True:
-        total, got = fetch_page(page)
-        rows += got
-        print(f"{page}쪽: {len(got)}건 (전체 {total})")
-        if not got or len(rows) >= total:
-            break
-        page += 1
+    # 258c: aca_zone 은 글자 하나 또는 목록(구 개편 뒤 나이스에 옛 구 이름이 남은 곳). 목록이면 여러 이름을 차례로 받는다.
+    zones = C.get("aca_zone", AREA)
+    zones = [zones] if isinstance(zones, str) else list(zones)
+    rows = []
+    for zone in zones:
+        part, page = [], 1
+        while True:
+            total, got = fetch_page(page, zone)
+            part += got
+            print(f"[{zone}] {page}쪽: {len(got)}건 (전체 {total})")
+            if not got or len(part) >= total:
+                break
+            page += 1
+        rows += part
+    # 258c: 옛 구 이름으로 받은 줄을 주소로 새 구에 나눈다(aca_addr_in: 이 글자가 있어야 / aca_addr_out: 이 글자가 있으면 뺌)
+    inc, exc = C.get("aca_addr_in"), C.get("aca_addr_out")
+    if inc or exc:
+        before = len(rows)
+        def _txt(r):
+            return clean(r.get("FA_RDNMA")) + " " + clean(r.get("FA_RDNDA"))
+        rows = [r for r in rows if (not inc or re.search(inc, _txt(r))) and not (exc and re.search(exc, _txt(r)))]
+        print(f"주소로 나누기: {before}줄 → {len(rows)}줄")
     acas = {}
     for r in rows:
         if clean(r.get("REG_STTUS_NM")) != "개원":
