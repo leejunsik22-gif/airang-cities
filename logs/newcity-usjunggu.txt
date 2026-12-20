@@ -1,0 +1,102 @@
+실행 허용 수집기: collect academies meals hospitals
+== collect
+중구 초등학교 21곳
+중구 중학교 11곳
+중구 고등학교 9곳
+  남외초등학교: 학교 일정 6건
+  내황초등학교: 학교 일정 43건
+  다운초등학교: 학교 일정 43건
+  다전초등학교: 학교 일정 27건
+  명정초등학교: 학교 일정 38건
+  무룡초등학교: 학교 일정 30건
+  백양초등학교: 학교 일정 41건
+  병영초등학교: 학교 일정 2건
+  복산초등학교: 학교 일정 44건
+  삼일초등학교: 학교 일정 43건
+  성안초등학교: 학교 일정 46건
+  약사초등학교: 학교 일정 53건
+  양사초등학교: 학교 일정 48건
+  옥성초등학교: 학교 일정 20건
+  외솔초등학교: 학교 일정 44건
+  우정초등학교: 학교 일정 38건
+  울산초등학교: 학교 일정 43건
+  태화초등학교: 학교 일정 49건
+  평산초등학교: 학교 일정 44건
+  학성초등학교: 학교 일정 43건
+  함월초등학교: 학교 일정 37건
+  가온중학교: 학교 일정 35건
+  남외중학교: 학교 일정 91건
+  다운중학교: 학교 일정 3건
+  무룡중학교: 학교 일정 45건
+  성안중학교: 학교 일정 46건
+  약사중학교: 학교 일정 41건
+  외솔중학교: 학교 일정 41건
+  울산제일중학교: 학교 일정 43건
+  울산중학교: 학교 일정 43건
+  유곡중학교: 학교 일정 39건
+  학성여자중학교: 학교 일정 45건
+  다운고등학교: 학교 일정 56건
+  성신고등학교: 학교 일정 62건
+  약사고등학교: 학교 일정 52건
+  울산가온고등학교: 학교 일정 49건
+  울산고등학교: 학교 일정 13건
+  울산애니원고등학교: 학교 일정 8건
+  울산중앙고등학교: 학교 일정 122건
+  학성여자고등학교: 학교 일정 55건
+  함월고등학교: 학교 일정 68건
+저장 완료: 주요 일정 1660건, 공휴일 58건
+== academies
+1쪽: 589건 (전체 589)
+개원 학원·교습소 589곳 저장: {'구 미상': 589}
+동 모름: 22 곳
+수강료 공개: 131 곳
+== meals
+학교 41곳 중 41곳 확인 (실패 0), 식단 있는 학교 40곳
+== hospitals
+  병·의원 237곳 받음. 종류: {'의원': 110, '치과의원': 69, '한의원': 47, '요양병원': 5, '병원': 3, '종합병원': 2, '보건소': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'dutyTime8c', 'dutyTime8s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 72곳 (이름에 과가 있는 21곳 중 95% 포함)
+  진료과 소아청소년과 D002: 53곳 (이름에 과가 있는 7곳 중 86% 포함)
+  진료과 피부과 D005: 47곳 (이름에 과가 있는 3곳 중 100% 포함)
+  진료과 정형외과 D008: 30곳 (이름에 과가 있는 8곳 중 100% 포함)
+  진료과 산부인과 D011: 10곳 (이름에 과가 있는 5곳 중 100% 포함)
+  진료과 안과 D012: 11곳 (이름에 과가 있는 5곳 중 100% 포함)
+  진료과 이비인후과 D013: 31곳 (이름에 과가 있는 8곳 중 100% 포함)
+  진료과 가정의학과 D022: 19곳 (이름에 과가 있는 9곳 중 44% 포함)  ← 확인 필요
+  의원 180곳, 병원 5곳
+  응급실 3곳
+  약국 80곳 (전화 있는 곳 80)
+  저장: 66 KB
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 41, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 589, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 267, 'other': 0, 'warn': 1, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+울산중구(울산광역시 중구): 지역 검사 4파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (41건)
+  ✅ meals.json       공개 (40건)
+  ✅ academies.json   공개 (589건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ✅ hospitals.json   공개 (180건)
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+usjunggu: 공개 4개 / 제외·미공개 10개 / 검사 실패 0개 
+임시 수집 완료: 울산중구 usjunggu ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 784
+drwxr-xr-x 2 runner runner   4096 Dec 20 00:17 .
+drwxr-xr-x 8 runner runner   4096 Dec 20 00:15 ..
+-rw-r--r-- 1 runner runner    556 Dec 20 00:17 _precheck.json
+-rw-r--r-- 1 runner runner    942 Dec 20 00:17 _region_check.json
+-rw-r--r-- 1 runner runner 163601 Dec 20 00:17 academies.json
+-rw-r--r-- 1 runner runner  67587 Dec 20 00:17 hospitals.json
+-rw-r--r-- 1 runner runner 505841 Dec 20 00:17 latest.json
+-rw-r--r-- 1 runner runner  41204 Dec 20 00:17 meals.json

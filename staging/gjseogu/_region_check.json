@@ -1,0 +1,56 @@
+{
+ "city": "광주서구",
+ "sido": "전남광주통합특별시",
+ "sgg": "서구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 53,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 53,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 900,
+    "other": 0,
+    "warn": 2,
+    "unknown": 0
+   },
+   "total": 902,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "두뇌셈수학교습소",
+     "where": "전남광주통합특별시 남구 봉선로186번길 13 1층 일부 (봉선동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "펄스무용학원",
+     "where": "전남광주통합특별시 남구 봉선로25번길 4 2층 일부 (봉선동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

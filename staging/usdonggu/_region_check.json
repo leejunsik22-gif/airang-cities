@@ -1,0 +1,55 @@
+{
+ "city": "울산동구",
+ "sido": "울산광역시",
+ "sgg": "동구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 34,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 34,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 384,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 384,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 207,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 207,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

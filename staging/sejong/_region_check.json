@@ -1,0 +1,55 @@
+{
+ "city": "세종",
+ "sido": "세종특별자치시",
+ "sgg": "세종특별자치시",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 105,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 105,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1770,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 1770,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 1,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

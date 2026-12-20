@@ -1,0 +1,74 @@
+{
+ "city": "광주북구",
+ "sido": "전남광주통합특별시",
+ "sgg": "북구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 97,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 97,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1310,
+    "other": 0,
+    "warn": 9,
+    "unknown": 0
+   },
+   "total": 1319,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "1등급영어교습소",
+     "where": "전남광주통합특별시 동구 필문대로 70 상가 A동 B127호(계림동,계림아이파크SK뷰)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "Sierra(씨에라)영어교습소",
+     "where": "전남광주통합특별시 동구 필문대로 70 계림아이파크에스케이뷰 상가A동 B114호(계림동,계림아이파크SK뷰)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "교과숲수학교습소",
+     "where": "전남광주통합특별시 동구 무등로 403 2층일부 (계림동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "리드인독서논술용산학원",
+     "where": "전남광주통합특별시 동구 용산1로 12 403호(용산동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "스마트해법수학교습소",
+     "where": "전남광주통합특별시 동구 무등로 373 교대역 모아엘가 그랑데 단지 내 근린생활시설 152동 B113호"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

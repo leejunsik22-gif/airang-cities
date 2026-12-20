@@ -1,0 +1,43 @@
+{
+ "city": "광산",
+ "sido": "전남광주통합특별시",
+ "sgg": "광산구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 91,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 91,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1262,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 1262,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

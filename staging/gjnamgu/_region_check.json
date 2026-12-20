@@ -1,0 +1,56 @@
+{
+ "city": "광주남구",
+ "sido": "전남광주통합특별시",
+ "sgg": "남구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 58,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 58,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 919,
+    "other": 0,
+    "warn": 2,
+    "unknown": 0
+   },
+   "total": 921,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": ".",
+     "where": "전남광주통합특별시 북구 우치로 1 (중흥동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "프렌잉글리시주월초점영어교습소",
+     "where": "전남광주통합특별시 서구 화운로 24 상가1동 203호 (화정동, 유니버시아드 힐스테이트 3단지)(화정동,유니버시아드 힐스테이트 3단지)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}
