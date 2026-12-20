@@ -1,4 +1,4 @@
-name: check-262/263 (API 키 상태 + TourAPI 대전 행사 실제 호출 — 읽기 전용, 키 원문 출력 안 함, 시험 가지 전용)
+name: check-262/263/264 (API 키 상태 + TourAPI·유치원알리미 대전 실제 호출 — 읽기 전용, 키 원문 출력 안 함, 시험 가지 전용)
 on:
   push:
     branches: [check-261]
@@ -16,4 +16,4 @@ jobs:
       KINDER_KEY: ${{ secrets.KINDER_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 300 python3 -u tools/qa/check262_keys.py; timeout 120 python3 -u tools/qa/check263_tour.py
+      - run: timeout 300 python3 -u tools/qa/check262_keys.py; timeout 120 python3 -u tools/qa/check263_tour.py; timeout 300 python3 -u tools/qa/check264_kinder.py
