@@ -1,0 +1,43 @@
+{
+ "city": "의창",
+ "sido": "경상남도",
+ "sgg": "창원시 의창구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 50,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 50,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 669,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 669,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

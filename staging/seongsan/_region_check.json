@@ -1,0 +1,43 @@
+{
+ "city": "성산",
+ "sido": "경상남도",
+ "sgg": "창원시 성산구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 55,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 55,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 856,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 856,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

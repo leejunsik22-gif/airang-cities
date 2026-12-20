@@ -1,0 +1,43 @@
+{
+ "city": "마산회원",
+ "sido": "경상남도",
+ "sgg": "창원시 마산회원구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 40,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 40,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 495,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 495,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

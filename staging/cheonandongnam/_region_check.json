@@ -1,0 +1,43 @@
+{
+ "city": "천안동남",
+ "sido": "충청남도",
+ "sgg": "천안시 동남구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 68,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 68,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 533,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 533,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}
