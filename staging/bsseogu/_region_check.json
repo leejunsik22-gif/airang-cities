@@ -1,0 +1,43 @@
+{
+ "city": "부산서구",
+ "sido": "부산광역시",
+ "sgg": "서구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 23,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 23,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 222,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 222,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

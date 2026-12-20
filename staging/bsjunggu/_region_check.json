@@ -1,0 +1,43 @@
+{
+ "city": "부산중구",
+ "sido": "부산광역시",
+ "sgg": "중구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 9,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 9,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 47,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 47,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "city": "부산남구",
+ "sido": "부산광역시",
+ "sgg": "남구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 49,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 49,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 639,
+    "other": 0,
+    "warn": 2,
+    "unknown": 0
+   },
+   "total": 641,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "글그림독후미술교습소",
+     "where": "부산광역시 부산진구 성지로35번길 39 2층 (연지동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "더이룸수학교습소",
+     "where": "부산광역시 부산진구 동평로 173 301동 202호(부암동,협성휴포레 시티즌파크)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

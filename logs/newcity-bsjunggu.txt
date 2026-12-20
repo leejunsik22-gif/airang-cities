@@ -1,0 +1,54 @@
+실행 허용 수집기: collect academies meals
+== collect
+중구 초등학교 4곳
+중구 중학교 1곳
+중구 고등학교 4곳
+  광일초등학교: 학교 일정 33건
+  남성초등학교: 학교 일정 39건
+  보수초등학교: 학교 일정 15건
+  봉래초등학교: 학교 일정 7건
+  덕원중학교: 학교 일정 44건
+  남성여자고등학교: 학교 일정 42건
+  동주여자고등학교: 학교 일정 59건
+  부산디지털고등학교: 학교 일정 42건
+  혜광고등학교: 학교 일정 51건
+저장 완료: 주요 일정 316건, 공휴일 34건
+== academies
+1쪽: 47건 (전체 47)
+개원 학원·교습소 47곳 저장: {'구 미상': 47}
+동 모름: 0 곳
+수강료 공개: 7 곳
+== meals
+학교 9곳 중 9곳 확인 (실패 0), 식단 있는 학교 8곳
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 9, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 47, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+부산중구(부산광역시 중구): 지역 검사 3파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ❌ latest.json      실패 — 건수 부족: 9 < 10 → 미공개
+  ✅ meals.json       공개 (8건)
+  ❌ academies.json   실패 — 건수 부족: 47 < 50 → 미공개
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ◻ hospitals.json   없음
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+bsjunggu: 공개 1개 / 제외·미공개 13개 / 검사 실패 2개 ['latest.json', 'academies.json']
+::warning::bsjunggu 검사 실패 ['latest.json', 'academies.json'] — 직전 공개본 유지
+임시 수집 완료: 부산중구 bsjunggu ['academies.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 140
+drwxr-xr-x 2 runner runner  4096 Dec 20 00:43 .
+drwxr-xr-x 3 runner runner  4096 Dec 20 00:43 ..
+-rw-r--r-- 1 runner runner   506 Dec 20 00:43 _precheck.json
+-rw-r--r-- 1 runner runner   626 Dec 20 00:43 _region_check.json
+-rw-r--r-- 1 runner runner 12800 Dec 20 00:43 academies.json
+-rw-r--r-- 1 runner runner 99774 Dec 20 00:43 latest.json
+-rw-r--r-- 1 runner runner  8020 Dec 20 00:43 meals.json

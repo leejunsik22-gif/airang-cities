@@ -1,0 +1,62 @@
+{
+ "city": "수영",
+ "sido": "부산광역시",
+ "sgg": "수영구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 20,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 20,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 500,
+    "other": 0,
+    "warn": 3,
+    "unknown": 0
+   },
+   "total": 503,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "멜리멜로유니팝미술학원",
+     "where": "부산광역시 기장군 일광면 해빛3로 122 703호 (일광면,디바인스퀘어복합상가))"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "미래엔영어수학학원",
+     "where": "부산광역시 해운대구 선수촌로 66 201호(반여동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "에이치오댄스스튜디오학원",
+     "where": "부산광역시 해운대구 해운대로 559 2층 (우동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

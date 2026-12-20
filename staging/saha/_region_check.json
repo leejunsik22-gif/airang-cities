@@ -1,0 +1,43 @@
+{
+ "city": "사하",
+ "sido": "부산광역시",
+ "sgg": "사하구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 56,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 56,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 658,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 658,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

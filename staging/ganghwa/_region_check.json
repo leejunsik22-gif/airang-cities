@@ -1,0 +1,43 @@
+{
+ "city": "강화",
+ "sido": "인천광역시",
+ "sgg": "강화군",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 37,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 37,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 70,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 70,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

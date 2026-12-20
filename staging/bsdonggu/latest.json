@@ -1,0 +1,8241 @@
+{
+  "region": "동구",
+  "updated_at": "2026-12-20 09:44:32",
+  "period": {
+    "from": "20261220",
+    "to": "20270218"
+  },
+  "school_count": 16,
+  "public_holidays": [
+    {
+      "date": "2026-12-23",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-24",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "성탄절"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-26",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-27",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-28",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-29",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-30",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "신정"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-02",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-03",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-04",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-05",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-06",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-08",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-09",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-10",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-11",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-12",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-13",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-14",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-15",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-16",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-17",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-18",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-19",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-20",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-21",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-22",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-23",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-24",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-25",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-26",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-27",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-28",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-29",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-30",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-01-31",
+      "name": "겨울방학"
+    },
+    {
+      "date": "2027-02-06",
+      "name": "설날"
+    },
+    {
+      "date": "2027-02-06",
+      "name": "설연휴"
+    },
+    {
+      "date": "2027-02-06",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-06",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-07",
+      "name": "설날"
+    },
+    {
+      "date": "2027-02-07",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-07",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "설연휴"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "설날"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "설날연휴"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-08",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "설연휴"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "대체공휴일"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-09",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-10",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-10",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-11",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-11",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-12",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-12",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-13",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-13",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-14",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-14",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-15",
+      "name": "학년말 방학"
+    },
+    {
+      "date": "2027-02-15",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-15",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-16",
+      "name": "학년말 방학"
+    },
+    {
+      "date": "2027-02-16",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-16",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-17",
+      "name": "학년말 방학"
+    },
+    {
+      "date": "2027-02-17",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-17",
+      "name": "학년말방학"
+    },
+    {
+      "date": "2027-02-18",
+      "name": "학년말 방학"
+    },
+    {
+      "date": "2027-02-18",
+      "name": "학년말휴가(봄방학)"
+    },
+    {
+      "date": "2027-02-18",
+      "name": "학년말방학"
+    }
+  ],
+  "highlights": [
+    {
+      "school": "데레사여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-22",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-24",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-29",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-29",
+      "name": "동아리발표회",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-30",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-30",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-30",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-30",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2026-12-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-19",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-20",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-21",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-22",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-23",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-24",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "개학일",
+      "holiday": false
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-25",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-26",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-27",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-28",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학식",
+      "holiday": false
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-29",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-30",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-01-31",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "개학",
+      "holiday": false
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "데레사여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "개학식",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-01",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-02",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-03",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "데레사여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-04",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "데레사여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "졸업 후 재량휴업(3년)",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-05",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-06",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-07",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-08",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-09",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-10",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-11",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "범일초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-12",
+      "name": "졸업식",
+      "holiday": false
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-13",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-14",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-15",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-16",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-17",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "경남여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "금성고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "동일중앙초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산동여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "봄방학",
+      "holiday": true
+    },
+    {
+      "school": "부산서중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "부산중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "선화여자중학교",
+      "level": "중학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "성남초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "겨울방학",
+      "holiday": true
+    },
+    {
+      "school": "수성초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말방학",
+      "holiday": true
+    },
+    {
+      "school": "수정초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말 방학",
+      "holiday": true
+    },
+    {
+      "school": "초량초등학교",
+      "level": "초등학교",
+      "gu": "",
+      "date": "2027-02-18",
+      "name": "학년말방학",
+      "holiday": true
+    }
+  ],
+  "schools": [
+    {
+      "code": "7181026",
+      "name": "동일중앙초등학교",
+      "level": "초등학교",
+      "address": "부산광역시 동구 구봉로 46",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2027-01-20",
+          "name": "전교 임원선거",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-29",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "겨울방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181032",
+      "name": "범일초등학교",
+      "level": "초등학교",
+      "address": "부산광역시 동구 증산서로 55",
+      "gu": "",
+      "dong": "범일동",
+      "events": [
+        {
+          "date": "2026-12-30",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "전교임원선거",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-12",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-12",
+          "name": "종업식",
+          "holiday": false
+        }
+      ]
+    },
+    {
+      "code": "7181039",
+      "name": "성남초등학교",
+      "level": "초등학교",
+      "address": "부산광역시 동구 범일로53번길 14",
+      "gu": "",
+      "dong": "범일동",
+      "events": [
+        {
+          "date": "2026-12-31",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "겨울방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181046",
+      "name": "수성초등학교",
+      "level": "초등학교",
+      "address": "부산광역시 동구 망양로 807",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181047",
+      "name": "수정초등학교",
+      "level": "초등학교",
+      "address": "부산광역시 동구 진성로 29",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-22",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-12",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-12",
+          "name": "학년말 종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말 방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181067",
+      "name": "초량초등학교",
+      "level": "초등학교",
+      "address": "부산광역시 동구 초량상로 49",
+      "gu": "",
+      "dong": "초량동",
+      "events": [
+        {
+          "date": "2026-12-30",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-01",
+          "name": "자기개발 집중시기",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-02",
+          "name": "자기개발 집중시기",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "자기개발 집중시기",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "자기개발 집중시기",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "자기개발 집중시기",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-12",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-12",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-13",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181074",
+      "name": "경남여자중학교",
+      "level": "중학교",
+      "address": "부산광역시 동구 초량중로 142",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "name": "수정제",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-30",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181104",
+      "name": "부산동여자중학교",
+      "level": "중학교",
+      "address": "부산광역시 동구 망양로773번길 28",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2026-12-23",
+          "name": "학생회장선거",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-24",
+          "name": "고운 벗 학예제",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "개학일",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-06",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "봄방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181086",
+      "name": "부산서중학교",
+      "level": "중학교",
+      "address": "부산광역시 동구 홍곡남로 29",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2026-12-23",
+          "name": "학예제",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-30",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "신학기준비",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "신학기준비",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "신학기준비",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "신학기준비",
+          "holiday": false
+        }
+      ]
+    },
+    {
+      "code": "7181088",
+      "name": "부산중학교",
+      "level": "중학교",
+      "address": "부산광역시 동구 초량로40번길 29",
+      "gu": "",
+      "dong": "초량동",
+      "events": [
+        {
+          "date": "2026-12-24",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-24",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "겨울방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7181107",
+      "name": "선화여자중학교",
+      "level": "중학교",
+      "address": "부산광역시 동구 초량로80번길 5",
+      "gu": "",
+      "dong": "초량동",
+      "events": [
+        {
+          "date": "2026-12-21",
+          "name": "흡연예방교육",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-22",
+          "name": "생명존중교육",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-24",
+          "name": "학급자치회",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-29",
+          "name": "성폭력예방교육",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "다문화교육",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-08",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-08",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-08",
+          "name": "학급자치회",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "겨울방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7150086",
+      "name": "경남여자고등학교",
+      "level": "고등학교",
+      "address": "부산광역시 동구 수정중로 29",
+      "gu": "",
+      "dong": "수정동",
+      "events": [
+        {
+          "date": "2026-12-23",
+          "name": "종합예술제",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "개학",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-06",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "봄방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "봄방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7150124",
+      "name": "금성고등학교",
+      "level": "고등학교",
+      "address": "부산광역시 동구 증산로 83",
+      "gu": "",
+      "dong": "좌천동",
+      "events": [
+        {
+          "date": "2026-12-29",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-03",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말방학",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7150131",
+      "name": "데레사여자고등학교",
+      "level": "고등학교",
+      "address": "부산광역시 동구 정공단로47번길 14",
+      "gu": "",
+      "dong": "범일동",
+      "events": [
+        {
+          "date": "2026-12-22",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-01",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "졸업 후 재량휴업(3년)",
+          "holiday": true
+        }
+      ]
+    },
+    {
+      "code": "7150100",
+      "name": "부산고등학교",
+      "level": "고등학교",
+      "address": "부산광역시 동구 초량로40번길 23",
+      "gu": "",
+      "dong": "초량동",
+      "events": [
+        {
+          "date": "2026-12-21",
+          "name": "자율적 교육과정 운영",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-22",
+          "name": "자율적 교육과정 운영",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-23",
+          "name": "자율적 교육과정 운영",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-24",
+          "name": "자율적 교육과정 운영",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-29",
+          "name": "학예제",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-29",
+          "name": "동아리발표회",
+          "holiday": false
+        },
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-24",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-25",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-26",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-27",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-29",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-30",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "개학식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-04",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-02-05",
+          "name": "종업식",
+          "holiday": false
+        }
+      ]
+    },
+    {
+      "code": "7150337",
+      "name": "부산컴퓨터과학고등학교",
+      "level": "고등학교",
+      "address": "부산광역시 동구 초량로80번길 5",
+      "gu": "",
+      "dong": "초량동",
+      "events": [
+        {
+          "date": "2026-12-31",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-01",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-02",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-03",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-04",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-05",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-06",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-07",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-08",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-09",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-10",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-11",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-12",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-13",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-14",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-15",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-16",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-17",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-18",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-19",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-20",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-21",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-22",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-23",
+          "name": "겨울방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-28",
+          "name": "졸업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-29",
+          "name": "종업식",
+          "holiday": false
+        },
+        {
+          "date": "2027-01-30",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-01-31",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-01",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-02",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-03",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-04",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-05",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-06",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-07",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-08",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-09",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-10",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-11",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-12",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-13",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-14",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-15",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-16",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-17",
+          "name": "학년말 방학",
+          "holiday": true
+        },
+        {
+          "date": "2027-02-18",
+          "name": "학년말 방학",
+          "holiday": true
+        }
+      ]
+    }
+  ],
+  "source": "나이스 교육정보 개방포털 (학교기본정보, 학사일정)"
+}

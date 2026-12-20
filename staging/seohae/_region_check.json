@@ -1,0 +1,74 @@
+{
+ "city": "서해",
+ "sido": "인천광역시",
+ "sgg": "서해구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 64,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 64,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1057,
+    "other": 0,
+    "warn": 6,
+    "unknown": 0
+   },
+   "total": 1063,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "J.리스트음악학원",
+     "where": "인천광역시 서구 검단로744번1길 24 3층 (불로동, 우정프라자)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "YBM잉글루차이홍중국어검단이음학원",
+     "where": "인천광역시 서구 이음5로 70 703호 (원당동, 새샘프라자)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "검단베스티안학원",
+     "where": "인천광역시 검단구 이음5로 70 403호 (원당동, 새샘프라자)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "손이경본잉글리시목동프란영어학원",
+     "where": "인천광역시 서구 청라커낼로 280 605호(청라동, 청라골든프라자)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "튤립아트스튜디오미술교습소",
+     "where": "인천광역시 서구 이음5로 20 408호 (원당동, 연세프라자8차)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

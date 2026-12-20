@@ -1,0 +1,50 @@
+{
+ "city": "제물포",
+ "sido": "인천광역시",
+ "sgg": "제물포구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 33,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 33,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 5,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 6,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "대성전산회계학원",
+     "where": "인천광역시 중구 제물량로 132 4층 (답동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

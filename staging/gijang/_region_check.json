@@ -1,0 +1,68 @@
+{
+ "city": "기장",
+ "sido": "부산광역시",
+ "sgg": "기장군",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 35,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 35,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 591,
+    "other": 0,
+    "warn": 4,
+    "unknown": 0
+   },
+   "total": 595,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "더함수학학원",
+     "where": "부산광역시 수영구 장대골로7번길 51 301호, 501호(광안동, 월드파크 4동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "딩가음악학원",
+     "where": "부산광역시 해운대구 해운대로 814 324호(좌동,세종월드프라자)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "박소영잉글리시클럽(English Club)영어교습소",
+     "where": "부산광역시 해운대구 재송2로 26 2층 (재송동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "신영어교습소",
+     "where": "부산광역시 해운대구 좌동순환로299번길 11 305호(좌동, 벽산아파트 상가동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

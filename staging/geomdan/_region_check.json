@@ -1,0 +1,50 @@
+{
+ "city": "검단",
+ "sido": "인천광역시",
+ "sgg": "검단구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 40,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 40,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 775,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 776,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "그린아트스콜레청라루비미술교습소",
+     "where": "인천광역시 서해구 청라커낼로329번길 16 1층일부(102호) (청라동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "city": "해운대",
+ "sido": "부산광역시",
+ "sgg": "해운대구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 64,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 64,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1382,
+    "other": 0,
+    "warn": 10,
+    "unknown": 0
+   },
+   "total": 1392,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "(정관2호)플라톤아카데미독서토론논술교습소",
+     "where": "부산광역시 기장군 정관읍 정관로 350 321동 206호 (정관읍, 이지 더원 3차 아파트)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "나른화실미술교습소",
+     "where": "부산광역시 수영구 과정로16번길 15 2층 일부 (망미동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "늘고은공부방수학교습소",
+     "where": "부산광역시 수영구 연수로310번길 74 306호(망미동,삼성아파트)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "리드인남천학원",
+     "where": "부산광역시 수영구 수영로 413 2층 (남천동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "블루닷라운지정관모전점독서실",
+     "where": "부산광역시 기장군 정관읍 모전1길 20-3 4층 일부 (정관읍)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

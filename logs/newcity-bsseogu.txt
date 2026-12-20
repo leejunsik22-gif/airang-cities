@@ -1,0 +1,67 @@
+실행 허용 수집기: collect academies meals
+== collect
+서구 초등학교 11곳
+서구 중학교 7곳
+서구 고등학교 5곳
+  구덕초등학교: 학교 일정 31건
+  남부민초등학교: 학교 일정 34건
+  대신초등학교: 학교 일정 35건
+  동신초등학교: 학교 일정 34건
+  부민초등학교: 학교 일정 34건
+  부산알로이시오초등학교: 학교 일정 27건
+  송도초등학교: 학교 일정 35건
+  아미초등학교: 학교 일정 10건
+  천마초등학교: 학교 일정 35건
+  토성초등학교: 학교 일정 34건
+  화랑초등학교: 학교 일정 28건
+  경남중학교: 학교 일정 46건
+  대신여자중학교: 학교 일정 48건
+  부산대신중학교: 학교 일정 49건
+  부산여자중학교: 학교 일정 44건
+  부산중앙여자중학교: 학교 일정 35건
+  송도중학교: 학교 일정 4건
+  초장중학교: 학교 일정 45건
+  경남고등학교: 학교 일정 51건
+  경성전자고등학교: 학교 일정 18건
+  부경고등학교: 학교 일정 51건
+  부산관광고등학교: 학교 일정 48건
+  부산서여자고등학교: 학교 일정 51건
+저장 완료: 주요 일정 802건, 공휴일 40건
+== academies
+1쪽: 222건 (전체 222)
+개원 학원·교습소 222곳 저장: {'구 미상': 222}
+동 모름: 3 곳
+수강료 공개: 94 곳
+== meals
+학교 23곳 중 23곳 확인 (실패 0), 식단 있는 학교 22곳
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 23, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 222, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+부산서구(부산광역시 서구): 지역 검사 3파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (23건)
+  ✅ meals.json       공개 (22건)
+  ✅ academies.json   공개 (222건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ◻ hospitals.json   없음
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+bsseogu: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
+임시 수집 완료: 부산서구 bsseogu ['academies.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 360
+drwxr-xr-x 2 runner runner   4096 Dec 20 00:44 .
+drwxr-xr-x 4 runner runner   4096 Dec 20 00:43 ..
+-rw-r--r-- 1 runner runner    505 Dec 20 00:44 _precheck.json
+-rw-r--r-- 1 runner runner    630 Dec 20 00:44 _region_check.json
+-rw-r--r-- 1 runner runner  71468 Dec 20 00:44 academies.json
+-rw-r--r-- 1 runner runner 246361 Dec 20 00:44 latest.json
+-rw-r--r-- 1 runner runner  27574 Dec 20 00:44 meals.json

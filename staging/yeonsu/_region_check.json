@@ -1,0 +1,50 @@
+{
+ "city": "연수",
+ "sido": "인천광역시",
+ "sgg": "연수구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 70,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 70,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1439,
+    "other": 0,
+    "warn": 0,
+    "unknown": 1
+   },
+   "total": 1440,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "unknown",
+     "name": "피아노-1003",
+     "where": "None,None 교습소"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

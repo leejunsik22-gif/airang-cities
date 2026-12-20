@@ -1,0 +1,74 @@
+{
+ "city": "남동",
+ "sido": "인천광역시",
+ "sgg": "남동구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 77,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 77,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1100,
+    "other": 0,
+    "warn": 0,
+    "unknown": 13
+   },
+   "total": 1113,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "unknown",
+     "name": "난초피아노교습소",
+     "where": "None,None 교습소"
+    },
+    {
+     "list": "academies",
+     "judge": "unknown",
+     "name": "뉴이화피아노",
+     "where": "None,None 교습소"
+    },
+    {
+     "list": "academies",
+     "judge": "unknown",
+     "name": "보배피아노과외교습소",
+     "where": "None,None 교습소"
+    },
+    {
+     "list": "academies",
+     "judge": "unknown",
+     "name": "웅변-1",
+     "where": "None,None 교습소"
+    },
+    {
+     "list": "academies",
+     "judge": "unknown",
+     "name": "은혜바이올린교습소",
+     "where": "None,None 교습소"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

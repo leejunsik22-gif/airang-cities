@@ -1,0 +1,74 @@
+{
+ "city": "동래",
+ "sido": "부산광역시",
+ "sgg": "동래구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 50,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 50,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1156,
+    "other": 0,
+    "warn": 15,
+    "unknown": 0
+   },
+   "total": 1171,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "리드인독서전문학원",
+     "where": "부산광역시 연제구 아시아드대로 88 2층 (거제동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "링키영어레이카운티점영어교습소",
+     "where": "부산광역시 연제구 아시아드대로 39 레이카운티 321동 202호 (거제동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "링키영어연산일동미라주점영어교습소",
+     "where": "부산광역시 연제구 반송로 80 일동미라주상가 107동 206호 (연산동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "미네르바국제아카데미학원",
+     "where": "부산광역시 연제구 미남로 5 4층 (거제동, 희천빌딩)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "브이어학원",
+     "where": "부산광역시 연제구 아시아드대로 98 3층(거제동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

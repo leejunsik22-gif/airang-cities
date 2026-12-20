@@ -1,0 +1,74 @@
+{
+ "city": "연제",
+ "sido": "부산광역시",
+ "sgg": "연제구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 28,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 28,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 554,
+    "other": 0,
+    "warn": 5,
+    "unknown": 0
+   },
+   "total": 559,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "비욘드에이아이(AI)코딩교습소",
+     "where": "부산광역시 동래구 충렬대로75번길 10 1203호(온천동, 동래아크롤폴리스)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "연세몰입영어교습소",
+     "where": "부산광역시 동래구 사직북로13번길 49 2층(사직동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "이화국어교습소",
+     "where": "부산광역시 동래구 명륜로 151 103호(명륜동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "투애티(TOAT)거제어학원",
+     "where": "부산광역시 동래구 법원북로3번길 44 5층(사직동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "필그림영어교습소",
+     "where": "부산광역시 동래구 아시아드대로114번길 9-1 1층 (사직동, 성우빌딩)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

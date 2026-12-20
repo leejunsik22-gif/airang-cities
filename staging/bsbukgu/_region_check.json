@@ -1,0 +1,62 @@
+{
+ "city": "부산북구",
+ "sido": "부산광역시",
+ "sgg": "북구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 51,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 51,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 630,
+    "other": 0,
+    "warn": 3,
+    "unknown": 0
+   },
+   "total": 633,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "대영소방전문학원",
+     "where": "부산광역시 사상구 학감대로 252 4층 (감전동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "테스트학원",
+     "where": "부산광역시 강서구 에코중앙1로 33 상가 121동 1001호"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "화가마을2미술학원",
+     "where": "부산광역시 사상구 사상로233번길 74 1동 101호 (괘법동, 보배빌라)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

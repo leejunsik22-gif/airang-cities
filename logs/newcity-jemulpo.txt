@@ -1,0 +1,78 @@
+실행 허용 수집기: collect academies meals
+== collect
+제물포구 초등학교 14곳
+제물포구 중학교 8곳
+제물포구 고등학교 11곳
+  영화초등학교: 학교 일정 43건
+  인성초등학교: 학교 일정 42건
+  인천동명초등학교: 학교 일정 30건
+  인천만석초등학교: 학교 일정 44건
+  인천서림초등학교: 학교 일정 51건
+  인천서흥초등학교: 학교 일정 46건
+  인천송림초등학교: 학교 일정 45건
+  인천송월초등학교: 학교 일정 44건
+  인천송현초등학교: 학교 일정 43건
+  인천신광초등학교: 학교 일정 51건
+  인천신선초등학교: 학교 일정 43건
+  인천신흥초등학교: 학교 일정 37건
+  인천연안초등학교: 학교 일정 40건
+  인천창영초등학교: 학교 일정 45건
+  광성중학교: 학교 일정 50건
+  동산중학교: 학교 일정 40건
+  송도중학교: 학교 일정 0건
+  신흥여자중학교: 학교 일정 48건
+  신흥중학교: 학교 일정 46건
+  인성여자중학교: 학교 일정 49건
+  재능중학교: 학교 일정 31건
+  화도진중학교: 학교 일정 0건
+  광성고등학교: 학교 일정 0건
+  동산고등학교: 학교 일정 41건
+  영화국제관광고등학교: 학교 일정 56건
+  인성여자고등학교: 학교 일정 70건
+  인일여자고등학교: 학교 일정 36건
+  인천반도체고등학교: 학교 일정 44건
+  인천여자상업고등학교: 학교 일정 45건
+  인천중앙여자고등학교: 학교 일정 45건
+  인천해사고등학교: 학교 일정 38건
+  재능고등학교: 학교 일정 43건
+  제물포고등학교: 학교 일정 42건
+저장 완료: 주요 일정 1264건, 공휴일 7건
+== academies
+1쪽: 6건 (전체 6)
+개원 학원·교습소 6곳 저장: {'구 미상': 6}
+동 모름: 0 곳
+수강료 공개: 0 곳
+== meals
+학교 33곳 중 33곳 확인 (실패 0), 식단 있는 학교 31곳
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 33, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 5, 'other': 0, 'warn': 1, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+제물포(인천광역시 제물포구): 지역 검사 3파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (33건)
+  ✅ meals.json       공개 (31건)
+  ❌ academies.json   실패 — 건수 부족: 6 < 50 → 미공개
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ◻ hospitals.json   없음
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+jemulpo: 공개 2개 / 제외·미공개 12개 / 검사 실패 1개 ['academies.json']
+::warning::jemulpo 검사 실패 ['academies.json'] — 직전 공개본 유지
+임시 수집 완료: 제물포 jemulpo ['academies.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 432
+drwxr-xr-x  2 runner runner   4096 Dec 20 01:01 .
+drwxr-xr-x 19 runner runner   4096 Dec 20 01:00 ..
+-rw-r--r--  1 runner runner    502 Dec 20 01:01 _precheck.json
+-rw-r--r--  1 runner runner    804 Dec 20 01:01 _region_check.json
+-rw-r--r--  1 runner runner   1470 Dec 20 01:01 academies.json
+-rw-r--r--  1 runner runner 388892 Dec 20 01:01 latest.json
+-rw-r--r--  1 runner runner  30993 Dec 20 01:01 meals.json

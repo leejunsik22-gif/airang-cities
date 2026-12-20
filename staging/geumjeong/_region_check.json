@@ -1,0 +1,62 @@
+{
+ "city": "금정",
+ "sido": "부산광역시",
+ "sgg": "금정구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 47,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 47,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 584,
+    "other": 0,
+    "warn": 3,
+    "unknown": 0
+   },
+   "total": 587,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "RosaEnglish(로사잉글리쉬)캐피타운영어교습소",
+     "where": "부산광역시 동래구 금정마을로 147 동래래미안아이파크 상가 115동 203호(온천동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "만나음악학원",
+     "where": "부산광역시 연제구 금용로11번길 11 1층(거제동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "제이아카데미학원",
+     "where": "부산광역시 연제구 신금로 25 3층316호 (연산동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}
