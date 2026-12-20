@@ -1,0 +1,16 @@
+name: check-259 (특목고 분류 의심 학교 나이스 값 확인 — 읽기 전용, 시험 가지 전용)
+on:
+  push:
+    branches: [fix-259-elite]
+    paths: [".github/workflows/check-259.yml"]
+permissions:
+  contents: read
+jobs:
+  look:
+    if: github.ref == 'refs/heads/fix-259-elite'
+    runs-on: ubuntu-latest
+    env:
+      NEIS_KEY: ${{ secrets.NEIS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/qa/check259_elite.py
