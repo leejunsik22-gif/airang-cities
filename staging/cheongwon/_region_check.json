@@ -19,38 +19,13 @@
    "result": "통과",
    "reason": "",
    "counts": {
-    "ok": 414,
+    "ok": 419,
     "other": 0,
-    "warn": 4,
+    "warn": 0,
     "unknown": 0
    },
-   "total": 418,
-   "samples": [
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "리라어학원",
-     "where": "충청북도 청주시 흥덕구 2순환로1340번길 8-28 지하1층 일부 (가경동)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "베다수학과학학원",
-     "where": "충청북도 청주시 흥덕구 송화로 178 3층 (송절동)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "수민무용학원",
-     "where": "충청북도 청주시 흥덕구 송화로166번길 7-21 (송절동), 4층 일부"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "제임스댄스스포츠학원",
-     "where": "충청북도 청주시 흥덕구 사운로 226 5층 501호(운천동)"
-    }
-   ]
+   "total": 419,
+   "samples": []
   },
   "meals.json": {
    "result": "통과",

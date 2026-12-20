@@ -16,48 +16,16 @@
    "samples": []
   },
   "academies.json": {
-   "result": "실패",
-   "reason": "경고(다른 구·군 주소 또는 전화 지역번호 불일치) 12건 > 허용 2%",
+   "result": "통과",
+   "reason": "",
    "counts": {
-    "ok": 481,
+    "ok": 482,
     "other": 0,
-    "warn": 12,
+    "warn": 0,
     "unknown": 0
    },
-   "total": 493,
-   "samples": [
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "대한논리정독속독학원",
-     "where": "충청북도 청주시 상당구 중고개로 137 501호(용암동)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "링컨스쿨청주어학원",
-     "where": "충청북도 청주시 상당구 1순환로 1204-5 401호 (방서동)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "영어배울꽃학원",
-     "where": "충청북도 청주시 흥덕구 서현로 60 413호 (가경동)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "오송플라톤독서논술교습소",
-     "where": "충청북도 청주시 흥덕구 오송읍 오송생명7로 151 (오송역 파라곤 센트럴시티) 227동 1층 A-204호"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "이챕터스가경어학원",
-     "where": "충청북도 청주시 흥덕구 서현로 60 203호 (가경동)"
-    }
-   ],
-   "quarantined": true
+   "total": 482,
+   "samples": []
   },
   "meals.json": {
    "result": "통과",

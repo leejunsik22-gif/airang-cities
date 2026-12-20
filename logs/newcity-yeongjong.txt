@@ -8,15 +8,13 @@
 수강료 공개: 78 곳
 == 지역 섞임 검사
   ✅ latest.json      통과  {'ok': 26, 'other': 0, 'warn': 0, 'unknown': 0}
-  ❌ academies.json   실패 경고(다른 구·군 주소 또는 전화 지역번호 불일치) 300건 > 허용 2% {'ok': 35, 'other': 0, 'warn': 300, 'unknown': 0}
-     → academies.json 을 _rejected/ 로 옮김 (공개 안 함, 직전 공개본 유지)
+  ✅ academies.json   통과  {'ok': 335, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
-영종(인천광역시 영종구): 지역 검사 3파일, 실패 1 ['academies.json']
-::warning::영종 지역 섞임 의심 ['academies.json']
+영종(인천광역시 영종구): 지역 검사 3파일, 실패 0 
 == 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
   ✅ latest.json      공개 (26건)
   ✅ meals.json       공개 (23건)
-  ◻ academies.json   없음
+  ✅ academies.json   공개 (335건)
   ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
   ◻ hospitals.json   없음
   ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
@@ -28,14 +26,14 @@
   ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
   ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
   ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
-yeongjong: 공개 2개 / 제외·미공개 12개 / 검사 실패 0개 
-임시 수집 완료: 영종 yeongjong ['latest.json', 'meals.json']
+yeongjong: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
+임시 수집 완료: 영종 yeongjong ['academies.json', 'latest.json', 'meals.json']
 == 결과 파일
-total 356
-drwxr-xr-x  3 runner runner   4096 Dec 20 02:18 .
-drwxr-xr-x 34 runner runner   4096 Dec 20 02:18 ..
--rw-r--r--  1 runner runner    481 Dec 20 02:18 _precheck.json
--rw-r--r--  1 runner runner   1761 Dec 20 02:18 _region_check.json
-drwxr-xr-x  2 runner runner   4096 Dec 20 02:18 _rejected
--rw-r--r--  1 runner runner 316877 Dec 20 02:18 latest.json
--rw-r--r--  1 runner runner  23586 Dec 20 02:18 meals.json
+total 452
+drwxr-xr-x  2 runner runner   4096 Dec 20 02:20 .
+drwxr-xr-x 34 runner runner   4096 Dec 20 02:19 ..
+-rw-r--r--  1 runner runner    501 Dec 20 02:20 _precheck.json
+-rw-r--r--  1 runner runner    627 Dec 20 02:20 _region_check.json
+-rw-r--r--  1 runner runner 101529 Dec 20 02:20 academies.json
+-rw-r--r--  1 runner runner 316877 Dec 20 02:20 latest.json
+-rw-r--r--  1 runner runner  23586 Dec 20 02:20 meals.json

@@ -1,20 +1,22 @@
 실행 허용 수집기: academies
 == academies
+[상당구] 1쪽: 540건 (전체 540)
 [서원구] 1쪽: 493건 (전체 493)
-개원 학원·교습소 493곳 저장: {'구 미상': 493}
-동 모름: 3 곳
-수강료 공개: 95 곳
+[흥덕구] 1쪽: 809건 (전체 809)
+[청원구] 1쪽: 418건 (전체 418)
+주소로 나누기: 2260줄 → 482줄
+개원 학원·교습소 482곳 저장: {'구 미상': 482}
+동 모름: 2 곳
+수강료 공개: 92 곳
 == 지역 섞임 검사
   ✅ latest.json      통과  {'ok': 40, 'other': 0, 'warn': 0, 'unknown': 0}
-  ❌ academies.json   실패 경고(다른 구·군 주소 또는 전화 지역번호 불일치) 12건 > 허용 2% {'ok': 481, 'other': 0, 'warn': 12, 'unknown': 0}
-     → academies.json 을 _rejected/ 로 옮김 (공개 안 함, 직전 공개본 유지)
+  ✅ academies.json   통과  {'ok': 482, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
-서원(충청북도 청주시 서원구): 지역 검사 3파일, 실패 1 ['academies.json']
-::warning::서원 지역 섞임 의심 ['academies.json']
+서원(충청북도 청주시 서원구): 지역 검사 3파일, 실패 0 
 == 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
   ✅ latest.json      공개 (40건)
   ✅ meals.json       공개 (38건)
-  ◻ academies.json   없음
+  ✅ academies.json   공개 (482건)
   ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
   ◻ hospitals.json   없음
   ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
@@ -26,14 +28,14 @@
   ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
   ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
   ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
-seowon: 공개 2개 / 제외·미공개 12개 / 검사 실패 0개 
-임시 수집 완료: 서원 seowon ['latest.json', 'meals.json']
+seowon: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
+임시 수집 완료: 서원 seowon ['academies.json', 'latest.json', 'meals.json']
 == 결과 파일
-total 596
-drwxr-xr-x  3 runner runner   4096 Dec 20 02:18 .
-drwxr-xr-x 34 runner runner   4096 Dec 20 02:18 ..
--rw-r--r--  1 runner runner    478 Dec 20 02:18 _precheck.json
--rw-r--r--  1 runner runner   1749 Dec 20 02:18 _region_check.json
-drwxr-xr-x  2 runner runner   4096 Dec 20 02:18 _rejected
--rw-r--r--  1 runner runner 545073 Dec 20 02:18 latest.json
--rw-r--r--  1 runner runner  40126 Dec 20 02:18 meals.json
+total 728
+drwxr-xr-x  2 runner runner   4096 Dec 20 02:20 .
+drwxr-xr-x 34 runner runner   4096 Dec 20 02:19 ..
+-rw-r--r--  1 runner runner    498 Dec 20 02:20 _precheck.json
+-rw-r--r--  1 runner runner    634 Dec 20 02:20 _region_check.json
+-rw-r--r--  1 runner runner 136206 Dec 20 02:20 academies.json
+-rw-r--r--  1 runner runner 545073 Dec 20 02:20 latest.json
+-rw-r--r--  1 runner runner  40126 Dec 20 02:20 meals.json

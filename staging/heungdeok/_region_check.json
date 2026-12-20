@@ -19,44 +19,13 @@
    "result": "통과",
    "reason": "",
    "counts": {
-    "ok": 804,
+    "ok": 814,
     "other": 0,
-    "warn": 5,
+    "warn": 0,
     "unknown": 0
    },
-   "total": 809,
-   "samples": [
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "다홍미술교습소",
-     "where": "충청북도 청주시 상당구 중고개로142번길 31 (용암동,시티프라디움 1단지), 상가3동 127호"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "베리타스영어학원",
-     "where": "충청북도 청주시 청원구 오창읍 오창중앙로 115-4 2층 일부 (오창읍, 혜성빌딩)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "삼성영어셀레나동남영어교습소",
-     "where": "충청북도 청주시 상당구 월운로 116 디동 101호(용암동,동남 힐데스하임)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "선무용학원",
-     "where": "충청북도 청주시 청원구 향군로 79 2층 (우암동)"
-    },
-    {
-     "list": "academies",
-     "judge": "warn",
-     "name": "타임즈영어학원",
-     "where": "충청북도 청주시 서원구 복대로 34 6층 일부(개신동)"
-    }
-   ]
+   "total": 814,
+   "samples": []
   },
   "meals.json": {
    "result": "통과",
