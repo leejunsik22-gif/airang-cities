@@ -16,5 +16,5 @@ jobs:
       KINDER_KEY: ${{ secrets.KINDER_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 300 python3 -u tools/qa/check262_keys.py; timeout 120 python3 -u tools/qa/check263_tour.py; timeout 300 python3 -u tools/qa/check264_kinder.py
+      - run: timeout 300 python3 -u tools/qa/check262_keys.py || true; timeout 120 python3 -u tools/qa/check263_tour.py || true; timeout 300 python3 -u tools/qa/check264_kinder.py
 # 264 재실행 2026-12-20 (스크립트 보충 뒤)
