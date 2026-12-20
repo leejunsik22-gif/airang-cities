@@ -437,7 +437,8 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(
 const ENTRY_GC = "https://hyoforest-daejeon.goatcounter.com/count";
 try { const v = new URLSearchParams(location.search).getAll("nocount"), one = v.length === 1 ? v[0] : null; if (one === "1") localStorage.setItem("hyo.nocount", "1"); else if (one === "0") localStorage.removeItem("hyo.nocount"); } catch (e) {}   /* 256 v02: 값이 정확히 1/0 일 때만 */
 const ENTRY_ON = /^(www\.)?hyoforest\.com$/.test(location.hostname) && !new URLSearchParams(location.search).getAll("nocount").includes("1") && (() => {   /* 256 v02 */
-  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } if (localStorage.getItem("hyo.nocount") === "1") return false; } catch (e) {} return true; })();   /* 256: 통계 제외 기기 기억 */
+  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } if (localStorage.getItem("hyo.nocount") === "1") return false; } catch (e) {} return true; })();
+try { const u = new URL(location.href); if (u.searchParams.has("nocount")) { u.searchParams.delete("nocount"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}   /* 256 v03(피트 P03) — ENTRY_ON 을 정한 뒤에 지움(저장이 막힌 기기도 이번 방문은 제외) */   /* 256: 통계 제외 기기 기억 */
 let EGC_F = null, EGC_READY = false; const EGC_Q = [];
 const ENTRY_PATHS = new Set(["/입구", "입구-하루", "입구-새로", "입구-다시"]);   /* 248(피트 보완): 보내는 이름은 이 목록 + 입구-선택-<열린 구>만 */
 function entryCount(o) {
