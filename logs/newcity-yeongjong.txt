@@ -1,51 +1,22 @@
-실행 허용 수집기: collect academies meals
-== collect
-영종구 초등학교 12곳
-영종구 중학교 6곳
-영종구 고등학교 8곳
-  인천공항초등학교: 학교 일정 45건
-  인천달빛초등학교: 학교 일정 33건
-  인천별빛초등학교: 학교 일정 47건
-  인천삼목초등학교: 학교 일정 43건
-  인천영종초등학교: 학교 일정 52건
-  인천영종초등학교금산분교장: 학교 일정 52건
-  인천용유초등학교: 학교 일정 30건
-  인천운남초등학교: 학교 일정 35건
-  인천운서초등학교: 학교 일정 45건
-  인천윤슬초등학교: 학교 일정 52건
-  인천중산초등학교: 학교 일정 52건
-  인천하늘초등학교: 학교 일정 39건
-  영종중학교: 학교 일정 32건
-  용유중학교: 학교 일정 40건
-  인천공항중학교: 학교 일정 40건
-  인천운서중학교: 학교 일정 49건
-  인천중산중학교: 학교 일정 3건
-  인천하늘중학교: 학교 일정 46건
-  영종국제물류고등학교: 학교 일정 41건
-  인천공항고등학교: 학교 일정 2건
-  인천과학고등학교: 학교 일정 45건
-  인천국제고등학교: 학교 일정 57건
-  인천영종고등학교: 학교 일정 39건
-  인천운남고등학교: 학교 일정 49건
-  인천중산고등학교: 학교 일정 46건
-  인천하늘고등학교: 학교 일정 39건
-저장 완료: 주요 일정 1036건, 공휴일 10건
+실행 허용 수집기: academies
 == academies
-1쪽: 30건 (전체 30)
-개원 학원·교습소 30곳 저장: {'구 미상': 30}
-동 모름: 0 곳
-수강료 공개: 11 곳
-== meals
-학교 26곳 중 26곳 확인 (실패 0), 식단 있는 학교 23곳
+[영종구] 1쪽: 30건 (전체 30)
+[중구] 1쪽: 336건 (전체 336)
+주소로 나누기: 366줄 → 335줄
+개원 학원·교습소 335곳 저장: {'구 미상': 335}
+동 모름: 2 곳
+수강료 공개: 78 곳
 == 지역 섞임 검사
   ✅ latest.json      통과  {'ok': 26, 'other': 0, 'warn': 0, 'unknown': 0}
-  ✅ academies.json   통과  {'ok': 30, 'other': 0, 'warn': 0, 'unknown': 0}
+  ❌ academies.json   실패 경고(다른 구·군 주소 또는 전화 지역번호 불일치) 300건 > 허용 2% {'ok': 35, 'other': 0, 'warn': 300, 'unknown': 0}
+     → academies.json 을 _rejected/ 로 옮김 (공개 안 함, 직전 공개본 유지)
   ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
-영종(인천광역시 영종구): 지역 검사 3파일, 실패 0 
+영종(인천광역시 영종구): 지역 검사 3파일, 실패 1 ['academies.json']
+::warning::영종 지역 섞임 의심 ['academies.json']
 == 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
   ✅ latest.json      공개 (26건)
   ✅ meals.json       공개 (23건)
-  ❌ academies.json   실패 — 건수 부족: 30 < 50 → 미공개
+  ◻ academies.json   없음
   ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
   ◻ hospitals.json   없음
   ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
@@ -57,15 +28,14 @@
   ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
   ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
   ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
-yeongjong: 공개 2개 / 제외·미공개 12개 / 검사 실패 1개 ['academies.json']
-::warning::yeongjong 검사 실패 ['academies.json'] — 직전 공개본 유지
-임시 수집 완료: 영종 yeongjong ['academies.json', 'latest.json', 'meals.json']
+yeongjong: 공개 2개 / 제외·미공개 12개 / 검사 실패 0개 
+임시 수집 완료: 영종 yeongjong ['latest.json', 'meals.json']
 == 결과 파일
-total 364
-drwxr-xr-x  2 runner runner   4096 Dec 20 01:02 .
-drwxr-xr-x 20 runner runner   4096 Dec 20 01:01 ..
--rw-r--r--  1 runner runner    501 Dec 20 01:02 _precheck.json
--rw-r--r--  1 runner runner    625 Dec 20 01:02 _region_check.json
--rw-r--r--  1 runner runner  10436 Dec 20 01:02 academies.json
--rw-r--r--  1 runner runner 316877 Dec 20 01:02 latest.json
--rw-r--r--  1 runner runner  23586 Dec 20 01:02 meals.json
+total 356
+drwxr-xr-x  3 runner runner   4096 Dec 20 02:18 .
+drwxr-xr-x 34 runner runner   4096 Dec 20 02:18 ..
+-rw-r--r--  1 runner runner    481 Dec 20 02:18 _precheck.json
+-rw-r--r--  1 runner runner   1761 Dec 20 02:18 _region_check.json
+drwxr-xr-x  2 runner runner   4096 Dec 20 02:18 _rejected
+-rw-r--r--  1 runner runner 316877 Dec 20 02:18 latest.json
+-rw-r--r--  1 runner runner  23586 Dec 20 02:18 meals.json

@@ -19,13 +19,26 @@
    "result": "통과",
    "reason": "",
    "counts": {
-    "ok": 0,
+    "ok": 538,
     "other": 0,
-    "warn": 0,
+    "warn": 2,
     "unknown": 0
    },
-   "total": 0,
-   "samples": []
+   "total": 540,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "미래엔하이하이영수학원리딩오션학원",
+     "where": "충청북도 청주시 청원구 오창읍 과학산업3로 210-6 501호"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "중앙직업기술학원",
+     "where": "충청북도 청주시 청원구 내수읍 묵방2길 57-42 1·2층, 57-44 1·2층 (내수읍)"
+    }
+   ]
   },
   "meals.json": {
    "result": "통과",

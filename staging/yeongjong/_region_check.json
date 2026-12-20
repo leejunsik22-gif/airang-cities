@@ -16,16 +16,48 @@
    "samples": []
   },
   "academies.json": {
-   "result": "통과",
-   "reason": "",
+   "result": "실패",
+   "reason": "경고(다른 구·군 주소 또는 전화 지역번호 불일치) 300건 > 허용 2%",
    "counts": {
-    "ok": 30,
+    "ok": 35,
     "other": 0,
-    "warn": 0,
+    "warn": 300,
     "unknown": 0
    },
-   "total": 30,
-   "samples": []
+   "total": 335,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "11월의비상학원",
+     "where": "인천광역시 중구 자연대로 40 301~302호 전부 (중산동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "3030영어영종별빛센터영어교습소",
+     "where": "인천광역시 중구 하늘달빛로 139 근린생활시설 777동 201호 (중산동, e편한세상 영종국제도시센텀베뉴)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "CLI캐나다영어학원",
+     "where": "인천광역시 중구 하늘달빛로 94 605호(중산동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "DOINGENGLISH(두잉잉글리쉬)영어학원",
+     "where": "인천광역시 중구 하늘달빛로 94 608호 (중산동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "GnB연세이엠플러스학원",
+     "where": "인천광역시 중구 자연대로 47 703호 전부 (중산동)"
+    }
+   ],
+   "quarantined": true
   },
   "meals.json": {
    "result": "통과",

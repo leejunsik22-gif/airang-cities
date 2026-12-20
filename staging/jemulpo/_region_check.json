@@ -16,23 +16,48 @@
    "samples": []
   },
   "academies.json": {
-   "result": "통과",
-   "reason": "",
+   "result": "실패",
+   "reason": "경고(다른 구·군 주소 또는 전화 지역번호 불일치) 90건 > 허용 2%",
    "counts": {
-    "ok": 5,
+    "ok": 7,
     "other": 0,
-    "warn": 1,
+    "warn": 90,
     "unknown": 0
    },
-   "total": 6,
+   "total": 97,
    "samples": [
     {
      "list": "academies",
      "judge": "warn",
-     "name": "대성전산회계학원",
-     "where": "인천광역시 중구 제물량로 132 4층 (답동)"
+     "name": "JS수학전문학원",
+     "where": "인천광역시 동구 송현로 38 2층 202호 (송현동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "THE릴리음악학원",
+     "where": "인천광역시 동구 송림로 132 3층 전부(송림동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "가우스수학학원",
+     "where": "인천광역시 중구 도원로26번길 27 2층 일부 (도원동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "가정서예과외교습소",
+     "where": "인천광역시 동구 화수로 44 214호 (화수동,미륭아파트상가동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "같이수학교습소",
+     "where": "인천광역시 동구 송향로 25 (송림동) 205·206호 전부"
     }
-   ]
+   ],
+   "quarantined": true
   },
   "meals.json": {
    "result": "통과",
