@@ -1,0 +1,19 @@
+name: check-262 (API 3종 키 상태 확인 — 읽기 전용, 키 원문 출력 안 함, 시험 가지 전용)
+on:
+  push:
+    branches: [check-261]
+    paths: [".github/workflows/check-262.yml"]
+permissions:
+  contents: read
+jobs:
+  look:
+    if: github.ref == 'refs/heads/check-261'
+    runs-on: ubuntu-latest
+    env:
+      TOUR_KEY: ${{ secrets.TOUR_KEY }}
+      WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+      LIB_KEY: ${{ secrets.LIB_KEY }}
+      KINDER_KEY: ${{ secrets.KINDER_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: timeout 300 python3 -u tools/qa/check262_keys.py
