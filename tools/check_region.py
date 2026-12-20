@@ -29,7 +29,7 @@ NONGEO_TEL = re.compile(r"^(0?50|010|070|1[5-9]\d\d|080)")
 def me():
     c = city.CITIES[city.CITY]; s = city.SIDOS[c["sido"]]
     return {"key": city.CITY, "sido": c["sido"], "full": s["full"], "sgg": c["area"], "lat": c["lat"], "lon": c["lon"],
-            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]]}
+            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "old_sgg": c.get("addr_old_sgg", []), "addr_in": c.get("aca_addr_in"), "addr_out": c.get("aca_addr_out"), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]]}
 
 
 def text_judge(txt, M, need_sgg=True):
@@ -41,6 +41,11 @@ def text_judge(txt, M, need_sgg=True):
             return "other"
     if M["full"] in txt or M["sido"] in txt:
         if need_sgg and M["sgg"] and M["sgg"] not in txt:
+            # 258c: 2026-07 구 개편 뒤 원자료 주소에 옛 구 이름이 남은 경우(인천 중구·동구 → 제물포·영종). 그 구·군 설정의
+            # 주소 나누기 규칙(aca_addr_in/out)에 맞을 때만 정상으로 본다. 다른 시·도 판정은 위에서 이미 끝남.
+            if any(re.search(rf"{re.escape(M['full'])}\s+{re.escape(o)}\s", txt + " ") for o in M.get("old_sgg") or []) \
+                    and (not M.get("addr_in") or re.search(M["addr_in"], txt)) and not (M.get("addr_out") and re.search(M["addr_out"], txt)):
+                return "ok"
             return "warn"
         return "ok"
     if need_sgg and M["sgg"] and M["sgg"] in txt:
