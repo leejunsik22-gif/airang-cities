@@ -18,3 +18,7 @@ jobs:
           mkdir -p output && CITY=유성 python3 -u elite.py | tail -3
           python3 -c "import json;j=json.load(open('output/elite.json'));print('분류 수', j['counts']);[print(k, ', '.join(s['n'] for s in j['schools'] if s['kind']==k)) for k in ('과학고','국제고')]"
       - run: python3 -u tools/qa/check259_elite.py
+      - name: 259 증빙 — 옛 분류(main) ↔ 새 분류 차이·고정 목록 나이스 값(피트 1a2e1b)
+        run: |
+          git fetch --depth 1 origin main && git show origin/main:elite.py > /tmp/elite_old.py
+          python3 -u tools/qa/check259b_evidence.py
