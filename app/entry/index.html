@@ -279,7 +279,7 @@ a.help-btn{display:inline-flex;align-items:center;justify-content:center;text-de
     <a class="ask" href="../inquiry/?kind=use&amp;screen=%EC%9A%B0%EB%A6%AC%20%EB%8F%99%EB%84%A4%EB%8F%84%20%EC%97%B4%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94">✉️ 우리 동네도 열어 주세요</a>
   </div>
   <!--GUIDES-->
-  <div class="foot"><b>효숲</b> — 어르신·부모·아이 세 세대가 함께 자라는 숲.<br>효숲은 공공기관이 아닌 민간이 만든 무료 서비스예요.<br>정보는 나이스 교육정보 개방포털 등 공공데이터를 모아 보여 드려요.<br>문의는 <a href="../inquiry/">문의하기</a>로 보내 주세요.</div>
+  <div class="foot"><b>효숲</b> — 어르신·부모·아이 세 세대가 함께 자라는 숲.<br>효숲은 공공기관이 아닌 민간이 만든 무료 서비스예요.<br>정보는 나이스 교육정보 개방포털 등 공공데이터를 모아 보여 드려요.<br>문의는 <a href="../inquiry/">문의하기</a>로 보내 주세요.<br><span id="ncNote" hidden></span></div>
 </div>
 <script>
 // ───────────────────────────────────────────────────────────────
@@ -436,13 +436,20 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(
    쿠키·개인정보 없음. 운영 주소(hyoforest.com)에서만 세고, 시험 주소·?nocount=1·관리자 기기(edu.admin)는 세지 않는다. */
 const ENTRY_GC = "https://hyoforest-daejeon.goatcounter.com/count";
 try { const v = new URLSearchParams(location.search).getAll("nocount"), one = v.length === 1 ? v[0] : null; if (one === "1") localStorage.setItem("hyo.nocount", "1"); else if (one === "0") localStorage.removeItem("hyo.nocount"); } catch (e) {}   /* 256 v02: 값이 정확히 1/0 일 때만 */
-const ENTRY_ON = /^(www\.)?hyoforest\.com$/.test(location.hostname) && !new URLSearchParams(location.search).getAll("nocount").includes("1") && (() => {   /* 256 v02 */
-  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return false; } if (localStorage.getItem("hyo.nocount") === "1") return false; } catch (e) {} return true; })();
-try { const u = new URL(location.href); if (u.searchParams.has("nocount")) { u.searchParams.delete("nocount"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}   /* 256 v03(피트 P03) — ENTRY_ON 을 정한 뒤에 지움(저장이 막힌 기기도 이번 방문은 제외) */   /* 256: 통계 제외 기기 기억 */
+/* 256 v04(피트 1a2e1b 256-R1): 보낼 때마다 다시 확인 — 다른 탭에서 켜고 끈 것이 이미 열린 입구에도 적용. 저장이 막혀 nocount=1 을 기억 못 한 경우만 이 페이지 한정 제외 */
+const ENTRY_HOST = /^(www\.)?hyoforest\.com$/.test(location.hostname);
+const ENTRY_NC_PAGE = (() => { const v = new URLSearchParams(location.search).getAll("nocount"); if (!v.includes("1")) return false; try { return localStorage.getItem("hyo.nocount") !== "1"; } catch (e) { return true; } })();
+function entryOff() { if (!ENTRY_HOST || ENTRY_NC_PAGE) return true;
+  try { for (let i = 0; i < localStorage.length; i++) { if (/(^|:)edu\.admin$/.test(localStorage.key(i) || "")) return true; } return localStorage.getItem("hyo.nocount") === "1"; } catch (e) { return false; } }
+const ENTRY_NC_OFF = (() => { const v = new URLSearchParams(location.search).getAll("nocount"); return v.length === 1 && v[0] === "0"; })();
+function ncNote() { const el = document.getElementById("ncNote"); if (!el) return; const on = ENTRY_HOST && entryOff(), off = !on && ENTRY_NC_OFF;
+  el.hidden = !on && !off; el.textContent = on ? (ENTRY_NC_PAGE ? "이 페이지만 방문 통계 제외 중 (이 브라우저는 설정을 기억하지 못함)" : "이 기기(브라우저)는 방문 통계 제외 중") : off ? "이 기기의 방문 통계 제외를 껐어요" : ""; }   /* 피트 권고: 켜짐·꺼짐·저장 실패 표시 */   /* 피트 권고: 입구에도 켜짐 표시 */
+window.addEventListener("storage", e => { if (e.key === "hyo.nocount" || e.key === null) ncNote(); });
+try { const u = new URL(location.href); if (u.searchParams.has("nocount")) { u.searchParams.delete("nocount"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}   /* 256 v03(피트 P03) — 제외 여부를 정한 뒤에 지움(저장이 막힌 기기도 이번 방문은 제외) */   /* 256: 통계 제외 기기 기억 */
 let EGC_F = null, EGC_READY = false; const EGC_Q = [];
 const ENTRY_PATHS = new Set(["/입구", "입구-하루", "입구-새로", "입구-다시"]);   /* 248(피트 보완): 보내는 이름은 이 목록 + 입구-선택-<열린 구>만 */
 function entryCount(o) {
-  if (!ENTRY_ON) return;
+  if (entryOff()) return;
   const ok = ENTRY_PATHS.has(o.path) || (/^입구-선택-[a-z]+$/.test(o.path || "") && CITIES.some(x => "입구-선택-" + x[0] === o.path));
   if (!ok) return;
   const m = { path: String(o.path || ""), title: String(o.title || "") }; if (o.event) m.event = true;
@@ -464,7 +471,8 @@ window.addEventListener("message", e => {
   EGC_READY = true; EGC_Q.splice(0).forEach(m => EGC_F.contentWindow.postMessage({ gc: m }, "*"));
 });
 (function () {
-  if (!ENTRY_ON) return;
+  ncNote();
+  if (entryOff()) return;
   entryCount({ path: "/입구", title: "효숲 입구" });
   const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   /* 한국 날짜 */
   if (store.get("entry:uDay") !== d) {

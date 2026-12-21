@@ -635,9 +635,14 @@ function dataFetch(name) {
 let lastTracked = "";
 /* 256 v02(피트 e90d3f P02): 주소의 nocount 값이 정확히 "1"이면 이 브라우저(hyoforest.com 전체)를 '통계 제외'로 기억, 정확히 "0"이면 해제.
    1abc·10·nocount=1&nocount=0 처럼 애매하면 기억을 바꾸지 않음. 저장이 막히면 nocount=1 으로 연 이번 방문만 제외. 기기 표시 1개뿐, 날짜·식별값 없음 */
-const NOCOUNT = (() => { const v = new URLSearchParams(location.search).getAll("nocount"), one = v.length === 1 ? v[0] : null; let on = false;
-  try { if (one === "1") localStorage.setItem("hyo.nocount", "1"); else if (one === "0") localStorage.removeItem("hyo.nocount"); on = localStorage.getItem("hyo.nocount") === "1"; } catch (e) {}
-  return on || v.includes("1"); })();
+/* 256 v04(피트 1a2e1b 256-R1): 페이지를 연 순간 한 번 정하지 않고, 보낼 때마다 저장 값을 다시 읽음 — 다른 탭·입구에서 켜고 끈 것이 이미 열린 화면에도 바로 적용.
+   저장이 막힌 브라우저에서 nocount=1 로 연 경우에만 '이 페이지 한정 제외'(NC_PAGE) */
+const NC_PAGE = (() => { const v = new URLSearchParams(location.search).getAll("nocount"), one = v.length === 1 ? v[0] : null;
+  if (one === "1") { try { localStorage.setItem("hyo.nocount", "1"); return localStorage.getItem("hyo.nocount") !== "1"; } catch (e) { return true; } }   /* 기억 실패 → 이 페이지만 */
+  if (one === "0") { try { localStorage.removeItem("hyo.nocount"); } catch (e) {} }
+  return v.includes("1"); })();   /* 1abc·nocount=1&nocount=0 처럼 애매해도 1 이 들어 있으면 이번 방문은 안 셈(기억은 안 바꿈) */
+function nocountNow() { if (NC_PAGE) return true; try { return localStorage.getItem("hyo.nocount") === "1"; } catch (e) { return false; } }
+window.addEventListener("storage", e => { if (e.key === "hyo.nocount" || e.key === null) { try { render(); } catch (x) {} } });   /* 다른 탭에서 바꾸면 이 화면 아래 표시도 바로 갱신 */
 /* 256 v03(피트 P03): 읽은 뒤 주소창에서 nocount 를 지움 — 주소를 복사·공유해도 남의 기기가 '통계 제외'로 기억되지 않게. 해시(#화면)는 그대로 */
 try { const u = new URL(location.href); if (u.searchParams.has("nocount")) { u.searchParams.delete("nocount"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}   /* 애매해도 1 이 들어 있으면 이번 방문은 안 셈(기억은 안 바꿈) */   // 관리자 화면(앱 보기)에서 연 앱은 방문 수에 안 셈
 /* 208i(피트 HYO-033 필수): 아이 정보가 이 브라우저 저장 칸에 있으므로, 바깥 통계 스크립트(gc.zgo.at)는 이 화면과 같은 곳에서 돌리지 않는다.
@@ -666,7 +671,7 @@ const GC_PROXY = { count(o) {
   if (GC_READY) GC_FRAME.contentWindow.postMessage({ gc: m }, "*"); else if (GC_Q.length < 50) GC_Q.push(m);
 } };
 /* 256 v03(피트 P01): 세지 않는 기기(관리자·통계 제외·시험 주소)는 방문 기록용 날짜·횟수도 바꾸지 않음 */
-function countOff() { return !!(store("edu.admin") || NOCOUNT || !GC_EP); }
+function countOff() { return !!(store("edu.admin") || nocountNow() || !GC_EP); }
 function gc(fn) {
   if (countOff()) return;   /* 시험 주소는 GC_EP 를 비워 통계를 세지 않음 */
   if (window.goatcounter && window.goatcounter.count) return fn(window.goatcounter);   /* 시험에서 가짜 통계를 이 화면에 직접 심은 경우만 */
@@ -695,7 +700,7 @@ function trackView(route) {
 function trackUnique() {
   if (countOff()) return;
   const d = todayYmd(), m = d.slice(0, 7);
-  let first = store("edu.first"); if (!first) { first = IS_NEW_PHONE ? d : "before"; store("edu.first", first); }   // 처음 온 날만 기억
+  let first = store("edu.first"); if (!first) { first = IS_NEW_PHONE || store("edu.appVerNc") === "1" ? d : "before"; store("edu.first", first); }   // 처음 온 날만 기억   /* 256 v04 R2: 통계 제외 상태에서 처음 연 기기는, 해제 뒤 첫 집계도 '새로' */
   if (store("edu.uDay") !== d) gc(g => { g.count({ path: "방문-하루", title: "방문-하루", event: true }); const k = first === d ? "방문-새로" : "방문-다시"; g.count({ path: k, title: k, event: true }); store("edu.uDay", d); });
   trackOpen();
   if (store("edu.uMon") !== m) gc(g => { g.count({ path: "방문-한달", title: "방문-한달", event: true }); store("edu.uMon", m); });
@@ -1188,7 +1193,7 @@ const icon = {
 };
 
 function footer() {
-  return `<div class="foot">데이터 · ${esc(DATA.source || "나이스 교육정보 개방포털")}<br>업데이트 ${esc(DATA.updated_at)} · 매일 새벽 자동 갱신(학사일정)<br>효숲 {{name}}${NOCOUNT ? "<br>이 기기는 방문 통계 제외 중" : ""}</div>`;   /* 256 v03(피트 P04): 켜진 상태 표시 */
+  return `<div class="foot">데이터 · ${esc(DATA.source || "나이스 교육정보 개방포털")}<br>업데이트 ${esc(DATA.updated_at)} · 매일 새벽 자동 갱신(학사일정)<br>효숲 {{name}}${nocountNow() ? "<br>이 기기는 방문 통계 제외 중" : ""}</div>`;   /* 256 v03(피트 P04): 켜진 상태 표시 */
 }
 
 // ---------- v3(2026-11-04) 상단 사진·장면 ----------
@@ -2842,7 +2847,7 @@ function newsDate(d) { const [y, m, dd] = d.split("-").map(Number); return `${m}
 const APP_VER = "1.0.66";
 let UPDATED_FROM = null;
 const IS_NEW_PHONE = !store("edu.appVer");   // 이 휴대폰에서 처음 열었는지 (예전에 쓴 적 있으면 앱 버전이 남아 있음)
-(function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) store("edu.appVer", APP_VER); })();
+(function () { const last = store("edu.appVer"); if (last && last !== APP_VER) UPDATED_FROM = last; if (!last) { store("edu.appVer", APP_VER); if (countOff()) store("edu.appVerNc", "1"); } })();   /* 256 v04 R2: 제외 중 처음 연 기록은 통계 이력과 따로 표시(기존 사용자 기준·아이 정보는 그대로) */
 function closeUpdated(go2) { store("edu.appVer", APP_VER); store("edu.newsSeen", NEWS[0].v); UPDATED_FROM = null; if (go2) go("news"); else render(); }
 function homeUpdated() {
   if (!UPDATED_FROM) return "";
