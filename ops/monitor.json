@@ -1,13 +1,13 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2026-12-22 07:34",
- "checked_at_utc": "2026-12-21T22:34:41Z",
+ "checked_at": "2026-12-22 11:25",
+ "checked_at_utc": "2026-12-22T02:25:09Z",
  "ok": true,
  "summary": {
   "장애": 0,
   "검증 필요": 1,
   "공개 보류": 5,
-  "복구 완료(7일)": 12
+  "복구 완료(7일)": 11
  },
  "incidents": [
   {
@@ -20,7 +20,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djseogu/_reverify.json",
    "since": "2026-11-15 06:41",
-   "last_seen": "2026-12-22 07:34"
+   "last_seen": "2026-12-22 11:25"
   },
   {
    "id": "hold:daedeok",
@@ -32,7 +32,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-22 07:34"
+   "last_seen": "2026-12-22 11:25"
   },
   {
    "id": "hold:djdonggu",
@@ -44,7 +44,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-22 07:34"
+   "last_seen": "2026-12-22 11:25"
   },
   {
    "id": "hold:djjunggu",
@@ -56,7 +56,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-22 07:34"
+   "last_seen": "2026-12-22 11:25"
   },
   {
    "id": "hold:djseogu",
@@ -68,7 +68,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-22 07:34"
+   "last_seen": "2026-12-22 11:25"
   },
   {
    "id": "hold:yuseong",
@@ -80,7 +80,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-22 07:34"
+   "last_seen": "2026-12-22 11:25"
   }
  ],
  "recovered": [
@@ -192,16 +192,6 @@
    "title": "'weather' 마지막 실행 실패(cancelled)",
    "since": "2026-12-16 22:53",
    "resolved_at": "2026-12-17 04:04",
-   "how": "자동(감시에서 사라짐)"
-  },
-  {
-   "id": "run_missing:-",
-   "kind": "run_missing",
-   "state": "장애",
-   "city": "",
-   "title": "'cf-apps' 자동 작업이 10시간째 돌지 않음",
-   "since": "2026-12-15 02:38",
-   "resolved_at": "2026-12-15 08:54",
    "how": "자동(감시에서 사라짐)"
   }
  ],
@@ -315,10 +305,17 @@
  },
  "runs": {
   "weather": {
-   "last_at": "2026-12-21T17:59:21Z",
+   "last_at": "2026-12-22T02:21:19Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/50863957818",
-   "last_success_at": "2026-12-21T17:59:21Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/50953130412",
+   "last_success_at": "2026-12-22T02:21:19Z",
+   "overdue": false
+  },
+  "daily": {
+   "last_at": "2026-12-22T02:17:40Z",
+   "last_conclusion": "in_progress",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/50952552571",
+   "last_success_at": "2026-12-20T23:45:07Z",
    "overdue": false
   },
   "hospitals": {
@@ -328,28 +325,20 @@
    "last_success_at": "2026-12-21T02:40:19Z",
    "overdue": false
   },
-  "daily": {
-   "last_at": "2026-12-20T23:45:07Z",
-   "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/50696492569",
-   "last_success_at": "2026-12-20T23:45:07Z",
-   "overdue": false
-  },
   "cf-apps": {
-   "last_at": "2026-12-21T14:54:36Z",
+   "last_at": "2026-12-22T00:23:12Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/50827437611",
-   "last_success_at": "2026-12-21T14:54:36Z",
-   "overdue": false,
-   "up_to_date": true
+   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/50934444136",
+   "last_success_at": "2026-12-22T00:23:12Z",
+   "overdue": false
   }
  },
  "branches": {
   "default": "main",
   "app_branch": "main",
   "lag": false,
-  "default_head_at": "2026-12-21T17:59:55Z",
-  "app_head_at": "2026-12-21T17:59:55Z"
+  "default_head_at": "2026-12-22T02:24:53Z",
+  "app_head_at": "2026-12-22T02:24:53Z"
  },
  "customer_view": {
   "app_branch": "main",
@@ -365,7 +354,7 @@
   "구 5곳 사이트·검문·재검증"
  ],
  "fetch_errors": [],
- "http_calls": 24,
+ "http_calls": 21,
  "external_api_calls": 0,
  "preapproval_rules": {
   "approved": false,
