@@ -655,27 +655,34 @@ function gcFrame() {
   f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "방문 통계";
   f.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden;left:-9999px";
   f.srcdoc = '<!doctype html><meta charset="utf-8"><script>Object.defineProperty(window,"localStorage",{value:null});try{Object.defineProperty(document,"referrer",{value:""})}catch(e){}'
-    + 'window.goatcounter={allow_frame:true,no_onload:true};addEventListener("message",function(e){if(e.source!==parent||!e.data||!e.data.gc)return;var d=e.data.gc,n=0;'
-    + '(function t(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count(d)}else if(n++<20)setTimeout(t,500)})()});parent.postMessage({gcReady:1},"*")<\/script>'
+    + 'window.goatcounter={allow_frame:true,no_onload:true};addEventListener("message",function(e){if(e.source!==parent||!e.data||!e.data.gc)return;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(e.data.gc)});'
+    + '(function w(n){if(window.goatcounter&&window.goatcounter.count)parent.postMessage({gcReady:1},"*");else if(n<40)setTimeout(function(){w(n+1)},250)})(0)<\/script>'
     + '<script data-goatcounter="' + GC_EP + '" async src="https://gc.zgo.at/count.js"><\/script>';
   document.body.appendChild(f); GC_FRAME = f;
 }
+/* 256 v05(피트 3d4505 필수 B): 통계 틀이 준비되는 순간 제외 상태를 다시 확인 — 제외 중이면 기다리던 신호는 보내지 않고 버리며,
+   그 신호 때문에 바꿨던 하루·달·열기 기록도 되돌림(해제 뒤 새로 셀 수 있게). 이미 보낸 요청은 취소를 보장하지 않음 */
 window.addEventListener("message", e => {
   if (!GC_FRAME || e.source !== GC_FRAME.contentWindow || !e.data || !e.data.gcReady) return;
-  GC_READY = true; GC_Q.splice(0).forEach(m => GC_FRAME.contentWindow.postMessage({ gc: m }, "*"));
+  GC_READY = true; const q = GC_Q.splice(0);
+  if (countOff()) { q.reverse().forEach(x => { try { x.undo && x.undo(); } catch (er) {} }); return; }
+  q.forEach(x => GC_FRAME.contentWindow.postMessage({ gc: x.m }, "*"));
 });
 const GC_PROXY = { count(o) {
   const m = { path: String(o.path || ""), title: String(o.title || "") }; if (o.event) m.event = true;
   /* 208i(피트 HYO-034): 들어온 곳은 주소 전체가 아니라 도메인 이름만 */
   try { const h = document.referrer ? new URL(document.referrer).hostname : ""; if (h && !/(hyoforest|airang)/.test(h) && h !== location.hostname) m.referrer = "https://" + h + "/"; } catch (e) {}
-  if (GC_READY) GC_FRAME.contentWindow.postMessage({ gc: m }, "*"); else if (GC_Q.length < 50) GC_Q.push(m);
+  if (countOff()) return;   /* 256 v05 B: 보내기 직전 한 번 더 */
+  if (GC_READY) GC_FRAME.contentWindow.postMessage({ gc: m }, "*"); else if (GC_Q.length < 50) GC_Q.push({ m });
 } };
 /* 256 v03(피트 P01): 세지 않는 기기(관리자·통계 제외·시험 주소)는 방문 기록용 날짜·횟수도 바꾸지 않음 */
 function countOff() { return !!(store("edu.admin") || nocountNow() || !GC_EP); }
+const GC_UNDO_KEYS = ["edu.uDay", "edu.uMon", "edu.openDay", "edu.openN"];   /* 256 v05 B: 버린 신호와 함께 되돌릴 기록 */
 function gc(fn) {
   if (countOff()) return;   /* 시험 주소는 GC_EP 를 비워 통계를 세지 않음 */
   if (window.goatcounter && window.goatcounter.count) return fn(window.goatcounter);   /* 시험에서 가짜 통계를 이 화면에 직접 심은 경우만 */
-  gcFrame(); fn(GC_PROXY);
+  gcFrame(); const before = GC_UNDO_KEYS.map(k => [k, store(k)]), q0 = GC_Q.length; fn(GC_PROXY);
+  if (GC_Q.length > q0) GC_Q[GC_Q.length - 1].undo = () => before.forEach(([k, v]) => { try { if (v === null || v === undefined) localStorage.removeItem(NS + k); else localStorage.setItem(NS + k, v); } catch (e) {} });
 }
 /* 197: 통계로 보내는 화면 이름 허용 목록. 아이 번호·검색어·내 일정 번호·옮기기 코드는 화면 이름만 남기고,
    목록에 없는 주소는 '기타'로 보낸다. 학원·학교·유치원·도서관 상세도 번호 없이 종류 이름만 보낸다(197b). */

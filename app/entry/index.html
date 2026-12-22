@@ -448,7 +448,7 @@ window.addEventListener("storage", e => { if (e.key === "hyo.nocount" || e.key =
 try { const u = new URL(location.href); if (u.searchParams.has("nocount")) { u.searchParams.delete("nocount"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}   /* 256 v03(피트 P03) — 제외 여부를 정한 뒤에 지움(저장이 막힌 기기도 이번 방문은 제외) */   /* 256: 통계 제외 기기 기억 */
 let EGC_F = null, EGC_READY = false; const EGC_Q = [];
 const ENTRY_PATHS = new Set(["/입구", "입구-하루", "입구-새로", "입구-다시"]);   /* 248(피트 보완): 보내는 이름은 이 목록 + 입구-선택-<열린 구>만 */
-function entryCount(o) {
+function entryCount(o, undo) {   /* 256 v05: undo = 이 신호를 못 보내고 버릴 때 되돌릴 기록 */
   if (entryOff()) return;
   const ok = ENTRY_PATHS.has(o.path) || (/^입구-선택-[a-z]+$/.test(o.path || "") && CITIES.some(x => "입구-선택-" + x[0] === o.path));
   if (!ok) return;
@@ -459,16 +459,20 @@ function entryCount(o) {
     f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("aria-hidden", "true"); f.tabIndex = -1; f.title = "방문 통계";
     f.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden;left:-9999px";
     f.srcdoc = '<!doctype html><meta charset="utf-8"><script>Object.defineProperty(window,"localStorage",{value:null});try{Object.defineProperty(document,"referrer",{value:""})}catch(e){}'
-      + 'window.goatcounter={allow_frame:true,no_onload:true};addEventListener("message",function(e){if(e.source!==parent||!e.data||!e.data.gc)return;var d=e.data.gc,n=0;'
-      + '(function t(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count(d)}else if(n++<20)setTimeout(t,500)})()});parent.postMessage({gcReady:1},"*")<\/script>'
+      + 'window.goatcounter={allow_frame:true,no_onload:true};addEventListener("message",function(e){if(e.source!==parent||!e.data||!e.data.gc)return;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(e.data.gc)});'
+      + '(function w(n){if(window.goatcounter&&window.goatcounter.count)parent.postMessage({gcReady:1},"*");else if(n<40)setTimeout(function(){w(n+1)},250)})(0)<\/script>'
       + '<script data-goatcounter="' + ENTRY_GC + '" async src="https://gc.zgo.at/count.js"><\/script>';
     document.body.appendChild(f); EGC_F = f;
   }
-  if (EGC_READY) EGC_F.contentWindow.postMessage({ gc: m }, "*"); else if (EGC_Q.length < 20) EGC_Q.push(m);
+  if (entryOff()) return;   /* 256 v05 B: 보내기 직전 한 번 더 */
+  if (EGC_READY) EGC_F.contentWindow.postMessage({ gc: m }, "*"); else if (EGC_Q.length < 20) EGC_Q.push({ m, undo });
 }
+/* 256 v05(피트 3d4505 필수 B): 틀이 준비될 때 제외 중이면 기다리던 신호를 버리고 입구 하루 기록도 되돌림 */
 window.addEventListener("message", e => {
   if (!EGC_F || e.source !== EGC_F.contentWindow || !e.data || !e.data.gcReady) return;
-  EGC_READY = true; EGC_Q.splice(0).forEach(m => EGC_F.contentWindow.postMessage({ gc: m }, "*"));
+  EGC_READY = true; const q = EGC_Q.splice(0);
+  if (entryOff()) { q.reverse().forEach(x => { try { x.undo && x.undo(); } catch (er) {} }); return; }
+  q.forEach(x => EGC_F.contentWindow.postMessage({ gc: x.m }, "*"));
 });
 (function () {
   ncNote();
@@ -476,8 +480,9 @@ window.addEventListener("message", e => {
   entryCount({ path: "/입구", title: "효숲 입구" });
   const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   /* 한국 날짜 */
   if (store.get("entry:uDay") !== d) {
+    const prev = store.get("entry:uDay");
     entryCount({ path: "입구-하루", title: "입구-하루", event: true });
-    entryCount({ path: store.get("entry:uDay") ? "입구-다시" : "입구-새로", title: "입구-사람", event: true });
+    entryCount({ path: prev ? "입구-다시" : "입구-새로", title: "입구-사람", event: true }, () => { try { if (prev === null) localStorage.removeItem("entry:uDay"); else localStorage.setItem("entry:uDay", prev); } catch (e) {} });
     store.set("entry:uDay", d);   /* 날짜만 기억 — 하루 한 번만 사람 수로 셈 */
   }
 })();

@@ -379,7 +379,7 @@ test("208i 보완2 — 자동 잠김은 홈 화면 표시도 숨김·잠금 켠 
   const s = await LS(page);
   expect(s["yuseong:edu.kids"], "다시 열면 남은 평문 지움").toBeUndefined(); expect(s["yuseong:edu.kidsLock"]).toBeTruthy();
   /* 들어온 곳: 도메인만 */
-  const ref = await page.evaluate(() => { Object.defineProperty(document, "referrer", { value: "https://search.example.com/q?x=%EA%B0%80%EC%83%81", configurable: true }); GC_READY = false; GC_Q.length = 0; GC_PROXY.count({ path: "/home", title: "t" }); return GC_Q[0]; });
+  const ref = await page.evaluate(() => { Object.defineProperty(document, "referrer", { value: "https://search.example.com/q?x=%EA%B0%80%EC%83%81", configurable: true }); GC_READY = false; GC_Q.length = 0; GC_PROXY.count({ path: "/home", title: "t" }); return GC_Q[0] && GC_Q[0].m; });   /* 256 v05: 대기열 칸이 { m, undo } 꼴로 바뀜 */
   expect(ref).toEqual({ path: "/home", title: "t", referrer: "https://search.example.com/" });
 });
 

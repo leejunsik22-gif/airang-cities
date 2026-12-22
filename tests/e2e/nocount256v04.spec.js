@@ -83,3 +83,39 @@ test("입구 표시: 켜기·끄기·저장 실패", async ({ context, baseURL }
   await expect(b.locator("#ncNote")).toContainText("이 페이지만");
   expect((await sent(b)).length, "저장 실패여도 이 페이지는 안 보냄").toBe(0);
 });
+// ===== 256 v05(피트 3d4505 필수 B): 통계 스크립트가 늦게 준비되는 동안 다른 탭에서 제외를 켜면, 기다리던 신호는 버리고 기록도 되돌림 =====
+async function slowGc(ctx, ms) {
+  await ctx.route(/gc\.zgo\.at\/count\.js/, async (r) => { await new Promise((res) => setTimeout(res, ms)); await r.fulfill({ status: 200, contentType: "text/javascript", body: GCF.BODY }); });
+  await ctx.route(/goatcounter\.com/, (r) => r.abort()); await ctx.route(/raw\.githubusercontent\.com/, (r) => r.abort());
+}
+test("B 구 화면: 스크립트 지연 중 다른 탭이 제외 → 기다리던 신호 0·하루 기록 되돌림 → 해제 뒤 새 신호", async ({ context }) => {
+  await slowGc(context, 2500);
+  const a = await context.newPage(); await GCF.collect(a);
+  await a.goto("/yuseong/#home", { waitUntil: "domcontentloaded" }); await a.waitForTimeout(400);
+  const b = await context.newPage(); await b.goto("/yuseong/?nocount=1", { waitUntil: "domcontentloaded" }); await b.waitForTimeout(300);
+  await a.waitForTimeout(3500);
+  expect((await sent(a)).length, "기다리던 신호 버림").toBe(0);
+  expect(await a.evaluate(() => Object.keys(localStorage).filter((k) => /edu\.uDay$/.test(k)).length), "하루 기록 되돌림").toBe(0);
+  await b.goto("/entry/?nocount=0"); await b.waitForTimeout(300);   /* 입구(시험 주소라 세지 않음)에서 해제 — 다른 구 화면이 대신 세지 않게 */
+  await a.reload(); await settle(a); await a.waitForTimeout(3000);
+  const s = await sent(a);
+  expect(s, "해제 뒤 하루 신호").toContain("방문-하루");
+});
+test("B 입구: 스크립트 지연 중 다른 탭이 제외 → 입구 신호 0·입구 하루 기록 되돌림", async ({ context, baseURL }) => {
+  await slowGc(context, 2500);
+  await context.route(/^https:\/\/hyoforest\.com\//, async (r) => { const u = r.request().url().replace("https://hyoforest.com", baseURL); const res = await r.fetch({ url: u }); await r.fulfill({ response: res }); });
+  const a = await context.newPage(); await GCF.collect(a);
+  await a.goto("https://hyoforest.com/entry/", { waitUntil: "domcontentloaded" }); await a.waitForTimeout(400);   /* 통계 틀이 아직 준비 안 된 때 */
+  const b = await context.newPage(); await b.goto("https://hyoforest.com/entry/?nocount=1", { waitUntil: "domcontentloaded" }); await b.waitForTimeout(300);
+  await a.waitForTimeout(3500);
+  expect((await sent(a)).length, "입구 기다리던 신호 버림").toBe(0);
+  expect(await a.evaluate(() => localStorage.getItem("entry:uDay")), "입구 하루 기록 되돌림").toBeNull();
+});
+test("B 제외 아닌 평소: 스크립트가 늦어도 신호는 한 번씩 그대로 감(중복·누락 없음)", async ({ context }) => {
+  await slowGc(context, 1500);
+  const a = await context.newPage(); await GCF.collect(a);
+  await a.goto("/daedeok/#home"); await a.waitForTimeout(3000);
+  const s = await sent(a);
+  expect(s.filter((x) => x === "방문-하루").length, "하루 1번").toBe(1);
+  expect(s.some((x) => /^방문-(새로|다시)$/.test(x)), "새로/다시").toBe(true);
+});
