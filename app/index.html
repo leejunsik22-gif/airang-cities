@@ -1465,8 +1465,10 @@ function homeToday(ks) {
     ks.forEach(k => { const sc = kidSchool(k); if (!sc || seen.has(sc.code)) return; seen.add(sc.code);
       const day = schoolMeals(sc.code).filter(m => m[0] === t); const m = day.find(x => x[1] === "중식") || day[0];
       lines.push(`${ks.length > 1 ? `<b>${esc(k.name)}</b> ` : ""}${m ? esc(m[2].slice(0, 2).map(d => d[0].replace(/\(.*?\)/g, "")).join(", ")) + (m[2].length > 2 ? " 외" : "") : `<span style="color:var(--muted)">오늘은 급식이 없어요</span>`}`);
-      const bad = m ? m[2].filter(d => alHit(d[1], k.al).length) : [];
-      if (bad.length) lines.push(`<span style="color:#B42318;font-weight:700">⚠️ ${ks.length > 1 ? esc(k.name) + " · " : ""}${[...new Set(bad.flatMap(d => alHit(d[1], k.al)))].sort((a, b) => a - b).map(n => ALLERGY[n]).join("·")} 든 메뉴: ${esc(bad.map(d => d[0].replace(/\(.*?\)/g, "")).join(", "))}</span>`); });
+      /* 272: 점심만이 아니라 그날 조식·중식·석식을 모두 확인 · 같은 이름 음식은 끼니별 번호를 합쳐 확인 */
+      const mp = dayAlMap(day), several = day.length > 1, bad = [];
+      day.slice().sort((x, y) => (MEAL_ORDER[x[1]] ?? 9) - (MEAL_ORDER[y[1]] ?? 9)).forEach(mm => (mm[2] || []).forEach(d => { const h = alHit(unionA(mp, d[0], d[1]), k.al); if (h.length) bad.push({ n: (several ? mm[1] + " " : "") + d[0].replace(/\(.*?\)/g, ""), h }); }));
+      if (bad.length) lines.push(`<span style="color:#B42318;font-weight:700">⚠️ ${ks.length > 1 ? esc(k.name) + " · " : ""}${[...new Set(bad.flatMap(d => d.h))].sort((a, b) => a - b).map(n => ALLERGY[n]).join("·")} 든 메뉴: ${esc([...new Set(bad.map(d => d.n))].join(", "))}</span>`); });
     if (lines.length) rows.push(row("🍚", "오늘 급식", lines.join("<br>"), ks.length === 1 && kidSchool(ks[0]) ? `go('school/${kidSchool(ks[0]).code}')` : ""));
   }
   if (ks.length) {
@@ -1499,6 +1501,12 @@ function jsq(v) { return esc(String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g
 {{/if}}
 function alNames(a) { return String(a || "").split(/[.,\s]+/).map(Number).filter(n => ALLERGY[n]).map(n => ALLERGY[n]); }
 function alHit(a, al) { if (!al || !al.length) return []; return String(a || "").split(/[.,\s]+/).map(Number).filter(n => al.includes(n)); }
+/* 272(08 마케팅실 요청 12-23): 같은 날 여러 끼니(조식·중식·석식)에 같은 이름 음식이 있고 알레르기 번호가 다르면 번호를 모두 합쳐서 확인 */
+const dishKey = n => String(n || "").replace(/\(.*?\)/g, "").replace(/[\s*·]/g, "").trim();
+function dayAlMap(list) { const mp = new Map(); (list || []).forEach(m => (m[2] || []).forEach(([n, a]) => { const k = dishKey(n), st = mp.get(k) || new Set();
+  String(a || "").split(/[.,\s]+/).map(Number).filter(x => x > 0 && x < ALLERGY.length).forEach(x => st.add(x)); mp.set(k, st); })); return mp; }
+function unionA(mp, n, a) { const st = mp && mp.get(dishKey(n)); return st && st.size ? [...st].sort((x, y) => x - y).join(".") : (a || ""); }
+const MEAL_ORDER = { "조식": 0, "중식": 1, "석식": 2 };
 function kidsAl(list) { return AL_OFF ? [] : [...new Set([...list.flatMap(k => k.al || []), ...myAl()])]; }
 /* 205(2026-12-12 대표 승인·HYO-022 v2): 아이 이름·학교 없이 '알레르기 번호'만 이 휴대폰에 저장(edu.al). 서버·통계로 보내지 않음. 처음 쓸 때 안내 확인(edu.alOk) */
 function myAl() { if (AL_OFF || AL_DEVICE_OFF) return []; try { const a = JSON.parse(store("edu.al") || "[]"); return Array.isArray(a) ? a.map(Number).filter(n => n >= 1 && n <= 19) : []; } catch (e) { return []; } }
@@ -1521,11 +1529,16 @@ function alClear() {   /* 208e(d3cbb8): 지우기에 실패하면 '지웠어요'
   try { localStorage.removeItem(NS + "edu.al"); localStorage.removeItem(NS + "edu.alOk"); ok = localStorage.getItem(NS + "edu.al") === null && localStorage.getItem(NS + "edu.alOk") === null; } catch (e) { ok = false; }
   closeSheet(); toast(ok ? "이 휴대폰에서 지웠어요" : "지우지 못했어요. 브라우저 설정에서 이 사이트 데이터를 지워 주세요"); render(); }
 function dishTap(ev, n, a) { ev.stopPropagation(); const names = alNames(a); toast(names.length ? `${n} · 식단표 표시: ${names.join(", ")}` : `${n} · 식단표에 알레르기 번호 표시 없음(안전 보증 아님)`); }
-function dishList(ds, small, al) { return ds.map(([n, a]) => { const hit = alHit(a, al);
+function dishList(ds, small, al, mp) { return ds.map(([n, a0]) => { const a = mp ? unionA(mp, n, a0) : a0, hit = alHit(a, al);   /* 272: 같은 날 다른 끼니 번호까지 합침 */
   return `<span onclick="dishTap(event,'${jsq(n)}','${jsq(a || "")}')" style="display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:12px;cursor:pointer;background:${hit.length ? "#FFECEC" : "var(--ground, #F4F5FB)"};${hit.length ? "box-shadow:inset 0 0 0 1.5px #F2A3A3;color:#B42318;" : ""}font-size:${small ? 12 : 13}px;font-weight:600">${hit.length ? "⚠️ " : ""}${esc(n)}${a ? `<sup style="font-size:9px;color:${hit.length ? "#B42318" : "var(--muted)"};font-weight:${hit.length ? 800 : 500};margin-left:2px">${esc(a)}</sup>` : ""}</span>`; }).join(""); }
 function alLegend(al, kidId) { if (AL_OFF) al = [];   /* 208i: 고르기 링크는 아이 정보 화면으로 */   /* 208e: 꺼짐 — 등록 항목·고르기 링크 없음, 공통 안내만 */
   return `<p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 2px">작은 숫자는 학교 식단표에 적힌 알레르기 번호예요. <b>메뉴를 누르면</b> 번호 뜻이 보여요.${al && al.length ? ` <span style="color:#B42318;font-weight:700">⚠ 표시: 등록한 항목(${al.map(n => ALLERGY[n]).join("·")})이 학교 식단표에 표시돼 있어요.</span>` : ""}${AL_OFF || KID_OFF ? "" : ` <a href="javascript:void 0" onclick="event.stopPropagation();go('my')" style="color:var(--indigo);font-weight:700">아이별 알레르기 ${al && al.length ? "바꾸기" : "고르기"} ›</a>`}</p><p class="al-warn" style="font-size:11.5px;color:#7A4B00;background:#FFF6E5;border-radius:10px;padding:7px 10px;line-height:1.6;margin:6px 0 2px">표시가 없어도 안전하다는 뜻은 아니에요. 재료 변경이나 조리 중 섞임 여부는 식사 전 학교·영양교사에게 확인하세요.</p>`; }
 function dayLabel(ymd) { const t = todayYmd(); if (ymd === t) return "오늘"; const d = new Date(ymd + "T00:00:00"), n = new Date(t + "T00:00:00"); if ((d - n) / 864e5 === 1) return "내일"; return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; }
+/* 272: 카드에는 점심 메뉴를 보여 주되, 같은 날 조식·석식에 등록 항목이 있으면 아래에 따로 경고 */
+function otherMealsWarn(nl, al) { if (!al || !al.length || !nl || !nl.all) return ""; const mp = dayAlMap(nl.all), out = [];
+  nl.all.filter(m => m !== nl.meal).sort((x, y) => (MEAL_ORDER[x[1]] ?? 9) - (MEAL_ORDER[y[1]] ?? 9)).forEach(m => { const bad = (m[2] || []).filter(d => alHit(unionA(mp, d[0], d[1]), al).length);
+    if (bad.length) out.push(`${esc(m[1])}: ${esc(bad.map(d => d[0].replace(/\(.*?\)/g, "")).join(", "))} (${[...new Set(bad.flatMap(d => alHit(unionA(mp, d[0], d[1]), al)))].sort((a, b) => a - b).map(n => ALLERGY[n]).join("·")})`); });
+  return out.length ? `<div style="margin-top:4px;font-size:12.5px;line-height:1.5;color:#B42318;font-weight:700">⚠️ 같은 날 ${out.join(" · ")}</div>` : ""; }
 function homeMeals(ks) {
   if (!MEALS || gated("meals")) return "";   // 공식 원문 확인 전(보류)이면 급식 카드 숨김
   const seen = new Set(), cards = [];
@@ -1540,7 +1553,7 @@ function homeMeals(ks) {
 {{/if}}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div style="min-width:0">${ks.length > 1 ? who : ""}<b style="font-size:14px">${esc(sc.name)}</b></div>
       <span style="font-size:12px;color:var(--muted);white-space:nowrap">${nl ? esc(dayLabel(nl.day)) + (nl.meal[3] ? " · " + esc(nl.meal[3]) + "kcal" : "") : ""} ›</span></div>
-      ${nl ? dishList(nl.meal[2], false, kidsAl(ks.filter(x => x.code === sc.code))) : `<div style="font-size:13px;color:var(--muted)">이번 주 등록된 급식이 없어요 (방학이거나 아직 올라오지 않았어요)</div>`}</div>`);
+      ${nl ? dishList(nl.meal[2], false, kidsAl(ks.filter(x => x.code === sc.code)), dayAlMap(nl.all)) + otherMealsWarn(nl, kidsAl(ks.filter(x => x.code === sc.code))) : `<div style="font-size:13px;color:var(--muted)">이번 주 등록된 급식이 없어요 (방학이거나 아직 올라오지 않았어요)</div>`}</div>`);
     if (cards.length >= 3) break;
   }
   if (!cards.length) return "";
@@ -1553,7 +1566,7 @@ function schoolMealsSection(code) {
   const days = [...new Set(ms.map(m => m[0]))].slice(0, 5);
   const body = days.length ? days.map(day => { const list = ms.filter(m => m[0] === day);
       return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font-weight:800;font-size:14px;margin-bottom:8px">${esc(dayLabel(day))}${dayLabel(day).length < 4 ? ` <span style="font-weight:500;color:var(--muted);font-size:12px">${esc(mdw(day))}</span>` : ""}</div>
-        ${list.map(m => `${list.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m[1])}${m[3] ? " · " + esc(m[3]) + "kcal" : ""}</div>` : (m[3] ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 6px">${esc(m[3])}kcal</div>` : "")}${dishList(m[2], true, kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)))}`).join("")}</div>`; }).join("")
+        ${list.map(m => `${list.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m[1])}${m[3] ? " · " + esc(m[3]) + "kcal" : ""}</div>` : (m[3] ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 6px">${esc(m[3])}kcal</div>` : "")}${dishList(m[2], true, kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), dayAlMap(list))}`).join("")}</div>`; }).join("")
     : `<div class="empty">이번 주 등록된 급식이 없어요. 방학이거나 학교가 아직 식단을 올리지 않았어요.</div>`;
   return `<section class="section"><div class="sec-head"><h2>🍚 이번 주 급식</h2></div><div class="lift card-pad" style="padding-top:2px">${body}
     ${alLegend(kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), "")}<p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px">${ALLERGY.slice(1).map((a, i) => `${i + 1} ${a}`).join(" · ")}<br>급식 · 나이스 급식식단정보${MEALS && MEALS.updated_at ? " · " + esc(MEALS.updated_at.slice(5, 16)) + " 갱신" : ""}<br>식단은 학교 사정으로 바뀔 수 있어요. 정확한 식단은 학교 공지를 확인하세요.</p></div></section>`;
