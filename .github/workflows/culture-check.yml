@@ -1,0 +1,24 @@
+name: culture-check (공연·축제 접속 확인 — 시험 가지 전용, 공개 자료 변경 없음)
+on:
+  push: { branches: [test-culture-check] }
+permissions: { contents: write }
+concurrency: { group: culture-check, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
+      TOUR_KEY: ${{ secrets.TOUR_KEY || secrets.WEATHER_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: test-culture-check }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -u tools/culture_check.py
+      - name: 결과를 이 시험 가지에만 저장
+        run: |
+          [ "$(git rev-parse --abbrev-ref HEAD)" = test-culture-check ] || exit 1
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add check/culture_result.json; git diff --cached --quiet && exit 0
+          git commit -qm "[CF-Pages-Skip] 공연·축제 접속 확인 결과"; git push origin HEAD:test-culture-check
