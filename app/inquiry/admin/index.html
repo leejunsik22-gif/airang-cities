@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>문의 접수함 · 효숲 관리자</title>
-<link rel="icon" href="../../entry/icon-192.png">
+<link rel="icon" href="../../entry/favicon-48.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* 아이랑 문의 접수함 v01후보 (2026-11-09, A안 시험) — Cloudflare Access 로그인 뒤에서만 열림 */
@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ivory);color:var(--navy-ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:16px 18px 48px}
-.top{display:flex;align-items:center;gap:10px}.top img{width:44px;height:39px;object-fit:contain}
+.top{display:flex;align-items:center;gap:10px}.top img{width:auto;height:36px}@media (max-width:240px){.top img{height:26px}}@media (max-width:125px){.top img{height:18px}}
 .top b{font-size:18px;font-weight:800}.top small{display:block;font-size:11px;color:var(--muted);font-weight:600}
 h1{font-size:22px;margin:18px 2px 10px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
@@ -58,7 +58,7 @@ h1{font-size:22px;margin:18px 2px 10px}
 .pill.dd{background:var(--gold-bg);color:var(--gold-ink)}
 </style></head><body>
 <div class="wrap">
-  <div class="top"><img src="../../entry/img/logo-symbol.png" width="44" height="39" alt="효숲 로고"><div><b>효숲 문의 접수함</b><small>관리자 전용 · 메일 발송 없음</small></div><button class="btn out" id="logout" type="button" hidden>로그아웃</button></div>
+  <div class="top"><img src="../../entry/img/logo-top.webp" width="99" height="36" alt="효숲 로고"><div><b>문의 접수함</b><small>관리자 전용 · 메일 발송 없음</small></div><button class="btn out" id="logout" type="button" hidden>로그아웃</button></div>
   <h1>문의 접수함</h1>
   <div class="today" id="today" aria-live="polite" hidden><span class="big" id="newN">-</span><div><b>새 문의</b><small>아직 확인하지 않은 문의예요.</small></div></div>
   <button class="soonbar" id="soonbar" type="button"></button>

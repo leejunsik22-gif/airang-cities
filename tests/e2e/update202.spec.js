@@ -32,6 +32,10 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
   expect(fs.readFileSync(path.join(tmp, "old/yuseong/index.html"), "utf8")).not.toContain("const KID_OFF = true;");
   expect(fs.readFileSync(path.join(tmp, "new/yuseong/index.html"), "utf8")).toContain("const KID_OFF = false;");   /* 208i: 아이 정보 켬(4f4cc8) */
 
+  /* 273: 새 판 저장본 이름을 고정값(v19) 대신 새로 만든 sw.js 에서 읽음 — 로고 변경으로 판이 v20 이 되어도 같은 시험 */
+  const NEWC = (fs.readFileSync(path.join(tmp, "new/yuseong/sw.js"), "utf8").match(/const CACHE = "([^"]+)"/) || [])[1];
+  expect(NEWC && NEWC !== "yuseong-app-v18", "새 판 저장본 이름").toBeTruthy();
+
   let side = "old";
   const server = http.createServer((q, s) => {
     let p = decodeURIComponent(new URL(q.url, "http://x").pathname);
@@ -69,7 +73,7 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
     await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r && r.update())).catch(() => {});
     let swOk = false;
     for (let i = 0; i < 60 && !swOk; i++) {
-      try { const k = await page.evaluate(() => caches.keys()); swOk = !k.includes("yuseong-app-v18") && k.includes("yuseong-app-v19"); } catch (e) { /* 이동 중 */ }
+      try { const k = await page.evaluate(() => caches.keys()); swOk = !k.includes("yuseong-app-v18") && k.includes(NEWC); } catch (e) { /* 이동 중 */ }
       if (!swOk) await page.waitForTimeout(500);
       if (!swOk && i % 10 === 9) {   /* 5초마다: 실제 이용자처럼 다시 열고 갱신 확인을 다시 부름 */
         await page.reload().catch(() => {}); await page.waitForLoadState("networkidle").catch(() => {});
@@ -80,7 +84,7 @@ test("202 옛 판 → 새 판 갱신: 요청 머리글·본문·캐시에 아이
     await page.waitForTimeout(1500); await page.waitForLoadState("networkidle");
     const keys = await page.evaluate(() => caches.keys());
     expect(keys, "옛 저장본(v18) 지움").not.toContain("yuseong-app-v18");
-    expect(keys, "새 저장본(v19)").toContain("yuseong-app-v19");
+    expect(keys, "새 저장본(" + NEWC + ")").toContain(NEWC);
     for (const h of ["#home", "#my", "#kid/k1", "#kid/new", "#myev/m1", "#about", "#privacy"]) {
       await page.goto(BASE + "?t=" + encodeURIComponent(h) + h); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
       const t = await page.locator("#view").innerText();

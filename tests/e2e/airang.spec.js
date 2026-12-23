@@ -45,7 +45,7 @@ for (const [key, name] of Object.entries(GU)) {
     await expect.poll(() => page.locator(".brand3 .logo3").first().evaluate((i) => i.complete && i.naturalWidth > 0), { message: "로고 그림 불러오기", timeout: 5000 }).toBe(true);
     const logo = await page.locator(".brand3 .logo3").first().evaluate((i) => ({ ok: i.complete && i.naturalWidth > 0, w: i.getBoundingClientRect().width, src: i.getAttribute("src") }));
     expect(logo.ok, "로고 그림 불러오기").toBe(true);
-    expect(logo.src).toContain("logo-symbol.png");
+    expect(logo.src).toContain("logo-top.webp");
     expect(logo.w).toBeGreaterThanOrEqual(34);
     expect(bad, "시험 서버 응답 오류(404 등)").toEqual([]);
     expect(info.errors_, "화면 스크립트 오류").toEqual([]);
