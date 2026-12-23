@@ -10,7 +10,7 @@ async function colors(page, src) {
     let green = 0, orange = 0;
     for (let i = 0; i < d.length; i += 4) { const [r, g, b, a] = [d[i], d[i + 1], d[i + 2], d[i + 3]]; if (a < 128) continue;
       if (g > r + 15 && g > b) green++; if (r > 200 && g > 100 && g < 190 && b < 90) orange++; }
-    return { green, orange };
+    return { green, orange, all: c.width * c.height };
   }, src);
 }
 
@@ -19,10 +19,10 @@ test.beforeEach(async ({ page }) => { await page.route(/goatcounter\.com|gc\.zgo
 test("155 로고: 홈 머리글·입구 로고·앱 아이콘·구 카드 그림이 초록 나무, 옛 주황 로고 없음", async ({ page }, info) => {
   test.skip(info.project.name !== "폰390", "그림 확인은 한 번만");
   await page.goto("/yuseong/");
-  for (const src of ["assets/brand/logo-symbol.png", "icon-192.png", "icon-512.png", "../entry/img/logo-symbol.png", "../entry/icon-192.png", "../entry/img/tile-yuseong.png", "../entry/img/tile-djdonggu.png"]) {
+  for (const src of ["assets/brand/logo-top.webp", "icon-192.png", "icon-512.png", "../entry/img/logo-top.webp", "../entry/icon-192.png", "../entry/img/tile-yuseong.png", "../entry/img/tile-djdonggu.png"]) {
     const c = await colors(page, src);
     expect(c.green, src + " 초록").toBeGreaterThan(200);
-    expect(c.orange, src + " 주황").toBeLessThan(20);
+    expect(c.orange / c.all, src + " 주황 비율(새 로고의 해 테두리·나무줄기는 0.5% 미만)").toBeLessThan(0.005);
   }
 });
 

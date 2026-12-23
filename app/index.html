@@ -12,10 +12,10 @@
 {{/if}}
 <meta name="apple-mobile-web-app-title" content="효숲{{name}}">
 <title>효숲 {{name}}</title>
-<meta property="og:title" content="효숲 {{name}}"><meta property="og:description" content="{{name}} 학교 일정·급식·학원·병원을 한곳에서. 무료·가입 없이."><meta property="og:image" content="../entry/img/og-hyoforest.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
+<meta property="og:title" content="효숲 {{name}}"><meta property="og:description" content="{{name}} 학교 일정·급식·학원·병원을 한곳에서. 무료·가입 없이."><meta property="og:image" content="../entry/img/og-hyoforest.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png?v=63">
-<link rel="apple-touch-icon" href="icon-192.png?v=63">
+<link rel="icon" href="favicon-48.png?v=64">
+<link rel="apple-touch-icon" href="icon-192.png?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Gothic+A1:wght@800&display=swap">
 <style>
@@ -500,6 +500,12 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 .svc-h2{margin-top:12px;font-size:13px;font-weight:800;color:var(--muted)}.svc-h2 small{font-weight:500;margin-left:4px}
 .svc-soon{display:inline-flex;align-items:center;font-size:12.5px;color:var(--muted);background:var(--ivory-2);border-radius:10px;padding:0 10px;min-height:30px}
 @media (min-width:700px){.topscape .img-tag{right:max(14px,calc(50% - 410px));white-space:nowrap;max-width:calc(100% - 28px)}}   /* 2026-11-09: 넓은 PC에서 AI 표기가 화면 오른쪽 끝에서 잘리던 것 → 본문(820px) 오른쪽 끝에 맞춤 */
+/* 새 효숲 로고(2026-12-23 대표 확정): 휴대폰 윗줄 = 가로 단순형, PC(폭 900 이상) 첫 화면 = 전체형을 줄여서 한 번. '효숲' 글자는 로고 안에 있어 옆에는 지역 이름만 */
+.vh{font-size:0}   /* 로고 그림에 효숲 글자가 있어 눈에는 겹쳐 보이지 않게 하고, 읽어 주기·이름 확인용으로만 남김 */
+.top3 .brand3 .logo3{width:auto!important;height:36px!important}.brand3 picture{display:block;flex:0 0 auto}.brand3 .brand-under{width:0!important;min-width:100%}
+@media (max-width:374px){.top3 .brand3 .logo3{height:32px!important}}@media (max-width:430px){.top3.long .brand3 .logo3{height:32px!important}}@media (max-width:352px){.top3 .brand3 .logo3{height:26px!important}.top3.long .brand3 .logo3{height:22px!important}.top3.long .brand-t{font-size:15px!important;letter-spacing:-.6px}}
+@media (max-width:318px){.top3 .brand3 .logo3,.top3.long .brand3 .logo3{height:30px!important;border-radius:8px}}   /* 글자를 크게 확대한 휴대폰: 48픽셀 이하 자리라 나무만 있는 작은 아이콘 */
+@media (min-width:900px){.brand3{padding:8px 18px 8px 12px}.top3 .brand3 .logo3,.top3.long .brand3 .logo3{height:104px!important}.top3{align-items:flex-start!important}}
 </style>
 <!-- 208i(피트 HYO-033): 통계 스크립트는 이 화면에서 직접 돌리지 않고, 저장 칸에 닿을 수 없는 격리 틀(sandbox iframe) 안에서만 돌린다 — gcFrame() -->
 </head>
@@ -1192,8 +1198,8 @@ const HEART_DOODLE = `<svg class="doodle-heart" viewBox="0 0 64 56" width="52" h
 const LEAF_DOODLE = `<svg class="doodle-leaf" viewBox="0 0 90 90" width="86" height="86" fill="none" aria-hidden="true"><path d="M62 10 C44 14 36 30 40 50 C58 46 68 30 62 10 Z" fill="#F3D9A6" opacity=".85"/><path d="M84 36 C68 34 54 46 52 64 C70 66 84 54 84 36 Z" fill="#F0C98A" opacity=".8"/><path d="M40 50 C44 64 52 76 66 86" stroke="#E2B06A" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg>`;
 function topBarV3() {
   return `<div class="top3${"{{name}}".length > 3 ? " long" : ""}">
-      <div class="brand3"><img class="logo3" src="assets/brand/logo-symbol.png" width="44" height="39" alt="효숲 로고" decoding="async">
-      <div style="min-width:0;line-height:1.1"><div class="brand-t brand-round${"{{name}}".length > 3 ? " long" : ""}" style="white-space:nowrap">효숲 <span style="color:var(--orange-ink)">{{name}}</span></div><svg class="brand-under" viewBox="0 0 120 10" width="110" height="9" aria-hidden="true"><path d="M2 7 C30 1 60 1 118 6" stroke="#F3B48A" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></div></div>
+      <div class="brand3"><picture><source media="(max-width:318px)" srcset="favicon-48.png" width="48" height="48"><source media="(min-width:900px)" srcset="assets/brand/logo-full.webp" width="640" height="306"><img class="logo3" src="assets/brand/logo-top.webp" width="99" height="36" alt="효숲 로고" decoding="async"></picture>
+      <div style="min-width:0;line-height:1.1"><div class="brand-t brand-round${"{{name}}".length > 3 ? " long" : ""}" style="white-space:nowrap"><span class="vh">효숲 </span><span style="color:var(--orange-ink)">{{name}}</span></div><svg class="brand-under" viewBox="0 0 120 10" width="110" height="9" aria-hidden="true"><path d="M2 7 C30 1 60 1 118 6" stroke="#F3B48A" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></div></div>
       <button class="chip glass" aria-label="지인에게 알려주기" title="지인에게 알려주기" style="flex:0 0 auto;width:44px;height:44px;padding:0;justify-content:center;color:var(--navy)" onclick="shareApp()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
       <button class="chip glass topbar-region" style="flex:0 0 auto;font-size:12px;padding:0 12px;height:44px;color:var(--navy)" onclick="go('region')">${icon.pin} ${esc(regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", "").replace(/^대전 /, ""))} · ${levelLabel()} ▾</button></div>`;   // 2026-11-09: 지역 버튼은 '동구 · 초등'처럼 짧게(확정 원본 '유성 · 초등'과 같은 꼴) — 상단 이름이 잘리지 않게
 }
@@ -2950,7 +2956,7 @@ function viewAbout() {
 {{#else}}
     ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 효숲 팀이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>학교 일정과 학원 정보</b>를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
 {{/if}}
-    ${sec("효숲 이야기", `<b>효(孝)</b> — 부모와 어르신을 아끼고 섬기는 마음이에요.<br><b>숲</b> — 나무 한 그루가 아니라 여러 그루가 함께 자라는 곳이에요.<br>그래서 <b>효숲</b>은 어르신·부모·아이 세 세대가 서로 기대어 함께 자라는 숲이라는 뜻이에요. 로고의 세 그루 나무도 세 세대를 나타내요. 영문 이름은 Hyo Forest예요.`)}${"" /* 155: 03 전달 메모 v2의 이름 뜻(대표 확정). 소개 문구 초안은 대표 확정 전이라 넣지 않음 */}
+    ${sec("효숲 이야기", `<b>효(孝)</b> — 부모와 어르신을 아끼고 섬기는 마음이에요.<br><b>숲</b> — 나무 한 그루가 아니라 여러 그루가 함께 자라는 곳이에요.<br>그래서 <b>효숲</b>은 어르신·부모·아이 세 세대가 서로 기대어 함께 자라는 숲이라는 뜻이에요. 로고의 큰 나무는 우리 가족을 품는 숲을, 나무 아래 네 사람은 손잡고 함께 걷는 가족을 나타내요. 영문 이름은 Hyo Forest예요.`)}${"" /* 155: 03 전달 메모 v2의 이름 뜻(대표 확정). 소개 문구 초안은 대표 확정 전이라 넣지 않음 */}
     ${sec("무료로 운영해요", li(["모든 기능을 <b>무료</b>로 제공해요. 회원가입이나 결제가 없어요.", "{{f.sgg}}청, 교육청 등 <b>공공기관이 운영하는 서비스가 아니에요.</b> 개인이 공공 자료를 모아 보여 드리는 서비스예요."]))}
     ${sec("개인정보를 묻지 않아요", `회원가입이 없고, 이름·전화번호·이메일·주소를 <b>묻지 않아요.</b><br>문의하기를 보내면 처리를 위해 <b>문의 종류·적은 글·보낸 구와 화면 이름·접수와 처리 시각</b>만 보관해요. 처리 여부와 상관없이 접수 180일 뒤에 지워요.<br>같은 곳에서 문의를 너무 많이 보내는 것을 막으려고, 접속 주소(IP)를 알아볼 수 없게 바꾼 값을 보관하고, 하루가 지나면 지울 대상이 돼요.<br>기한이 지난 기록은 다음 문의가 접수되거나 관리자가 접수함을 열 때 지워지므로, 실제로 지워지는 날은 조금 늦을 수 있어요. <b>문의 글에는 개인정보를 적지 말아 주세요.</b>`)}
     ${sec("어떤 정보를 어디에, 무엇에 쓰나요", [

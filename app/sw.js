@@ -1,12 +1,12 @@
 // 아이랑 {{name}} - 오프라인 지원
 {{#if yongin}}
-const CACHE = "edu-app-v87";
+const CACHE = "edu-app-v88";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 {{#elif suwon}}
-const CACHE = "{{key}}-app-v50";
+const CACHE = "{{key}}-app-v51";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 {{#else}}
-const CACHE = "{{key}}-app-v19";   /* 202: B안(아이 정보 쉼) 반영 — 예전 저장본(아이 입력이 열린 화면)을 지우도록 판 올림 */
+const CACHE = "{{key}}-app-v20";   /* 202: B안(아이 정보 쉼) 반영 — 예전 저장본(아이 입력이 열린 화면)을 지우도록 판 올림 */
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 {{/if}}
 
