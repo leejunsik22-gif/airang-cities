@@ -76,6 +76,10 @@ def ranked(**filters):
                                    "link": (d.get("bookDtlUrl") or "").strip(), "isbn": isbn, "loans": 0}
             b["loans"] += num(d.get("loan_count"))
         time.sleep(0.4)
+    if not merged and os.environ.get("BOOKS_SIDO_FALLBACK", "") != "1" and any(lib4.GU.values()):
+        # 278 v2(피트): 구 코드가 있는 지역(대전 5개 구)은 구 조회가 실패해도 시도 전체 목록으로 대신하지 않는다 — 대전 전체가 '유성구'처럼 보이는 것 방지. 지난 목록 유지(기준일 그대로)로 넘어감
+        print("  구 조회 실패 — 시도 전체로 대신하지 않음")
+        return []
     if not merged:   # 세부지역 코드가 없거나 비면 시도 전체 인기 도서 (예: 인천 미추홀구)
         try:
             resp = lib4.call("loanItemSrch", startDt=start.isoformat(), endDt=end.isoformat(), region=lib4.REGION, pageNo=1, pageSize=PER_GU, **filters)
@@ -111,7 +115,7 @@ def main():
         raise SystemExit("LIB_KEY가 없습니다. data4library.kr 에서 인증키를 받아 저장소 Secrets에 LIB_KEY로 넣어 주세요.")
     plan = [
         ("kids", "초등 인기 도서", AREA + " 공공도서관 · 초등(8~13세) 대출 · 최근 1달", dict(from_age=8, to_age=13)),
-        ("teen", "청소년 인기 도서", AREA + " 공공도서관 · 청소년(14~19세) 대출 · 최근 1달", dict(from_age=14, to_age=19)),
+        # 278 v2(피트 권고 12-24): 청소년 목록은 1위 대출이 3회 수준이라 순위 의미가 약해 우선 뺌
         ("suwon", AREA + " 대출 베스트", AREA + " 공공도서관 · 전 연령 · 최근 1달", {}),
     ]
     old, old_at = {}, ""
