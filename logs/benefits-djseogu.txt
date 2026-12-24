@@ -1,8 +1,15 @@
     (서버 전체 461건, 한 번에 100건)
+    목록 조회 다시 시도 1/2 (Remote end closed connection without response) — 3초 뒤
   나라 혜택 461건 중 아이·가족 106건
     (서버 전체 13건, 한 번에 13건)
   시 혜택 칸: ['aplyMtdNm', 'bizChrDeptNm', 'ctpvNm', 'inqNum', 'intrsThemaNmArray', 'lastModYmd', 'lifeNmArray', 'servDgst', 'servDtlLink', 'servId', 'servNm', 'sggNm', 'sprtCycNm', 'srvPvsnNm', 'trgterIndvdlNmArray']
     (서버 전체 80건, 한 번에 80건)
   대전광역시 단위 혜택 31건(전체 80건 중)
+  상세조회 일시 오류 — 1번 더 WLF00001434 Remote end closed connection without res
+  상세조회 일시 오류 — 1번 더 WLF00004788 Remote end closed connection without res
+  상세조회 실패 WLF00004788 Remote end closed connection without response
+  상세조회 일시 오류 — 1번 더 WLF00004241 Remote end closed connection without res
+  상세조회 실패 WLF00004241 Remote end closed connection without response
+  구·시 혜택 문의 전화: 상세조회 20회, 채움 15건
   대전서구시 혜택 44건 중 아이·가족 17건
   저장: 74 KB, 123 건

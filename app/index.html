@@ -12,10 +12,10 @@
 {{/if}}
 <meta name="apple-mobile-web-app-title" content="효숲{{name}}">
 <title>효숲 {{name}}</title>
-<meta property="og:title" content="효숲 {{name}}"><meta property="og:description" content="{{name}} 학교 일정·급식·학원·병원을 한곳에서. 무료·가입 없이."><meta property="og:image" content="../entry/img/og-hyoforest.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
+<meta property="og:title" content="효숲 {{name}}"><meta property="og:description" content="{{name}} 학교 일정·급식·학원·병원을 한곳에서. 무료·가입 없이."><meta property="og:image" content="../entry/img/og-hyoforest.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png?v=63">
-<link rel="apple-touch-icon" href="icon-192.png?v=63">
+<link rel="icon" href="favicon-48.png?v=64">
+<link rel="apple-touch-icon" href="icon-192.png?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Gothic+A1:wght@800&display=swap">
 <style>
@@ -500,6 +500,12 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 .svc-h2{margin-top:12px;font-size:13px;font-weight:800;color:var(--muted)}.svc-h2 small{font-weight:500;margin-left:4px}
 .svc-soon{display:inline-flex;align-items:center;font-size:12.5px;color:var(--muted);background:var(--ivory-2);border-radius:10px;padding:0 10px;min-height:30px}
 @media (min-width:700px){.topscape .img-tag{right:max(14px,calc(50% - 410px));white-space:nowrap;max-width:calc(100% - 28px)}}   /* 2026-11-09: 넓은 PC에서 AI 표기가 화면 오른쪽 끝에서 잘리던 것 → 본문(820px) 오른쪽 끝에 맞춤 */
+/* 새 효숲 로고(2026-12-23 대표 확정): 휴대폰 윗줄 = 가로 단순형, PC(폭 900 이상) 첫 화면 = 전체형을 줄여서 한 번. '효숲' 글자는 로고 안에 있어 옆에는 지역 이름만 */
+.vh{font-size:0}   /* 로고 그림에 효숲 글자가 있어 눈에는 겹쳐 보이지 않게 하고, 읽어 주기·이름 확인용으로만 남김 */
+.top3 .brand3 .logo3{width:auto!important;height:36px!important}.brand3 picture{display:block;flex:0 0 auto}.brand3 .brand-under{width:0!important;min-width:100%}
+@media (max-width:374px){.top3 .brand3 .logo3{height:32px!important}}@media (max-width:430px){.top3.long .brand3 .logo3{height:32px!important}}@media (max-width:352px){.top3 .brand3 .logo3{height:26px!important}.top3.long .brand3 .logo3{height:22px!important}.top3.long .brand-t{font-size:15px!important;letter-spacing:-.6px}}
+@media (max-width:318px){.top3 .brand3 .logo3,.top3.long .brand3 .logo3{height:30px!important;border-radius:8px}}   /* 글자를 크게 확대한 휴대폰: 48픽셀 이하 자리라 나무만 있는 작은 아이콘 */
+@media (min-width:900px){.brand3{padding:8px 18px 8px 12px}.top3 .brand3 .logo3,.top3.long .brand3 .logo3{height:104px!important}.top3{align-items:flex-start!important}}
 </style>
 <!-- 208i(피트 HYO-033): 통계 스크립트는 이 화면에서 직접 돌리지 않고, 저장 칸에 닿을 수 없는 격리 틀(sandbox iframe) 안에서만 돌린다 — gcFrame() -->
 </head>
@@ -886,6 +892,8 @@ function acaTel(t) {
   if (!f) return "";   /* 9자리 이하·이 시·도가 아닌 지역번호 등: 원자료 오류일 수 있어 전화 칸을 숨김 */
   return `<a href="tel:${d}">${f}</a>`;
 }
+/* 276 v6(피트): 최근 수집에 안 들어와 이전 자료로 보여 주는 도서관은 마지막 확인일 표시 */
+function libSeen(l) { return l && l.carried && l.seen_at ? " · 마지막 확인 " + esc(l.seen_at) : ""; }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 
@@ -1192,8 +1200,8 @@ const HEART_DOODLE = `<svg class="doodle-heart" viewBox="0 0 64 56" width="52" h
 const LEAF_DOODLE = `<svg class="doodle-leaf" viewBox="0 0 90 90" width="86" height="86" fill="none" aria-hidden="true"><path d="M62 10 C44 14 36 30 40 50 C58 46 68 30 62 10 Z" fill="#F3D9A6" opacity=".85"/><path d="M84 36 C68 34 54 46 52 64 C70 66 84 54 84 36 Z" fill="#F0C98A" opacity=".8"/><path d="M40 50 C44 64 52 76 66 86" stroke="#E2B06A" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg>`;
 function topBarV3() {
   return `<div class="top3${"{{name}}".length > 3 ? " long" : ""}">
-      <div class="brand3"><img class="logo3" src="assets/brand/logo-symbol.png" width="44" height="39" alt="효숲 로고" decoding="async">
-      <div style="min-width:0;line-height:1.1"><div class="brand-t brand-round${"{{name}}".length > 3 ? " long" : ""}" style="white-space:nowrap">효숲 <span style="color:var(--orange-ink)">{{name}}</span></div><svg class="brand-under" viewBox="0 0 120 10" width="110" height="9" aria-hidden="true"><path d="M2 7 C30 1 60 1 118 6" stroke="#F3B48A" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></div></div>
+      <div class="brand3"><picture><source media="(max-width:318px)" srcset="favicon-48.png" width="48" height="48"><source media="(min-width:900px)" srcset="assets/brand/logo-full.webp" width="640" height="306"><img class="logo3" src="assets/brand/logo-top.webp" width="99" height="36" alt="효숲 로고" decoding="async"></picture>
+      <div style="min-width:0;line-height:1.1"><div class="brand-t brand-round${"{{name}}".length > 3 ? " long" : ""}" style="white-space:nowrap"><span class="vh">효숲 </span><span style="color:var(--orange-ink)">{{name}}</span></div><svg class="brand-under" viewBox="0 0 120 10" width="110" height="9" aria-hidden="true"><path d="M2 7 C30 1 60 1 118 6" stroke="#F3B48A" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></div></div>
       <button class="chip glass" aria-label="지인에게 알려주기" title="지인에게 알려주기" style="flex:0 0 auto;width:44px;height:44px;padding:0;justify-content:center;color:var(--navy)" onclick="shareApp()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
       <button class="chip glass topbar-region" style="flex:0 0 auto;font-size:12px;padding:0 12px;height:44px;color:var(--navy)" onclick="go('region')">${icon.pin} ${esc(regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", "").replace(/^대전 /, ""))} · ${levelLabel()} ▾</button></div>`;   // 2026-11-09: 지역 버튼은 '동구 · 초등'처럼 짧게(확정 원본 '유성 · 초등'과 같은 꼴) — 상단 이름이 잘리지 않게
 }
@@ -1460,13 +1468,21 @@ function homeToday(ks) {
     const w = WEATHER.now;
     rows.push(wxBlock(w));
   }
-  if (ks.length && MEALS) {
-    const seen = new Set(), lines = [];
-    ks.forEach(k => { const sc = kidSchool(k); if (!sc || seen.has(sc.code)) return; seen.add(sc.code);
-      const day = schoolMeals(sc.code).filter(m => m[0] === t); const m = day.find(x => x[1] === "중식") || day[0];
-      lines.push(`${ks.length > 1 ? `<b>${esc(k.name)}</b> ` : ""}${m ? esc(m[2].slice(0, 2).map(d => d[0].replace(/\(.*?\)/g, "")).join(", ")) + (m[2].length > 2 ? " 외" : "") : `<span style="color:var(--muted)">오늘은 급식이 없어요</span>`}`);
-      const bad = m ? m[2].filter(d => alHit(d[1], k.al).length) : [];
-      if (bad.length) lines.push(`<span style="color:#B42318;font-weight:700">⚠️ ${ks.length > 1 ? esc(k.name) + " · " : ""}${[...new Set(bad.flatMap(d => alHit(d[1], k.al)))].sort((a, b) => a - b).map(n => ALLERGY[n]).join("·")} 든 메뉴: ${esc(bad.map(d => d[0].replace(/\(.*?\)/g, "")).join(", "))}</span>`); });
+  if (ks.length) {
+    /* 272 v2(피트 3c2ede 필수 보완): ① 같은 학교 형제자매도 아이마다 경고 ② 다른 끼니 같은 음식 번호로만 걸리면 '확인 필요'로 따로 ③ 자료 없음·공개 보류면 '정보 확인 불가' */
+    const mealsOk = MEALS && !gated("meals"), seen = new Set(), lines = [];
+    ks.forEach(k => { const sc = kidSchool(k); if (!sc) return;
+      const has = mealsOk && mealsHas(sc.code);
+      const day = has ? schoolMeals(sc.code).filter(m => m[0] === t) : []; const m = day.find(x => x[1] === "중식") || day[0];
+      if (!seen.has(sc.code)) { seen.add(sc.code);
+        lines.push(`${ks.length > 1 ? `<b>${esc(ks.filter(x => kidSchool(x) && kidSchool(x).code === sc.code).map(x => x.name).join("·"))}</b> ` : ""}${!has ? `<span style="color:#B54708;font-weight:700">급식 정보 확인 불가</span> <span style="color:var(--muted)">(자료를 받지 못했거나 공개 보류 — 학교 식단표를 확인해 주세요)</span>` : m ? esc(m[2].slice(0, 2).map(d => d[0].replace(/\(.*?\)/g, "")).join(", ")) + (m[2].length > 2 ? " 외" : "") : `<span style="color:var(--muted)">오늘은 급식이 없어요</span>`}`); }
+      if (!has || !day.length || !(k.al && k.al.length)) return;
+      const mp = dayAlMap(day), several = day.length > 1, own = [], extra = [];
+      day.slice().sort((x, y) => (MEAL_ORDER[x[1]] ?? 9) - (MEAL_ORDER[y[1]] ?? 9)).forEach(mm => (mm[2] || []).forEach(d => { const sp = alSplit(mp, d[0], d[1], k.al), nm = (several ? mm[1] + " " : "") + d[0].replace(/\(.*?\)/g, "");
+        if (sp.own.length) own.push({ n: nm, h: sp.own }); else if (sp.extra.length) extra.push({ n: nm, h: sp.extra }); }));
+      const who = ks.length > 1 ? esc(k.name) + " · " : "", names = arr => [...new Set(arr.flatMap(d => d.h))].sort((a, b) => a - b).map(n => ALLERGY[n]).join("·");
+      if (own.length) lines.push(`<span style="color:#B42318;font-weight:700">⚠️ ${who}${names(own)} 든 메뉴: ${esc([...new Set(own.map(d => d.n))].join(", "))}</span>`);
+      if (extra.length) lines.push(`<span style="color:#B54708;font-weight:700">⚠️ ${who}확인 필요: ${esc([...new Set(extra.map(d => d.n))].join(", "))}</span> <span style="color:var(--muted);font-size:12px">(이 끼니 식단표엔 번호가 없지만 같은 날 다른 끼니의 같은 음식에 ${names(extra)} 표시)</span>`); });
     if (lines.length) rows.push(row("🍚", "오늘 급식", lines.join("<br>"), ks.length === 1 && kidSchool(ks[0]) ? `go('school/${kidSchool(ks[0]).code}')` : ""));
   }
   if (ks.length) {
@@ -1491,6 +1507,7 @@ function homeToday(ks) {
 // ---------- 급식 ----------
 const ALLERGY = ["", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
 function todayYmd() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function mealsHas(code) { /* 272 v3(피트 재검수): 학교 자료값이 비었거나(빈 목록·null) 없으면 '확인 불가' — '급식이 없어요'로 보이지 않게 */ const v = MEALS && MEALS.schools ? MEALS.schools[code] : null; return Array.isArray(v) && v.length > 0; }
 function schoolMeals(code) { const t = todayYmd(); return ((MEALS && MEALS.schools && MEALS.schools[code]) || []).filter(m => m[0] >= t); }
 function nextLunch(code) { const ms = schoolMeals(code); if (!ms.length) return null; const day = ms[0][0]; const same = ms.filter(m => m[0] === day); return { day, meal: same.find(m => m[1] === "중식") || same[0], all: same }; }
 {{#if yongin}}
@@ -1499,6 +1516,14 @@ function jsq(v) { return esc(String(v ?? "").replace(/\\/g, "\\\\").replace(/'/g
 {{/if}}
 function alNames(a) { return String(a || "").split(/[.,\s]+/).map(Number).filter(n => ALLERGY[n]).map(n => ALLERGY[n]); }
 function alHit(a, al) { if (!al || !al.length) return []; return String(a || "").split(/[.,\s]+/).map(Number).filter(n => al.includes(n)); }
+/* 272(08 마케팅실 요청 12-23): 같은 날 여러 끼니(조식·중식·석식)에 같은 이름 음식이 있고 알레르기 번호가 다르면 번호를 모두 합쳐서 확인 */
+const dishKey = n => String(n || "").replace(/\(.*?\)/g, "").replace(/[\s*·]/g, "").trim();
+function dayAlMap(list) { const mp = new Map(); (list || []).forEach(m => (m[2] || []).forEach(([n, a]) => { const k = dishKey(n), st = mp.get(k) || new Set();
+  String(a || "").split(/[.,\s]+/).map(Number).filter(x => x > 0 && x < ALLERGY.length).forEach(x => st.add(x)); mp.set(k, st); })); return mp; }
+function unionA(mp, n, a) { const st = mp && mp.get(dishKey(n)); return st && st.size ? [...st].sort((x, y) => x - y).join(".") : (a || ""); }
+/* 272 v2: 그 끼니 식단표 번호(own)와, 같은 날 다른 끼니 같은 음식에서만 나온 번호(extra)를 나눔 — extra 는 공식 번호처럼 보이지 않게 "확인 필요"로 */
+function alSplit(mp, n, a, al) { const own = alHit(a, al), all = alHit(unionA(mp, n, a), al); return { own, extra: all.filter(x => !own.includes(x)) }; }
+const MEAL_ORDER = { "조식": 0, "중식": 1, "석식": 2 };
 function kidsAl(list) { return AL_OFF ? [] : [...new Set([...list.flatMap(k => k.al || []), ...myAl()])]; }
 /* 205(2026-12-12 대표 승인·HYO-022 v2): 아이 이름·학교 없이 '알레르기 번호'만 이 휴대폰에 저장(edu.al). 서버·통계로 보내지 않음. 처음 쓸 때 안내 확인(edu.alOk) */
 function myAl() { if (AL_OFF || AL_DEVICE_OFF) return []; try { const a = JSON.parse(store("edu.al") || "[]"); return Array.isArray(a) ? a.map(Number).filter(n => n >= 1 && n <= 19) : []; } catch (e) { return []; } }
@@ -1520,14 +1545,25 @@ function alClear() {   /* 208e(d3cbb8): 지우기에 실패하면 '지웠어요'
   let ok = true;
   try { localStorage.removeItem(NS + "edu.al"); localStorage.removeItem(NS + "edu.alOk"); ok = localStorage.getItem(NS + "edu.al") === null && localStorage.getItem(NS + "edu.alOk") === null; } catch (e) { ok = false; }
   closeSheet(); toast(ok ? "이 휴대폰에서 지웠어요" : "지우지 못했어요. 브라우저 설정에서 이 사이트 데이터를 지워 주세요"); render(); }
-function dishTap(ev, n, a) { ev.stopPropagation(); const names = alNames(a); toast(names.length ? `${n} · 식단표 표시: ${names.join(", ")}` : `${n} · 식단표에 알레르기 번호 표시 없음(안전 보증 아님)`); }
-function dishList(ds, small, al) { return ds.map(([n, a]) => { const hit = alHit(a, al);
-  return `<span onclick="dishTap(event,'${jsq(n)}','${jsq(a || "")}')" style="display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:12px;cursor:pointer;background:${hit.length ? "#FFECEC" : "var(--ground, #F4F5FB)"};${hit.length ? "box-shadow:inset 0 0 0 1.5px #F2A3A3;color:#B42318;" : ""}font-size:${small ? 12 : 13}px;font-weight:600">${hit.length ? "⚠️ " : ""}${esc(n)}${a ? `<sup style="font-size:9px;color:${hit.length ? "#B42318" : "var(--muted)"};font-weight:${hit.length ? 800 : 500};margin-left:2px">${esc(a)}</sup>` : ""}</span>`; }).join(""); }
+function dishTap(ev, n, a, ux) { ev.stopPropagation(); const names = alNames(a), extra = ux ? alNames(ux).filter(x => !names.includes(x)) : []; toast((names.length ? `${n} · 식단표 표시: ${names.join(", ")}` : `${n} · 이 끼니 식단표에 알레르기 번호 표시 없음(안전 보증 아님)`) + (extra.length ? ` · 확인 필요: 같은 날 다른 끼니의 같은 음식에 ${extra.join(", ")} 표시` : "")); }
+function dishList(ds, small, al, mp) { return ds.map(([n, a0]) => { const a = a0 || "", sp = mp ? alSplit(mp, n, a, al) : { own: alHit(a, al), extra: [] }, hit = sp.own, ex = sp.extra;   /* 272 v2: 번호는 그 끼니 식단표 그대로, 다른 끼니 같은 음식 번호로만 걸리면 주황 '확인 필요' */
+  const ux = mp ? unionA(mp, n, a) : a, warn = hit.length ? "red" : ex.length ? "amber" : "";
+  return `<span onclick="dishTap(event,'${jsq(n)}','${jsq(a)}','${jsq(ex.length ? ux : "")}')" style="display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:12px;cursor:pointer;background:${warn === "red" ? "#FFECEC" : warn === "amber" ? "#FFF4E5" : "var(--ground, #F4F5FB)"};${warn === "red" ? "box-shadow:inset 0 0 0 1.5px #F2A3A3;color:#B42318;" : warn === "amber" ? "box-shadow:inset 0 0 0 1.5px #F5C27A;color:#B54708;" : ""}font-size:${small ? 12 : 13}px;font-weight:600">${warn ? "⚠️ " : ""}${esc(n)}${a ? `<sup style="font-size:9px;color:${hit.length ? "#B42318" : "var(--muted)"};font-weight:${hit.length ? 800 : 500};margin-left:2px">${esc(a)}</sup>` : ""}${ex.length && !hit.length ? `<sup style="font-size:9px;color:#B54708;font-weight:800;margin-left:2px">확인</sup>` : ""}</span>`; }).join(""); }
 function alLegend(al, kidId) { if (AL_OFF) al = [];   /* 208i: 고르기 링크는 아이 정보 화면으로 */   /* 208e: 꺼짐 — 등록 항목·고르기 링크 없음, 공통 안내만 */
   return `<p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 2px">작은 숫자는 학교 식단표에 적힌 알레르기 번호예요. <b>메뉴를 누르면</b> 번호 뜻이 보여요.${al && al.length ? ` <span style="color:#B42318;font-weight:700">⚠ 표시: 등록한 항목(${al.map(n => ALLERGY[n]).join("·")})이 학교 식단표에 표시돼 있어요.</span>` : ""}${AL_OFF || KID_OFF ? "" : ` <a href="javascript:void 0" onclick="event.stopPropagation();go('my')" style="color:var(--indigo);font-weight:700">아이별 알레르기 ${al && al.length ? "바꾸기" : "고르기"} ›</a>`}</p><p class="al-warn" style="font-size:11.5px;color:#7A4B00;background:#FFF6E5;border-radius:10px;padding:7px 10px;line-height:1.6;margin:6px 0 2px">표시가 없어도 안전하다는 뜻은 아니에요. 재료 변경이나 조리 중 섞임 여부는 식사 전 학교·영양교사에게 확인하세요.</p>`; }
 function dayLabel(ymd) { const t = todayYmd(); if (ymd === t) return "오늘"; const d = new Date(ymd + "T00:00:00"), n = new Date(t + "T00:00:00"); if ((d - n) / 864e5 === 1) return "내일"; return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; }
+/* 272: 카드에는 점심 메뉴를 보여 주되, 같은 날 조식·석식에 등록 항목이 있으면 아래에 따로 경고 */
+function otherMealsWarn(nl, al) { if (!al || !al.length || !nl || !nl.all) return ""; const mp = dayAlMap(nl.all), out = [], chk = [];
+  nl.all.filter(m => m !== nl.meal).sort((x, y) => (MEAL_ORDER[x[1]] ?? 9) - (MEAL_ORDER[y[1]] ?? 9)).forEach(m => { const own = [], ex = [];
+    (m[2] || []).forEach(d => { const sp = alSplit(mp, d[0], d[1], al); if (sp.own.length) own.push([d, sp.own]); else if (sp.extra.length) ex.push([d, sp.extra]); });
+    const fmt = arr => `${esc(m[1])}: ${esc(arr.map(([d]) => d[0].replace(/\(.*?\)/g, "")).join(", "))} (${[...new Set(arr.flatMap(([, h]) => h))].sort((a, b) => a - b).map(n => ALLERGY[n]).join("·")})`;
+    if (own.length) out.push(fmt(own)); if (ex.length) chk.push(fmt(ex)); });
+  return (out.length ? `<div style="margin-top:4px;font-size:12.5px;line-height:1.5;color:#B42318;font-weight:700">⚠️ 같은 날 ${out.join(" · ")}</div>` : "")
+    + (chk.length ? `<div style="margin-top:4px;font-size:12.5px;line-height:1.5;color:#B54708;font-weight:700">⚠️ 확인 필요(그 끼니 식단표엔 번호 없음, 다른 끼니 같은 음식에 표시): ${chk.join(" · ")}</div>` : ""); }
 function homeMeals(ks) {
-  if (!MEALS || gated("meals")) return "";   // 공식 원문 확인 전(보류)이면 급식 카드 숨김
+  if (!MEALS || gated("meals")) {   /* 272 v2: 자료 없음·보류일 때 알레르기를 등록한 아이가 있으면 숨기지 않고 '확인 불가'로 알림 */
+    if (!kidsAl(ks).length || !ks.some(k => kidSchool(k))) return "";
+    return `<section class="section"><div class="sec-head"><h2>🍚 우리 아이 급식</h2></div><div class="lift card-pad"><div style="font-size:13.5px;color:#B54708;font-weight:700">급식 정보 확인 불가</div><div style="font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:4px">지금 급식 자료를 받지 못했거나 공개 보류 중이에요. 알레르기는 학교 식단표로 꼭 확인해 주세요.</div></div></section>`; }
   const seen = new Set(), cards = [];
   for (const k of ks) {
     const sc = kidSchool(k); if (!sc || seen.has(sc.code)) continue; seen.add(sc.code);
@@ -1540,7 +1576,7 @@ function homeMeals(ks) {
 {{/if}}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div style="min-width:0">${ks.length > 1 ? who : ""}<b style="font-size:14px">${esc(sc.name)}</b></div>
       <span style="font-size:12px;color:var(--muted);white-space:nowrap">${nl ? esc(dayLabel(nl.day)) + (nl.meal[3] ? " · " + esc(nl.meal[3]) + "kcal" : "") : ""} ›</span></div>
-      ${nl ? dishList(nl.meal[2], false, kidsAl(ks.filter(x => x.code === sc.code))) : `<div style="font-size:13px;color:var(--muted)">이번 주 등록된 급식이 없어요 (방학이거나 아직 올라오지 않았어요)</div>`}</div>`);
+      ${nl ? dishList(nl.meal[2], false, kidsAl(ks.filter(x => x.code === sc.code)), dayAlMap(nl.all)) + otherMealsWarn(nl, kidsAl(ks.filter(x => x.code === sc.code))) : (mealsHas(sc.code) ? `<div style="font-size:13px;color:var(--muted)">이번 주 등록된 급식이 없어요 (방학이거나 아직 올라오지 않았어요)</div>` : `<div style="font-size:13px;color:#B54708;font-weight:700">급식 정보 확인 불가 <span style="font-weight:500;color:var(--muted)">(이 학교 자료를 받지 못했어요 — 학교 식단표를 확인해 주세요)</span></div>`)}</div>`);
     if (cards.length >= 3) break;
   }
   if (!cards.length) return "";
@@ -1553,8 +1589,8 @@ function schoolMealsSection(code) {
   const days = [...new Set(ms.map(m => m[0]))].slice(0, 5);
   const body = days.length ? days.map(day => { const list = ms.filter(m => m[0] === day);
       return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font-weight:800;font-size:14px;margin-bottom:8px">${esc(dayLabel(day))}${dayLabel(day).length < 4 ? ` <span style="font-weight:500;color:var(--muted);font-size:12px">${esc(mdw(day))}</span>` : ""}</div>
-        ${list.map(m => `${list.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m[1])}${m[3] ? " · " + esc(m[3]) + "kcal" : ""}</div>` : (m[3] ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 6px">${esc(m[3])}kcal</div>` : "")}${dishList(m[2], true, kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)))}`).join("")}</div>`; }).join("")
-    : `<div class="empty">이번 주 등록된 급식이 없어요. 방학이거나 학교가 아직 식단을 올리지 않았어요.</div>`;
+        ${list.map(m => `${list.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m[1])}${m[3] ? " · " + esc(m[3]) + "kcal" : ""}</div>` : (m[3] ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 6px">${esc(m[3])}kcal</div>` : "")}${dishList(m[2], true, kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), dayAlMap(list))}`).join("")}</div>`; }).join("")
+    : (mealsHas(code) ? `<div class="empty">이번 주 등록된 급식이 없어요. 방학이거나 학교가 아직 식단을 올리지 않았어요.</div>` : `<div class="empty" style="color:#B54708">급식 정보 확인 불가 — 이 학교 자료를 받지 못했어요. 알레르기는 학교 식단표로 확인해 주세요.</div>`);   /* 272 v2 */
   return `<section class="section"><div class="sec-head"><h2>🍚 이번 주 급식</h2></div><div class="lift card-pad" style="padding-top:2px">${body}
     ${alLegend(kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), "")}<p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px">${ALLERGY.slice(1).map((a, i) => `${i + 1} ${a}`).join(" · ")}<br>급식 · 나이스 급식식단정보${MEALS && MEALS.updated_at ? " · " + esc(MEALS.updated_at.slice(5, 16)) + " 갱신" : ""}<br>식단은 학교 사정으로 바뀔 수 있어요. 정확한 식단은 학교 공지를 확인하세요.</p></div></section>`;
 }
@@ -1930,7 +1966,7 @@ function libCard(l) {
   return `<div class="lift lib-card" role="button" tabindex="0" style="cursor:pointer" onclick="go('library/${libKey(l)}')" onkeydown="if(event.key==='Enter')go('library/${libKey(l)}')">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div style="display:flex;gap:12px;align-items:center"><span class="tile ${open ? "t-mint" : "t-lilac"}" style="width:42px;height:42px">${icon.book}</span>
-        <div><div style="font-size:16px;font-weight:800">${esc(l.name)}</div><div style="font-size:12px;color:var(--muted)">${esc(l.gu)}</div></div></div>
+        <div><div style="font-size:16px;font-weight:800">${esc(l.name)}</div><div style="font-size:12px;color:var(--muted)">${esc(l.gu)}${libSeen(l)}</div></div></div>
       <span class="pill ${open ? "pill-mint" : "pill-gray"}">${esc(text)}</span></div>
     ${open ? l.rooms.map(roomRow).join("") : ""}
     <div class="btn btn-soft" style="height:40px;font-size:13px">자세히 보기 ›</div>
@@ -1984,7 +2020,7 @@ function roomDetail(r) {
 function libCard(l) {
   const off = closedToday(l);
   return `<button class="school" onclick="go('library/${jsq(libKey(l))}')"><span class="tile ${off ? "t-lilac" : "t-mint"}" style="width:40px;height:40px">${icon.book}</span>
-    <div style="flex:1;min-width:0"><div class="nm">${esc(l.name)}</div><div class="ad">${esc(l.gu)}${l.closed ? " · 휴관 " + esc(l.closed.length > 22 ? l.closed.slice(0, 22) + "…" : l.closed) : ""}</div></div>
+    <div style="flex:1;min-width:0"><div class="nm">${esc(l.name)}</div><div class="ad">${esc(l.gu)}${libSeen(l)}${l.closed ? " · 휴관 " + esc(l.closed.length > 22 ? l.closed.slice(0, 22) + "…" : l.closed) : ""}</div></div>
     <span class="pill ${off ? "pill-gray" : "pill-mint"}" style="white-space:nowrap">${off ? "오늘 휴관일" : "오늘 운영"}</span></button>`;
 {{/if}}
 }
@@ -2021,7 +2057,7 @@ function viewLibraryDetail(key) {
       <div><h1 style="font-size:26px;font-weight:800">${esc(l.name)}</h1><p style="font-size:13px;color:var(--muted);margin-top:4px">{{name}} ${esc(l.gu)}</p></div>
       <span class="pill ${off ? "pill-gray" : "pill-mint"}">${off ? "오늘 휴관일" : "오늘 운영"}</span></div>
     <div class="lift card-pad" style="margin-top:16px">
-      ${row("운영시간", esc(libHours(l.hours)))}${row("휴관일", esc(l.closed))}${row("주소", esc(l.addr))}
+      ${row("운영시간", esc(libHours(l.hours)))}${row("휴관일", esc(l.closed))}${row("주소", esc(l.addr))}${l.carried && l.seen_at ? row("마지막 확인", esc(l.seen_at) + " (최근 수집에 안 들어와 이전 자료를 보여 드려요)") : ""}
       ${row("전화", l.tel ? `<a href="tel:${esc(l.tel)}" style="color:var(--indigo);font-weight:700;text-decoration:none">${esc(l.tel)}</a>` : "")}
       ${row("장서", l.books ? l.books.toLocaleString() + "권" : "")}</div>
     <a class="btn btn-soft" style="width:100%;height:48px;margin-top:18px;font-size:14px" href="${esc(safeUrl(map))}" target="_blank" rel="noopener">지도에서 보기 ↗</a>
@@ -2117,7 +2153,7 @@ function viewBooks() {
   $view.innerHTML = `${libHead("books")}
     <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px">${bookLists().map(chip).join("")}</div>
     <div class="sec-head" style="margin-top:4px"><h2>${esc(cur.title)}</h2></div>
-    <p style="font-size:12px;color:var(--muted);margin:-4px 0 12px">${esc(cur.desc)} · ${esc((BOOKS.updated_at || "").slice(0, 10))} 기준</p>
+    <p style="font-size:12px;color:var(--muted);margin:-4px 0 12px">${esc(cur.desc)} · ${esc((cur.as_of || BOOKS.updated_at || "").slice(0, 10))} 기준${Date.now() - Date.parse((cur.as_of || BOOKS.updated_at || "").slice(0, 10)) > 2 * 864e5 ? ' <span style="color:#B54708">(최근 갱신 실패 — 지난 목록)</span>' : ""}</p>
     <div class="lift" style="padding:4px 0">${cur.books.map(bookRow).join("")}</div>
 {{#if yongin}}
     <div class="foot">책을 누르면 {{f.sgg}}도서관에서 소장 도서관과 대출 가능 여부를 볼 수 있어요.<br>데이터 · {{f.sgg}}도서관 대출베스트 · 도서관 정보나루 (하루 한 번 갱신)</div>`;
@@ -2525,9 +2561,13 @@ function loadKinder() {
 const AGES = [["3", "만3세"], ["4", "만4세"], ["5", "만5세"], ["mix", "혼합"], ["sp", "특수"]];
 function kTotal(o) { return Object.values(o || {}).reduce((a, b) => a + (b || 0), 0); }
 // 나이를 고르면 그 나이 반 + 혼합반(3~5세 함께)을 같이 셈
-function kCap(k, age) { return age ? (k.capBy[age] || 0) + (["3", "4", "5"].includes(age) ? (k.capBy.mix || 0) : 0) : (k.cap || kTotal(k.capBy)); }
-function kKids(k, age) { return age ? (k.kids[age] || 0) + (["3", "4", "5"].includes(age) ? (k.kids.mix || 0) : 0) : kTotal(k.kids); }
-function kLeft(k, age, exact) { return exact ? Math.max(0, (k.capBy[age] || 0) - (k.kids[age] || 0)) : Math.max(0, kCap(k, age) - kKids(k, age)); }
+/* 275(피트 필수 ②): 원문에 값이 없으면 0 이 아니라 null('정보 없음') — 0 은 원문이 0 일 때만 */
+function kN(v) { return typeof v === "number" && isFinite(v) ? v : null; }
+function kSum(o, keys) { /* 275 v3: 하나라도 정보 없음이면 합계도 정보 없음 */ const v = keys.map(x => kN((o || {})[x])); return v.length && !v.includes(null) ? v.reduce((a, b) => a + b, 0) : null; }
+function kCap(k, age) { if (age) return kSum(k.capBy, ["3", "4", "5"].includes(age) ? [age, "mix"] : [age]); return kN(k.cap) || kSum(k.capBy, ["3", "4", "5", "mix", "sp"]); }
+function kKids(k, age) { return age ? kSum(k.kids, ["3", "4", "5"].includes(age) ? [age, "mix"] : [age]) : kSum(k.kids, ["3", "4", "5", "mix", "sp"]); }
+function kLeft(k, age, exact) { const c = exact ? kN((k.capBy || {})[age]) : kCap(k, age), n = exact ? kN((k.kids || {})[age]) : kKids(k, age); return c === null || n === null ? null : Math.max(0, c - n); }
+function kFmt(v) { return v === null || v === undefined ? "정보 없음" : Number(v).toLocaleString(); }
 function kPublic(k) { return /공립|국립/.test(k.type); }
 function kTerm(t) { return t && t.length === 5 ? `${t.slice(0, 4)}년 ${t[4]}차 공시` : ""; }
 function kinFilter() { if (!kinF) { const rg = region(); kinF = { gu: rg.gu || "", dong: "", type: "전체", age: "", q: "" }; } return kinF; }
@@ -2539,24 +2579,25 @@ function viewKinders() {
   const q = f.q.replace(/\s/g, "");
   const list = KINDER.kinders.filter(k => (!f.gu || k.gu === f.gu) && (!f.dong || k.dong === f.dong)
     && (f.type === "전체" || (f.type === "공립" ? kPublic(k) : !kPublic(k)))
-    && (!f.age || kCap(k, f.age) > 0)
+    && (!f.age || (kCap(k, f.age) || 0) > 0)
     && (!q || (k.n + k.addr + k.dong).replace(/\s/g, "").includes(q)))
-    .sort((a, b) => f.age ? kLeft(b, f.age) - kLeft(a, f.age) : 0);
+    .sort((a, b) => f.age ? (kLeft(b, f.age) ?? -1) - (kLeft(a, f.age) ?? -1) : 0);
   const dongs = [...new Set(KINDER.kinders.filter(k => !f.gu || k.gu === f.gu).map(k => k.dong).filter(Boolean))].sort((x, y) => x.localeCompare(y));
   const chip = (label, on, fn) => `<button class="btn ${on ? "btn-3d" : "btn-soft"}" style="height:36px;font-size:13px;padding:0 13px;flex:0 0 auto" onclick="${fn}">${esc(label)}</button>`;
-  const cap = list.reduce((a, k) => a + kCap(k, f.age), 0);
-  const kids = list.reduce((a, k) => a + kKids(k, f.age), 0);
+  const both = list.filter(k => kCap(k, f.age) !== null && kKids(k, f.age) !== null), unk = list.length - both.length;   /* 275: 값 없는 곳은 합계에서 빼고 몇 곳인지 알림 */
+  const cap = both.reduce((a, k) => a + kCap(k, f.age), 0);
+  const kids = both.reduce((a, k) => a + kKids(k, f.age), 0);
   const ageLabel = f.age ? (AGES.find(a => a[0] === f.age) || [])[1] : "";
   const rows = list.slice(0, kinShow).map(k => {
     const left = kLeft(k, f.age), c = kCap(k, f.age);
-    const pct = c ? Math.round((c - left) / c * 100) : 0;
+    const pct = c && left !== null ? Math.round((c - left) / c * 100) : 0;
     const badge = [k.bus && k.bus.yn === "Y" ? "통학버스" : "", k.after && k.after.cls ? "방과후" : ""].filter(Boolean).map(b => `<span class="pill pill-gray" style="font-size:10px;padding:2px 7px">${b}</span>`).join(" ");
 {{#if yongin}}
     return `<button class="school" onclick="go('kinder/${encodeURIComponent(k.id)}')"><span class="pill ${kPublic(k) ? "pill-mint" : "pill-gray"}" style="min-width:44px;text-align:center">${kPublic(k) ? "공립" : "사립"}</span>
 {{#else}}
     return `<button class="school" onclick="go('kinder/${jsq(encodeURIComponent(k.id))}')"><span class="pill ${kPublic(k) ? "pill-mint" : "pill-gray"}" style="min-width:44px;text-align:center">${kPublic(k) ? "공립" : "사립"}</span>
 {{/if}}
-      <div style="flex:1;min-width:0"><div class="nm">${esc(k.n)}</div><div class="ad">${esc(k.dong || k.gu)} · ${ageLabel ? ageLabel + " " : ""}정원 ${c} · <b style="color:${left ? "var(--mint-ink,#13795F)" : "var(--coral-ink)"}">빈자리 ${left}</b> ${badge}</div>
+      <div style="flex:1;min-width:0"><div class="nm">${esc(k.n)}</div><div class="ad">${esc(k.dong || k.gu)} · ${ageLabel ? ageLabel + " " : ""}정원 ${kFmt(c)} · <b style="color:${left === null ? "var(--muted)" : left ? "var(--mint-ink,#13795F)" : "var(--coral-ink)"}">공시 여유 ${left === null ? "—" : left}</b> ${badge}</div>
       <div class="seatbar" style="margin-top:6px;height:6px"><i style="width:${pct}%;background:${pct >= 90 ? "#FF7A59" : pct >= 70 ? "#FFC53D" : "#2FC4A4"}"></i></div></div><span style="color:var(--muted)">›</span></button>`;
   }).join("");
   $view.innerHTML = `${head}
@@ -2564,14 +2605,14 @@ function viewKinders() {
     <div style="display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px">${chip("{{name}} 전체", !f.gu, "pickKinGu('')")}${GUS.map(g => chip(g, f.gu === g, `pickKinGu('${g}')`)).join("")}</div>
     ${f.gu && dongs.length ? `<div style="padding:6px 2px 4px"><select id="kindong" class="lift" style="width:100%;height:44px;border:0;border-radius:14px;padding:0 14px;font:inherit;font-size:14px;background:#fff" aria-label="동·읍·면 선택"><option value="">${esc(f.gu)} 전체 동·읍·면</option>${dongs.map(d => `<option value="${esc(d)}" ${d === f.dong ? "selected" : ""}>${esc(d)}</option>`).join("")}</select></div>` : ""}
     <div style="display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px">${["전체", "공립", "사립"].map(t => chip(t, f.type === t, `pickKinType('${t}')`)).join("")}</div>
-    <div style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px">${chip("모든 나이", !f.age, "pickKinAge('')")}${AGES.slice(0, 3).map(([a, l]) => chip(l + " 빈자리", f.age === a, `pickKinAge('${a}')`)).join("")}</div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px">${chip("모든 나이", !f.age, "pickKinAge('')")}${AGES.slice(0, 3).map(([a, l]) => chip(l + " 여유", f.age === a, `pickKinAge('${a}')`)).join("")}</div>
     <div class="lift" style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px">
       <div><div style="font-size:13px;color:var(--muted)">${esc((f.dong || f.gu || "{{f.sgg}}") + (f.type === "전체" ? "" : " " + f.type))}</div><div style="font-size:24px;font-weight:800">${list.length}<span style="font-size:14px;color:var(--muted);font-weight:600">곳</span></div></div>
-      <div style="text-align:right"><div style="font-size:12px;color:var(--muted)">${ageLabel || "전체"} 정원 ${cap.toLocaleString()} · 현원 ${kids.toLocaleString()}</div><div style="font-size:20px;font-weight:800;color:var(--indigo)">빈자리 ${Math.max(0, cap - kids).toLocaleString()}</div></div></div>
+      <div style="text-align:right"><div style="font-size:12px;color:var(--muted)">${ageLabel || "전체"} 공시 정원 ${cap.toLocaleString()} · 현원 ${kids.toLocaleString()}${unk ? ` · 정보 없음 ${unk}곳 제외` : ""}</div><div style="font-size:20px;font-weight:800;color:var(--indigo)">공시 여유 ${Math.max(0, cap - kids).toLocaleString()}</div><div style="font-size:11px;color:var(--muted)">실제 입학 가능 인원이 아니에요</div></div></div>
     <div class="lift list" style="margin-top:14px">${rows || `<div class="empty">조건에 맞는 유치원이 없어요.</div>`}</div>
     ${list.length > kinShow ? `<button class="btn btn-soft" style="width:100%;height:46px;margin-top:12px" onclick="kinMore()">더 보기 (${list.length - kinShow}곳 더)</button>` : ""}
     <a class="btn btn-soft" style="width:100%;height:46px;margin-top:16px;font-size:14px" href="https://www.go-firstschool.go.kr" target="_blank" rel="noopener">유치원 입학 신청 · 처음학교로 ↗</a>
-    <div class="foot">데이터 · ${esc(KINDER.source || "유치원 알리미")} · ${esc(kTerm((KINDER.kinders[0] || {}).term))}<br>빈자리 = 정원 − 현원 (공시 시점 기준이라 지금과 다를 수 있어요)${f.age ? "<br>나이를 고르면 혼합반(만3~5세 함께) 자리도 같이 세요." : ""}</div>`;
+    <div class="foot">데이터 · ${esc(KINDER.source || "유치원 알리미")} · ${esc(kTerm((KINDER.kinders[0] || {}).term))}<br><b>공시 여유 = 공시된 정원 − 현원</b>이에요. <b>실제 입학 가능 인원이 아니며</b> 공시 시점 값이라 지금과 다를 수 있어요. 입학·대기는 처음학교로나 유치원에 직접 확인해 주세요.${f.age ? "<br>나이를 고르면 혼합반(만3~5세 함께) 자리도 같이 세요." : ""}</div>`;
   const qi = document.getElementById("kinq");
   qi.oninput = e => { f.q = e.target.value; kinShow = 40; clearTimeout(qi._t); qi._t = setTimeout(() => { const pos = qi.selectionStart; render(); refocus(document.getElementById("kinq"), pos); }, 350); };
   const ds = document.getElementById("kindong");
@@ -2588,21 +2629,23 @@ function viewKinder(id) {
   if (!k) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">유치원 정보를 찾지 못했어요.</div>`; return; }
   const row = (a, b) => b ? `<div class="row"><span>${a}</span><span class="val" style="text-align:right;max-width:65%">${b}</span></div>` : "";
   const od = k.open && k.open.length === 8 ? `${k.open.slice(0, 4)}.${k.open.slice(4, 6)}.${k.open.slice(6)}` : "";
-  const ageRows = AGES.filter(([a]) => (k.capBy[a] || k.kids[a] || k.cls[a])).map(([a, l]) => `<tr><td>${l}</td><td>${k.cls[a] || 0}</td><td>${k.capBy[a] || 0}</td><td>${k.kids[a] || 0}</td><td><b style="color:${kLeft(k, a, true) ? "#13795F" : "var(--coral-ink)"}">${kLeft(k, a, true)}</b></td></tr>`).join("");
+  const cell = v => kN(v) === null ? `<span style="color:var(--muted)">—</span>` : v;   /* 275: 값 없음은 — */
+  const ageRows = AGES.filter(([a]) => (kN(k.capBy[a]) || kN(k.kids[a]) || kN(k.cls[a]))).map(([a, l]) => { const lf = kLeft(k, a, true); return `<tr><td>${l}</td><td>${cell(k.cls[a])}</td><td>${cell(k.capBy[a])}</td><td>${cell(k.kids[a])}</td><td><b style="color:${lf === null ? "var(--muted)" : lf ? "#13795F" : "var(--coral-ink)"}">${lf === null ? "—" : lf}</b></td></tr>`; }).join("");
   const map = "https://map.naver.com/p/search/" + encodeURIComponent(k.n);
   const hp = k.hp && /^https?:\/\//.test(k.hp) ? k.hp : (k.hp ? "http://" + k.hp : "");
   $view.innerHTML = `${back}
     <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span class="tile ${kPublic(k) ? "t-mint" : "t-lilac"}" style="width:54px;height:54px;font-size:22px;font-weight:800">${esc(k.n[0])}</span>
       <div style="min-width:0"><h1 style="font-size:23px;font-weight:800;line-height:1.3">${esc(k.n)}</h1><p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(k.type)} · ${esc(k.gu)} ${esc(k.dong)}</p></div></div>
     <div class="lift" style="margin-top:18px;padding:16px 18px;display:flex;justify-content:space-around;text-align:center">
-      <div><div style="font-size:12px;color:var(--muted)">정원</div><div style="font-size:22px;font-weight:800">${k.cap || kTotal(k.capBy)}</div></div>
-      <div><div style="font-size:12px;color:var(--muted)">현원</div><div style="font-size:22px;font-weight:800">${kTotal(k.kids)}</div></div>
-      <div><div style="font-size:12px;color:var(--muted)">빈자리</div><div style="font-size:22px;font-weight:800;color:var(--indigo)">${kLeft(k)}</div></div></div>
+      <div><div style="font-size:12px;color:var(--muted)">공시 정원</div><div style="font-size:22px;font-weight:800">${kFmt(kCap(k))}</div></div>
+      <div><div style="font-size:12px;color:var(--muted)">현원</div><div style="font-size:22px;font-weight:800">${kFmt(kKids(k))}</div></div>
+      <div><div style="font-size:12px;color:var(--muted)">공시 여유</div><div style="font-size:22px;font-weight:800;color:var(--indigo)">${kLeft(k) === null ? "—" : kLeft(k)}</div></div></div>
+    <p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin:6px 4px 0">공시 여유는 공시된 정원 − 현원이에요. 실제 입학 가능 인원이 아니에요. 입학·대기는 유치원이나 처음학교로에서 확인해 주세요.</p>
     <section class="section"><div class="sec-head"><h2>나이별 현황</h2></div>
-      <div class="lift" style="padding:8px 14px"><table style="width:100%;border-collapse:collapse;font-size:14px;text-align:center"><thead><tr style="color:var(--muted);font-size:12px"><th style="padding:8px 0;text-align:center">나이</th><th>학급</th><th>정원</th><th>현원</th><th>빈자리</th></tr></thead><tbody>${ageRows || `<tr><td colspan="5" style="padding:12px;color:var(--muted)">정보 없음</td></tr>`}</tbody></table></div></section>
+      <div class="lift" style="padding:8px 14px"><table style="width:100%;border-collapse:collapse;font-size:14px;text-align:center"><thead><tr style="color:var(--muted);font-size:12px"><th style="padding:8px 0;text-align:center">나이</th><th>학급</th><th>정원</th><th>현원</th><th>여유</th></tr></thead><tbody>${ageRows || `<tr><td colspan="5" style="padding:12px;color:var(--muted)">정보 없음</td></tr>`}</tbody></table></div></section>
     <div class="lift card-pad" style="margin-top:14px">
       ${row("운영시간", esc(k.time))}${row("방과후 과정", k.after && k.after.cls ? `${k.after.cls}학급 · ${k.after.kids}명${k.after.time ? " · " + esc(k.after.time) : ""}` : "없음")}
-      ${row("통학버스", k.bus ? (k.bus.yn === "Y" ? `운영 (${k.bus.cnt}대)` : "미운영") : "")}${row("원장", esc(k.head))}${row("개원일", od)}
+      ${row("통학버스", k.bus ? (k.bus.yn === "Y" ? `운영${kN(k.bus.cnt) !== null ? ` (${k.bus.cnt}대)` : ""}` : "미운영") : "")}${row("개원일", od)}
       ${row("주소", esc(k.addr))}${row("전화", k.tel ? `<a href="tel:${esc(k.tel)}">${esc(k.tel)}</a>` : "")}
     </div>
     <div style="display:flex;gap:10px;margin-top:16px">
@@ -2950,7 +2993,7 @@ function viewAbout() {
 {{#else}}
     ${sec("이 서비스는", `{{name}}에 사는 학부모에게 꼭 필요한 정보를 한곳에서 볼 수 있으면 좋겠다는 생각으로, 효숲 팀이 직접 만든 <b>학부모 통합 정보 서비스</b>예요.<br>지금은 <b>학교 일정과 학원 정보</b>를 공공 자료에서 모아 보여 드려요. 다른 정보는 공식 자료 확인을 마친 뒤 차례로 열어요.`)}
 {{/if}}
-    ${sec("효숲 이야기", `<b>효(孝)</b> — 부모와 어르신을 아끼고 섬기는 마음이에요.<br><b>숲</b> — 나무 한 그루가 아니라 여러 그루가 함께 자라는 곳이에요.<br>그래서 <b>효숲</b>은 어르신·부모·아이 세 세대가 서로 기대어 함께 자라는 숲이라는 뜻이에요. 로고의 세 그루 나무도 세 세대를 나타내요. 영문 이름은 Hyo Forest예요.`)}${"" /* 155: 03 전달 메모 v2의 이름 뜻(대표 확정). 소개 문구 초안은 대표 확정 전이라 넣지 않음 */}
+    ${sec("효숲 이야기", `<b>효(孝)</b> — 부모와 어르신을 아끼고 섬기는 마음이에요.<br><b>숲</b> — 나무 한 그루가 아니라 여러 그루가 함께 자라는 곳이에요.<br>그래서 <b>효숲</b>은 어르신·부모·아이 세 세대가 서로 기대어 함께 자라는 숲이라는 뜻이에요. 로고의 큰 나무는 우리 가족을 품는 숲을, 나무 아래 네 사람은 손잡고 함께 걷는 가족을 나타내요. 영문 이름은 Hyo Forest예요.`)}${"" /* 155: 03 전달 메모 v2의 이름 뜻(대표 확정). 소개 문구 초안은 대표 확정 전이라 넣지 않음 */}
     ${sec("무료로 운영해요", li(["모든 기능을 <b>무료</b>로 제공해요. 회원가입이나 결제가 없어요.", "{{f.sgg}}청, 교육청 등 <b>공공기관이 운영하는 서비스가 아니에요.</b> 개인이 공공 자료를 모아 보여 드리는 서비스예요."]))}
     ${sec("개인정보를 묻지 않아요", `회원가입이 없고, 이름·전화번호·이메일·주소를 <b>묻지 않아요.</b><br>문의하기를 보내면 처리를 위해 <b>문의 종류·적은 글·보낸 구와 화면 이름·접수와 처리 시각</b>만 보관해요. 처리 여부와 상관없이 접수 180일 뒤에 지워요.<br>같은 곳에서 문의를 너무 많이 보내는 것을 막으려고, 접속 주소(IP)를 알아볼 수 없게 바꾼 값을 보관하고, 하루가 지나면 지울 대상이 돼요.<br>기한이 지난 기록은 다음 문의가 접수되거나 관리자가 접수함을 열 때 지워지므로, 실제로 지워지는 날은 조금 늦을 수 있어요. <b>문의 글에는 개인정보를 적지 말아 주세요.</b>`)}
     ${sec("어떤 정보를 어디에, 무엇에 쓰나요", [
@@ -3536,10 +3579,16 @@ function bnKidLife() {  // 등록한 아이 학교로 생애주기 (휴대폰 �
   kids().forEach(k => { const sc = kidSchool(k), l = sc ? levelShort(sc) : ""; if (l === "초등") st.add("아동"); else if (l) st.add("청소년"); });
   return st;
 }
+function bnPeriod(x) {  /* 276 v3: 수집본에 있는 날짜만 쓴다(지어내지 않음) — 둘 다: "시작 ~ 끝", 시작만: "시작부터", 끝만: "끝까지", 없음: 줄 없음 */
+  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "";
+  const a = ok(x.start), b = ok(x.end);
+  return a && b ? "사업 기간 · " + a + " ~ " + b : a ? "사업 기간 · " + a + "부터" : b ? "사업 기간 · " + b + "까지" : "";
+}
 function bnCard(x) {
   const tag = (t, bg, c) => `<span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:${bg};color:${c}">${esc(t)}</span>`;
   const who = [...x.life, ...x.tgt].filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
   const tel = (x.tel || "").replace(/[^\d-]/g, "");
+  if (x.link) x = Object.assign({}, x, { link: String(x.link).replace(/&amp;/g, "&") });   /* 276: 옛 수집본의 '&amp;' 이중 표기 링크 바로잡기 */
   return `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><div style="flex:1;display:flex;gap:6px;flex-wrap:wrap">${x.scope === "local" ? tag("우리 구", "var(--city-soft)", "var(--city-ink)") : x.scope === "sido" ? tag("{{f.sidoShort}}시", "#EDF3F0", "#2E5A4B") : tag("나라", "#EEF0F6", "#3A4256")}${x.online ? tag("온라인 신청", "#E6F6EF", "#127A52") : ""}${x.kind ? tag(x.kind, "#F4F2FF", "#5B4FD6") : ""}${x.cyc ? tag(x.cyc, "#F1F3F8", "#5C6478") : ""}</div>${favBtn({ t: "bene", id: x.id || x.n, n: x.n, sub: x.org || "", route: "bene" })}</div>
     <div style="font-size:15.5px;font-weight:800;margin-top:7px;line-height:1.4">${esc(x.n)}</div>
@@ -3547,16 +3596,16 @@ function bnCard(x) {
     ${x.sum ? `<div style="font-size:13px;margin-top:7px;line-height:1.55">${esc(x.sum)}</div>` : ""}
     ${who.length ? `<div style="font-size:12px;color:var(--muted);margin-top:7px">대상 · ${esc(who.join(", "))}</div>` : ""}
     <div style="display:flex;gap:8px;margin-top:11px">${x.link ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener" onclick="trackEvent('혜택-자세히')">자세히 보기 ›</a>` : ""}${tel ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('혜택-전화')">📞 문의</a>` : ""}</div>
-    ${[x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
+    ${[bnPeriod(x), x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
 }
 function viewBene(keepFocus) {
   const city = (BENE && BENE.city) || document.title.split(" | ")[0].replace("효숲 ", "");
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">놓치기 쉬운 혜택</h1>
     <p style="font-size:13px;color:var(--muted);margin-top:4px">임신·출산부터 아이 키우는 집이 신청하면 받을 수 있는 혜택을 모았어요. 일주일마다 새로 받아 와요.</p>
-    <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7DB;color:#7A5A00;font-size:12.5px;line-height:1.55">⚠️ 받을 수 있는지는 소득·나이·거주 기간 같은 조건에 따라 달라요. <b>신청 전에 꼭 담당 기관에 확인해 주세요.</b></div>`;
+    <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7DB;color:#7A5A00;font-size:12.5px;line-height:1.55">⚠️ 받을 수 있는지는 소득·나이·거주 기간 같은 조건에 따라 달라요. <b>신청 전에 꼭 담당 기관에 확인해 주세요.</b><br>자세한 조건·기간은 바뀔 수 있으니 '자세히 보기'(복지로)에서 최신 내용을 확인하세요.</div>`;   /* 276: 복지로 최신 내용 확인 안내 */
   if (!BENE) { loadBene(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">혜택 정보를 불러오는 중이에요…</div>`; return; }
-  const items = BENE.items || [];
+  const items = (BENE.items || []).filter(x => !(x.end && x.end < isoToday()));   /* 276 v2: 시행 종료일이 지난 사업은 숨김(옛 수집본 대비 — 수집기도 뺌) */
   if (!items.length) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">혜택 정보를 준비하고 있어요. 곧 볼 수 있어요.</div>`; return; }
   const kidLife = bnKidLife();
   const cats = ["전체", ...BN_CAT.filter(([l, v]) => v === "kid" ? kidLife.size : items.some(x => [...x.life, ...x.tgt].join(" ").includes(v))).map(([l]) => l)];

@@ -1,8 +1,8 @@
-    (서버 전체 461건, 한 번에 100건)
-  나라 혜택 461건 중 아이·가족 106건
-    (서버 전체 11건, 한 번에 11건)
-  시 혜택 칸: ['bizChrDeptNm', 'ctpvNm', 'inqNum', 'lastModYmd', 'servDgst', 'servDtlLink', 'servId', 'servNm', 'sggNm', 'sprtCycNm', 'srvPvsnNm', 'trgterIndvdlNmArray']
-    (서버 전체 80건, 한 번에 80건)
-  대전광역시 단위 혜택 31건(전체 80건 중)
-  유성시 혜택 42건 중 아이·가족 14건
-  저장: 72 KB, 120 건
+    목록 조회 다시 시도 1/2 (<urlopen error timed out>) — 3초 뒤
+    목록 조회 다시 시도 2/2 (<urlopen error timed out>) — 6초 뒤
+  중앙부처 복지 실패: <urlopen error timed out>
+    목록 조회 다시 시도 1/2 (<urlopen error timed out>) — 3초 뒤
+    목록 조회 다시 시도 2/2 (<urlopen error timed out>) — 6초 뒤
+  지자체 복지(시 혜택) 건너뜀: <urlopen error timed out>
+  나라 혜택: 다른 도시 것을 빌려 씀 대전서구 2026-12-24 19:30
+  저장: 63 KB, 106 건

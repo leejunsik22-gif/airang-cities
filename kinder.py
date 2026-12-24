@@ -54,6 +54,25 @@ def num(v):
         return 0
 
 
+def numN(v):
+    """275(피트 필수 ②): 원문에 값이 없으면 0 이 아니라 None — 앱은 '정보 없음'으로 보여 준다"""
+    s = str(v if v is not None else "").replace(",", "").strip()
+    if s in ("", "null", "None", "-"):
+        return None
+    try:
+        return int(float(s))
+    except Exception:
+        return None
+
+
+def nsum(vals):
+    """275 v3(피트 재검수): 일부라도 값이 없으면 합계도 None(정보 없음) — 부분 합계로 정원·현원을 만들지 않는다"""
+    vals = list(vals)
+    if not vals or any(x is None for x in vals):
+        return None
+    return sum(vals)
+
+
 def clean(v):
     s = " ".join(str(v or "").split())
     return "" if s in ("null", "None", "-") else s
@@ -124,12 +143,12 @@ def main():
                 continue
             addr = clean(g("addr"))
             b, a = bus.get(kc), after.get(kc)
-            cap = {"3": num(g("ag3fpcnt")), "4": num(g("ag4fpcnt")), "5": num(g("ag5fpcnt")),
-                   "mix": num(g("mixfpcnt")), "sp": num(g("spcnfpcnt"))}
-            kids = {"3": num(g("ppcnt3")), "4": num(g("ppcnt4")), "5": num(g("ppcnt5")),
-                    "mix": num(g("mixppcnt")), "sp": num(g("shppcnt"))}
-            cls = {"3": num(g("clcnt3")), "4": num(g("clcnt4")), "5": num(g("clcnt5")),
-                   "mix": num(g("mixclcnt")), "sp": num(g("shclcnt"))}
+            cap = {"3": numN(g("ag3fpcnt")), "4": numN(g("ag4fpcnt")), "5": numN(g("ag5fpcnt")),
+                   "mix": numN(g("mixfpcnt")), "sp": numN(g("spcnfpcnt"))}
+            kids = {"3": numN(g("ppcnt3")), "4": numN(g("ppcnt4")), "5": numN(g("ppcnt5")),
+                    "mix": numN(g("mixppcnt")), "sp": numN(g("shppcnt"))}
+            cls = {"3": numN(g("clcnt3")), "4": numN(g("clcnt4")), "5": numN(g("clcnt5")),
+                   "mix": numN(g("mixclcnt")), "sp": numN(g("shclcnt"))}
             out[kc] = {
                 "id": kc,
                 "n": clean(g("kindername")),
@@ -140,15 +159,15 @@ def main():
                 "tel": clean(g("telno")),
                 "hp": clean(g("hpaddr")),
                 "time": clean(g("opertime")),
-                "head": clean(g("ldgrname")),
+                # 275(피트 필수 ④): 원장 이름(ldgrname)은 화면·공개 파일에 넣지 않는다
                 "open": clean(g("odate")),
-                "cap": num(g("prmstfcnt")) or sum(cap.values()),
+                "cap": numN(g("prmstfcnt")) or nsum(cap.values()),
                 "capBy": cap,
                 "kids": kids,
                 "cls": cls,
                 "lat": clean(g("lttdcdnt")),
                 "lng": clean(g("lngtcdnt")),
-                "bus": {"yn": clean(b("vhcl_oprn_yn")), "cnt": num(b("opra_vhcnt"))} if b else None,
+                "bus": {"yn": clean(b("vhcl_oprn_yn")), "cnt": numN(b("opra_vhcnt"))} if b else None,
                 "after": {"cls": num(a("inor_clcnt")) + num(a("pm_rrgn_clcnt")),
                           "kids": num(a("inor_ptcn_kpcnt")) + num(a("pm_rrgn_ptcn_kpcnt")),
                           "time": clean(a("oper_time"))} if a else None,
@@ -167,7 +186,7 @@ def main():
         types[k["type"]] = types.get(k["type"], 0) + 1
     print(f"유치원 {len(lst)}곳 저장 · 설립유형 {types}")
     for k in lst[:3]:
-        print("  예:", k["n"], k["type"], k["gu"], k["dong"], "정원", k["cap"], "현원", sum(k["kids"].values()), "차량", k["bus"])
+        print("  예:", k["n"], k["type"], k["gu"], k["dong"], "정원", k["cap"], "현원", nsum(k["kids"].values()), "차량", k["bus"])
 
 
 if __name__ == "__main__":
