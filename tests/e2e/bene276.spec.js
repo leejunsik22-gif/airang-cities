@@ -1,0 +1,47 @@
+// 276 혜택 화면(가상 자료) — 복지로 최신 내용 안내, 옛 수집본 '&amp;' 링크 바로잡기, 구 사업 전화 버튼, 글자 확대 때 가로 밀림 없음
+// 혜택은 아직 공개 보류라, 이 시험은 _status·benefits.json 을 가상 자료로 바꿔 화면만 본다(실제 자료·외부 접속 없음).
+const { test, expect } = require("@playwright/test");
+
+test.use({ serviceWorkers: "block" });   // 서비스 워커가 자료 요청을 가로채면 가상 자료(page.route)가 안 먹어 결과가 들쭉날쭉함
+
+async function noOutside(page) { await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()); }
+const BENE = {
+  city: "가상구", updated: "2026-12-24 09:00", src: { nat: true, local: 1 },
+  items: [
+    { id: "WLF_T1", n: "가상 출산장려금", sum: "가상 요약", org: "대전광역시 유성구 가상과", life: ["임신·출산"], tgt: [], theme: [], cyc: "1회성", kind: "현금지급",
+      tel: "042-000-0000", telTxt: "가상과 042-000-0000", online: false, apply: "방문", scope: "local",
+      link: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF_T1&amp;wlfareInfoReldBztpCd=02" },
+    { id: "WLF_T2", n: "가상 나라 혜택", sum: "가상 요약 둘", org: "가상부", life: ["아동"], tgt: [], theme: [], cyc: "년", kind: "", tel: "", telTxt: "", online: true, apply: "", scope: "nat",
+      link: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF_T2&wlfareInfoReldBztpCd=01" },
+  ],
+};
+async function openBene(page) {
+  await noOutside(page);
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "benefits.json": { published: true } } }) }));
+  await page.route(/benefits\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(BENE) }));
+  await page.goto("/yuseong/?t=bene276#bene"); await page.waitForLoadState("networkidle");
+  await expect(page.locator("#view")).toContainText("가상 출산장려금");
+}
+
+test("276 혜택: 복지로 최신 내용 안내 · 링크 '&amp;' 없음 · 구 사업 전화 버튼", async ({ page }) => {
+  await openBene(page);
+  await expect(page.locator("#view")).toContainText("'자세히 보기'(복지로)에서 최신 내용을 확인하세요");
+  const hrefs = await page.locator("#view a", { hasText: "자세히 보기" }).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(hrefs.length).toBe(2);
+  hrefs.forEach((h) => { expect(h).not.toContain("&amp;"); expect(new URL(h).searchParams.get("wlfareInfoReldBztpCd")).toMatch(/^0[12]$/); });
+  await expect(page.locator("#view a[href='tel:042-000-0000']")).toHaveCount(1);
+});
+
+for (const scale of [1.5, 2, 3]) {
+  test(`276 혜택: 글자 ${scale * 100}% 가로 밀림·안내 글 잘림 없음`, async ({ page }) => {
+    await openBene(page);
+    await page.evaluate((z) => { const els = [...document.querySelectorAll("body *")], px = els.map((e) => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => { e.style.fontSize = px[i] * z + "px"; }); }, scale);
+    const r = await page.evaluate(() => {
+      const de = document.documentElement, box = [...document.querySelectorAll("#view div")].find((d) => d.textContent.includes("최신 내용을 확인하세요") && d.children.length <= 3);
+      return { over: de.scrollWidth - de.clientWidth, boxOver: box ? box.scrollWidth - box.clientWidth : -1, boxRight: box ? box.getBoundingClientRect().right - de.clientWidth : 99 };
+    });
+    expect(r.over, "가로 밀림").toBeLessThanOrEqual(2);
+    expect(r.boxOver, "안내 상자 안 글이 옆으로 넘침").toBeLessThanOrEqual(2);
+    expect(r.boxRight, "안내 상자가 화면 밖으로").toBeLessThanOrEqual(2);
+  });
+}

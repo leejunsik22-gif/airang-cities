@@ -13,10 +13,51 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import lib4
+import city as _city
 from city import C, AREA, gu_of, in_area, SIDO
 
 KST = timezone(timedelta(hours=9))
 SKIP = re.compile(r"작은도서관|교도소|대학|병원|사단|부대|법원|교회|성당")  # 일반 가족이 이용하기 어려운 곳
+
+
+# 276: 12-23 수집에서 중구 목록에 유성구 '전민도서관'·대덕구 '석봉도서관'이 섞임.
+# 정보나루 세부지역(dtl_region) 결과를 주소 검사 없이 그대로 담은 것이 원인 → 모든 경로(정보나루·주소로 더 찾기·표준데이터)에 주소 검사를 건다.
+SIBLINGS = sorted({v["area"] for v in _city.CITIES.values() if v.get("sido") == _city.SIDO_NAME and v.get("area")}, key=len, reverse=True)
+OTHER_SIDO = re.compile(r"서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|울산광역시|세종특별자치시|경기도|강원|충청북도|충청남도|전라|전북|경상|제주"
+                        .replace(re.escape(SIDO["full"]), "(?!)"))
+
+
+def addr_judge(addr, area=None):
+    """도서관 주소 판정: ok(우리 구) / other(같은 시·도 다른 구 또는 다른 시·도) / unknown(구 이름 없음·주소 없음).
+    주소에서 가장 먼저 나오는 '시·도 안 구 이름'(앞뒤가 한글이 아닌 낱말)을 그 도서관의 구로 본다 — '동구청로' 같은 길 이름은 낱말이 아니라 안 셈."""
+    area = area or AREA
+    a = " ".join(str(addr or "").split())
+    if not a:
+        return "unknown"
+    if OTHER_SIDO.search(a):
+        return "other"
+    first = None
+    for g in SIBLINGS:
+        m = re.search(r"(?<![가-힣])" + re.escape(g) + r"(?![가-힣])", a)
+        if m and (first is None or m.start() < first[0]):
+            first = (m.start(), g)
+    if first is None:
+        return "unknown"
+    return "ok" if first[1] == area else "other"
+
+
+DROPPED = []   # 빠진 도서관 기록(로그용)
+
+
+def keep_addr(name, addr, via):
+    j = addr_judge(addr)
+    if j == "other":
+        DROPPED.append((via, name, addr))
+        print(f"  ✂ 다른 구 주소라 뺌 [{via}] {name} · {addr}")
+        return False
+    if j == "unknown":
+        print(f"  ? 주소로 구를 못 정함(남김) [{via}] {name} · {addr or '주소 없음'}")
+    return True
 
 
 def norm_lib(n):
@@ -46,6 +87,8 @@ def std_libs(known):
         if not in_area(addr):
             continue
         name = " ".join((r.get("lbrryNm") or "").split())
+        if not keep_addr(name, addr, "표준데이터"):
+            continue
         k = norm_lib(name)
         if not name or SKIP.search(name) or any(k == x or (min(len(k), len(x)) >= 4 and (k in x or x in k)) for x in known):   # '갈산도서관' = '부평구립갈산도서관'
             continue
@@ -73,6 +116,8 @@ def main():
             name = " ".join(str(r.get("libName") or "").split())
             if not name or name in seen or SKIP.search(name):
                 continue
+            if not keep_addr(name, r.get("address") or "", f"정보나루 {code}"):
+                continue
             seen.add(name)
             home = (r.get("homepage") or "").strip()
             if home and not home.startswith("http"):
@@ -93,6 +138,8 @@ def main():
         name = " ".join(str(r.get("libName") or "").split())
         if not name or name in seen or SKIP.search(name) or not in_area(r.get("address") or ""):
             continue
+        if not keep_addr(name, r.get("address") or "", "주소로 더 찾기"):
+            continue
         seen.add(name); extra += 1
         home = (r.get("homepage") or "").strip()
         if home and not home.startswith("http"):
@@ -110,6 +157,8 @@ def main():
         print(f"  표준데이터로 더한 도서관 {len(extra)}곳")
     except Exception as e:
         print("  표준데이터 건너뜀:", str(e)[:80])
+    if DROPPED:
+        print(f"  다른 구 주소라 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(n for _, n, _ in DROPPED))
     if not libs:
         raise SystemExit("도서관 목록을 하나도 가져오지 못했습니다")
     order = list(C["gus"]) + [""]
