@@ -629,7 +629,8 @@ const RAW = "https://raw.githubusercontent.com/" + REPO + "/main/data/{{key}}/";
 const GATE_FILE = { hosp: "hospitals.json", bene: "benefits.json", schools: "latest.json", acas: "academies.json", kinders: "kinder.json", library: "libs.json", books: "books.json", deals: "deals.json", sports: "sports.json", jobs: "jobs.json", culture: "events.json", events: "events.json", elite: "elite.json", meals: "meals.json", weather: "weather.json" };
 let GATE = null;
 function loadGate() { return dataFetch("_status.json").then(r => r.ok ? r.json() : null).then(j => { GATE = (j && j.files) || {}; }).catch(() => { GATE = {}; }); }
-function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f || !GATE) return null; const st = GATE[f]; return st && st.published === false ? st : null; }
+const HOLD_FILES = { "weather.json": { published: false, reason: "운영 대조 중", official_verify: "부분 확인" } };   /* 277 되돌림(12-25 08:40): 반영 직후 기상청 대조에서 오늘 최저 기온이 실제와 크게 달라(효숲 -5~-6°, 기상청 1°·08시 현재 3.6°) 날씨만 다시 닫음 — 피트 조건 '오류 시 해당 기능만 원복' */
+function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f) return null; if (HOLD_FILES[f]) return HOLD_FILES[f]; if (!GATE) return null; const st = GATE[f]; return st && st.published === false ? st : null; }
 function gateNote(route) { const st = gated(route); return st ? ` <span class="pill pill-gray" style="margin-left:4px">준비 중</span>` : ""; }
 function dataFetch(name) {
   // 2026-11-08 자동검사 발견: 공개 보류(검문 published=false) 자료는 운영에 파일이 없어 매 방문 404 요청 10건이 났음 → 요청하지 않고 '없음'으로 처리(화면 동작은 동일)

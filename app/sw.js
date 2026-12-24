@@ -6,7 +6,7 @@ const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 const CACHE = "{{key}}-app-v51";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 {{#else}}
-const CACHE = "{{key}}-app-v21";   /* 277: 날씨 화면(최고·최저·발표 시각, 미세먼지 숨김) — 예전 저장본 교체. 이전: 202 B안 */
+const CACHE = "{{key}}-app-v22";   /* 277 되돌림(날씨 다시 닫음) v22 · 이전 277: 날씨 화면(최고·최저·발표 시각, 미세먼지 숨김) — 예전 저장본 교체. 이전: 202 B안 */
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 {{/if}}
 
