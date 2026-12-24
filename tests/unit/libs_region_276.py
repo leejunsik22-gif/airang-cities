@@ -6,6 +6,7 @@
 12-23 수집 로그 재현: 중구(정보나루 세부지역 25020) 결과에 유성구 '전민도서관'·대덕구 '석봉도서관'이 섞여 온 경우
 → libs.py 가 주소의 구 이름으로 빼는지, 5개 구 모두 같은 규칙으로 도는지, tools/check_region.py 가 섞인 파일을 실패로 잡는지 본다.
 가짜 주소는 시험용으로 만든 것이다(실제 도서관 주소와 대조하지 않았음).
+276 v2(피트 보완): 주소를 확인할 수 없는 곳도 뺌, 이름+주소 같은 중복 제거.
 """
 import importlib
 import json
@@ -80,20 +81,20 @@ L, res, tmp = run_city("대전중구", [("중구가짜표준도서관", "대전�
 names = [x["name"] for x in res["libraries"]]
 check("전민도서관" not in names and "석봉도서관" not in names, f"중구: 유성구 전민·대덕구 석봉 빠짐 → {names}")
 check("산성도서관" in names and "동구청로가짜도서관" in names, "중구: 중구 주소는 남음('동구청로' 길 이름은 동구로 안 셈)")
-check("주소없는도서관" in names, "중구: 주소 없는 곳은 판정 불가로 남기고 로그에 표시")
-check(len(L.DROPPED) == 2, f"중구: 뺀 곳 {len(L.DROPPED)}곳")
+check("주소없는도서관" not in names, "중구(276 v2 피트 보완): 주소를 확인할 수 없는 곳은 공개 목록에서 뺌")
+check(len(L.DROPPED) == 3 and sorted(w for *_, w in L.DROPPED) == ["다른 구", "다른 구", "주소 확인 불가"], f"중구: 뺀 곳 {len(L.DROPPED)}곳(다른 구 2·주소 확인 불가 1)")
 
-# check_region: 고친 결과 — 주소 없는 1곳(4곳 중 25%)은 '판정 불가 20% 초과' 규칙으로 실패해야 하고(기존 규칙 유지),
-# 주소 없는 곳을 뺀 사본은 통과해야 한다
+# check_region: 고친 결과(주소 없는 곳까지 뺀 것)는 바로 통과해야 하고,
+# 예전처럼 주소 없는 곳이 남은 사본(4곳 중 1곳 = 25%)은 '판정 불가 20% 초과' 규칙으로 실패해야 한다(기존 규칙 유지)
 env = dict(os.environ, CITY="대전중구")
 cr = os.path.join(ROOT, "tools/check_region.py")
 r = subprocess.run([sys.executable, cr, "--dir", os.path.join(tmp, "output")], capture_output=True, text=True, env=env)
-check(r.returncode == 1 and "판정 불가 1건" in r.stdout, "check_region: 주소 없는 곳 비율 25%면 실패(기존 20% 규칙) · " + r.stdout.strip().splitlines()[0])
-gd = tempfile.mkdtemp(prefix="libs276good_")
-good = dict(res); good["libraries"] = [x for x in res["libraries"] if x.get("addr")]
-json.dump(good, open(os.path.join(gd, "libs.json"), "w", encoding="utf-8"), ensure_ascii=False)
+check(r.returncode == 0 and "통과" in r.stdout.splitlines()[0], "check_region: 고친 중구 libs.json 통과 · " + r.stdout.strip().splitlines()[0])
+gd = tempfile.mkdtemp(prefix="libs276unk_")
+unk = dict(res); unk["libraries"] = res["libraries"] + [{"name": "주소없는도서관", "addr": ""}]
+json.dump(unk, open(os.path.join(gd, "libs.json"), "w", encoding="utf-8"), ensure_ascii=False)
 r = subprocess.run([sys.executable, cr, "--dir", gd], capture_output=True, text=True, env=env)
-check(r.returncode == 0 and "통과" in r.stdout.splitlines()[0], "check_region: 고친 중구 libs.json(주소 있는 곳만) 통과 · " + r.stdout.strip().splitlines()[0])
+check(r.returncode == 1 and "판정 불가 1건" in r.stdout, "check_region: 주소 없는 곳이 남은 옛 결과(25%)는 실패 · " + r.stdout.strip().splitlines()[0])
 
 # check_region: 예전처럼 섞인 파일이면 실패해야 함 (옛 코드 결과 재현: 전민·석봉 포함)
 bad = dict(res); bad["libraries"] = res["libraries"] + [{"name": "전민도서관", "addr": "대전광역시 유성구 전민로 1"}, {"name": "석봉도서관", "addr": "대전광역시 대덕구 석봉로 1"}]
@@ -113,6 +114,21 @@ check(names == ["노은도서관", "유성가짜도서관"], f"유성: 주소로
 L, res, _ = run_city("대덕", [])
 names = [x["name"] for x in res["libraries"]]
 check(sorted(names) == ["석봉도서관", "송촌도서관", "신탄진가짜도서관"], f"대덕: 석봉은 대덕에 남음 → {names}")
+
+# 276 v2: 중복(이름+주소 같음) — 정보나루와 표준데이터에 띄어쓰기만 다르게 같은 곳이 오면 하나만
+FAKE_DTL["25030"] = [lib("갈마도서관", "대전광역시 서구 갈마로 1"), lib("갈마 도서관", "대전광역시 서구  갈마로 1"), lib("둔산도서관", "대전광역시 서구 둔산로 1")]
+L, res, _ = run_city("대전서구", [])
+names = [x["name"] for x in res["libraries"]]
+check(names == ["갈마도서관", "둔산도서관"], f"서구: 이름·주소 같은 중복 1곳 빠짐 → {names}")
+check(L.dedupe([{"name": "가", "addr": "대전광역시 서구 1"}, {"name": "가", "addr": "대전광역시 서구 2"}]).__len__() == 2, "이름만 같고 주소가 다르면 둘 다 남김(지점이 다를 수 있음)")
+
+# 276 v2: addr_judge 경계 — 빈 주소·구 이름 없음은 unknown(=뺌), 다른 시·도는 other
+os.environ["CITY"] = "대전중구"
+for m in ("city", "lib4", "libs"):
+    sys.modules.pop(m, None)
+L = importlib.import_module("libs")
+check(L.addr_judge("") == "unknown" and L.addr_judge("대전광역시 대흥로 1") == "unknown" and L.addr_judge("   ") == "unknown", "빈 주소·구 이름 없는 주소는 확인 불가")
+check(L.addr_judge("충청남도 공주시 중동 1") == "other" and L.addr_judge("대전광역시 중구 대흥로 1") == "ok" and L.addr_judge("대전 중구 대흥로 1") == "ok", "다른 시·도는 다른 곳, '대전 중구' 줄임도 우리 구")
 
 print(f"libs_region_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)

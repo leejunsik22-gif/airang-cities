@@ -7,6 +7,7 @@
 2) 지자체 상세조회 가짜 응답(inqplCtadrList)에서 문의 전화가 채워지는지 (예시 번호는 대표가 복지로 화면에서 본 번호)
 3) 상세 실패·문의처 없음이면 빈칸 그대로(지어내지 않음), 3번 연속 실패면 멈추는지
 4) 나라 사업(scope=nat)은 상세조회를 하지 않는지
+276 v2(피트 보완): 실제 HTTP 호출 수 상한 60·실패 재시도 없음(3번 연속 실패 멈춤)·시행 종료일 지난 사업 빼기
 """
 import os
 import sys
@@ -106,6 +107,76 @@ loc = [x for x in out["items"] if x["scope"] == "local"]
 check(len(loc) == 1 and loc[0]["tel"] == "042-611-2437", "main(): 구 사업 전화가 저장 파일에 들어감")
 check(not any("&amp;" in x["link"] for x in out["items"]), "main(): 저장 파일 링크에 '&amp;' 없음")
 check(any(x["scope"] == "nat" and x["tel"] == "129" for x in out["items"]), "main(): 나라 사업 전화(rprsCtadr)는 그대로")
+
+# ── 276 v2 (피트 보완) ──────────────────────────────────────────────
+# 6) 실제 HTTP 호출 수 상한: 진짜 get() 을 쓰고 urllib 의 urlopen 만 가짜로 바꿔 '서버로 나간 요청 수'를 센다
+import importlib, urllib.request as _ur  # noqa: E402
+B2 = importlib.reload(B); B2.time.sleep = lambda s: None; B2.KEY = "가짜"
+http = []
+class _R:
+    def __init__(self, b): self.b = b
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return self.b
+def ok_open(req, timeout=None):
+    http.append(req.full_url)
+    return _R(b"<wantedDtl><inqplCtadrList><wlfareInfoReldNm>\xea\xb0\x80\xec\xa7\x9c\xea\xb3\xbc</wlfareInfoReldNm><wlfareInfoReldCn>042-000-0001</wlfareInfoReldCn></inqplCtadrList>"
+              b"<enfcBgngYmd>20260101</enfcBgngYmd><enfcEndYmd>20261231</enfcEndYmd></wantedDtl>")
+_orig_open = _ur.urlopen
+_ur.urlopen = ok_open
+try:
+    many = [{"id": f"WLF{i:08d}", "scope": "local" if i % 2 else "sido", "tel": ""} for i in range(100)]
+    n, done = B2.fill_local_tel(many)
+finally:
+    _ur.urlopen = _orig_open
+check(len(http) == 60 and n == 60 and done == 60, f"100건이어도 실제 HTTP 호출 60회에서 멈춤 (요청 {len(http)}회, 셈 {n})")
+check(all("LcgvWelfaredetailed" in u for u in http) and all(r["tel"] == "" for r in many[60:]), "한도 넘은 40건은 호출 안 하고 전화 빈칸")
+check(many[0].get("start") == "2026-01-01" and many[0].get("end") == "2026-12-31", "상세의 시행시작·종료일자 → start·end")
+
+http.clear()
+def bad_open(req, timeout=None):
+    http.append(req.full_url); raise OSError("연결 끊김(가짜)")
+_ur.urlopen = bad_open
+try:
+    fails = [{"id": f"WLF{i:08d}", "scope": "local", "tel": "", "telTxt": ""} for i in range(10)]
+    n, done = B2.fill_local_tel(fails)
+finally:
+    _ur.urlopen = _orig_open
+check(len(http) == 3 and done == 0 and all(r["tel"] == "" and r["telTxt"] == "" for r in fails), f"서버 실패 시 다시 시도 없이 3번 연속 실패에서 멈춤, 전화칸 빈칸 (요청 {len(http)}회)")
+
+http.clear()
+def deny_open(req, timeout=None):
+    http.append(req.full_url); raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+import urllib.error  # noqa: E402
+_ur.urlopen = deny_open
+try:
+    n, done = B2.fill_local_tel([{"id": f"W{i}", "scope": "local", "tel": ""} for i in range(10)])
+finally:
+    _ur.urlopen = _orig_open
+check(len(http) == 3, f"403(활용신청 전)도 무한 반복 없이 3회에서 멈춤 (요청 {len(http)}회)")
+check(B2.DTL_MAX == 60 and B2.DTL_TRIES == 1, "상한 값: DTL_MAX=60, 상세 1건당 요청 1번")
+
+# 7) 기간 읽기·종료 판정
+check(B2.ymd("20261231") == "2026-12-31" and B2.ymd("99991231") == "" and B2.ymd("") == "" and B2.ymd("2026.03.01") == "2026-03-01", "날짜 모양 읽기(9999·빈칸은 기한 없음)")
+check(B2.dtl_period("<x><enfcEndYmd><![CDATA[20251231]]></enfcEndYmd></x>") == ("", "2025-12-31"), "CDATA 종료일도 읽음")
+check(B2.ended({"end": "2026-12-23"}, "2026-12-24") and not B2.ended({"end": "2026-12-24"}, "2026-12-24") and not B2.ended({}, "2026-12-24"), "종료일 지난 날만 종료(당일·모름은 그대로)")
+r5 = [{"id": "WLF_HAS", "scope": "local", "tel": "042-111-2222", "telTxt": "원래"}]
+B2.fill_local_tel(r5, fetch=lambda sid: "<d><enfcEndYmd>20271231</enfcEndYmd><inqplCtadrList><wlfareInfoReldCn>042-999-9999</wlfareInfoReldCn></inqplCtadrList></d>")
+check(r5[0]["tel"] == "042-111-2222" and r5[0]["end"] == "2027-12-31", "이미 있는 전화는 그대로 두고 기간만 채움")
+
+# 8) main(): 종료 사업은 저장 파일에서 빠짐
+DTL2 = dict(DTL); DTL2["WLF00001230"] = DTL["WLF00001230"].replace("</wantedDtl>", "<enfcBgngYmd>20200101</enfcBgngYmd><enfcEndYmd>20201231</enfcEndYmd></wantedDtl>")
+def fake_get2(url, params, tries=3):
+    if url == B2.LOC_DTL: return DTL2[params["servId"]]
+    return fake_get(url, params, tries)
+B2.get = fake_get2
+tmp2 = tempfile.mkdtemp(prefix="bene276v2_")
+try:
+    os.chdir(tmp2); B2.main()
+    out2 = json.load(open("output/benefits.json", encoding="utf-8"))
+finally:
+    os.chdir(cwd)
+check(not any(x["id"] == "WLF00001230" for x in out2["items"]) and any(x["scope"] == "nat" for x in out2["items"]), "main(): 2020-12-31 종료 사업은 저장 안 함, 나라 사업은 그대로")
 
 print(f"bene_tel_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)

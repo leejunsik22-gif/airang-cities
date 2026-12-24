@@ -46,18 +46,35 @@ def addr_judge(addr, area=None):
     return "ok" if first[1] == area else "other"
 
 
-DROPPED = []   # 빠진 도서관 기록(로그용)
+DROPPED = []   # 빠진 도서관 기록(로그용) — (경로, 이름, 주소, 까닭)
 
 
 def keep_addr(name, addr, via):
+    """276 v2(피트 보완): 다른 구 주소뿐 아니라 주소를 확인할 수 없는 곳(빈 주소·구 이름 없음)도 공개 목록에서 뺀다.
+    엉뚱한 구 목록에 끼는 것보다 빠지는 편이 안전하다 — 빠진 곳은 로그에 이름·주소를 남겨 사람이 확인한다."""
     j = addr_judge(addr)
     if j == "other":
-        DROPPED.append((via, name, addr))
+        DROPPED.append((via, name, addr, "다른 구"))
         print(f"  ✂ 다른 구 주소라 뺌 [{via}] {name} · {addr}")
         return False
     if j == "unknown":
-        print(f"  ? 주소로 구를 못 정함(남김) [{via}] {name} · {addr or '주소 없음'}")
+        DROPPED.append((via, name, addr, "주소 확인 불가"))
+        print(f"  ✂ 주소로 구를 확인할 수 없어 뺌 [{via}] {name} · {addr or '주소 없음'}")
+        return False
     return True
+
+
+def dedupe(libs):
+    """276 v2: 이름+주소가 같은 도서관은 한 번만(띄어쓰기·괄호 차이는 같은 것으로 봄). 먼저 들어온 것(정보나루)을 남긴다."""
+    out, seen = [], set()
+    for l in libs:
+        k = (re.sub(r"\s+", "", l.get("name") or ""), re.sub(r"[\s()]+", "", l.get("addr") or ""))
+        if k in seen:
+            print(f"  ✂ 같은 이름·주소 중복이라 뺌 {l.get('name')} · {l.get('addr')}")
+            continue
+        seen.add(k)
+        out.append(l)
+    return out
 
 
 def norm_lib(n):
@@ -158,7 +175,8 @@ def main():
     except Exception as e:
         print("  표준데이터 건너뜀:", str(e)[:80])
     if DROPPED:
-        print(f"  다른 구 주소라 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(n for _, n, _ in DROPPED))
+        print(f"  주소 검사로 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(f"{n}({why})" for _, n, _, why in DROPPED))
+    libs = dedupe(libs)
     if not libs:
         raise SystemExit("도서관 목록을 하나도 가져오지 못했습니다")
     order = list(C["gus"]) + [""]
@@ -169,8 +187,8 @@ def main():
     with open("output/libs.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(f"{AREA} 도서관 {len(libs)}곳 저장")
-    for l in libs[:5]:
-        print(f"  [{l['gu']}] {l['name']} · {l['hours'][:30]} · 휴관 {l['closed'][:30]}")
+    for l in libs:   # 276 v2: 전체 목록을 이름·주소로 남긴다(libs.json 은 아직 공개 제외라 저장소에 사본이 없음 → 로그로 원문 대조)
+        print(f"  · {l['name']} · {l['addr']} · {l['hours'][:30]} · 휴관 {l['closed'][:30]}")
 
 
 if __name__ == "__main__":

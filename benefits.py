@@ -25,7 +25,8 @@ KEY = os.environ.get("WEATHER_KEY", "").strip()
 NAT = "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfarelistV001"
 LOC = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist"
 LOC_DTL = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfaredetailed"
-DTL_MAX = 60   # 상세조회 한 번 실행당 최대 횟수(예산표 api_budget.json — 구 사업 2~5 + 시 사업 약 12)
+DTL_MAX = 60   # 상세조회 한 번 실행(구 하나)당 최대 '실제 HTTP 호출' 수(예산표 api_budget.json — 구 사업 2~5 + 시 사업 약 12)
+DTL_TRIES = 1  # 276 v2: 상세조회는 1건당 요청 1번(다시 시도 없음) → 실제 호출 수 = 상세 횟수 ≤ DTL_MAX. 실패는 전화·기간 빈칸.
 KIDS_LIFE = ("임신", "출산", "영유아", "아동", "청소년")
 KIDS_TGT = ("다자녀", "한부모")
 SKIP = re.compile(r"농업인|어업|어선|군인|보훈|장애인자립|노인|연금보험료|폐업|소상공인")
@@ -120,19 +121,49 @@ def dtl_contact(txt):
     return "", ""
 
 
+def ymd(v):
+    """'20261231' · '2026-12-31' · '2026.12.31' → '2026-12-31'. 날짜 모양이 아니거나 99991231(기한 없음)이면 ''."""
+    d = re.sub(r"\D", "", str(v or ""))[:8]
+    if len(d) != 8 or d.startswith("9999") or not ("19000101" <= d <= "21001231"):
+        return ""
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+
+def dtl_period(txt):
+    """276 v2: 지자체 상세조회의 시행시작일자(enfcBgngYmd)·시행종료일자(enfcEndYmd) → ('YYYY-MM-DD' 또는 '', ...).
+    칸 이름은 공개 명세 한글 항목(시행시작일자·시행종료일자)과 공개 코드로 정함 — 실제 응답으로는 아직 확인 못 함(미확인)."""
+    def one(*tags):
+        for t in tags:
+            m = re.search(rf"<{t}>\s*(?:<!\[CDATA\[)?([^<\]]*)", txt or "")
+            if m and ymd(m.group(1)):
+                return ymd(m.group(1))
+        return ""
+    return one("enfcBgngYmd", "bgngYmd"), one("enfcEndYmd", "endYmd")
+
+
+def ended(r, today=None):
+    """종료 사업: 시행 종료일(end)이 오늘보다 앞이면 True. 종료일을 모르면 False(지어내지 않음)."""
+    today = today or datetime.now(KST).strftime("%Y-%m-%d")
+    return bool(r.get("end")) and r["end"] < today
+
+
 def fill_local_tel(rows, fetch=None):
-    """구·시 사업(scope local·sido)인데 전화가 빈 것만 상세조회로 채운다. 실패는 빈칸 유지. 채운 수를 돌려준다."""
-    fetch = fetch or (lambda sid: get(LOC_DTL, {"servId": sid}, tries=2))
+    """구·시 사업(scope local·sido)을 상세조회해 빈 전화와 시행 기간(start·end)을 채운다. 실패는 빈칸 유지.
+    실제 HTTP 호출은 상세 1건당 1번(DTL_TRIES=1)이라 1회 실행 최대 DTL_MAX(60)번, 3번 연속 실패면 그 자리에서 멈춘다.
+    (호출 수, 전화 채운 수)를 돌려준다."""
+    fetch = fetch or (lambda sid: get(LOC_DTL, {"servId": sid}, tries=DTL_TRIES))
     n = done = fail = 0
     for r in rows:
-        if r.get("scope") not in ("local", "sido") or r.get("tel") or not r.get("id"):
+        if r.get("scope") not in ("local", "sido") or not r.get("id"):
             continue
         if n >= DTL_MAX:
             print(f"  상세조회 {DTL_MAX}회 한도 — 나머지는 전화 빈칸")
             break
         n += 1
         try:
-            tel, txt = dtl_contact(fetch(r["id"]))
+            body = fetch(r["id"])
+            tel, txt = dtl_contact(body)
+            st, en = dtl_period(body)
         except Exception as e:
             print("  상세조회 실패", r["id"], str(e)[:60])
             fail += 1
@@ -141,6 +172,12 @@ def fill_local_tel(rows, fetch=None):
                 break
             continue
         fail = 0
+        if st:
+            r["start"] = st
+        if en:
+            r["end"] = en
+        if r.get("tel"):
+            tel = ""          # 이미 있는 전화는 그대로
         if tel:
             r["tel"], r["telTxt"] = clean_tel(tel), txt
             done += 1
@@ -246,6 +283,11 @@ def main():
             print("  나라 혜택: 다른 도시 것을 빌려 씀", best.get("city"), best.get("updated"))
     if not res["src"]["nat"] and not res["src"]["local"]:
         raise SystemExit("혜택 정보를 못 받음 — 저장하지 않음")
+    # 276 v2: 시행 종료일이 지난 사업은 저장하지 않는다(앱도 한 번 더 거른다). 종료일을 모르는 사업은 그대로 둔다.
+    gone = [x for x in res["items"] if ended(x)]
+    if gone:
+        res["items"] = [x for x in res["items"] if not ended(x)]
+        print(f"  종료 사업 {len(gone)}건 뺌: " + ", ".join(f"{x.get('n','')}(~{x.get('end')})" for x in gone)[:300])
     os.makedirs("output", exist_ok=True)
     with open("output/benefits.json", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))

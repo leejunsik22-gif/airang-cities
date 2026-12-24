@@ -9,10 +9,13 @@ const BENE = {
   city: "가상구", updated: "2026-12-24 09:00", src: { nat: true, local: 1 },
   items: [
     { id: "WLF_T1", n: "가상 출산장려금", sum: "가상 요약", org: "대전광역시 유성구 가상과", life: ["임신·출산"], tgt: [], theme: [], cyc: "1회성", kind: "현금지급",
-      tel: "042-000-0000", telTxt: "가상과 042-000-0000", online: false, apply: "방문", scope: "local",
+      tel: "042-000-0000", telTxt: "가상과 042-000-0000", online: false, apply: "방문", scope: "local", start: "2026-01-01", end: "2099-12-31",
       link: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF_T1&amp;wlfareInfoReldBztpCd=02" },
     { id: "WLF_T2", n: "가상 나라 혜택", sum: "가상 요약 둘", org: "가상부", life: ["아동"], tgt: [], theme: [], cyc: "년", kind: "", tel: "", telTxt: "", online: true, apply: "", scope: "nat",
       link: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF_T2&wlfareInfoReldBztpCd=01" },
+    /* 276 v2: 시행 종료일이 지난 가상 사업 — 화면에 나오면 안 됨 */
+    { id: "WLF_T3", n: "가상 종료된 사업", sum: "끝난 사업", org: "대전광역시 유성구 가상과", life: ["영유아"], tgt: [], theme: [], cyc: "1회성", kind: "", tel: "042-000-0003", telTxt: "", online: false, apply: "방문", scope: "local",
+      start: "2020-01-01", end: "2020-12-31", link: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF_T3&wlfareInfoReldBztpCd=02" },
   ],
 };
 async function openBene(page) {
@@ -45,3 +48,11 @@ for (const scale of [1.5, 2, 3]) {
     expect(r.boxRight, "안내 상자가 화면 밖으로").toBeLessThanOrEqual(2);
   });
 }
+
+test("276 v2 혜택: 시행 종료일 지난 사업은 숨김 · 사업 기간 표시", async ({ page }) => {
+  await openBene(page);
+  await expect(page.locator("#view")).not.toContainText("가상 종료된 사업");
+  await expect(page.locator("#view a[href='tel:042-000-0003']")).toHaveCount(0);
+  await expect(page.locator("#view")).toContainText("사업 기간 · 2026-01-01 ~ 2099-12-31");
+  await expect(page.locator("#view")).toContainText("1개");   /* 우리 구 혜택 1개(종료 1건 빠짐) */
+});

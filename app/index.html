@@ -3548,7 +3548,7 @@ function bnCard(x) {
     ${x.sum ? `<div style="font-size:13px;margin-top:7px;line-height:1.55">${esc(x.sum)}</div>` : ""}
     ${who.length ? `<div style="font-size:12px;color:var(--muted);margin-top:7px">대상 · ${esc(who.join(", "))}</div>` : ""}
     <div style="display:flex;gap:8px;margin-top:11px">${x.link ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener" onclick="trackEvent('혜택-자세히')">자세히 보기 ›</a>` : ""}${tel ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('혜택-전화')">📞 문의</a>` : ""}</div>
-    ${[x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
+    ${[x.end ? "사업 기간 · " + (x.start ? x.start + " ~ " : "~ ") + x.end : "", x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
 }
 function viewBene(keepFocus) {
   const city = (BENE && BENE.city) || document.title.split(" | ")[0].replace("효숲 ", "");
@@ -3557,7 +3557,7 @@ function viewBene(keepFocus) {
     <p style="font-size:13px;color:var(--muted);margin-top:4px">임신·출산부터 아이 키우는 집이 신청하면 받을 수 있는 혜택을 모았어요. 일주일마다 새로 받아 와요.</p>
     <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7DB;color:#7A5A00;font-size:12.5px;line-height:1.55">⚠️ 받을 수 있는지는 소득·나이·거주 기간 같은 조건에 따라 달라요. <b>신청 전에 꼭 담당 기관에 확인해 주세요.</b><br>자세한 조건·기간은 바뀔 수 있으니 '자세히 보기'(복지로)에서 최신 내용을 확인하세요.</div>`;   /* 276: 복지로 최신 내용 확인 안내 */
   if (!BENE) { loadBene(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">혜택 정보를 불러오는 중이에요…</div>`; return; }
-  const items = BENE.items || [];
+  const items = (BENE.items || []).filter(x => !(x.end && x.end < isoToday()));   /* 276 v2: 시행 종료일이 지난 사업은 숨김(옛 수집본 대비 — 수집기도 뺌) */
   if (!items.length) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">혜택 정보를 준비하고 있어요. 곧 볼 수 있어요.</div>`; return; }
   const kidLife = bnKidLife();
   const cats = ["전체", ...BN_CAT.filter(([l, v]) => v === "kid" ? kidLife.size : items.some(x => [...x.life, ...x.tgt].join(" ").includes(v))).map(([l]) => l)];
