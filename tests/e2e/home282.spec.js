@@ -58,7 +58,7 @@ test("282 표지 학교·급식: 아이가 있으면 그 학교 화면, 급식�
 
 test("282 메뉴: 표지에 없는 것만(같은 곳 두 번 없음) · 준비 중 표시 · 공개 상태와 일치", async ({ page }, info) => {
   phone(info); await setup(page); await home(page);
-  const S = pubStatus("yuseong"), soon = (f) => S[f] && S[f].published === false;
+  const S = pubStatus("yuseong"), soon = (f) => f === "weather.json" || (S[f] && S[f].published === false);   /* 277 되돌림: 날씨는 앱 HOLD_FILES 로 닫힘 */
   const pins = await page.locator(".p282").evaluateAll((a) => a.map((e) => e.dataset.pin));
   const menu = await page.locator(".m282 [data-menu]").evaluateAll((a) => a.map((e) => e.dataset.menu));
   /* 공개 보류 메뉴는 숨김(117·275 규칙), 문화체험·날씨만 '준비 중'으로 보임 */
