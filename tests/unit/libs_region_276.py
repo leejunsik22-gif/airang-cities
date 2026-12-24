@@ -145,5 +145,20 @@ check("가나평생학습도서관" in names and "가나도서관" in names, "�
 # 276 v4: 공식 주소로 바로잡기(이름·구가 같을 때만)
 _t = L.fix_addr([{"name": "용산도서관", "gu": "유성구", "addr": "대전광역시 유성구 반석로 78(반석동)"}, {"name": "아가랑도서관", "gu": "유성구", "addr": "대전광역시 유성구 반석로 78(반석동)"}, {"name": "용산도서관", "gu": "대덕구", "addr": "x"}])
 check(_t[0]["addr"] == "대전광역시 유성구 배울1로 118" and _t[1]["addr"].startswith("대전광역시 유성구 반석로 78") and _t[2]["addr"] == "x", "276 v4 용산도서관 공식 주소 바로잡기·아가랑·다른 구는 그대로")
+# 276 v5: 이번에 빠진 도서관은 직전 자료 14일 유지
+import json as _j, tempfile as _tf, os as _os
+from datetime import datetime as _dt
+_d = _tf.mkdtemp(); _pp = _os.path.join(_d, "libs.json")
+_j.dump({"libraries": [
+    {"name": "용산도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 반석로 78", "seen_at": "2026-12-20"},
+    {"name": "옛도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 대학로 1", "seen_at": "2026-11-01"},
+    {"name": "남의구도서관", "gu": "", "addr": "충청남도 공주시 중동 1", "seen_at": "2026-12-20"},
+    {"name": "관평도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 테크노4로 131", "seen_at": "2026-12-20"}]}, open(_pp, "w"))
+_now = _dt(2026, 12, 24, 10, 0, tzinfo=L.KST)
+_r = L.carry_over([{"name": "관평도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 테크노4로 131"}], path=_pp, now=_now)
+_n = {x["name"]: x for x in _r}
+check("용산도서관" in _n and _n["용산도서관"]["seen_at"] == "2026-12-20", "v5: 이번에 빠진 도서관은 직전 자료 유지·마지막 확인일 그대로")
+check("옛도서관" not in _n and "남의구도서관" not in _n and len(_r) == 2 and _n["관평도서관"]["seen_at"] == "2026-12-24", "v5: 14일 넘은 곳·다른 구 주소는 유지 안 함, 이번에 온 곳은 오늘 확인")
+check(len(L.carry_over([{"name": "a", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 1"}], path=_os.path.join(_d, "없음.json"), now=_now)) == 1, "v5: 직전 파일 없으면 그대로")
 print(f"libs_region_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)

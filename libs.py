@@ -80,6 +80,37 @@ def fix_addr(libs):
     return libs
 
 
+CARRY_DAYS = 14   # 276 v5(피트 12-24): 이번 수집에서 원천 자료 일부가 안 와 빠진 도서관은 직전 공개본 것을 최대 14일 유지
+
+
+def carry_over(libs, path="output/libs.json", now=None):
+    """276 v5: 직전 공개본(output/libs.json — 워크플로가 data/<구>/ 에서 복사)에 있었는데 이번에 안 들어온 도서관은
+    마지막으로 확인된 날(seen_at)부터 CARRY_DAYS 안이면 그대로 둔다(같은 구·주소 검사 통과한 것만). 넘으면 뺀다."""
+    now = now or datetime.now(KST)
+    today = now.strftime("%Y-%m-%d")
+    for l in libs:
+        l["seen_at"] = today
+    try:
+        old = json.load(open(path, encoding="utf-8")).get("libraries") or []
+    except Exception:
+        return libs
+    have = {re.sub(r"\s+", "", l.get("name") or "") for l in libs}
+    for o in old:
+        nm = re.sub(r"\s+", "", o.get("name") or "")
+        if not nm or nm in have:
+            continue
+        seen = o.get("seen_at") or ""
+        if not seen or (now - datetime.strptime(seen, "%Y-%m-%d").replace(tzinfo=KST)).days > CARRY_DAYS:
+            print(f"  ✂ {CARRY_DAYS}일 넘게 원천 자료에 없어 뺌 {o.get('name')} (마지막 확인 {seen or '기록 없음'})")
+            continue
+        if addr_judge(o.get("addr")) != "ok":
+            continue
+        print(f"  ↺ 이번 수집에 안 들어와 직전 자료 유지 {o.get('name')} (마지막 확인 {seen})")
+        libs.append(dict(o))
+        have.add(nm)
+    return fix_addr(libs)
+
+
 def dedupe(libs):
     """276 v2: 이름+주소가 같은 도서관은 한 번만(띄어쓰기·괄호 차이는 같은 것으로 봄). 먼저 들어온 것(정보나루)을 남긴다.
     276 v3: 같은 주소의 'OO평생학습도서관' + 'OO도서관' 짝은 'OO도서관'만 남긴다(아래)."""
@@ -206,6 +237,7 @@ def main():
     if DROPPED:
         print(f"  주소 검사로 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(f"{n}({why})" for _, n, _, why in DROPPED))
     libs = dedupe(fix_addr(libs))
+    libs = carry_over(libs)
     if not libs:
         raise SystemExit("도서관 목록을 하나도 가져오지 못했습니다")
     order = list(C["gus"]) + [""]
