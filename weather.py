@@ -73,6 +73,12 @@ def items(js):
         return []
 
 
+# 277 v2(2026-12-24): 기상청 날씨누리 구 화면(digital-forecast.do?code=30xx0000000)과 같은 격자.
+# 근거: 12-24 20:00 발표, 12-25 시간별 기온 24개·최저·최고를 날씨누리 구 화면과 격자 15곳 대조(읽기 전용 진단 airang-cities diag-277) —
+# 아래 격자만 24시간 모두 일치. 구청 위경도로 계산한 격자(서구·유성 67,101 / 대덕 68,100)는 최고 기온이 1도씩 달랐다.
+KMA_GRID = {"대전동구": (68, 100), "대전중구": (68, 100), "대전서구": (67, 99), "유성": (68, 101), "대덕": (68, 101)}
+
+
 def to_grid(lat, lon):
     """기상청 격자(nx, ny) 변환 (기상청 공식 람베르트 투영 공식)"""
     RE, GRID, SLAT1, SLAT2, OLON, OLAT, XO, YO = 6371.00877, 5.0, 30.0, 60.0, 126.0, 38.0, 43, 136
@@ -110,15 +116,19 @@ SKY = {"1": ("맑음", "☀️"), "3": ("구름 많음", "⛅"), "4": ("흐림",
 PTY = {"1": ("비", "🌧️"), "2": ("비 또는 눈", "🌨️"), "3": ("눈", "❄️"), "4": ("소나기", "🌦️")}
 
 
-def summarize(today, rows_latest, rows_early):
-    """오늘 낮(7~19시) 기준 하늘·비 확률, 최저·최고 기온"""
+def summarize(today, rows_latest, rows_early, now_hhmm=None):
+    """오늘 낮(7~19시) 기준 하늘·비 확률, 최저·최고 기온
+    277 v2(기상청 날씨누리 대조, 2026-12-25): 하늘·비 확률은 낮 7~19시 전체로 본다
+    ('남은 시간만' 방식은 대조에서 더 어긋나 되돌림). now_hhmm 은 기록용으로만 받는다.
+    하늘 상태가 같은 수만큼 나오면 더 흐린 쪽(구름 많음·흐림)을 고른다."""
     by = {}
     for r in rows_latest + rows_early:
         if r.get("fcstDate") != today:
             continue
         by.setdefault(r["category"], {})
         by[r["category"]].setdefault(r["fcstTime"], r["fcstValue"])  # 최신 발표를 먼저 넣었으므로 최신 값이 우선
-    day = lambda cat: [(t, v) for t, v in sorted(by.get(cat, {}).items()) if "0700" <= t <= "1900"]
+    start = "0700"   # 277 v2: '남은 시간만' 방식은 날씨누리 대조에서 더 어긋나 되돌림(낮 7~19시 전체)
+    day = lambda cat: [(t, v) for t, v in sorted(by.get(cat, {}).items()) if start <= t <= "1900"]
     num = lambda v: float(str(v).replace("℃", "").strip())
 
     tmp = [num(v) for _, v in sorted(by.get("TMP", {}).items())]
@@ -138,9 +148,10 @@ def summarize(today, rows_latest, rows_early):
         code = max(set(pty), key=pty.count)
         label, icon = PTY.get(str(code), ("비", "🌧️"))
     else:
-        code = max(set(sky), key=sky.count) if sky else "1"
+        code = max(set(sky), key=lambda c: (sky.count(c), str(c))) if sky else "1"   # 277: 같은 수면 더 흐린 쪽(코드 큰 쪽)
         label, icon = SKY.get(str(code), ("맑음", "☀️"))
-    return {"sky": label, "icon": icon, "lo": round(lo), "hi": round(hi), "pop": max(pops) if pops else 0}
+    r5 = lambda x: int(math.floor(x + 0.5))   # 277: 2.5→3 (파이썬 round 는 2.5→2)
+    return {"sky": label, "icon": icon, "lo": r5(lo), "hi": r5(hi), "pop": max(pops) if pops else 0}
 
 
 def grade_pm10(v):
@@ -208,7 +219,7 @@ def main():
         return 1
     now = datetime.now(KST)
     today = now.strftime("%Y%m%d")
-    nx, ny = to_grid(place["lat"], place["lon"])
+    nx, ny = KMA_GRID.get(CITY) or to_grid(place["lat"], place["lon"])
     print(f"{CITY} 격자 nx={nx} ny={ny}")
 
     bd, bt = latest_base(now)
@@ -227,13 +238,17 @@ def main():
             print(f"  발표 {base_dt:%m-%d %H:%M} 자료는 7시간 넘게 지나 사용하지 않음 → 이전 파일 유지")
             latest = []
     early = []
-    if not (bd == today and bt == "0200") and now.hour >= 2:
-        early = forecast(nx, ny, today, "0200")  # 오늘 최저·최고 기온이 들어 있는 새벽 발표
-        print(f"  단기예보 {today} 0200: {len(early)}건")
+    early_bt = "0500" if (now.hour, now.minute) >= (5, 15) else "0200"   # 277: 오늘 최저기온(06시)이 들어 있는 발표 중 가장 새것 — 05시 발표가 02시보다 최신(날씨누리와 같은 값)
+    if not (bd == today and bt in ("0200", "0500") and bt >= early_bt) and now.hour >= 2:
+        early = forecast(nx, ny, today, early_bt)
+        print(f"  단기예보 {today} {early_bt}: {len(early)}건")
+        if not early and early_bt == "0500":
+            early = forecast(nx, ny, today, "0200")
+            print(f"  단기예보 {today} 0200(대신): {len(early)}건")
     if not latest:   # 최신·대체 발표가 모두 없으면 새벽 자료만으로 만들지 않는다(오래된 하늘 상태를 '지금'처럼 보일 수 있음)
         print("날씨를 만들지 못했어요(단기예보 없음). 이전 파일을 그대로 둡니다.")
         return 2
-    w = summarize(today, latest, early)
+    w = summarize(today, latest, early, now.strftime("%H%M"))
     if not w:
         print("날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.")
         return 2   # 수집 실패를 작업 기록에 남기기 위한 코드(워크플로가 ::error 로 표시) — 공개 자료는 검문이 직전본 유지

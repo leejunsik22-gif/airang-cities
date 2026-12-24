@@ -666,7 +666,8 @@ const RAW = "https://raw.githubusercontent.com/" + REPO + "/main/data/{{key}}/";
 const GATE_FILE = { hosp: "hospitals.json", bene: "benefits.json", schools: "latest.json", acas: "academies.json", kinders: "kinder.json", library: "libs.json", books: "books.json", deals: "deals.json", sports: "sports.json", jobs: "jobs.json", culture: "events.json", events: "events.json", elite: "elite.json", meals: "meals.json", weather: "weather.json" };
 let GATE = null;
 function loadGate() { return dataFetch("_status.json").then(r => r.ok ? r.json() : null).then(j => { GATE = (j && j.files) || {}; }).catch(() => { GATE = {}; }); }
-function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f || !GATE) return null; const st = GATE[f]; return st && st.published === false ? st : null; }
+const HOLD_FILES = { "weather.json": { published: false, reason: "운영 대조 중", official_verify: "부분 확인" } };   /* 277 되돌림(12-25 08:40): 반영 직후 기상청 대조에서 오늘 최저 기온이 실제와 크게 달라(효숲 -5~-6°, 기상청 1°·08시 현재 3.6°) 날씨만 다시 닫음 — 피트 조건 '오류 시 해당 기능만 원복' */
+function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f) return null; if (HOLD_FILES[f]) return HOLD_FILES[f]; if (!GATE) return null; const st = GATE[f]; return st && st.published === false ? st : null; }
 function gateNote(route) { const st = gated(route); return st ? ` <span class="pill pill-gray" style="margin-left:4px">준비 중</span>` : ""; }
 function dataFetch(name) {
   // 2026-11-08 자동검사 발견: 공개 보류(검문 published=false) 자료는 운영에 파일이 없어 매 방문 404 요청 10건이 났음 → 요청하지 않고 '없음'으로 처리(화면 동작은 동일)
@@ -1604,12 +1605,13 @@ function newEvCount() {
 async function loadWeather() { try { const r = await dataFetch("weather.json"); if (!r.ok) return; WEATHER = await r.json(); if (DATA) render(); } catch (e) {} }
 function markEvSeen() { if (EVENTS) store(KEY_SEEN_EV, JSON.stringify(evAll().map(e => e.id))); }
 function shortTitle(x) { x = x.replace(/^\[[^\]]*\]\s*/, "").replace(/\s*\(.*$/, "").replace(/[「」<>]/g, "").trim(); return x.length > 16 ? x.slice(0, 16) + "…" : x; }
+const AIR_ON = false;   /* 277: 미세먼지 숨김 — 켜기 전 피트 재검수 */
 function wxBlock(w) {  // 오늘 아침 체크 — 날씨 크게 (실제 날씨 데이터)
-  const air = WEATHER.air;
+  const air = AIR_ON ? WEATHER.air : null;   /* 277: 미세먼지는 에어코리아 원문 대조·PM10/PM2.5 구분 보완 뒤 연다(피트 12-25 조건부 합격) */
   return `<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);">
     <div style="display:flex;align-items:center;gap:8px;flex:1 1 52%;min-width:0">${e3d(w.icon || "🌤️", 46)}
       <div style="min-width:0"><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><b style="font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.1">${w.hi}°</b><span style="font-size:14px;font-weight:700">${esc(w.sky)}</span></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:2px">최저 ${w.lo}°${w.pop ? ` · 비 ${w.pop}%` : ""}</div></div></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">최고 ${w.hi}° · 최저 ${w.lo}°${w.pop ? ` · 비 ${w.pop}%` : ""}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">기상청 예보${WEATHER.base ? " · " + esc(String(WEATHER.base).slice(11, 16)) + " 발표" : ""}</div></div></div>
     <div style="flex:1 1 48%;min-width:0;border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45">
       <div style="color:var(--city-ink);font-weight:700">${esc(weatherTip({ ...w, air }))}</div>
       ${air ? `<div>미세먼지 <b>${esc(air.pm10)}</b>${air.pm25 ? ` · 초미세 <b>${esc(air.pm25)}</b>` : ""}</div>` : ""}</div></div>`;
