@@ -46,14 +46,21 @@ jobs:
               it = b["items"]; loc = [x for x in it if not x.get("nat") and "보건복지부" not in x.get("org","")]
               print("BENE", d, "전체", len(it), "전화 있음", sum(1 for x in it if x.get("tel")), "기간 있음", sum(1 for x in it if x.get("end") or x.get("start")))
               for x in it[:40]: print("  B", x["id"], x["n"][:24], "|", x.get("tel",""), "|", x.get("start",""), "~", x.get("end",""), "|", x.get("org","")[:22])
-          print("--- 상세조회 호출/종료 로그"); os.system("grep -E '상세|종료|멈춤|호출' b.txt | head -15")
+          print("--- 상세조회 호출/종료 로그"); os.system("grep -E '상세|종료|멈춤|호출|다시 시도|실패|못 받음|저장' b.txt | head -30")
           l = load("libs.json")
           if l:
-              L = l.get("libs") or l.get("items") or l.get("list") or []
-              key = collections.Counter((re.sub(r"\s|\(.*?\)", "", x.get("n", x.get("name",""))), re.sub(r"\s|\(.*?\)", "", x.get("addr",""))) for x in L)
-              print("LIBS", d, "건수", len(L), "중복", sum(v-1 for v in key.values() if v>1))
-              for x in L: print("  L", x.get("n", x.get("name")), "|", x.get("addr",""))
-          print("--- 도서관 뺀 곳"); os.system("grep -E '✂|뺌' l.txt | head -20")
+              L = l.get("libraries") or []   # 276 v3: libs.py 가 쓰는 실제 키는 libraries(이름 name·주소 addr). v2 진단은 libs/items/list 를 읽어 0건으로 나왔음
+              print("LIBS 키", sorted(l.keys()))
+              nn = lambda v: re.sub(r"\s+", "", v or "")
+              na = lambda v: re.sub(r"[\s()]+", "", v or "")
+              key = collections.Counter((nn(x.get("name")), na(x.get("addr"))) for x in L)
+              by_addr = collections.defaultdict(list)
+              for x in L: by_addr[na(x.get("addr"))].append(x.get("name"))
+              same = {a: v for a, v in by_addr.items() if len(set(map(nn, v))) > 1}
+              print("LIBS", d, "건수", len(L), "이름+주소 정규화 중복", sum(v-1 for v in key.values() if v>1), "같은 주소 다른 이름", len(same))
+              for x in L: print("  L", x.get("gu",""), "|", x.get("name"), "|", x.get("addr",""))
+              for a, v in same.items(): print("  SAMEADDR", d, a, "→", " / ".join(v))
+          print("--- 도서관 뺀 곳"); os.system("grep -E '✂|뺌|저장' l.txt | head -30")
           k = load("books.json")
           if k:
               for li in k["lists"]: print("BOOKS", d, li["key"], li["title"], len(li["books"]), li.get("as_of"), [ (x["title"][:14], x.get("loans")) for x in li["books"][:3]])
