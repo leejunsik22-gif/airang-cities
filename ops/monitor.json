@@ -1,13 +1,13 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2026-12-24 09:47",
- "checked_at_utc": "2026-12-24T00:47:22Z",
+ "checked_at": "2026-12-24 17:53",
+ "checked_at_utc": "2026-12-24T08:53:11Z",
  "ok": true,
  "summary": {
   "장애": 0,
   "검증 필요": 1,
   "공개 보류": 5,
-  "복구 완료(7일)": 12
+  "복구 완료(7일)": 11
  },
  "incidents": [
   {
@@ -20,7 +20,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djseogu/_reverify.json",
    "since": "2026-11-15 06:41",
-   "last_seen": "2026-12-24 09:47"
+   "last_seen": "2026-12-24 17:53"
   },
   {
    "id": "hold:daedeok",
@@ -32,7 +32,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-24 09:47"
+   "last_seen": "2026-12-24 17:53"
   },
   {
    "id": "hold:djdonggu",
@@ -44,7 +44,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-24 09:47"
+   "last_seen": "2026-12-24 17:53"
   },
   {
    "id": "hold:djjunggu",
@@ -56,7 +56,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-24 09:47"
+   "last_seen": "2026-12-24 17:53"
   },
   {
    "id": "hold:djseogu",
@@ -68,7 +68,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-24 09:47"
+   "last_seen": "2026-12-24 17:53"
   },
   {
    "id": "hold:yuseong",
@@ -80,7 +80,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-24 09:47"
+   "last_seen": "2026-12-24 17:53"
   }
  ],
  "recovered": [
@@ -193,37 +193,16 @@
    "since": "2026-11-15 06:41",
    "resolved_at": "2026-12-18 17:43",
    "how": "자동(감시에서 사라짐)"
-  },
-  {
-   "id": "run_failed:-",
-   "kind": "run_failed",
-   "state": "장애",
-   "city": "",
-   "title": "'weather' 마지막 실행 실패(cancelled)",
-   "since": "2026-12-17 12:13",
-   "resolved_at": "2026-12-17 17:37",
-   "how": "자동(감시에서 사라짐)"
   }
  ],
- "resolved_now": [
-  {
-   "id": "run_failed:-",
-   "kind": "run_failed",
-   "state": "장애",
-   "city": "",
-   "title": "'weather' 마지막 실행 실패(cancelled)",
-   "since": "2026-12-24 01:12",
-   "resolved_at": "2026-12-24 09:47",
-   "how": "자동(감시에서 사라짐)"
-  }
- ],
+ "resolved_now": [],
  "cities": {
   "djdonggu": {
    "name": "동구",
    "sido": "대전",
    "site": 200,
    "status_checked_at": "2026-12-24",
-   "published": 4,
+   "published": 6,
    "hold": [
     "특목·자사고",
     "혜택",
@@ -235,8 +214,8 @@
    "unverified": [],
    "reverify": 0,
    "file_hold": {},
-   "auto_pass": 4,
-   "official_done": 4,
+   "auto_pass": 6,
+   "official_done": 6,
    "official_partial": 0
   },
   "djjunggu": {
@@ -244,7 +223,7 @@
    "sido": "대전",
    "site": 200,
    "status_checked_at": "2026-12-24",
-   "published": 4,
+   "published": 6,
    "hold": [
     "특목·자사고",
     "혜택",
@@ -256,8 +235,8 @@
    "unverified": [],
    "reverify": 0,
    "file_hold": {},
-   "auto_pass": 4,
-   "official_done": 4,
+   "auto_pass": 6,
+   "official_done": 6,
    "official_partial": 0
   },
   "djseogu": {
@@ -265,7 +244,7 @@
    "sido": "대전",
    "site": 200,
    "status_checked_at": "2026-12-24",
-   "published": 4,
+   "published": 6,
    "hold": [
     "특목·자사고",
     "혜택",
@@ -277,16 +256,16 @@
    "unverified": [],
    "reverify": 4,
    "file_hold": {},
-   "auto_pass": 4,
-   "official_done": 4,
+   "auto_pass": 6,
+   "official_done": 6,
    "official_partial": 0
   },
   "yuseong": {
    "name": "유성구",
    "sido": "대전",
    "site": 200,
-   "status_checked_at": "2026-12-23",
-   "published": 4,
+   "status_checked_at": "2026-12-24",
+   "published": 6,
    "hold": [
     "특목·자사고",
     "혜택",
@@ -298,8 +277,8 @@
    "unverified": [],
    "reverify": 0,
    "file_hold": {},
-   "auto_pass": 4,
-   "official_done": 4,
+   "auto_pass": 6,
+   "official_done": 6,
    "official_partial": 0
   },
   "daedeok": {
@@ -307,7 +286,7 @@
    "sido": "대전",
    "site": 200,
    "status_checked_at": "2026-12-24",
-   "published": 4,
+   "published": 6,
    "hold": [
     "특목·자사고",
     "혜택",
@@ -319,24 +298,24 @@
    "unverified": [],
    "reverify": 0,
    "file_hold": {},
-   "auto_pass": 4,
-   "official_done": 4,
+   "auto_pass": 6,
+   "official_done": 6,
    "official_partial": 0
   }
  },
  "runs": {
-  "weather": {
-   "last_at": "2026-12-24T00:43:03Z",
-   "last_conclusion": "in_progress",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/51475588852",
-   "last_success_at": "2026-12-23T08:52:45Z",
+  "daily": {
+   "last_at": "2026-12-24T08:44:01Z",
+   "last_conclusion": "success",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/51548259985",
+   "last_success_at": "2026-12-24T08:44:01Z",
    "overdue": false
   },
-  "daily": {
-   "last_at": "2026-12-24T00:38:15Z",
+  "weather": {
+   "last_at": "2026-12-24T02:56:20Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/51474835031",
-   "last_success_at": "2026-12-24T00:38:15Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/51495870621",
+   "last_success_at": "2026-12-24T02:56:20Z",
    "overdue": false
   },
   "hospitals": {
@@ -347,10 +326,10 @@
    "overdue": false
   },
   "cf-apps": {
-   "last_at": "2026-12-23T22:48:09Z",
+   "last_at": "2026-12-24T07:23:59Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/51456844239",
-   "last_success_at": "2026-12-23T22:48:09Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/51535453766",
+   "last_success_at": "2026-12-24T07:23:59Z",
    "overdue": false
   }
  },
@@ -358,8 +337,8 @@
   "default": "main",
   "app_branch": "main",
   "lag": false,
-  "default_head_at": "2026-12-24T00:47:06Z",
-  "app_head_at": "2026-12-24T00:47:06Z"
+  "default_head_at": "2026-12-24T08:52:54Z",
+  "app_head_at": "2026-12-24T08:52:54Z"
  },
  "customer_view": {
   "app_branch": "main",
