@@ -68,11 +68,14 @@ def geo_judge(rec, M):
     return "ok"
 
 
+STRICT_WARN = {"kinder.json"}
+
 CHECKS = {
     "latest.json": [("schools", lambda r, M: text_judge(r.get("address", ""), M))],
     "academies.json": [("academies", lambda r, M: text_judge(r.get("a", ""), M))],
     "benefits.json": [("items", lambda r, M: "ok" if r.get("scope") == "nat" else text_judge(r.get("org", ""), M, need_sgg=False) if r.get("scope") == "sido" else text_judge(r.get("org", ""), M))],
     "hospitals.json": [(k, geo_judge) for k in ("clinics", "hospitals", "er", "pharm")],
+    "kinder.json": [("kinders", lambda r, M: text_judge(r.get("addr", ""), M))],   # 275(피트 필수 ③): 유치원 주소 지역 검사
     "meals.json": [("schools", lambda r, M: text_judge(r.get("address", r.get("a", "")), M) if (r.get("address") or r.get("a")) else "ok")],
 }
 
@@ -94,7 +97,9 @@ def check_file(path, M):
     reasons = []
     if tot["other"]:
         reasons.append(f"다른 시·도/범위 밖 {tot['other']}건")
-    if tot["warn"] and tot["warn"] > max(2, n * 0.02):
+    if os.path.basename(path) in STRICT_WARN and tot["warn"]:   # 275: 유치원은 다른 구 주소가 1건만 있어도 실패(목록이 구 단위라 섞이면 안 됨)
+        reasons.append(f"다른 구·군 주소 {tot['warn']}건(유치원은 1건도 허용 안 함)")
+    elif tot["warn"] and tot["warn"] > max(2, n * 0.02):
         reasons.append(f"경고(다른 구·군 주소 또는 전화 지역번호 불일치) {tot['warn']}건 > 허용 2%")
     if n and tot["unknown"] > n * 0.2:
         reasons.append(f"판정 불가 {tot['unknown']}건({tot['unknown']*100//n}%)")
