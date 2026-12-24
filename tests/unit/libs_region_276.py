@@ -142,5 +142,8 @@ check("안산평생학습도서관" not in names and "안산도서관" in names,
 check("신탄진평생학습도서관" in names, "짝(신탄진도서관)이 없으면 평생학습도서관 이름도 그대로 남김")
 check("산성도서관" in names and "산성어린이도서관" in names, "같은 주소라도 이름이 다른 곳(산성·산성어린이)은 둘 다 남김")
 check("가나평생학습도서관" in names and "가나도서관" in names, "주소가 다르면 짝 이름이어도 둘 다 남김")
+# 276 v4: 공식 주소로 바로잡기(이름·구가 같을 때만)
+_t = L.fix_addr([{"name": "용산도서관", "gu": "유성구", "addr": "대전광역시 유성구 반석로 78(반석동)"}, {"name": "아가랑도서관", "gu": "유성구", "addr": "대전광역시 유성구 반석로 78(반석동)"}, {"name": "용산도서관", "gu": "대덕구", "addr": "x"}])
+check(_t[0]["addr"] == "대전광역시 유성구 배울1로 118" and _t[1]["addr"].startswith("대전광역시 유성구 반석로 78") and _t[2]["addr"] == "x", "276 v4 용산도서관 공식 주소 바로잡기·아가랑·다른 구는 그대로")
 print(f"libs_region_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)

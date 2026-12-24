@@ -64,6 +64,22 @@ def keep_addr(name, addr, via):
     return True
 
 
+# 276 v4(피트 12-24): 원천 자료(정보나루·표준데이터)의 주소가 공식 안내와 다른 곳만 바로잡는다 — 이름·구가 정확히 같을 때만.
+# 근거와 확인일을 함께 적고, 고친 사실은 로그에 남긴다. 새로 추가하려면 공식 누리집 '찾아오시는 길'로 확인한 뒤에만.
+ADDR_FIX = {
+    ("유성구", "용산도서관"): ("대전광역시 유성구 배울1로 118", "용산도서관 공식 '찾아오시는 길'(피트 확인 12-24) — 원천 자료는 아가랑도서관 주소(반석로 78)로 잘못 들어옴"),
+}
+
+
+def fix_addr(libs):
+    for l in libs:
+        k = (l.get("gu") or "", re.sub(r"\s+", "", l.get("name") or ""))
+        if k in ADDR_FIX and l.get("addr") != ADDR_FIX[k][0]:
+            print(f"  ✎ 주소 바로잡음 {l.get('name')} · {l.get('addr')} → {ADDR_FIX[k][0]} ({ADDR_FIX[k][1]})")
+            l["addr"] = ADDR_FIX[k][0]
+    return libs
+
+
 def dedupe(libs):
     """276 v2: 이름+주소가 같은 도서관은 한 번만(띄어쓰기·괄호 차이는 같은 것으로 봄). 먼저 들어온 것(정보나루)을 남긴다.
     276 v3: 같은 주소의 'OO평생학습도서관' + 'OO도서관' 짝은 'OO도서관'만 남긴다(아래)."""
@@ -189,7 +205,7 @@ def main():
         print("  표준데이터 건너뜀:", str(e)[:80])
     if DROPPED:
         print(f"  주소 검사로 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(f"{n}({why})" for _, n, _, why in DROPPED))
-    libs = dedupe(libs)
+    libs = dedupe(fix_addr(libs))
     if not libs:
         raise SystemExit("도서관 목록을 하나도 가져오지 못했습니다")
     order = list(C["gus"]) + [""]
