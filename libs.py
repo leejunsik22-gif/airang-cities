@@ -90,6 +90,7 @@ def carry_over(libs, path="output/libs.json", now=None):
     today = now.strftime("%Y-%m-%d")
     for l in libs:
         l["seen_at"] = today
+        l.pop("carried", None)
     try:
         old = json.load(open(path, encoding="utf-8")).get("libraries") or []
     except Exception:
@@ -106,7 +107,7 @@ def carry_over(libs, path="output/libs.json", now=None):
         if addr_judge(o.get("addr")) != "ok":
             continue
         print(f"  ↺ 이번 수집에 안 들어와 직전 자료 유지 {o.get('name')} (마지막 확인 {seen})")
-        libs.append(dict(o))
+        libs.append(dict(o, carried=True))
         have.add(nm)
     return fix_addr(libs)
 
@@ -236,8 +237,7 @@ def main():
         print("  표준데이터 건너뜀:", str(e)[:80])
     if DROPPED:
         print(f"  주소 검사로 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(f"{n}({why})" for _, n, _, why in DROPPED))
-    libs = dedupe(fix_addr(libs))
-    libs = carry_over(libs)
+    libs = dedupe(carry_over(fix_addr(libs)))   # 276 v6(피트): 직전 자료를 합친 뒤 중복 제거를 다시
     if not libs:
         raise SystemExit("도서관 목록을 하나도 가져오지 못했습니다")
     order = list(C["gus"]) + [""]

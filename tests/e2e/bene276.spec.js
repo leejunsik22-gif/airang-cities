@@ -70,3 +70,18 @@ test("276 v3 혜택: 시작일만 있으면 '…부터', 종료일만 있으면 
   await expect(card("가상 날짜없는 사업")).not.toContainText("사업 기간");
   await expect(card("가상 출산장려금")).toContainText("사업 기간 · 2026-01-01 ~ 2099-12-31");
 });
+
+/* 276 v6(피트): 최근 수집에 안 들어와 이전 자료로 보여 주는 도서관은 목록·상세에 마지막 확인일 */
+test("276 도서관: 이전 자료로 유지한 곳은 '마지막 확인' 날짜 표시, 새로 확인된 곳은 표시 없음", async ({ page }) => {
+  await noOutside(page);
+  const LIBS = { updated_at: "2026-12-24 05:40:00", source: "가상", libraries: [
+    { name: "가상새도서관", gu: "유성구", status: "none", message: "", rooms: [], link: "", home: "", code: "", addr: "대전광역시 유성구 가상로 1", tel: "", hours: "09:00~18:00", closed: "매주 월요일", seen_at: "2026-12-24" },
+    { name: "가상옛도서관", gu: "유성구", status: "none", message: "", rooms: [], link: "", home: "", code: "", addr: "대전광역시 유성구 가상로 2", tel: "", hours: "09:00~18:00", closed: "매주 월요일", seen_at: "2026-12-20", carried: true }] };
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "libs.json": { published: true } } }) }));
+  await page.route(/libs\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(LIBS) }));
+  await page.goto("/yuseong/?t=libs276#library"); await page.waitForLoadState("networkidle");
+  const v = page.locator("#view");
+  await expect(v).toContainText("가상옛도서관");
+  await expect(v).toContainText("마지막 확인 2026-12-20");
+  expect(await v.innerText()).not.toMatch(/마지막 확인 2026-12-24/);
+});

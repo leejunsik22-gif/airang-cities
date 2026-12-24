@@ -160,5 +160,11 @@ _n = {x["name"]: x for x in _r}
 check("용산도서관" in _n and _n["용산도서관"]["seen_at"] == "2026-12-20", "v5: 이번에 빠진 도서관은 직전 자료 유지·마지막 확인일 그대로")
 check("옛도서관" not in _n and "남의구도서관" not in _n and len(_r) == 2 and _n["관평도서관"]["seen_at"] == "2026-12-24", "v5: 14일 넘은 곳·다른 구 주소는 유지 안 함, 이번에 온 곳은 오늘 확인")
 check(len(L.carry_over([{"name": "a", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 1"}], path=_os.path.join(_d, "없음.json"), now=_now)) == 1, "v5: 직전 파일 없으면 그대로")
+# 276 v6: 합친 뒤 중복 제거 다시, 유지한 자료에는 carried 표시
+_j.dump({"libraries": [{"name": "관평 도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 테크노4로 131", "seen_at": "2026-12-20"},
+                       {"name": "용산도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 반석로 78", "seen_at": "2026-12-20"}]}, open(_pp, "w"))
+_r6 = L.dedupe(L.carry_over([{"name": "관평도서관", "gu": L.AREA, "addr": f"대전광역시 {L.AREA} 테크노4로 131", "carried": True}], path=_pp, now=_now))
+_n6 = {x["name"]: x for x in _r6}
+check(len(_r6) == 2 and _n6["용산도서관"].get("carried") is True and "carried" not in _n6["관평도서관"], "v6: 합친 뒤 중복 제거(띄어쓰기만 다른 관평 1곳), 유지한 곳만 carried 표시")
 print(f"libs_region_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)
