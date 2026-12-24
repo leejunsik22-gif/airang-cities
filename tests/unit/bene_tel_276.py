@@ -136,14 +136,29 @@ check(many[0].get("start") == "2026-01-01" and many[0].get("end") == "2026-12-31
 
 http.clear()
 def bad_open(req, timeout=None):
-    http.append(req.full_url); raise OSError("연결 끊김(가짜)")
+    http.append(req.full_url); raise ConnectionResetError("연결 끊김(가짜)")
 _ur.urlopen = bad_open
 try:
     fails = [{"id": f"WLF{i:08d}", "scope": "local", "tel": "", "telTxt": ""} for i in range(10)]
     n, done = B2.fill_local_tel(fails)
 finally:
     _ur.urlopen = _orig_open
-check(len(http) == 3 and done == 0 and all(r["tel"] == "" and r["telTxt"] == "" for r in fails), f"서버 실패 시 다시 시도 없이 3번 연속 실패에서 멈춤, 전화칸 빈칸 (요청 {len(http)}회)")
+check(len(http) == 6 and done == 0 and all(r["tel"] == "" and r["telTxt"] == "" for r in fails), f"v4: 연결 끊김은 1건당 1번 더 → 3건 연속 실패에서 멈춤(요청 6회), 전화칸 빈칸 (요청 {len(http)}회)")
+
+# 276 v4: 연결 끊김 1번 뒤 성공하면 채움, 다시 시도도 상한 60 안에서 셈
+http.clear(); _flip = {"n": 0}
+def flaky_open(req, timeout=None):
+    http.append(req.full_url); _flip["n"] += 1
+    if _flip["n"] % 2 == 1:
+        raise ConnectionResetError("연결 끊김(가짜)")
+    return ok_open.__wrapped__(req) if hasattr(ok_open, "__wrapped__") else _R(b"<wantedDtl><inqplCtadrList><wlfareInfoReldNm>x</wlfareInfoReldNm><wlfareInfoReldCn>042-000-0002</wlfareInfoReldCn></inqplCtadrList></wantedDtl>")
+_ur.urlopen = flaky_open
+try:
+    fl = [{"id": f"WLF{i:08d}", "scope": "local", "tel": ""} for i in range(100)]
+    n, done = B2.fill_local_tel(fl)
+finally:
+    _ur.urlopen = _orig_open
+check(len(http) <= 60 and n == len(http) and done == 30 and fl[29]["tel"] == "042-000-0002" and fl[30]["tel"] == "" and fl[0]["tel"] == "042-000-0002", f"v4: 끊김 뒤 다시 시도로 채움, 다시 시도 포함 실제 호출 {len(http)}회 ≤ 60 (채움 {done})")
 
 http.clear()
 def deny_open(req, timeout=None):
@@ -154,7 +169,7 @@ try:
     n, done = B2.fill_local_tel([{"id": f"W{i}", "scope": "local", "tel": ""} for i in range(10)])
 finally:
     _ur.urlopen = _orig_open
-check(len(http) == 3, f"403(활용신청 전)도 무한 반복 없이 3회에서 멈춤 (요청 {len(http)}회)")
+check(len(http) == 3, f"403(활용신청 전)은 다시 시도 없이 3회에서 멈춤 (요청 {len(http)}회)")
 check(B2.DTL_MAX == 60 and B2.DTL_TRIES == 1, "상한 값: DTL_MAX=60, 상세 1건당 요청 1번")
 
 # 7) 기간 읽기·종료 판정

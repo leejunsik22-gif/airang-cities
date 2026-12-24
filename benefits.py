@@ -30,6 +30,7 @@ NAT = "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalW
 LOC = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist"
 LOC_DTL = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfaredetailed"
 DTL_MAX = 60   # 상세조회 한 번 실행(구 하나)당 최대 '실제 HTTP 호출' 수(예산표 api_budget.json — 구 사업 2~5 + 시 사업 약 12)
+DTL_RETRY_WAIT = 2   # 276 v4: 상세조회 일시 오류 때 1번 더 하기 전 쉬는 초
 DTL_TRIES = 1  # 276 v2: 상세조회는 1건당 요청 1번(다시 시도 없음) → 실제 호출 수 = 상세 횟수 ≤ DTL_MAX. 실패는 전화·기간 빈칸.
 KIDS_LIFE = ("임신", "출산", "영유아", "아동", "청소년")
 KIDS_TGT = ("다자녀", "한부모")
@@ -168,7 +169,7 @@ def ended(r, today=None):
 
 def fill_local_tel(rows, fetch=None):
     """구·시 사업(scope local·sido)을 상세조회해 빈 전화와 시행 기간(start·end)을 채운다. 실패는 빈칸 유지.
-    실제 HTTP 호출은 상세 1건당 1번(DTL_TRIES=1)이라 1회 실행 최대 DTL_MAX(60)번, 3번 연속 실패면 그 자리에서 멈춘다.
+    실제 HTTP 호출은 상세 1건당 1번(일시 오류면 1번 더 — 276 v4), 다시 시도까지 세어 1회 실행 최대 DTL_MAX(60)번, 3건 연속 실패면 그 자리에서 멈춘다.
     (호출 수, 전화 채운 수)를 돌려준다."""
     fetch = fetch or (lambda sid: get(LOC_DTL, {"servId": sid}, tries=DTL_TRIES))
     n = done = fail = 0
@@ -180,7 +181,16 @@ def fill_local_tel(rows, fetch=None):
             break
         n += 1
         try:
-            body = fetch(r["id"])
+            try:
+                body = fetch(r["id"])
+            except Exception as e1:
+                # 276 v4(피트 권고 12-24): 일시적인 연결 끊김·시간 초과에만 1번 더 — 다시 시도도 실제 호출로 세어 상한 60 을 넘지 않는다
+                if not transient(e1) or n >= DTL_MAX:
+                    raise
+                print("  상세조회 일시 오류 — 1번 더", r["id"], str(e1)[:40])
+                time.sleep(DTL_RETRY_WAIT)
+                n += 1
+                body = fetch(r["id"])
             tel, txt = dtl_contact(body)
             st, en = dtl_period(body)
         except Exception as e:
