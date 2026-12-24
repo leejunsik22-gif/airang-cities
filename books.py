@@ -114,12 +114,14 @@ def main():
         ("teen", "청소년 인기 도서", AREA + " 공공도서관 · 청소년(14~19세) 대출 · 최근 1달", dict(from_age=14, to_age=19)),
         ("suwon", AREA + " 대출 베스트", AREA + " 공공도서관 · 전 연령 · 최근 1달", {}),
     ]
-    old = {}
+    old, old_at = {}, ""
     if os.path.exists("output/books.json"):
         try:
-            old = {l["key"]: l for l in json.load(open("output/books.json", encoding="utf-8"))["lists"]}
+            _o = json.load(open("output/books.json", encoding="utf-8"))
+            old, old_at = {l["key"]: l for l in _o["lists"]}, _o.get("updated_at", "")
         except Exception:
             old = {}
+    now_at = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
     lists = []
     for key, title, desc, f in plan:
         print(f"[{title}]")
@@ -128,15 +130,18 @@ def main():
         except Exception as e:
             print(f"  실패: {e}")
             books = []
-        if not books and key in old:  # 실패하면 지난번 목록 유지
+        as_of = now_at
+        if not books and key in old:  # 실패하면 지난번 목록 유지 — 278: 기준일도 지난번 것 그대로(오래된 목록을 오늘 기준처럼 보이지 않게)
             books = old[key]["books"]
-        lists.append({"key": key, "title": title, "desc": desc, "books": books})
+            as_of = old[key].get("as_of") or old_at
+            print(f"  지난번 목록 유지 (기준 {as_of[:10]})")
+        lists.append({"key": key, "title": title, "desc": desc, "books": books, "as_of": as_of})
         for b in books[:5]:
             print(f"  {b['rank']}. {b['title']} / {b['author']} (대출 {b.get('loans', '-')})")
     if not any(l["books"] for l in lists):
         raise SystemExit("인기 도서를 하나도 가져오지 못했습니다")
     os.makedirs("output", exist_ok=True)
-    result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"), "source": "도서관 정보나루 (국립중앙도서관)", "lists": lists}
+    result = {"updated_at": now_at, "source": "도서관 정보나루 (국립중앙도서관)", "lists": lists}
     with open("output/books.json", "w", encoding="utf-8") as fp:
         json.dump(result, fp, ensure_ascii=False, indent=2)
 
