@@ -11,10 +11,14 @@
 개인정보는 모으지 않는다. 일주일에 한 번 돌린다(hospitals.yml 에서 함께 실행).
 """
 import html
+import http.client
 import json
 import os
 import re
+import socket
+import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -36,21 +40,36 @@ def kq():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
-def get(url, params, tries=3):
+LIST_TRIES = 3        # 276 v3: 목록 조회는 처음 1번 + 시간 초과·연결 끊김일 때만 최대 2번 더(무한 반복 없음)
+LIST_WAIT = (3, 6)    # 다시 시도 전 기다리는 초(1번째·2번째 다시 시도). 마지막 실패 뒤에는 기다리지 않는다.
+
+
+def transient(e):
+    """다시 해 볼 만한 일시 오류인가: 시간 초과·연결 끊김·연결 거절·SSL 악수 시간 초과·서버 일시 오류(5xx).
+    401·403(활용신청 전)과 그 밖의 4xx, 응답 해석 오류는 다시 해도 같으므로 False."""
+    if isinstance(e, urllib.error.HTTPError):
+        return 500 <= e.code < 600
+    if isinstance(e, urllib.error.URLError):
+        r = e.reason
+        return isinstance(r, (TimeoutError, socket.timeout, ConnectionError, OSError)) or "timed out" in str(r).lower()
+    return isinstance(e, (TimeoutError, socket.timeout, ConnectionError, http.client.RemoteDisconnected,
+                          http.client.IncompleteRead, ssl.SSLError))
+
+
+def get(url, params, tries=LIST_TRIES):
+    """요청 1번. tries 는 '전체 시도 수'(목록 3 = 처음 + 2번 더, 상세조회는 DTL_TRIES=1 로 다시 시도 없음).
+    일시 오류(transient)일 때만 LIST_WAIT 만큼 쉬고 다시 하고, 끝까지 안 되면 마지막 오류를 그대로 올린다(→ 그 목록은 실패, 운영은 직전본 유지)."""
     q = "serviceKey=" + kq() + "&" + urllib.parse.urlencode(params)
-    last = None
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:
                 return r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
-            if e.code in (401, 403):
-                raise          # 활용신청 전 — 다시 해도 같음
-            last = e
         except Exception as e:
-            last = e
-        time.sleep(2 + i * 3)
-    raise last
+            if not transient(e) or i + 1 >= tries:
+                raise          # 401·403 등은 바로, 일시 오류도 tries 번째면 그만
+            wait = LIST_WAIT[min(i, len(LIST_WAIT) - 1)]
+            print(f"    목록 조회 다시 시도 {i + 1}/{tries - 1} ({str(e)[:50]}) — {wait}초 뒤")
+            time.sleep(wait)
 
 
 def items(txt, tag):

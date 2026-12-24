@@ -3536,6 +3536,11 @@ function bnKidLife() {  // 등록한 아이 학교로 생애주기 (휴대폰 �
   kids().forEach(k => { const sc = kidSchool(k), l = sc ? levelShort(sc) : ""; if (l === "초등") st.add("아동"); else if (l) st.add("청소년"); });
   return st;
 }
+function bnPeriod(x) {  /* 276 v3: 수집본에 있는 날짜만 쓴다(지어내지 않음) — 둘 다: "시작 ~ 끝", 시작만: "시작부터", 끝만: "끝까지", 없음: 줄 없음 */
+  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "";
+  const a = ok(x.start), b = ok(x.end);
+  return a && b ? "사업 기간 · " + a + " ~ " + b : a ? "사업 기간 · " + a + "부터" : b ? "사업 기간 · " + b + "까지" : "";
+}
 function bnCard(x) {
   const tag = (t, bg, c) => `<span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:${bg};color:${c}">${esc(t)}</span>`;
   const who = [...x.life, ...x.tgt].filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
@@ -3548,7 +3553,7 @@ function bnCard(x) {
     ${x.sum ? `<div style="font-size:13px;margin-top:7px;line-height:1.55">${esc(x.sum)}</div>` : ""}
     ${who.length ? `<div style="font-size:12px;color:var(--muted);margin-top:7px">대상 · ${esc(who.join(", "))}</div>` : ""}
     <div style="display:flex;gap:8px;margin-top:11px">${x.link ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener" onclick="trackEvent('혜택-자세히')">자세히 보기 ›</a>` : ""}${tel ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('혜택-전화')">📞 문의</a>` : ""}</div>
-    ${[x.end ? "사업 기간 · " + (x.start ? x.start + " ~ " : "~ ") + x.end : "", x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
+    ${[bnPeriod(x), x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
 }
 function viewBene(keepFocus) {
   const city = (BENE && BENE.city) || document.title.split(" | ")[0].replace("효숲 ", "");

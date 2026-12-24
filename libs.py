@@ -65,7 +65,8 @@ def keep_addr(name, addr, via):
 
 
 def dedupe(libs):
-    """276 v2: 이름+주소가 같은 도서관은 한 번만(띄어쓰기·괄호 차이는 같은 것으로 봄). 먼저 들어온 것(정보나루)을 남긴다."""
+    """276 v2: 이름+주소가 같은 도서관은 한 번만(띄어쓰기·괄호 차이는 같은 것으로 봄). 먼저 들어온 것(정보나루)을 남긴다.
+    276 v3: 같은 주소의 'OO평생학습도서관' + 'OO도서관' 짝은 'OO도서관'만 남긴다(아래)."""
     out, seen = [], set()
     for l in libs:
         k = (re.sub(r"\s+", "", l.get("name") or ""), re.sub(r"[\s()]+", "", l.get("addr") or ""))
@@ -74,7 +75,19 @@ def dedupe(libs):
             continue
         seen.add(k)
         out.append(l)
-    return out
+    # 276 v3: 같은 주소에 'OO평생학습도서관'과 'OO도서관'이 함께 있으면 같은 곳의 두 이름으로 보고 'OO도서관'만 남긴다.
+    # 근거: 대덕구 도서관 관리 운영 조례 개정안 별표 1(대덕구 공보) — "안산도서관 대전광역시 대덕구 계족로663번길 25 (법동)",
+    # 대덕구 도서관은 신탄진·안산·송촌·석봉 4곳뿐이고 '안산평생학습도서관'이라는 곳은 없다. 이름 모양이 정확히 이 짝일 때만 뺀다(산성·산성어린이처럼 이름이 다른 곳은 그대로).
+    addr_names = {(re.sub(r"[\s()]+", "", l.get("addr") or ""), re.sub(r"\s+", "", l.get("name") or "")) for l in out}
+    keep = []
+    for l in out:
+        nm = re.sub(r"\s+", "", l.get("name") or "")
+        a = re.sub(r"[\s()]+", "", l.get("addr") or "")
+        if nm.endswith("평생학습도서관") and (a, nm.replace("평생학습도서관", "도서관")) in addr_names:
+            print(f"  ✂ 같은 주소·같은 곳의 다른 이름이라 뺌 {l.get('name')} · {l.get('addr')} (→ {nm.replace('평생학습도서관', '도서관')})")
+            continue
+        keep.append(l)
+    return keep
 
 
 def norm_lib(n):

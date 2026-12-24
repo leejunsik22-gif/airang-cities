@@ -16,6 +16,10 @@ const BENE = {
     /* 276 v2: 시행 종료일이 지난 가상 사업 — 화면에 나오면 안 됨 */
     { id: "WLF_T3", n: "가상 종료된 사업", sum: "끝난 사업", org: "대전광역시 유성구 가상과", life: ["영유아"], tgt: [], theme: [], cyc: "1회성", kind: "", tel: "042-000-0003", telTxt: "", online: false, apply: "방문", scope: "local",
       start: "2020-01-01", end: "2020-12-31", link: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF_T3&wlfareInfoReldBztpCd=02" },
+    /* 276 v3: 시작일만 있는 시 사업(실제 수집본 대부분이 이 모양) · 종료일만 있는 사업 · 날짜 없는 사업 */
+    { id: "WLF_T4", n: "가상 시작만 사업", sum: "시작일만", org: "대전광역시 가상과", life: ["아동"], tgt: [], theme: [], cyc: "", kind: "", tel: "", telTxt: "", online: false, apply: "", scope: "sido", start: "2023-03-01" },
+    { id: "WLF_T5", n: "가상 끝만 사업", sum: "종료일만", org: "가상부", life: ["아동"], tgt: [], theme: [], cyc: "", kind: "", tel: "", telTxt: "", online: false, apply: "", scope: "nat", end: "2099-06-30" },
+    { id: "WLF_T6", n: "가상 날짜없는 사업", sum: "날짜 없음", org: "가상부", life: ["아동"], tgt: [], theme: [], cyc: "", kind: "", tel: "", telTxt: "", online: false, apply: "", scope: "nat", start: "", end: "" },
   ],
 };
 async function openBene(page) {
@@ -55,4 +59,14 @@ test("276 v2 혜택: 시행 종료일 지난 사업은 숨김 · 사업 기간 �
   await expect(page.locator("#view a[href='tel:042-000-0003']")).toHaveCount(0);
   await expect(page.locator("#view")).toContainText("사업 기간 · 2026-01-01 ~ 2099-12-31");
   await expect(page.locator("#view")).toContainText("1개");   /* 우리 구 혜택 1개(종료 1건 빠짐) */
+});
+
+test("276 v3 혜택: 시작일만 있으면 '…부터', 종료일만 있으면 '…까지', 날짜 없으면 기간 줄 없음", async ({ page }) => {
+  await openBene(page);
+  const card = (name) => page.locator("#view .lift", { hasText: name });
+  await expect(card("가상 시작만 사업")).toContainText("사업 기간 · 2023-03-01부터");
+  await expect(card("가상 시작만 사업")).not.toContainText("~");
+  await expect(card("가상 끝만 사업")).toContainText("사업 기간 · 2099-06-30까지");
+  await expect(card("가상 날짜없는 사업")).not.toContainText("사업 기간");
+  await expect(card("가상 출산장려금")).toContainText("사업 기간 · 2026-01-01 ~ 2099-12-31");
 });
