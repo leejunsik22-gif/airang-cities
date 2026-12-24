@@ -4,5 +4,9 @@
   시 혜택 칸: ['bizChrDeptNm', 'ctpvNm', 'inqNum', 'lastModYmd', 'servDgst', 'servDtlLink', 'servId', 'servNm', 'sggNm', 'sprtCycNm', 'srvPvsnNm', 'trgterIndvdlNmArray']
     (서버 전체 80건, 한 번에 80건)
   대전광역시 단위 혜택 31건(전체 80건 중)
+  상세조회 일시 오류 — 1번 더 WLF00005249 Remote end closed connection without res
+  상세조회 일시 오류 — 1번 더 WLF00000883 Remote end closed connection without res
+  상세조회 실패 WLF00000883 Remote end closed connection without response
+  구·시 혜택 문의 전화: 상세조회 17회, 채움 14건
   대전동구시 혜택 40건 중 아이·가족 15건
-  저장: 73 KB, 121 건
+  저장: 74 KB, 121 건

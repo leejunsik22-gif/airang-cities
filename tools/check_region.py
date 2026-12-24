@@ -11,6 +11,9 @@
   주소 없음 등 판정 불가는 '불명'으로 세고, 불명이 20%를 넘으면 실패(자료 형식 변화 의심).
 - --quarantine: 실패한 파일을 <dir>/_rejected/ 로 옮긴다 → gate.py 는 '새 수집 없음'으로 보고 직전 공개본을 유지한다.
 - 종료 코드: 실패 파일이 있으면 1(--quarantine 이면 0, 옮긴 것으로 처리 끝).
+- (276) libs.json(libraries.addr) 추가: 도서관은 구 단위 목록이라 같은 시·도 다른 구 주소가 1건이라도 있으면 실패(STRICT_WARN).
+  예전에는 CHECKS 에 libs.json 이 없어 검사 자체를 안 했다(12-23 중구 목록에 유성구 전민도서관·대덕구 석봉도서관 섞임을 못 잡은 이유).
+  또 text_judge 의 구 판정은 '우리 구 이름이 글 안에 있나'(부분 문자열)만 보므로, 다른 구 주소도 '경고'로만 세고 2%(최소 3건) 허용선 안이면 통과였다.
 """
 import argparse, json, os, re, shutil, sys
 
@@ -29,7 +32,8 @@ NONGEO_TEL = re.compile(r"^(0?50|010|070|1[5-9]\d\d|080)")
 def me():
     c = city.CITIES[city.CITY]; s = city.SIDOS[c["sido"]]
     return {"key": city.CITY, "sido": c["sido"], "full": s["full"], "sgg": c["area"], "lat": c["lat"], "lon": c["lon"],
-            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]]}
+            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]],
+            "siblings": sorted({v["area"] for v in city.CITIES.values() if v.get("sido") == c["sido"] and v.get("area")}, key=len, reverse=True)}
 
 
 def text_judge(txt, M, need_sgg=True):
@@ -68,11 +72,32 @@ def geo_judge(rec, M):
     return "ok"
 
 
+def first_gu_judge(txt, M):
+    """주소에서 가장 먼저 나오는 같은 시·도 구·군 이름(앞뒤가 한글이 아닌 낱말)으로 판정: ok / other / warn(다른 구) / unknown"""
+    if not txt:
+        return "unknown"
+    for o in M["others"]:
+        if o in txt:
+            return "other"
+    first = None
+    for g in M["siblings"]:
+        m = re.search(r"(?<![가-힣])" + re.escape(g) + r"(?![가-힣])", txt)
+        if m and (first is None or m.start() < first[0]):
+            first = (m.start(), g)
+    if first is None:
+        return "unknown"
+    return "ok" if first[1] == M["sgg"] else "warn"
+
+
+STRICT_WARN = {"kinder.json", "libs.json"}   # 275 유치원·276 도서관: 다른 구 주소 1건이라도 실패
+
 CHECKS = {
     "latest.json": [("schools", lambda r, M: text_judge(r.get("address", ""), M))],
     "academies.json": [("academies", lambda r, M: text_judge(r.get("a", ""), M))],
     "benefits.json": [("items", lambda r, M: "ok" if r.get("scope") == "nat" else text_judge(r.get("org", ""), M, need_sgg=False) if r.get("scope") == "sido" else text_judge(r.get("org", ""), M))],
     "hospitals.json": [(k, geo_judge) for k in ("clinics", "hospitals", "er", "pharm")],
+    "kinder.json": [("kinders", lambda r, M: text_judge(r.get("addr", ""), M))],   # 275(피트 필수 ③): 유치원 주소 지역 검사
+    "libs.json": [("libraries", lambda r, M: first_gu_judge(str(r.get("addr", "") or ""), M))],
     "meals.json": [("schools", lambda r, M: text_judge(r.get("address", r.get("a", "")), M) if (r.get("address") or r.get("a")) else "ok")],
 }
 
@@ -89,12 +114,14 @@ def check_file(path, M):
                 continue
             j = fn(r, M); tot[j] += 1
             if j != "ok" and len(samples) < 5:
-                samples.append({"list": key, "judge": j, "name": r.get("n") or r.get("name"), "where": r.get("address") or r.get("a") or r.get("org") or f"{r.get('y')},{r.get('x')} {r.get('t')}"})
+                samples.append({"list": key, "judge": j, "name": r.get("n") or r.get("name"), "where": r.get("address") or r.get("a") or r.get("addr") or r.get("org") or f"{r.get('y')},{r.get('x')} {r.get('t')}"})
     n = sum(tot.values())
     reasons = []
     if tot["other"]:
         reasons.append(f"다른 시·도/범위 밖 {tot['other']}건")
-    if tot["warn"] and tot["warn"] > max(2, n * 0.02):
+    if tot["warn"] and os.path.basename(path) in STRICT_WARN:
+        reasons.append(f"다른 구·군 주소 {tot['warn']}건(구 단위 목록이라 1건도 허용 안 함)")
+    elif tot["warn"] and tot["warn"] > max(2, n * 0.02):
         reasons.append(f"경고(다른 구·군 주소 또는 전화 지역번호 불일치) {tot['warn']}건 > 허용 2%")
     if n and tot["unknown"] > n * 0.2:
         reasons.append(f"판정 불가 {tot['unknown']}건({tot['unknown']*100//n}%)")

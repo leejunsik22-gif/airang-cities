@@ -80,7 +80,7 @@ def page(c, key, path, title, desc, body, crumbs):
 <script type="application/ld+json">{ld}</script>
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{site}/{path}"><meta property="og:image" content="{site}/icon-512.png"><meta property="og:locale" content="ko_KR">
-<link rel="icon" href="/icon-192.png">
+<link rel="icon" href="{site}/favicon-48.png">
 <style>
 :root{{--c:{col['city']};--ink:{col['ink']};--soft:{col['soft']}}}
 *{{box-sizing:border-box}}body{{margin:0;background:#F7F5F0;color:#1B2033;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}}
@@ -95,7 +95,7 @@ table{{width:100%;border-collapse:collapse;font-size:14px}}td,th{{padding:8px 6p
 .num{{text-align:right;white-space:nowrap}}.sub{{color:#6B7280;font-size:12.5px}}.kpi{{display:flex;gap:10px;flex-wrap:wrap}}.kpi div{{flex:1;min-width:120px;background:var(--soft);border-radius:12px;padding:10px 12px}}.kpi b{{display:block;font-size:20px;color:var(--ink)}}
 footer{{margin-top:28px;font-size:12px;color:#6B7280;line-height:1.7}}
 </style></head><body><div class="w">
-<div class="top"><img src="/icon-192.png" alt=""><b>효숲 <span>{E(c['name'])}</span></b></div>
+<div class="top"><img src="{site}/favicon-48.png" alt=""><b>효숲 <span>{E(c['name'])}</span></b></div>
 <div class="crumb">{nav}</div>
 {body}
 <a class="app" href="/">효숲 {E(c['name'])} 앱으로 보기 — 우리 아이 학교 일정·급식·학원·병원 한곳에</a>
