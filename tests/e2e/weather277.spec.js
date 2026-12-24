@@ -3,7 +3,8 @@ const { test, expect } = require("@playwright/test");
 test.use({ serviceWorkers: "block" });
 test("277 날씨: 최고·최저·비 확률과 기상청 예보 발표 시각 표시", async ({ page }) => {
   await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-  const WX = { city: "유성", date: "2026-12-24", updated: "2026-12-24 20:30", now: { sky: "흐림", icon: "☁️", lo: 2, hi: 8, pop: 30 }, base: "2026-12-24 20:00", fallback: false, air: { pm10: "보통", pm25: "보통" } };
+  const n = new Date(), d = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;   // 앱 todayYmd 와 같은 계산(같은 기기 시간대) — 어제 날짜면 앱이 날씨를 숨긴다
+  const WX = { city: "유성", date: d, updated: "2026-12-24 20:30", now: { sky: "흐림", icon: "☁️", lo: 2, hi: 8, pop: 30 }, base: "2026-12-24 20:00", fallback: false, air: { pm10: "보통", pm25: "보통" } };
   await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "weather.json": { published: true } } }) }));
   await page.route(/weather\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(WX) }));
   await page.goto("/yuseong/?t=wx277"); await page.waitForLoadState("networkidle");
@@ -11,4 +12,6 @@ test("277 날씨: 최고·최저·비 확률과 기상청 예보 발표 시각 �
   await expect(v).toContainText("최고 8° · 최저 2° · 비 30%");
   await expect(v).toContainText("기상청 예보 · 20:00 발표");
   await expect(v).toContainText("흐림");
+  await expect(v).not.toContainText("미세먼지");   // 277: 피트 조건 — 미세먼지 표시·안내 숨김
+  await expect(v).not.toContainText("초미세");
 });
