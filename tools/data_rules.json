@@ -153,7 +153,9 @@
       "verified_by": "클로드 275: 유치원알리미 누리집 원문과 표본 5건(5개 구 1곳씩 — 대전가양·굿모닝·건양대학교부속·그린·대전동산초병설) 설립유형·현원·통학차량·주소 모두 일치. 자료기준일 2026-10-01. 동(洞)은 주소로 추정한 값",
       "max_age_days": 3,
       "valid_days": 30,
-      "updated_key": "updated_at"
+      "updated_key": "updated_at",
+      "list": "kinders",
+      "min_count": 5
     },
     "libs.json": {
       "label": "도서관",
