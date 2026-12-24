@@ -2145,7 +2145,7 @@ function viewBooks() {
   $view.innerHTML = `${libHead("books")}
     <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px">${bookLists().map(chip).join("")}</div>
     <div class="sec-head" style="margin-top:4px"><h2>${esc(cur.title)}</h2></div>
-    <p style="font-size:12px;color:var(--muted);margin:-4px 0 12px">${esc(cur.desc)} · ${esc((BOOKS.updated_at || "").slice(0, 10))} 기준</p>
+    <p style="font-size:12px;color:var(--muted);margin:-4px 0 12px">${esc(cur.desc)} · ${esc((cur.as_of || BOOKS.updated_at || "").slice(0, 10))} 기준${Date.now() - Date.parse((cur.as_of || BOOKS.updated_at || "").slice(0, 10)) > 2 * 864e5 ? ' <span style="color:#B54708">(최근 갱신 실패 — 지난 목록)</span>' : ""}</p>
     <div class="lift" style="padding:4px 0">${cur.books.map(bookRow).join("")}</div>
 {{#if yongin}}
     <div class="foot">책을 누르면 {{f.sgg}}도서관에서 소장 도서관과 대출 가능 여부를 볼 수 있어요.<br>데이터 · {{f.sgg}}도서관 대출베스트 · 도서관 정보나루 (하루 한 번 갱신)</div>`;
