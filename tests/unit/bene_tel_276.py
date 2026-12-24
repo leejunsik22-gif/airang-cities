@@ -8,6 +8,7 @@
 3) 상세 실패·문의처 없음이면 빈칸 그대로(지어내지 않음), 3번 연속 실패면 멈추는지
 4) 나라 사업(scope=nat)은 상세조회를 하지 않는지
 276 v2(피트 보완): 실제 HTTP 호출 수 상한 60·실패 재시도 없음(3번 연속 실패 멈춤)·시행 종료일 지난 사업 빼기
+276 v3(피트 재검수 보완): 목록 조회는 시간 초과·연결 끊김일 때만 최대 2번 더(전체 3번), 그 뒤 실패
 """
 import os
 import sys
@@ -177,6 +178,76 @@ try:
 finally:
     os.chdir(cwd)
 check(not any(x["id"] == "WLF00001230" for x in out2["items"]) and any(x["scope"] == "nat" for x in out2["items"]), "main(): 2020-12-31 종료 사업은 저장 안 함, 나라 사업은 그대로")
+
+
+# ── 276 v3 (피트 재검수 보완 1): 목록 조회 일시 오류 다시 시도 ────────────────
+# 유성 진단(run 51516260990)에서 중앙부처 목록 '<urlopen error timed out>' 로 수집 전체가 실패했다.
+# 목록 조회는 시간 초과·연결 끊김일 때만 최대 2번 더(전체 3번) 하고, 그래도 안 되면 지금처럼 실패한다.
+import socket, http.client as _hc  # noqa: E402
+B3 = importlib.reload(B); B3.KEY = "가짜"
+waits = []; B3.time.sleep = lambda s: waits.append(s)
+def seq_open(errs, body=b"<r><totalCount>0</totalCount></r>"):
+    """errs 를 차례로 던지고, 다 쓰면 body 를 돌려주는 가짜 urlopen. 요청 수는 http 에 쌓는다."""
+    errs = list(errs)
+    def f(req, timeout=None):
+        http.append(req.full_url)
+        if errs: raise errs.pop(0)
+        return _R(body)
+    return f
+def run_get(errs, url=None, tries=None, body=b"<r><totalCount>0</totalCount></r>"):
+    http.clear(); waits.clear(); _ur.urlopen = seq_open(errs, body)
+    try:
+        return ("ok", B3.get(url or B3.NAT, {"pageNo": 1}) if tries is None else B3.get(url or B3.NAT, {"pageNo": 1}, tries=tries))
+    except Exception as e:
+        return ("err", e)
+    finally:
+        _ur.urlopen = _orig_open
+TO = urllib.error.URLError(socket.timeout("timed out"))
+r = run_get([TO, TO])
+check(r[0] == "ok" and len(http) == 3 and waits == [3, 6], f"시간 초과 2번 뒤 3번째 성공 (요청 {len(http)}회, 쉼 {waits})")
+r = run_get([TO, TO, TO, TO, TO])
+check(r[0] == "err" and "timed out" in str(r[1]) and len(http) == 3 and waits == [3, 6], f"시간 초과 계속이면 3번에서 멈추고 실패 올림 (요청 {len(http)}회, 마지막 뒤 안 기다림)")
+r = run_get([_hc.RemoteDisconnected("Remote end closed connection without response")])
+check(r[0] == "ok" and len(http) == 2, f"연결 끊김(RemoteDisconnected) 1번 뒤 성공 (요청 {len(http)}회)")
+r = run_get([ConnectionResetError(104, "reset"), TimeoutError("read timed out")])
+check(r[0] == "ok" and len(http) == 3, f"연결 재설정·읽기 시간 초과도 다시 시도 (요청 {len(http)}회)")
+r = run_get([urllib.error.URLError("_ssl.c:994: The handshake operation timed out")])
+check(r[0] == "ok" and len(http) == 2, "SSL 악수 시간 초과(글자로 온 URLError)도 다시 시도")
+r = run_get([urllib.error.HTTPError("u", 503, "Service Unavailable", {}, None)])
+check(r[0] == "ok" and len(http) == 2, "서버 일시 오류 503 도 다시 시도")
+r = run_get([urllib.error.HTTPError("u", 403, "Forbidden", {}, None)])
+check(r[0] == "err" and len(http) == 1 and waits == [], "403(활용신청 전)은 다시 시도 없이 바로 실패")
+r = run_get([urllib.error.HTTPError("u", 400, "Bad Request", {}, None)])
+check(r[0] == "err" and len(http) == 1, "400 등 다시 해도 같은 오류는 바로 실패")
+r = run_get([ValueError("해석 오류")])
+check(r[0] == "err" and len(http) == 1, "일시 오류가 아닌 예외는 다시 시도 안 함")
+r = run_get([TO], url=B3.LOC_DTL, tries=B3.DTL_TRIES)
+check(r[0] == "err" and len(http) == 1, "상세조회(tries=DTL_TRIES=1)는 시간 초과여도 다시 시도 안 함(호출 상한 60 유지)")
+check(B3.LIST_TRIES == 3 and B3.get.__defaults__ == (3,), "목록 조회 기본 시도 수 3(처음 + 2번 더)")
+
+# main(): 목록이 끝까지 시간 초과면 '혜택 정보를 못 받음'으로 실패(저장 안 함 → 운영은 직전본 유지), 요청 수는 목록 2종 × 3번 = 6
+http.clear(); waits.clear(); _ur.urlopen = seq_open([TO] * 50)
+tmp3 = tempfile.mkdtemp(prefix="bene276v3_")
+try:
+    os.chdir(tmp3)
+    try:
+        B3.main(); res3 = "저장함"
+    except SystemExit as e:
+        res3 = str(e)
+    saved = os.path.exists("output/benefits.json")
+finally:
+    os.chdir(cwd); _ur.urlopen = _orig_open
+check("못 받음" in res3 and not saved and len(http) == 6, f"main(): 끝까지 시간 초과면 실패·저장 안 함, 요청 {len(http)}회(무한 반복 없음)")
+
+# main(): 중앙부처 목록이 처음 1번 시간 초과, 다시 시도에서 성공하면 수집이 이어짐
+http.clear(); _ur.urlopen = seq_open([TO], NAT_XML.encode("utf-8"))
+tmp4 = tempfile.mkdtemp(prefix="bene276v3b_")
+try:
+    os.chdir(tmp4); B3.main()
+    out4 = json.load(open("output/benefits.json", encoding="utf-8"))
+finally:
+    os.chdir(cwd); _ur.urlopen = _orig_open
+check(out4["src"]["nat"] is True and any(x["id"] == "WLF_N1" for x in out4["items"]), "main(): 첫 시간 초과 뒤 다시 시도로 나라 혜택 받음")
 
 print(f"bene_tel_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)

@@ -130,5 +130,17 @@ L = importlib.import_module("libs")
 check(L.addr_judge("") == "unknown" and L.addr_judge("대전광역시 대흥로 1") == "unknown" and L.addr_judge("   ") == "unknown", "빈 주소·구 이름 없는 주소는 확인 불가")
 check(L.addr_judge("충청남도 공주시 중동 1") == "other" and L.addr_judge("대전광역시 중구 대흥로 1") == "ok" and L.addr_judge("대전 중구 대흥로 1") == "ok", "다른 시·도는 다른 곳, '대전 중구' 줄임도 우리 구")
 
+# 276 v3: 대덕 안산도서관 · 안산평생학습도서관(같은 주소, 띄어쓰기만 다름) → 안산도서관만
+v3 = L.dedupe([{"name": "안산도서관", "addr": "대전광역시 대덕구 계족로663번길 25"},
+               {"name": "안산평생학습도서관", "addr": "대전광역시 대덕구 계족로 663번길 25"},
+               {"name": "신탄진평생학습도서관", "addr": "대전광역시 대덕구 신탄진동로 64"},
+               {"name": "산성도서관", "addr": "대전광역시 중구 산서로62번길 53"},
+               {"name": "산성어린이도서관", "addr": "대전광역시 중구 산서로62번길 53"},
+               {"name": "가나평생학습도서관", "addr": "대전광역시 서구 1"}, {"name": "가나도서관", "addr": "대전광역시 서구 2"}])
+names = [x["name"] for x in v3]
+check("안산평생학습도서관" not in names and "안산도서관" in names, "같은 주소 안산평생학습도서관은 빼고 안산도서관만 남김")
+check("신탄진평생학습도서관" in names, "짝(신탄진도서관)이 없으면 평생학습도서관 이름도 그대로 남김")
+check("산성도서관" in names and "산성어린이도서관" in names, "같은 주소라도 이름이 다른 곳(산성·산성어린이)은 둘 다 남김")
+check("가나평생학습도서관" in names and "가나도서관" in names, "주소가 다르면 짝 이름이어도 둘 다 남김")
 print(f"libs_region_276: 통과 {ok} / 실패 {fail}")
 sys.exit(1 if fail else 0)
