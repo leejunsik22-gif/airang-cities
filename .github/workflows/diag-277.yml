@@ -19,7 +19,7 @@ jobs:
           now = datetime.now(w.KST); today = now.strftime("%Y%m%d")
           bd, bt = w.latest_base(now)
           print("실행", now.strftime("%H:%M"), "발표", bd, bt)
-          for nx, ny in [(67,100),(67,101),(68,100),(68,101),(66,101),(67,102),(68,99),(66,100)]:
+          for nx, ny in [(67,99),(66,99),(67,98),(66,98),(65,100),(65,99),(68,98)]:
                   try:
                       js = w.get_json(w.FCST, {"pageNo": 1, "numOfRows": 1000, "dataType": "JSON", "base_date": bd, "base_time": bt, "nx": nx, "ny": ny}, tries=2)
                       rows = w.items(js) if js else []
