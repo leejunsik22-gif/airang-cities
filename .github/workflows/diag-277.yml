@@ -1,0 +1,32 @@
+name: diag-277 (읽기 전용 날씨 대조 — 커밋·배포 없음)
+on:
+  push:
+    branches: [diag-277]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os, sys
+          from datetime import datetime
+          for city in ["대전동구", "대전중구", "대전서구", "유성", "대덕"]:
+              os.environ["CITY"] = city
+              for m in ["weather", "city"]: sys.modules.pop(m, None)
+              import city as c, weather as w
+              cc = c.CITIES[city]; nx, ny = w.to_grid(cc["lat"], cc["lon"])
+              now = datetime.now(w.KST); today = now.strftime("%Y%m%d")
+              bd, bt = w.latest_base(now); latest = w.forecast(nx, ny, bd, bt)
+              eb = "0500" if (now.hour, now.minute) >= (5, 15) else "0200"
+              early = w.forecast(nx, ny, today, eb); early2 = w.forecast(nx, ny, today, "0200")
+              print("==", city, (nx, ny), "발표", bd, bt, "| 새 요약", w.summarize(today, latest, early, now.strftime("%H%M")))
+              print("   옛 방식(02시·낮 전체)", w.summarize(today, latest, early2, "0000"))
+              sky = {r["fcstTime"]: r["fcstValue"] for r in latest if r["fcstDate"] == today and r["category"] == "SKY"}
+              tmp = {r["fcstTime"]: r["fcstValue"] for r in latest if r["fcstDate"] == today and r["category"] == "TMP"}
+              print("   시간별 하늘", sky); print("   시간별 기온", tmp)
+          PY
+        env:
+          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
