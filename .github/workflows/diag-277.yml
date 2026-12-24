@@ -27,6 +27,9 @@ jobs:
               sky = {r["fcstTime"]: r["fcstValue"] for r in latest if r["fcstDate"] == today and r["category"] == "SKY"}
               tmp = {r["fcstTime"]: r["fcstValue"] for r in latest if r["fcstDate"] == today and r["category"] == "TMP"}
               print("   시간별 하늘", sky); print("   시간별 기온", tmp)
+              mn = [r["fcstValue"] for r in early + early2 if r["fcstDate"] == today and r["category"] == "TMN"]
+              mx = [r["fcstValue"] for r in latest + early if r["fcstDate"] == today and r["category"] == "TMX"]
+              print("   TMN(05시·02시 발표)", mn, "TMX", mx, "실행", now.strftime("%H:%M"))
           PY
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
