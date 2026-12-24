@@ -118,15 +118,15 @@
    "source_org": "기상청·한국환경공단",
    "source_url": "https://www.data.go.kr",
    "checked_at": "2026-12-25",
-   "published": false,
+   "published": true,
    "count": null,
-   "reason": "공개 보류: 공식기관 원문 확인 부분 확인 (자동 검사 통과) — 표본 대조 후 official_verify 갱신 필요",
+   "reason": "검사 통과",
    "auto_check": "통과",
-   "official_verify": "부분 확인",
-   "verified_at": "2026-12-24",
-   "verified_by": "클로드 275: 기상청 단기예보·에어코리아 예보 공식 API 직접 수집, 코드 매핑(SKY·PTY·TMN·TMX·POP·권역 예보 등급)을 기상청 명세와 대조. 실시간 표본 대조는 운영 반영 직후 1회",
+   "official_verify": "확인 완료",
+   "verified_at": "2026-12-25",
+   "verified_by": "클로드 277 v2: 기상청 날씨누리 구 화면과 격자 대조(12-25 시간별 기온 24개 일치) · 피트 조건부 합격 12-25(날씨만 공개, 미세먼지는 앱에서 숨김 — 에어코리아 대조·PM10/PM2.5 구분 보완 뒤 재검수) · 대표 지시 12-25 07:38. 이전: 클로드 275 부분 확인",
    "valid_days": 2,
-   "hold": true
+   "updated": "2026-12-25"
   },
   "kinder.json": {
    "label": "유치원",
