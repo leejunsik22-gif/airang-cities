@@ -4,12 +4,21 @@
   1) 한국사회보장정보원_중앙부처복지서비스  → 나라 혜택 (아이·가족 관련만 골라 씀)
   2) 한국사회보장정보원_지자체복지서비스    → 우리 시 혜택 (신청 전이면 403 → 건너뜀, 신청되면 자동으로 붙음)
 목록 정보(이름·요약·담당·대상·문의·상세 링크)만 쓰고, 자세한 조건은 복지로 원문으로 보낸다.
+  3) (276) 지자체 목록(LcgvWelfarelist)에는 문의 전화 칸이 없다(rprsCtadr 는 중앙부처 목록에만 있고, 지자체 inqNum 은 조회수).
+     → 아이·가족으로 고른 구·시 사업만 지자체 상세조회(LcgvWelfaredetailed, servId)로 한 번씩 더 받아
+       문의처 목록(inqplCtadrList 의 wlfareInfoReldNm·wlfareInfoReldCn)에서 전화번호를 채운다. 상세가 실패하면 빈칸 그대로(지어내지 않음).
+  (276) XML 값의 &amp; 같은 글자 표기는 html.unescape 로 한 번만 풀어 저장한다(링크에 '&amp;' 가 그대로 남던 문제).
 개인정보는 모으지 않는다. 일주일에 한 번 돌린다(hospitals.yml 에서 함께 실행).
 """
+import html
+import http.client
 import json
 import os
 import re
+import socket
+import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,6 +28,10 @@ CITY = os.environ.get("CITY", "용인").strip()
 KEY = os.environ.get("WEATHER_KEY", "").strip()
 NAT = "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfarelistV001"
 LOC = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist"
+LOC_DTL = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfaredetailed"
+DTL_MAX = 60   # 상세조회 한 번 실행(구 하나)당 최대 '실제 HTTP 호출' 수(예산표 api_budget.json — 구 사업 2~5 + 시 사업 약 12)
+DTL_RETRY_WAIT = 2   # 276 v4: 상세조회 일시 오류 때 1번 더 하기 전 쉬는 초
+DTL_TRIES = 1  # 276 v2: 상세조회는 1건당 요청 1번(다시 시도 없음) → 실제 호출 수 = 상세 횟수 ≤ DTL_MAX. 실패는 전화·기간 빈칸.
 KIDS_LIFE = ("임신", "출산", "영유아", "아동", "청소년")
 KIDS_TGT = ("다자녀", "한부모")
 SKIP = re.compile(r"농업인|어업|어선|군인|보훈|장애인자립|노인|연금보험료|폐업|소상공인")
@@ -28,25 +41,49 @@ def kq():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
-def get(url, params, tries=3):
+LIST_TRIES = 3        # 276 v3: 목록 조회는 처음 1번 + 시간 초과·연결 끊김일 때만 최대 2번 더(무한 반복 없음)
+LIST_WAIT = (3, 6)    # 다시 시도 전 기다리는 초(1번째·2번째 다시 시도). 마지막 실패 뒤에는 기다리지 않는다.
+
+
+def transient(e):
+    """다시 해 볼 만한 일시 오류인가: 시간 초과·연결 끊김·연결 거절·SSL 악수 시간 초과·서버 일시 오류(5xx).
+    401·403(활용신청 전)과 그 밖의 4xx, 응답 해석 오류는 다시 해도 같으므로 False."""
+    if isinstance(e, urllib.error.HTTPError):
+        return 500 <= e.code < 600
+    if isinstance(e, urllib.error.URLError):
+        r = e.reason
+        return isinstance(r, (TimeoutError, socket.timeout, ConnectionError, OSError)) or "timed out" in str(r).lower()
+    return isinstance(e, (TimeoutError, socket.timeout, ConnectionError, http.client.RemoteDisconnected,
+                          http.client.IncompleteRead, ssl.SSLError))
+
+
+def get(url, params, tries=LIST_TRIES):
+    """요청 1번. tries 는 '전체 시도 수'(목록 3 = 처음 + 2번 더, 상세조회는 DTL_TRIES=1 로 다시 시도 없음).
+    일시 오류(transient)일 때만 LIST_WAIT 만큼 쉬고 다시 하고, 끝까지 안 되면 마지막 오류를 그대로 올린다(→ 그 목록은 실패, 운영은 직전본 유지)."""
     q = "serviceKey=" + kq() + "&" + urllib.parse.urlencode(params)
-    last = None
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:
                 return r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
-            if e.code in (401, 403):
-                raise          # 활용신청 전 — 다시 해도 같음
-            last = e
         except Exception as e:
-            last = e
-        time.sleep(2 + i * 3)
-    raise last
+            if not transient(e) or i + 1 >= tries:
+                raise          # 401·403 등은 바로, 일시 오류도 tries 번째면 그만
+            wait = LIST_WAIT[min(i, len(LIST_WAIT) - 1)]
+            print(f"    목록 조회 다시 시도 {i + 1}/{tries - 1} ({str(e)[:50]}) — {wait}초 뒤")
+            time.sleep(wait)
 
 
 def items(txt, tag):
-    return [dict(re.findall(r"<(\w+)>([^<]*)</\1>", m)) for m in re.findall(rf"<{tag}>(.*?)</{tag}>", txt, re.S)]
+    """<tag>…</tag> 묶음마다 안쪽 칸을 사전으로. 값의 &amp; &lt; 등은 한 번만 풀어 둔다(276: 링크 '&amp;' 이중 표기 방지).
+    CDATA 로 온 값도 벗겨 낸다."""
+    out = []
+    for m in re.findall(rf"<{tag}>(.*?)</{tag}>", txt, re.S):
+        d = {}
+        for k, v in re.findall(r"<(\w+)>(<!\[CDATA\[.*?\]\]>|[^<]*)</\1>", m, re.S):
+            v = v[9:-3] if v.startswith("<![CDATA[") else html.unescape(v)
+            d.setdefault(k, v)
+        out.append(d)
+    return out
 
 
 def all_pages(url, params, tag="servList", rows=100):
@@ -75,6 +112,106 @@ def split(v):
 def clean_tel(t):
     t = (t or "").strip()
     return t if re.search(r"\d{2,4}-?\d{3,4}-?\d{4}|\d{4}-\d{4}|^1\d{2,3}$", t) else ""
+
+
+TEL_RE = re.compile(r"(?<!\d)(0\d{1,2})[-. )]*(\d{3,4})[-. ]*(\d{4})(?!\d)|(?<!\d)(1[5-9]\d{2})[-. ]*(\d{4})(?!\d)")
+
+
+def find_tel(t):
+    """글에서 전화번호 하나를 찾아 0XX-XXXX-XXXX / 15XX-XXXX 모양으로. 129·120 같은 세 자리는 글 전체가 그 번호일 때만."""
+    t = (t or "").strip()
+    m = TEL_RE.search(t)
+    if m:
+        return "-".join(g for g in m.groups() if g)
+    return t if re.fullmatch(r"1\d{2}", t) else ""
+
+
+def dtl_contact(txt):
+    """지자체 상세조회 응답에서 문의 전화 하나 고르기 → (번호, 보여 줄 글). 없으면 ("", "").
+    inqplCtadrList 마다 wlfareInfoReldNm(문의처 이름)·wlfareInfoReldCn(연락처). 칸 이름이 서로 바뀌어 와도 번호 모양으로 고른다.
+    중앙부처 상세의 servSeDetailNm·servSeDetailLink 모양도 같이 받는다."""
+    for it in items(txt, "inqplCtadrList"):
+        nm = (it.get("wlfareInfoReldNm") or it.get("servSeDetailNm") or "").strip()
+        cn = (it.get("wlfareInfoReldCn") or it.get("servSeDetailLink") or "").strip()
+        for a, b in ((cn, nm), (nm, cn)):
+            tel = find_tel(a)
+            if tel:
+                label = b if b and not find_tel(b) else ""
+                return tel, (label + " " + tel).strip()[:40]
+    return "", ""
+
+
+def ymd(v):
+    """'20261231' · '2026-12-31' · '2026.12.31' → '2026-12-31'. 날짜 모양이 아니거나 99991231(기한 없음)이면 ''."""
+    d = re.sub(r"\D", "", str(v or ""))[:8]
+    if len(d) != 8 or d.startswith("9999") or not ("19000101" <= d <= "21001231"):
+        return ""
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+
+def dtl_period(txt):
+    """276 v2: 지자체 상세조회의 시행시작일자(enfcBgngYmd)·시행종료일자(enfcEndYmd) → ('YYYY-MM-DD' 또는 '', ...).
+    칸 이름은 공개 명세 한글 항목(시행시작일자·시행종료일자)과 공개 코드로 정함 — 실제 응답으로는 아직 확인 못 함(미확인)."""
+    def one(*tags):
+        for t in tags:
+            m = re.search(rf"<{t}>\s*(?:<!\[CDATA\[)?([^<\]]*)", txt or "")
+            if m and ymd(m.group(1)):
+                return ymd(m.group(1))
+        return ""
+    return one("enfcBgngYmd", "bgngYmd"), one("enfcEndYmd", "endYmd")
+
+
+def ended(r, today=None):
+    """종료 사업: 시행 종료일(end)이 오늘보다 앞이면 True. 종료일을 모르면 False(지어내지 않음)."""
+    today = today or datetime.now(KST).strftime("%Y-%m-%d")
+    return bool(r.get("end")) and r["end"] < today
+
+
+def fill_local_tel(rows, fetch=None):
+    """구·시 사업(scope local·sido)을 상세조회해 빈 전화와 시행 기간(start·end)을 채운다. 실패는 빈칸 유지.
+    실제 HTTP 호출은 상세 1건당 1번(일시 오류면 1번 더 — 276 v4), 다시 시도까지 세어 1회 실행 최대 DTL_MAX(60)번, 3건 연속 실패면 그 자리에서 멈춘다.
+    (호출 수, 전화 채운 수)를 돌려준다."""
+    fetch = fetch or (lambda sid: get(LOC_DTL, {"servId": sid}, tries=DTL_TRIES))
+    n = done = fail = 0
+    for r in rows:
+        if r.get("scope") not in ("local", "sido") or not r.get("id"):
+            continue
+        if n >= DTL_MAX:
+            print(f"  상세조회 {DTL_MAX}회 한도 — 나머지는 전화 빈칸")
+            break
+        n += 1
+        try:
+            try:
+                body = fetch(r["id"])
+            except Exception as e1:
+                # 276 v4(피트 권고 12-24): 일시적인 연결 끊김·시간 초과에만 1번 더 — 다시 시도도 실제 호출로 세어 상한 60 을 넘지 않는다
+                if not transient(e1) or n >= DTL_MAX:
+                    raise
+                print("  상세조회 일시 오류 — 1번 더", r["id"], str(e1)[:40])
+                time.sleep(DTL_RETRY_WAIT)
+                n += 1
+                body = fetch(r["id"])
+            tel, txt = dtl_contact(body)
+            st, en = dtl_period(body)
+        except Exception as e:
+            print("  상세조회 실패", r["id"], str(e)[:60])
+            fail += 1
+            if fail >= 3:   # 같은 실패 3번이면 멈춤(공통 지침 — 무한 재시도 금지)
+                print("  상세조회 3번 연속 실패 — 이번 실행은 그만")
+                break
+            continue
+        fail = 0
+        if st:
+            r["start"] = st
+        if en:
+            r["end"] = en
+        if r.get("tel"):
+            tel = ""          # 이미 있는 전화는 그대로
+        if tel:
+            r["tel"], r["telTxt"] = clean_tel(tel), txt
+            done += 1
+        time.sleep(0.3)
+    return n, done
 
 
 def row(it, scope):
@@ -135,6 +272,11 @@ def main():
         except Exception as e:
             print("  시·도 단위 혜택 건너뜀:", e)
         kid = [r for r in loc if r["n"] and (for_kids(r) or (KID_WORDS.search(r["n"]) and not SKIP.search(r["n"])))]
+        try:   # 276: 목록엔 문의 전화가 없음 → 상세조회로 채움
+            n, done = fill_local_tel(kid)
+            print(f"  구·시 혜택 문의 전화: 상세조회 {n}회, 채움 {done}건")
+        except Exception as e:
+            print("  상세조회(전화) 건너뜀:", str(e)[:80])
         res["items"] = kid + res["items"]
         res["src"]["local"] = len(kid)
         print(f"  {CITY}시 혜택 {len(loc)}건 중 아이·가족 {len(kid)}건")
@@ -170,6 +312,11 @@ def main():
             print("  나라 혜택: 다른 도시 것을 빌려 씀", best.get("city"), best.get("updated"))
     if not res["src"]["nat"] and not res["src"]["local"]:
         raise SystemExit("혜택 정보를 못 받음 — 저장하지 않음")
+    # 276 v2: 시행 종료일이 지난 사업은 저장하지 않는다(앱도 한 번 더 거른다). 종료일을 모르는 사업은 그대로 둔다.
+    gone = [x for x in res["items"] if ended(x)]
+    if gone:
+        res["items"] = [x for x in res["items"] if not ended(x)]
+        print(f"  종료 사업 {len(gone)}건 뺌: " + ", ".join(f"{x.get('n','')}(~{x.get('end')})" for x in gone)[:300])
     os.makedirs("output", exist_ok=True)
     with open("output/benefits.json", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))

@@ -886,6 +886,8 @@ function acaTel(t) {
   if (!f) return "";   /* 9자리 이하·이 시·도가 아닌 지역번호 등: 원자료 오류일 수 있어 전화 칸을 숨김 */
   return `<a href="tel:${d}">${f}</a>`;
 }
+/* 276 v6(피트): 최근 수집에 안 들어와 이전 자료로 보여 주는 도서관은 마지막 확인일 표시 */
+function libSeen(l) { return l && l.carried && l.seen_at ? " · 마지막 확인 " + esc(l.seen_at) : ""; }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 
@@ -1958,7 +1960,7 @@ function libCard(l) {
   return `<div class="lift lib-card" role="button" tabindex="0" style="cursor:pointer" onclick="go('library/${libKey(l)}')" onkeydown="if(event.key==='Enter')go('library/${libKey(l)}')">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div style="display:flex;gap:12px;align-items:center"><span class="tile ${open ? "t-mint" : "t-lilac"}" style="width:42px;height:42px">${icon.book}</span>
-        <div><div style="font-size:16px;font-weight:800">${esc(l.name)}</div><div style="font-size:12px;color:var(--muted)">${esc(l.gu)}</div></div></div>
+        <div><div style="font-size:16px;font-weight:800">${esc(l.name)}</div><div style="font-size:12px;color:var(--muted)">${esc(l.gu)}${libSeen(l)}</div></div></div>
       <span class="pill ${open ? "pill-mint" : "pill-gray"}">${esc(text)}</span></div>
     ${open ? l.rooms.map(roomRow).join("") : ""}
     <div class="btn btn-soft" style="height:40px;font-size:13px">자세히 보기 ›</div>
@@ -2012,7 +2014,7 @@ function roomDetail(r) {
 function libCard(l) {
   const off = closedToday(l);
   return `<button class="school" onclick="go('library/${jsq(libKey(l))}')"><span class="tile ${off ? "t-lilac" : "t-mint"}" style="width:40px;height:40px">${icon.book}</span>
-    <div style="flex:1;min-width:0"><div class="nm">${esc(l.name)}</div><div class="ad">${esc(l.gu)}${l.closed ? " · 휴관 " + esc(l.closed.length > 22 ? l.closed.slice(0, 22) + "…" : l.closed) : ""}</div></div>
+    <div style="flex:1;min-width:0"><div class="nm">${esc(l.name)}</div><div class="ad">${esc(l.gu)}${libSeen(l)}${l.closed ? " · 휴관 " + esc(l.closed.length > 22 ? l.closed.slice(0, 22) + "…" : l.closed) : ""}</div></div>
     <span class="pill ${off ? "pill-gray" : "pill-mint"}" style="white-space:nowrap">${off ? "오늘 휴관일" : "오늘 운영"}</span></button>`;
 {{/if}}
 }
@@ -2049,7 +2051,7 @@ function viewLibraryDetail(key) {
       <div><h1 style="font-size:26px;font-weight:800">${esc(l.name)}</h1><p style="font-size:13px;color:var(--muted);margin-top:4px">{{name}} ${esc(l.gu)}</p></div>
       <span class="pill ${off ? "pill-gray" : "pill-mint"}">${off ? "오늘 휴관일" : "오늘 운영"}</span></div>
     <div class="lift card-pad" style="margin-top:16px">
-      ${row("운영시간", esc(libHours(l.hours)))}${row("휴관일", esc(l.closed))}${row("주소", esc(l.addr))}
+      ${row("운영시간", esc(libHours(l.hours)))}${row("휴관일", esc(l.closed))}${row("주소", esc(l.addr))}${l.carried && l.seen_at ? row("마지막 확인", esc(l.seen_at) + " (최근 수집에 안 들어와 이전 자료를 보여 드려요)") : ""}
       ${row("전화", l.tel ? `<a href="tel:${esc(l.tel)}" style="color:var(--indigo);font-weight:700;text-decoration:none">${esc(l.tel)}</a>` : "")}
       ${row("장서", l.books ? l.books.toLocaleString() + "권" : "")}</div>
     <a class="btn btn-soft" style="width:100%;height:48px;margin-top:18px;font-size:14px" href="${esc(safeUrl(map))}" target="_blank" rel="noopener">지도에서 보기 ↗</a>
@@ -3571,10 +3573,16 @@ function bnKidLife() {  // 등록한 아이 학교로 생애주기 (휴대폰 �
   kids().forEach(k => { const sc = kidSchool(k), l = sc ? levelShort(sc) : ""; if (l === "초등") st.add("아동"); else if (l) st.add("청소년"); });
   return st;
 }
+function bnPeriod(x) {  /* 276 v3: 수집본에 있는 날짜만 쓴다(지어내지 않음) — 둘 다: "시작 ~ 끝", 시작만: "시작부터", 끝만: "끝까지", 없음: 줄 없음 */
+  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "";
+  const a = ok(x.start), b = ok(x.end);
+  return a && b ? "사업 기간 · " + a + " ~ " + b : a ? "사업 기간 · " + a + "부터" : b ? "사업 기간 · " + b + "까지" : "";
+}
 function bnCard(x) {
   const tag = (t, bg, c) => `<span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:${bg};color:${c}">${esc(t)}</span>`;
   const who = [...x.life, ...x.tgt].filter((v, i, a) => a.indexOf(v) === i).slice(0, 5);
   const tel = (x.tel || "").replace(/[^\d-]/g, "");
+  if (x.link) x = Object.assign({}, x, { link: String(x.link).replace(/&amp;/g, "&") });   /* 276: 옛 수집본의 '&amp;' 이중 표기 링크 바로잡기 */
   return `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><div style="flex:1;display:flex;gap:6px;flex-wrap:wrap">${x.scope === "local" ? tag("우리 구", "var(--city-soft)", "var(--city-ink)") : x.scope === "sido" ? tag("{{f.sidoShort}}시", "#EDF3F0", "#2E5A4B") : tag("나라", "#EEF0F6", "#3A4256")}${x.online ? tag("온라인 신청", "#E6F6EF", "#127A52") : ""}${x.kind ? tag(x.kind, "#F4F2FF", "#5B4FD6") : ""}${x.cyc ? tag(x.cyc, "#F1F3F8", "#5C6478") : ""}</div>${favBtn({ t: "bene", id: x.id || x.n, n: x.n, sub: x.org || "", route: "bene" })}</div>
     <div style="font-size:15.5px;font-weight:800;margin-top:7px;line-height:1.4">${esc(x.n)}</div>
@@ -3582,16 +3590,16 @@ function bnCard(x) {
     ${x.sum ? `<div style="font-size:13px;margin-top:7px;line-height:1.55">${esc(x.sum)}</div>` : ""}
     ${who.length ? `<div style="font-size:12px;color:var(--muted);margin-top:7px">대상 · ${esc(who.join(", "))}</div>` : ""}
     <div style="display:flex;gap:8px;margin-top:11px">${x.link ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener" onclick="trackEvent('혜택-자세히')">자세히 보기 ›</a>` : ""}${tel ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('혜택-전화')">📞 문의</a>` : ""}</div>
-    ${[x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
+    ${[bnPeriod(x), x.apply ? "신청 · " + x.apply : "", !tel && x.telTxt ? "문의 · " + x.telTxt : ""].filter(Boolean).map(t => `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(t)}</div>`).join("")}</div>`;
 }
 function viewBene(keepFocus) {
   const city = (BENE && BENE.city) || document.title.split(" | ")[0].replace("효숲 ", "");
   const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">놓치기 쉬운 혜택</h1>
     <p style="font-size:13px;color:var(--muted);margin-top:4px">임신·출산부터 아이 키우는 집이 신청하면 받을 수 있는 혜택을 모았어요. 일주일마다 새로 받아 와요.</p>
-    <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7DB;color:#7A5A00;font-size:12.5px;line-height:1.55">⚠️ 받을 수 있는지는 소득·나이·거주 기간 같은 조건에 따라 달라요. <b>신청 전에 꼭 담당 기관에 확인해 주세요.</b></div>`;
+    <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7DB;color:#7A5A00;font-size:12.5px;line-height:1.55">⚠️ 받을 수 있는지는 소득·나이·거주 기간 같은 조건에 따라 달라요. <b>신청 전에 꼭 담당 기관에 확인해 주세요.</b><br>자세한 조건·기간은 바뀔 수 있으니 '자세히 보기'(복지로)에서 최신 내용을 확인하세요.</div>`;   /* 276: 복지로 최신 내용 확인 안내 */
   if (!BENE) { loadBene(); $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">혜택 정보를 불러오는 중이에요…</div>`; return; }
-  const items = BENE.items || [];
+  const items = (BENE.items || []).filter(x => !(x.end && x.end < isoToday()));   /* 276 v2: 시행 종료일이 지난 사업은 숨김(옛 수집본 대비 — 수집기도 뺌) */
   if (!items.length) { $view.innerHTML = head + `<div class="lift empty" style="margin-top:16px">혜택 정보를 준비하고 있어요. 곧 볼 수 있어요.</div>`; return; }
   const kidLife = bnKidLife();
   const cats = ["전체", ...BN_CAT.filter(([l, v]) => v === "kid" ? kidLife.size : items.some(x => [...x.life, ...x.tgt].join(" ").includes(v))).map(([l]) => l)];
