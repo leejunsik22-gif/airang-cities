@@ -74,9 +74,50 @@ test("272 화면: 오늘 아침 체크·우리 아이 급식 카드가 조식·�
     MEALS = { updated_at: t + " 00:00:00", schools: { [code]: [[t, "조식", [["계란말이", "1"], ["식빵", "6"]], "300"], [t, "중식", [["쌀밥", ""], ["배추김치", "9"], ["계란말이", ""]], "600"], [t, "석식", [["우유푸딩", "2"], ["잡채", "5.6"]], "500"]] } };
     render(); return document.querySelector("#view").innerText; }, SC.code);
   expect(txt, "아침 체크: 조식 계란말이").toContain("조식 계란말이");
-  expect(txt, "아침 체크: 중식 계란말이(번호 없음이지만 같은 날 조식 번호 1 합침)").toContain("중식 계란말이");
+  expect(txt, "아침 체크: 중식 계란말이는 확인 필요로 따로(v2)").toMatch(/확인 필요: 중식 계란말이/);
   expect(txt, "아침 체크: 석식 우유푸딩").toContain("석식 우유푸딩");
   expect(txt, "아침 체크: 항목 이름").toMatch(/난류·우유 든 메뉴/);
   expect(txt, "급식 카드: 같은 날 다른 끼니 경고").toMatch(/같은 날 조식: 계란말이 \(난류\) · 석식: 우유푸딩 \(우유\)/);
   expect(txt, "잡채·식빵은 경고 아님").not.toMatch(/든 메뉴:[^\n]*잡채/);
+});
+
+/* 272 v2 (피트 3c2ede 필수 보완 3건) */
+async function addKid(page, SC, als) {
+  await page.goto("/yuseong/#kid/new"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(300);
+  await page.locator(".kid-pics button").nth(als[0] % 4).click(); await page.locator(".kid-colors button").nth(als[0] % 4).click();
+  await page.fill("#kq", SC.name.replace(/\s/g, "").slice(0, 4)); await page.waitForTimeout(400);
+  await page.locator(`button.school[onclick*="pickKidSchool('${SC.code}')"]`).first().click(); await page.waitForTimeout(300);
+  await page.locator(`button[onclick="pickGrade(2)"]`).click();
+  for (const n of als) await page.locator(`button[onclick="pickAl(${n})"]`).click();
+  await page.locator("button", { hasText: "등록하기" }).click(); await page.waitForTimeout(500);
+}
+const SCHOOL = () => { const L = JSON.parse(fs.readFileSync(DATA("yuseong", "latest.json"), "utf8")); return L.schools.find((s) => s.code.trim() && s.level === "초등학교"); };
+const DAYMEALS = (t) => [[t, "조식", [["계란말이", "1"], ["식빵", "6"]], "300"], [t, "중식", [["쌀밥", ""], ["배추김치", "9"], ["계란말이", ""]], "600"], [t, "석식", [["우유푸딩", "2"], ["잡채", "5.6"]], "500"]];
+test("272 v2 ① 같은 학교 형제자매: 아이마다 따로 경고(둘째 아이 누락 없음)", async ({ page }, info) => {
+  only(info); await setup(page); const SC = SCHOOL();
+  await addKid(page, SC, [1, 2]); await addKid(page, SC, [5]);
+  await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle");
+  const txt = await page.evaluate(([code, dm]) => { const t = todayYmd(); MEALS = { updated_at: t + " 00:00:00", schools: { [code]: dm.map(m => [t, ...m.slice(1)]) } }; render(); return document.querySelector("#view").innerText; }, [SC.code, DAYMEALS("x")]);
+  expect(txt, "첫째: 난류·우유").toMatch(/난류·우유 든 메뉴: 조식 계란말이, 석식 우유푸딩/);
+  expect(txt, "둘째: 대두(잡채)").toMatch(/대두 든 메뉴: 석식 잡채/);
+});
+test("272 v2 ② 다른 끼니 번호로만 걸리면 '확인 필요'로 구분(공식 번호처럼 보이지 않음)", async ({ page }, info) => {
+  only(info); await setup(page); const SC = SCHOOL(); await addKid(page, SC, [1]);
+  await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle");
+  const r = await page.evaluate(([code, dm]) => { const t = todayYmd(); MEALS = { updated_at: t + " 00:00:00", schools: { [code]: dm.map(m => [t, ...m.slice(1)]) } }; render();
+    const v = document.querySelector("#view").innerText; const chips = [...document.querySelectorAll("#view span[onclick^='dishTap']")].map(e => e.innerText.replace(/\s+/g, ""));
+    return { v, chips }; }, [SC.code, DAYMEALS("x")]);
+  expect(r.v, "확인 필요 줄").toMatch(/확인 필요: 중식 계란말이/);
+  expect(r.v, "든 메뉴 줄에는 중식 계란말이 없음").not.toMatch(/난류 든 메뉴:[^\n]*중식 계란말이/);
+  expect(r.chips.some(c => /계란말이확인/.test(c)), "급식 카드 중식 계란말이는 '확인' 표시(번호 1 아님)").toBe(true);
+  expect(r.chips.some(c => /계란말이1/.test(c) && /중식/.test(c)), "중식 칩에 1 이 붙지 않음").toBe(false);
+});
+test("272 v2 ③ 자료 없음·공개 보류: '급식 정보 확인 불가'", async ({ page }, info) => {
+  only(info); await setup(page); const SC = SCHOOL(); await addKid(page, SC, [1]);
+  await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle");
+  const a = await page.evaluate(() => { const t = todayYmd(); MEALS = { updated_at: t + " 00:00:00", schools: {} }; render(); return document.querySelector("#view").innerText; });
+  expect(a, "이 학교 자료 없음").toMatch(/급식 정보 확인 불가/);
+  expect(a, "'급식이 없어요'로 오해시키지 않음").not.toMatch(/오늘은 급식이 없어요/);
+  const b = await page.evaluate(() => { MEALS = null; render(); return document.querySelector("#view").innerText; });
+  expect(b, "자료 자체를 못 받음").toMatch(/급식 정보 확인 불가/);
 });
