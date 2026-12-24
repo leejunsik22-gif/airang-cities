@@ -120,4 +120,12 @@ test("272 v2 ③ 자료 없음·공개 보류: '급식 정보 확인 불가'", a
   expect(a, "'급식이 없어요'로 오해시키지 않음").not.toMatch(/오늘은 급식이 없어요/);
   const b = await page.evaluate(() => { MEALS = null; render(); return document.querySelector("#view").innerText; });
   expect(b, "자료 자체를 못 받음").toMatch(/급식 정보 확인 불가/);
+  /* v3(피트 재검수): 학교 칸은 있는데 값이 비었으면(빈 목록·null) 역시 확인 불가 — 홈 아침 체크·우리 아이 급식·학교 급식 화면 모두 */
+  for (const v of [[], null]) {
+    const c = await page.evaluate(([code, v]) => { const t = todayYmd(); MEALS = { updated_at: t + " 00:00:00", schools: { [code]: v } }; render(); return document.querySelector("#view").innerText; }, [SC.code, v]);
+    expect(c, `학교 자료값 ${JSON.stringify(v)}: 확인 불가`).toMatch(/급식 정보 확인 불가/);
+    expect(c, `학교 자료값 ${JSON.stringify(v)}: '급식이 없어요'로 보이지 않음`).not.toMatch(/급식이 없어요/);
+    const d = await page.evaluate((code) => { const el = document.createElement("div"); el.innerHTML = schoolMealsSection(code); return el.innerText; }, SC.code);
+    expect(d, `학교 급식 화면 ${JSON.stringify(v)}: 확인 불가`).toMatch(/급식 정보 확인 불가/);
+  }
 });

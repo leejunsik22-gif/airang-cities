@@ -1464,7 +1464,7 @@ function homeToday(ks) {
     /* 272 v2(피트 3c2ede 필수 보완): ① 같은 학교 형제자매도 아이마다 경고 ② 다른 끼니 같은 음식 번호로만 걸리면 '확인 필요'로 따로 ③ 자료 없음·공개 보류면 '정보 확인 불가' */
     const mealsOk = MEALS && !gated("meals"), seen = new Set(), lines = [];
     ks.forEach(k => { const sc = kidSchool(k); if (!sc) return;
-      const has = mealsOk && MEALS.schools && Object.prototype.hasOwnProperty.call(MEALS.schools, sc.code);
+      const has = mealsOk && mealsHas(sc.code);
       const day = has ? schoolMeals(sc.code).filter(m => m[0] === t) : []; const m = day.find(x => x[1] === "중식") || day[0];
       if (!seen.has(sc.code)) { seen.add(sc.code);
         lines.push(`${ks.length > 1 ? `<b>${esc(ks.filter(x => kidSchool(x) && kidSchool(x).code === sc.code).map(x => x.name).join("·"))}</b> ` : ""}${!has ? `<span style="color:#B54708;font-weight:700">급식 정보 확인 불가</span> <span style="color:var(--muted)">(자료를 받지 못했거나 공개 보류 — 학교 식단표를 확인해 주세요)</span>` : m ? esc(m[2].slice(0, 2).map(d => d[0].replace(/\(.*?\)/g, "")).join(", ")) + (m[2].length > 2 ? " 외" : "") : `<span style="color:var(--muted)">오늘은 급식이 없어요</span>`}`); }
@@ -1499,6 +1499,7 @@ function homeToday(ks) {
 // ---------- 급식 ----------
 const ALLERGY = ["", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
 function todayYmd() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function mealsHas(code) { /* 272 v3(피트 재검수): 학교 자료값이 비었거나(빈 목록·null) 없으면 '확인 불가' — '급식이 없어요'로 보이지 않게 */ const v = MEALS && MEALS.schools ? MEALS.schools[code] : null; return Array.isArray(v) && v.length > 0; }
 function schoolMeals(code) { const t = todayYmd(); return ((MEALS && MEALS.schools && MEALS.schools[code]) || []).filter(m => m[0] >= t); }
 function nextLunch(code) { const ms = schoolMeals(code); if (!ms.length) return null; const day = ms[0][0]; const same = ms.filter(m => m[0] === day); return { day, meal: same.find(m => m[1] === "중식") || same[0], all: same }; }
 {{#if yongin}}
@@ -1567,7 +1568,7 @@ function homeMeals(ks) {
 {{/if}}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div style="min-width:0">${ks.length > 1 ? who : ""}<b style="font-size:14px">${esc(sc.name)}</b></div>
       <span style="font-size:12px;color:var(--muted);white-space:nowrap">${nl ? esc(dayLabel(nl.day)) + (nl.meal[3] ? " · " + esc(nl.meal[3]) + "kcal" : "") : ""} ›</span></div>
-      ${nl ? dishList(nl.meal[2], false, kidsAl(ks.filter(x => x.code === sc.code)), dayAlMap(nl.all)) + otherMealsWarn(nl, kidsAl(ks.filter(x => x.code === sc.code))) : (MEALS.schools && Object.prototype.hasOwnProperty.call(MEALS.schools, sc.code) ? `<div style="font-size:13px;color:var(--muted)">이번 주 등록된 급식이 없어요 (방학이거나 아직 올라오지 않았어요)</div>` : `<div style="font-size:13px;color:#B54708;font-weight:700">급식 정보 확인 불가 <span style="font-weight:500;color:var(--muted)">(이 학교 자료를 받지 못했어요 — 학교 식단표를 확인해 주세요)</span></div>`)}</div>`);
+      ${nl ? dishList(nl.meal[2], false, kidsAl(ks.filter(x => x.code === sc.code)), dayAlMap(nl.all)) + otherMealsWarn(nl, kidsAl(ks.filter(x => x.code === sc.code))) : (mealsHas(sc.code) ? `<div style="font-size:13px;color:var(--muted)">이번 주 등록된 급식이 없어요 (방학이거나 아직 올라오지 않았어요)</div>` : `<div style="font-size:13px;color:#B54708;font-weight:700">급식 정보 확인 불가 <span style="font-weight:500;color:var(--muted)">(이 학교 자료를 받지 못했어요 — 학교 식단표를 확인해 주세요)</span></div>`)}</div>`);
     if (cards.length >= 3) break;
   }
   if (!cards.length) return "";
@@ -1581,7 +1582,7 @@ function schoolMealsSection(code) {
   const body = days.length ? days.map(day => { const list = ms.filter(m => m[0] === day);
       return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font-weight:800;font-size:14px;margin-bottom:8px">${esc(dayLabel(day))}${dayLabel(day).length < 4 ? ` <span style="font-weight:500;color:var(--muted);font-size:12px">${esc(mdw(day))}</span>` : ""}</div>
         ${list.map(m => `${list.length > 1 ? `<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${esc(m[1])}${m[3] ? " · " + esc(m[3]) + "kcal" : ""}</div>` : (m[3] ? `<div style="font-size:12px;color:var(--muted);margin:-4px 0 6px">${esc(m[3])}kcal</div>` : "")}${dishList(m[2], true, kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), dayAlMap(list))}`).join("")}</div>`; }).join("")
-    : (MEALS.schools && Object.prototype.hasOwnProperty.call(MEALS.schools, code) ? `<div class="empty">이번 주 등록된 급식이 없어요. 방학이거나 학교가 아직 식단을 올리지 않았어요.</div>` : `<div class="empty" style="color:#B54708">급식 정보 확인 불가 — 이 학교 자료를 받지 못했어요. 알레르기는 학교 식단표로 확인해 주세요.</div>`);   /* 272 v2 */
+    : (mealsHas(code) ? `<div class="empty">이번 주 등록된 급식이 없어요. 방학이거나 학교가 아직 식단을 올리지 않았어요.</div>` : `<div class="empty" style="color:#B54708">급식 정보 확인 불가 — 이 학교 자료를 받지 못했어요. 알레르기는 학교 식단표로 확인해 주세요.</div>`);   /* 272 v2 */
   return `<section class="section"><div class="sec-head"><h2>🍚 이번 주 급식</h2></div><div class="lift card-pad" style="padding-top:2px">${body}
     ${alLegend(kidsAl(kids().filter(k => kidSchool(k) && kidSchool(k).code === code)), "")}<p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px">${ALLERGY.slice(1).map((a, i) => `${i + 1} ${a}`).join(" · ")}<br>급식 · 나이스 급식식단정보${MEALS && MEALS.updated_at ? " · " + esc(MEALS.updated_at.slice(5, 16)) + " 갱신" : ""}<br>식단은 학교 사정으로 바뀔 수 있어요. 정확한 식단은 학교 공지를 확인하세요.</p></div></section>`;
 }
