@@ -7,11 +7,11 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 - <<'PY'
+          python3 -u - <<'PY'
           import os, sys
           os.environ["CITY"] = "유성"
           import weather as w
@@ -19,10 +19,10 @@ jobs:
           now = datetime.now(w.KST); today = now.strftime("%Y%m%d")
           bd, bt = w.latest_base(now)
           print("실행", now.strftime("%H:%M"), "발표", bd, bt)
-          for nx in range(66, 70):
-              for ny in range(99, 103):
+          for nx, ny in [(67,100),(67,101),(68,100),(68,101),(66,101),(67,102),(68,99),(69,100),(66,100),(69,101)]:
                   try:
-                      rows = w.forecast(nx, ny, bd, bt)
+                      js = w.get_json(w.FCST, {"pageNo": 1, "numOfRows": 1000, "dataType": "JSON", "base_date": bd, "base_time": bt, "nx": nx, "ny": ny}, tries=2)
+                      rows = w.items(js) if js else []
                   except Exception as e:
                       print("GRID", nx, ny, "실패", str(e)[:60]); continue
                   by = {}
