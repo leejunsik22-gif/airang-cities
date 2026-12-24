@@ -1,0 +1,61 @@
+name: diag-276 (읽기 전용 실제 수집 시험 — 커밋·배포·자료 변경 없음)
+on:
+  push:
+    branches: [diag-276]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - { city: 대전동구, d: djdonggu }
+          - { city: 대전중구, d: djjunggu }
+          - { city: 대전서구, d: djseogu }
+          - { city: 유성, d: yuseong }
+          - { city: 대덕, d: daedeok }
+    env:
+      CITY: ${{ matrix.city }}
+      LIB_KEY: ${{ secrets.LIB_KEY }}
+      WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 실제 수집(출력은 작업 공간 안에서만, 저장소에 올리지 않음)
+        run: |
+          mkdir -p output
+          timeout 900 python -u benefits.py > b.txt 2>&1 || echo "benefits 실패"
+          timeout 600 python -u libs.py > l.txt 2>&1 || echo "libs 실패"
+          timeout 600 python -u books.py > k.txt 2>&1 || echo "books 실패"
+          tail -5 b.txt; tail -3 l.txt; tail -3 k.txt
+      - name: 요약
+        run: |
+          python3 - <<'PY'
+          import json, os, re, collections
+          d = os.environ["CITY"]
+          def load(f):
+              try: return json.load(open("output/" + f))
+              except Exception as e: print(f, "없음", e); return None
+          b = load("benefits.json")
+          if b:
+              it = b["items"]; loc = [x for x in it if not x.get("nat") and "보건복지부" not in x.get("org","")]
+              print("BENE", d, "전체", len(it), "전화 있음", sum(1 for x in it if x.get("tel")), "기간 있음", sum(1 for x in it if x.get("end") or x.get("start")))
+              for x in it[:40]: print("  B", x["id"], x["n"][:24], "|", x.get("tel",""), "|", x.get("start",""), "~", x.get("end",""), "|", x.get("org","")[:22])
+          print("--- 상세조회 호출/종료 로그"); os.system("grep -E '상세|종료|멈춤|호출' b.txt | head -15")
+          l = load("libs.json")
+          if l:
+              L = l.get("libs") or l.get("items") or l.get("list") or []
+              key = collections.Counter((re.sub(r"\s|\(.*?\)", "", x.get("n", x.get("name",""))), re.sub(r"\s|\(.*?\)", "", x.get("addr",""))) for x in L)
+              print("LIBS", d, "건수", len(L), "중복", sum(v-1 for v in key.values() if v>1))
+              for x in L: print("  L", x.get("n", x.get("name")), "|", x.get("addr",""))
+          print("--- 도서관 뺀 곳"); os.system("grep -E '✂|뺌' l.txt | head -20")
+          k = load("books.json")
+          if k:
+              for li in k["lists"]: print("BOOKS", d, li["key"], li["title"], len(li["books"]), li.get("as_of"), [ (x["title"][:14], x.get("loans")) for x in li["books"][:3]])
+          PY
+          python3 tools/check_region.py --dir output --report /tmp/rc.json >/dev/null 2>&1; python3 -c "import json;r=json.load(open('/tmp/rc.json'));print('REGION', json.dumps(r, ensure_ascii=False)[:600])" || true
