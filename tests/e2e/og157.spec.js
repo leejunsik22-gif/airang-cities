@@ -21,7 +21,7 @@ for (const path of ["/entry/", "/yuseong/", "/djdonggu/"]) {
     }, local);
     expect([r.w, r.h]).toEqual([1200, 630]);
     expect(r.green).toBeGreaterThan(2000);
-    expect(r.orange).toBeLessThan(50);
+    expect(r.orange / (r.w * r.h), "주황 비율(새 로고의 해 테두리는 0.5% 미만)").toBeLessThan(0.005);
   });
 }
 

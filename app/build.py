@@ -124,12 +124,12 @@ def render(text, city):
 
 
 # 204(2026-12-12): 검색 노출 기본값 — 대표 주소(canonical)·공유 주소(og:url)·공유 그림 전체 주소·검색 제목·구조화 데이터. 화면(디자인)은 바꾸지 않음
-OG_IMG = f"{BASE}/entry/img/og-hyoforest.png?v=1"
+OG_IMG = f"{BASE}/entry/img/og-hyoforest.png?v=2"
 def seo_head(txt, url, title=None, ld=None):
     tags = f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
     if ld: tags += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
     txt = txt.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + tags, 1)
-    txt = re.sub(r'(<meta property="og:image" content=")(?:\.\./entry/)?img/og-hyoforest\.png\?v=1"', r'\g<1>' + OG_IMG + '"', txt, count=1)
+    txt = re.sub(r'(<meta property="og:image" content=")(?:\.\./entry/)?img/og-hyoforest\.png\?v=2"', r'\g<1>' + OG_IMG + '"', txt, count=1)
     if title:
         txt = re.sub(r"<title>[^<]*</title>", "<title>" + title + "</title>", txt, count=1)
     return txt
@@ -195,10 +195,11 @@ def build_entry(out):
         src = src.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="naver-site-verification" content="{NAVER["entry"]}" />', 1)
     src = src.replace("<!--GUIDES-->", f'<div class="lift guides"><h3>📍 동네 정보 모아보기</h3>{g}</div>')
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(src)
-    for f in ("icon-192.png", "icon-512.png"):
+    for f in ("icon-192.png", "icon-512.png", "icon-maskable-512.png", "favicon-48.png"):
         shutil.copy(os.path.join(HERE, "entry", f), d)
     # 2026-11-08: 입구 상단에도 대표 확정 로고(고객 앱과 같은 파일)를 씀 — 새 그림 아님, 복사만
-    shutil.copy(os.path.join(HERE, "assets", "brand", "logo-symbol.png"), os.path.join(d, "img", "logo-symbol.png"))
+    for f in ("logo-top.webp", "logo-full.webp"):
+        shutil.copy(os.path.join(HERE, "assets", "brand", f), os.path.join(d, "img", f))
     # 2026-11-09: 입구 실사풍 사진(033 Runway 생성 원본에서 자른 것 — app/entry/photos). 기존 삽화(hero-<구>)는 지우지 않고 보존
     ph = os.path.join(HERE, "entry", "photos")
     if os.path.isdir(ph):

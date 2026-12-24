@@ -14,8 +14,8 @@
     }
   ],
   "logo": {
-    "home_src": "assets/brand/logo-symbol.png",
-    "entry_src": "img/logo-symbol.png",
+    "home_src": "assets/brand/logo-top.webp",
+    "entry_src": "img/logo-top.webp",
     "min_width": 34
   },
   "fonts": {
