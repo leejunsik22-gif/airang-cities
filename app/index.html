@@ -2527,7 +2527,7 @@ function kTotal(o) { return Object.values(o || {}).reduce((a, b) => a + (b || 0)
 // 나이를 고르면 그 나이 반 + 혼합반(3~5세 함께)을 같이 셈
 /* 275(피트 필수 ②): 원문에 값이 없으면 0 이 아니라 null('정보 없음') — 0 은 원문이 0 일 때만 */
 function kN(v) { return typeof v === "number" && isFinite(v) ? v : null; }
-function kSum(o, keys) { const v = keys.map(x => kN((o || {})[x])).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) : null; }
+function kSum(o, keys) { /* 275 v3: 하나라도 정보 없음이면 합계도 정보 없음 */ const v = keys.map(x => kN((o || {})[x])); return v.length && !v.includes(null) ? v.reduce((a, b) => a + b, 0) : null; }
 function kCap(k, age) { if (age) return kSum(k.capBy, ["3", "4", "5"].includes(age) ? [age, "mix"] : [age]); return kN(k.cap) || kSum(k.capBy, ["3", "4", "5", "mix", "sp"]); }
 function kKids(k, age) { return age ? kSum(k.kids, ["3", "4", "5"].includes(age) ? [age, "mix"] : [age]) : kSum(k.kids, ["3", "4", "5", "mix", "sp"]); }
 function kLeft(k, age, exact) { const c = exact ? kN((k.capBy || {})[age]) : kCap(k, age), n = exact ? kN((k.kids || {})[age]) : kKids(k, age); return c === null || n === null ? null : Math.max(0, c - n); }

@@ -66,8 +66,11 @@ def numN(v):
 
 
 def nsum(vals):
-    vals = [x for x in vals if x is not None]
-    return sum(vals) if vals else None
+    """275 v3(피트 재검수): 일부라도 값이 없으면 합계도 None(정보 없음) — 부분 합계로 정원·현원을 만들지 않는다"""
+    vals = list(vals)
+    if not vals or any(x is None for x in vals):
+        return None
+    return sum(vals)
 
 
 def clean(v):
