@@ -19,7 +19,7 @@ jobs:
           now = datetime.now(w.KST); today = now.strftime("%Y%m%d")
           bd, bt = w.latest_base(now)
           print("실행", now.strftime("%H:%M"), "발표", bd, bt)
-          for nx, ny in [(67,100),(67,101),(68,100),(68,101),(66,101),(67,102),(68,99),(69,100),(66,100),(69,101)]:
+          for nx, ny in [(67,100),(67,101),(68,100),(68,101),(66,101),(67,102),(68,99),(66,100)]:
                   try:
                       js = w.get_json(w.FCST, {"pageNo": 1, "numOfRows": 1000, "dataType": "JSON", "base_date": bd, "base_time": bt, "nx": nx, "ny": ny}, tries=2)
                       rows = w.items(js) if js else []
@@ -33,8 +33,8 @@ jobs:
                   for d in d2[:3]:
                       mn = list(by.get((d, "TMN"), {}).values()); mx = list(by.get((d, "TMX"), {}).values())
                       out.append(f"{d[4:]} 최저{mn} 최고{mx}")
-                  tmp = by.get((today, "TMP"), {})
-                  print("GRID", nx, ny, " | ".join(out), "| 오늘시간별", ",".join(f"{t[:2]}:{v}" for t, v in sorted(tmp.items())))
+                  tmp = by.get((d2[1] if len(d2) > 1 else today, "TMP"), {})
+                  print("GRID", nx, ny, " | ".join(out), "| 내일시간별", ",".join(f"{t[:2]}:{v}" for t, v in sorted(tmp.items())))
           PY
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
