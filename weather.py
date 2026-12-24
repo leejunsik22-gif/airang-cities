@@ -73,6 +73,12 @@ def items(js):
         return []
 
 
+# 277 v2(2026-12-24): 기상청 날씨누리 구 화면(digital-forecast.do?code=30xx0000000)과 같은 격자.
+# 근거: 12-24 20:00 발표, 12-25 시간별 기온 24개·최저·최고를 날씨누리 구 화면과 격자 15곳 대조(읽기 전용 진단 airang-cities diag-277) —
+# 아래 격자만 24시간 모두 일치. 구청 위경도로 계산한 격자(서구·유성 67,101 / 대덕 68,100)는 최고 기온이 1도씩 달랐다.
+KMA_GRID = {"대전동구": (68, 100), "대전중구": (68, 100), "대전서구": (67, 99), "유성": (68, 101), "대덕": (68, 101)}
+
+
 def to_grid(lat, lon):
     """기상청 격자(nx, ny) 변환 (기상청 공식 람베르트 투영 공식)"""
     RE, GRID, SLAT1, SLAT2, OLON, OLAT, XO, YO = 6371.00877, 5.0, 30.0, 60.0, 126.0, 38.0, 43, 136
@@ -121,9 +127,7 @@ def summarize(today, rows_latest, rows_early, now_hhmm=None):
             continue
         by.setdefault(r["category"], {})
         by[r["category"]].setdefault(r["fcstTime"], r["fcstValue"])  # 최신 발표를 먼저 넣었으므로 최신 값이 우선
-    start = max("0700", (now_hhmm or "0000")[:2] + "00")
-    if start > "1900":
-        start = "0700"
+    start = "0700"   # 277 v2: '남은 시간만' 방식은 날씨누리 대조에서 더 어긋나 되돌림(낮 7~19시 전체)
     day = lambda cat: [(t, v) for t, v in sorted(by.get(cat, {}).items()) if start <= t <= "1900"]
     num = lambda v: float(str(v).replace("℃", "").strip())
 
@@ -215,7 +219,7 @@ def main():
         return 1
     now = datetime.now(KST)
     today = now.strftime("%Y%m%d")
-    nx, ny = to_grid(place["lat"], place["lon"])
+    nx, ny = KMA_GRID.get(CITY) or to_grid(place["lat"], place["lon"])
     print(f"{CITY} 격자 nx={nx} ny={ny}")
 
     bd, bt = latest_base(now)
