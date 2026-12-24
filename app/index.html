@@ -506,12 +506,49 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 @media (max-width:374px){.top3 .brand3 .logo3{height:32px!important}}@media (max-width:430px){.top3.long .brand3 .logo3{height:32px!important}}@media (max-width:352px){.top3 .brand3 .logo3{height:26px!important}.top3.long .brand3 .logo3{height:22px!important}.top3.long .brand-t{font-size:15px!important;letter-spacing:-.6px}}
 @media (max-width:318px){.top3 .brand3 .logo3,.top3.long .brand3 .logo3{height:30px!important;border-radius:8px}}   /* 글자를 크게 확대한 휴대폰: 48픽셀 이하 자리라 나무만 있는 작은 아이콘 */
 @media (min-width:900px){.brand3{padding:8px 18px 8px 12px}.top3 .brand3 .logo3,.top3.long .brand3 .logo3{height:104px!important}.top3{align-items:flex-start!important}}
+/* ═══ 282 새 홈(마을 그림 + 건물 표지) — 이 묶음만 지우거나 HOME282=false 로 하면 예전 홈 ═══ */
+.h282 .top282 .top3{display:flex;align-items:center;gap:9px;padding:0 0 10px}
+.ttl282{grid-area:t}.ttl282 h1{margin:0;font-family:'Gothic A1','Noto Sans KR',sans-serif;font-weight:800;font-size:22px;line-height:1.3;letter-spacing:-.4px;color:var(--navy);word-break:keep-all}.ttl282 h1 span{color:var(--orange-ink)}
+.ttl282 p{margin:2px 0 8px;font-size:14.5px;color:#5F554C;line-height:1.5;word-break:keep-all}
+.g282{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "m";gap:0}.g282-pic{grid-area:p;min-width:0}.g282-side{grid-area:m;min-width:0}
+.ai282{margin:0;padding:5px 12px;background:#2B2520;color:#fff;font-size:13px;line-height:1.45;font-weight:600;border-radius:18px 18px 0 0;word-break:keep-all}
+.pic282{position:relative;aspect-ratio:1.15;overflow:hidden;border-radius:0 0 18px 18px;background:#cfe3ea}
+.town282{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.pins282{position:absolute;inset:0}
+.p282{position:absolute;left:calc(var(--x)*1%);top:calc((var(--y) - 7.17)*1.15*1%);transform:translate(-50%,calc(-100% - 7px));display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 10px 0 7px;border-radius:22px;background:#fff;border:2px solid var(--orange-ink);font:800 15px/1.2 'Noto Sans KR',sans-serif;color:#2B2520;white-space:nowrap;cursor:pointer;box-shadow:0 2px 7px rgba(20,20,20,.35)}
+.p282::after{content:"";position:absolute;left:calc(50% + var(--t,0px));top:100%;border:6px solid transparent;border-top:7px solid var(--orange-ink);border-bottom:0;transform:translateX(-50%)}
+.p282 .bi{color:var(--orange-ink)}.p282 small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
+.p282.soon{border-color:#B9AFA5;background:#F7F3EE}.p282.soon::after{border-top-color:#B9AFA5}.p282.soon .bi{color:#9C8F84}
+.p282.wn{border-color:#B42318}.p282.wn::after{border-top-color:#B42318}.p282.wn b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:9px;background:#B42318;color:#fff;font-size:12px;margin-left:2px}
+.tour282{width:100%;min-height:48px;margin-top:8px;font-size:15.5px!important;font-weight:800;gap:6px;justify-content:center}
+.m282{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.m282-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;padding:6px 2px;border:1px solid var(--line);border-radius:16px;background:var(--paper,#fff);font:800 14.5px/1.25 'Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer;word-break:keep-all;text-align:center}
+.m282-b .bi{color:var(--orange-ink)}.m282-b small{font-size:11.5px;font-weight:700;color:var(--orange-ink)}.m282-b.soon{background:var(--ivory-2);color:var(--muted)}.m282-b.soon .bi{color:#B9AFA5}
+.h282 .search-v2{margin-top:10px!important}.h282 .q-chips{margin-top:8px}
+.t282 .lift,.tour282v .lift{padding:2px 14px}
+.d282{font-size:13px;color:var(--muted);font-weight:700}
+.r282{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr) 1em;gap:8px;align-items:center;width:100%;min-height:48px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;text-align:left;color:var(--ink);cursor:pointer}
+.lift .r282:first-child{border-top:0}.r282 b{color:var(--orange-ink);font-weight:800}.r282 span{word-break:keep-all;overflow-wrap:anywhere}.r282 .w{color:#B54708;font-weight:700}.r282 i{font-style:normal;color:var(--muted);text-align:right}
+.k282{margin-top:12px;padding:4px 14px}
+.i282{display:flex;align-items:center;gap:10px;padding:10px 12px}.i282 img{flex:none;border-radius:10px}.i282-b{flex:1 1 auto;min-height:48px;height:auto!important;padding:8px 12px!important;font-size:15px!important;white-space:normal;line-height:1.3}
+.tour282,.t282-rooms .btn{height:auto!important;white-space:normal;line-height:1.3;padding-top:8px!important;padding-bottom:8px!important}   /* 글자 크게(300% 이상)에서도 글자가 단추 안에 */
+.i282-x{flex:none;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer}
+.tour282v h1{margin:12px 0 8px}
+.t282-stage{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:0 0 18px 18px;background:#e8e2d8;touch-action:pan-y}
+.t282-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t282-n{position:absolute;left:0;top:0;background:#2B2520;color:#fff;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:0 0 10px 0}
+.t282-a{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.92);font-size:26px;line-height:1;color:#2B2520;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.t282-a.l{left:8px}.t282-a.r{right:8px}
+.t282-rooms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.t282-rooms .btn{min-height:44px;padding:0 14px;font-size:14.5px}.t282-rooms .btn[aria-pressed=true]{background:var(--peach)!important;border:2px solid var(--orange-ink)!important}
+.n282{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 2px}
+@media (min-width:1000px){.g282{grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"p t" "p m";column-gap:24px;align-items:start}.ttl282 h1{font-size:28px}.h282 .top282 .top3 .brand3 .logo3{height:56px!important}.m282{grid-template-columns:repeat(4,minmax(0,1fr))}.m282-b{min-height:76px}.t282-stage{max-height:520px}}
+@media (max-width:340px){.pins282{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0}.p282{position:static;transform:none;flex:1 1 auto;justify-content:center;white-space:normal;margin:0!important}.p282::after{display:none}.pic282{overflow:visible;aspect-ratio:auto;border-radius:0}.town282{position:static;aspect-ratio:1.15;border-radius:0 0 18px 18px;height:auto}.m282{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:200px){.m282{grid-template-columns:minmax(0,1fr)}.r282{grid-template-columns:minmax(0,1fr)}.r282 i{display:none}.i282{flex-wrap:wrap}}
 </style>
 <!-- 208i(피트 HYO-033): 통계 스크립트는 이 화면에서 직접 돌리지 않고, 저장 칸에 닿을 수 없는 격리 틀(sandbox iframe) 안에서만 돌린다 — gcFrame() -->
 </head>
 <body>
 <div class="bg"></div>
-<div class="topscape" id="topscape" hidden><div><picture><source id="topscape-w" media="(min-width:700px)" srcset="assets/scenes/entry-w.webp 1600w, assets/scenes/entry-w2.webp 2400w"><img src="assets/scenes/entry-m.webp" srcset="assets/scenes/entry-m.webp 800w, assets/scenes/entry-m2.webp 1400w" sizes="100vw" width="1200" height="500" alt="" decoding="async"></picture><span class="img-tag">AI 생성 이미지 · 실제 기관·인물 아님</span></div></div>
+<div class="topscape" id="topscape" hidden><div><picture><source id="topscape-w" media="(min-width:700px)" srcset="assets/scenes/entry-w.webp 1600w, assets/scenes/entry-w2.webp 2400w"><img src="assets/scenes/entry-m.webp" srcset="assets/scenes/entry-m.webp 800w, assets/scenes/entry-m2.webp 1400w" sizes="100vw" width="1200" height="500" alt="" loading="lazy" decoding="async"></picture><span class="img-tag">AI 생성 이미지 · 실제 기관·인물 아님</span></div></div><!-- 282: 홈에선 숨겨진 상단 장면 사진을 미리 받지 않게(lazy) — 첫 화면 용량 약 240KB 줄임. 다른 화면에선 보일 때 받음 -->
 <main class="wrap" id="view"><div class="loading">불러오는 중…</div></main>
 
 <style>/* 2026-11-12 118: 크롬 '텍스트 크기 조절'(화면 확대 150~300%)에서 아래 메뉴 5칸이 잘려 1~4칸만 보이던 문제(대표 갤럭시 실기기 발견) */
@@ -1211,7 +1248,11 @@ function heroV3(inner) {
 }
 
 // ---------- 화면: 홈 ----------
-function viewHome() {
+/* 282(대표 12-25 · 피트 최종 권고 '나 안 기반 기능 중심 혼합형' · v31 마을 그림 기준): 새 홈은 HOME282 하나로 켜고 끔.
+   되돌리기: HOME282 = false 로 바꾸면 예전 홈(viewHomeV3, 2026-11-04 v3 사진 홈)이 그대로 나온다. 새 홈 코드·CSS 는 '282' 묶음 한 곳에 모아 둠 */
+const HOME282 = true;
+function viewHome() { return HOME282 ? viewHome282() : viewHomeV3(); }
+function viewHomeV3() {
   const ks = kids();
   if (homeKid !== "all" && !ks.some(k => k.id === homeKid)) homeKid = "all";
   const now = new Date();
@@ -1231,20 +1272,7 @@ function viewHome() {
 {{/if}}
     // v3(2026-11-04): 상단 사진 한 장(화면 가득) 위에 로고·제목 — 글자는 아래 아이보리 덮개(.94 이상) 위에만
     hero = heroV3(`<div class="eyebrow3">${dateStr}</div><div style="display:flex;gap:12px;align-items:flex-end"><div style="flex:1;min-width:0"><h1>${esc(title)}</h1><p>${esc(nextTxt)}</p></div>${next ? `<div class="dday"><b>${ddayText(dday(next.date))}</b><span>${mdw(next.date)}</span></div>` : ""}</div><div style="margin-top:10px">${cta.replace('class="cta"', 'class="btn btn-soft" style="height:44px;font-size:13.5px;padding:0 16px"')}</div>`);
-{{#if yongin}}
-    const chip = (id, label, extra = "") => `<button class="btn ${homeKid === id ? "btn-3d" : "btn-soft"}" style="height:38px;font-size:13px;padding:0 14px;flex:0 0 auto" onclick="pickKid('${id}')">${extra}${esc(label)}</button>`;
-{{#else}}
-    const chip = (id, label, extra = "") => `<button class="btn ${homeKid === id ? "btn-3d" : "btn-soft"}" style="height:38px;font-size:13px;padding:0 14px;flex:0 0 auto" onclick="pickKid('${jsq(id)}')">${extra}${esc(label)}</button>`;
-{{/if}}
-    const chips = ks.length > 1 ? `<div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px">${chip("all", "전체")}${ks.map(k => chip(k.id, k.name, `<span class="tile ${KID_TILES[k.color % 5]}" style="width:18px;height:18px;border-radius:6px"></span>`)).join("")}</div>` : "";
-    const list = evs.slice(0, homeAllEv ? 8 : 3);
-    const ownCount = ks.filter(k => homeKid === "all" || k.id === homeKid).reduce((n, k) => n + (((kidSchool(k) || {}).events || []).length), 0);
-    mine = `<section class="section"><div class="sec-head"><h2>우리 아이 다가오는 일정</h2>${kidCanAdd(ks.length) ? `<button onclick="go('kid/new')">+ 아이 추가</button>` : ""}</div>
-      ${chips}
-      <div class="lift card-pad">${list.map(g => g.mine ? `<div style="cursor:pointer" onclick="go('myev/${g.myId}')">${evRow(g, `✏️ 내 일정 · ${g.end !== g.date ? mdw(g.date) + " ~ " + md(g.end) : mdw(g.date)}`, g.kid && ks.length > 1 ? kidPill(g.kid) : "")}</div>` : g.kid ? evRow(g, `${g.school} · ${g.end !== g.date ? mdw(g.date) + " ~ " + md(g.end) : mdw(g.date)}`, ks.length > 1 ? kidPill(g.kid) : "") : evRow(g)).join("")}
-      ${ownCount ? "" : `<div class="empty">학교가 아직 나이스에 학사일정을 많이 등록하지 않았어요. 등록되면 자동으로 여기에 나타나요.</div>`}
-      ${MYEV_OFF ? "" : `<button class="btn btn-soft" style="width:100%;height:42px;margin-top:10px;font-size:13px;color:var(--indigo)" onclick="go('myev/new')">+ 내 일정 추가 (준비물·병원·생일 등)</button>`}
-      ${evs.length > 3 ? `<button onclick="homeAllEv=!homeAllEv;render()" style="width:100%;border:0;background:none;padding:12px 0 4px;font:inherit;font-size:13px;font-weight:700;color:var(--indigo);cursor:pointer">${homeAllEv ? "접기 ▲" : `일정 더보기 (${Math.min(evs.length, 8) - 3}개 더) ▼`}</button>` : ""}</div></section>`;
+    mine = homeMine(ks, evs);
   } else {
     hero = heroV3(`<div class="eyebrow3">${esc(regionLabel().replace("{{f.sgg}} 전체", "{{name}}").replace("{{name}} ", ""))} · ${levelLabel()}</div><h1>아이와 가족이<br><span style="color:var(--orange-ink)">더 행복한</span> {{name}}${HEART_DOODLE}</h1>${LEAF_DOODLE}<p>${homeTagline()}</p>`)
       + (KID_OFF ? "" : lockOn() && !lockOpen() ? `<div class="lift" style="margin-top:12px;padding:4px 14px"><button class="kidadd" onclick="lockPad('open')"><span class="kid-ic">🔒</span><span style="min-width:0"><b>우리 아이 정보 잠김</b><small>잠금 번호를 넣으면 열려요</small></span></button></div>` : `<div class="lift" style="margin-top:12px;padding:4px 14px"><button class="kidadd" onclick="go('kid/new')"><span class="kid-ic">${KID_ICON}</span><span style="min-width:0"><b>우리 아이 추가</b><small>형제자매가 여러 명이어도 한 번에 볼 수 있어요</small></span><span class="plus" aria-hidden="true">+</span></button></div>`);
@@ -1263,6 +1291,143 @@ function viewHome() {
   $view.innerHTML = `${hero}${addrNote}${homeUpdated()}${homeSearch()}${homeQuick()}${homeMenu()}${mine}${homeSaved()}${homeToday(ks)}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${homeWeekend()}${notice}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}`;
 }
 
+/* 282: '우리 아이 다가오는 일정' 칸 — 예전 홈(viewHomeV3)에 있던 코드를 그대로 함수로 뺌(새 홈·예전 홈 같이 씀, 동작 같음) */
+function homeMine(ks, evs) {
+  let mine;
+{{#if yongin}}
+    const chip = (id, label, extra = "") => `<button class="btn ${homeKid === id ? "btn-3d" : "btn-soft"}" style="height:38px;font-size:13px;padding:0 14px;flex:0 0 auto" onclick="pickKid('${id}')">${extra}${esc(label)}</button>`;
+{{#else}}
+    const chip = (id, label, extra = "") => `<button class="btn ${homeKid === id ? "btn-3d" : "btn-soft"}" style="height:38px;font-size:13px;padding:0 14px;flex:0 0 auto" onclick="pickKid('${jsq(id)}')">${extra}${esc(label)}</button>`;
+{{/if}}
+    const chips = ks.length > 1 ? `<div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px">${chip("all", "전체")}${ks.map(k => chip(k.id, k.name, `<span class="tile ${KID_TILES[k.color % 5]}" style="width:18px;height:18px;border-radius:6px"></span>`)).join("")}</div>` : "";
+    const list = evs.slice(0, homeAllEv ? 8 : 3);
+    const ownCount = ks.filter(k => homeKid === "all" || k.id === homeKid).reduce((n, k) => n + (((kidSchool(k) || {}).events || []).length), 0);
+    mine = `<section class="section"><div class="sec-head"><h2>우리 아이 다가오는 일정</h2>${kidCanAdd(ks.length) ? `<button onclick="go('kid/new')">+ 아이 추가</button>` : ""}</div>
+      ${chips}
+      <div class="lift card-pad">${list.map(g => g.mine ? `<div style="cursor:pointer" onclick="go('myev/${g.myId}')">${evRow(g, `✏️ 내 일정 · ${g.end !== g.date ? mdw(g.date) + " ~ " + md(g.end) : mdw(g.date)}`, g.kid && ks.length > 1 ? kidPill(g.kid) : "")}</div>` : g.kid ? evRow(g, `${g.school} · ${g.end !== g.date ? mdw(g.date) + " ~ " + md(g.end) : mdw(g.date)}`, ks.length > 1 ? kidPill(g.kid) : "") : evRow(g)).join("")}
+      ${ownCount ? "" : `<div class="empty">학교가 아직 나이스에 학사일정을 많이 등록하지 않았어요. 등록되면 자동으로 여기에 나타나요.</div>`}
+      ${MYEV_OFF ? "" : `<button class="btn btn-soft" style="width:100%;height:42px;margin-top:10px;font-size:13px;color:var(--indigo)" onclick="go('myev/new')">+ 내 일정 추가 (준비물·병원·생일 등)</button>`}
+      ${evs.length > 3 ? `<button onclick="homeAllEv=!homeAllEv;render()" style="width:100%;border:0;background:none;padding:12px 0 4px;font:inherit;font-size:13px;font-weight:700;color:var(--indigo);cursor:pointer">${homeAllEv ? "접기 ▲" : `일정 더보기 (${Math.min(evs.length, 8) - 3}개 더) ▼`}</button>` : ""}</div></section>`;
+  return mine;
+}
+/* ═══════════ 282 새 홈: 마을 그림(v31 사실형, AI 생성) + 건물 표지 + 오늘 한눈에 + 설치 단추 ═══════════
+   - 건물 표지(그림 위 글자 단추)를 누르면 바로 기존 화면으로 감(외관 단계 없음). 표지에 없는 메뉴만 아래 '더 보기' 메뉴에 둠(같은 곳을 두 번 보여 주지 않음)
+   - 글자를 크게 키운 휴대폰(화면 폭 340 이하)에서는 표지가 그림 아래 글자 단추 줄로 내려옴(가림·겹침 방지)
+   - 우리 아이가 있고 잠기지 않았으면 '오늘 아침 체크'(homeToday, 알레르기 경고 그대로)를 그림보다 위에 둠 — 경고가 첫 화면에서 밀리지 않게
+   - 그림 자리(%)는 v31 PIN_S(사진 느낌 마을 그림)와 같음. 학교 안 둘러보기 그림은 단추를 누를 때만 불러옴
+   - 아이 정보는 이 휴대폰 안에서만 읽음(보내지 않음). 통계로 보내는 이름은 기존 허용 목록 그대로 */
+const V282 = "assets/village282/";
+const PIN282 = [   /* [키, 표지 글자, 아이콘, 가로%, 세로%, 공개 상태를 볼 route] */
+  ["library", "도서관", "book", 19.5, 26, "library"], ["school", "학교", "school", 45, 37, "schools"], ["meal", "급식", "rice", 72, 41, "meals"],
+  ["culture", "문화", "ticket", 87, 24, "events"], ["hosp", "병원", "hospital", 17, 49, "hosp"], ["aca", "학원", "pencil", 86, 59, "acas"]];   /* v31 PIN_S 를 바탕으로, 360 폭에서 표지끼리 겹치지 않게 조금 옮김 */
+function fit282() {   /* 표지가 그림 밖으로 나가지 않게 안쪽으로 밀고, 꼬리는 원래 자리를 가리키게 */
+  const b = document.querySelector(".pic282"); if (!b || matchMedia("(max-width:340px)").matches) return; const r = b.getBoundingClientRect();
+  b.querySelectorAll(".p282").forEach(p => { p.style.marginLeft = "0"; const q = p.getBoundingClientRect(), d = q.left < r.left + 4 ? r.left + 4 - q.left : q.right > r.right - 4 ? r.right - 4 - q.right : 0; p.style.marginLeft = d + "px"; p.style.setProperty("--t", -d + "px"); });
+}
+addEventListener("resize", fit282);
+function kidSchool282() { const k = kids().find(x => kidSchool(x)); return k ? kidSchool(k) : null; }
+function meal282Go() {   /* 급식: 학교를 고른 아이가 있으면 그 학교 화면의 '이번 주 급식'으로, 없으면 학교 목록 */
+  if (gated("meals")) return go("meals");
+  const sc = kidSchool282(); if (!sc) return go("schools");
+  go("school/" + sc.code);
+  let n = 0; const t = () => { const h = [...document.querySelectorAll("#view h2")].find(x => x.textContent.includes("이번 주 급식")); if (h) h.scrollIntoView({ block: "start" }); else if (++n < 20) setTimeout(t, 100); }; setTimeout(t, 60);
+}
+function act282(key) {   /* 표지·메뉴 공통 이동 */
+  if (key === "meal") return meal282Go();
+  if (key === "school") { const sc = kidSchool282(); return go(sc ? "school/" + sc.code : "schools"); }
+  return go({ library: "library", culture: "events", hosp: "hosp", aca: "acas" }[key] || key);
+}
+function al282Warn(ks) {   /* 오늘 급식에 등록한 알레르기 번호가 든 음식이 있으면 true(homeToday 와 같은 계산) */
+  if (!MEALS || gated("meals")) return false; const t = todayYmd();
+  return ks.some(k => { const sc = kidSchool(k); if (!sc || !(k.al && k.al.length) || !mealsHas(sc.code)) return false;
+    const day = schoolMeals(sc.code).filter(m => m[0] === t), mp = dayAlMap(day);
+    return day.some(m => (m[2] || []).some(d => { const sp = alSplit(mp, d[0], d[1], k.al); return sp.own.length || sp.extra.length; })); });
+}
+function home282Pins(ks) {
+  const warn = al282Warn(ks);
+  /* 117·275 규칙 유지: 공개 보류 메뉴는 홈에서 앞세우지 않음 — 다만 피트 권고대로 문화체험·날씨만 '준비 중'으로 보여 줌 */
+  return PIN282.filter(p => p[0] === "culture" || !gated(p[5])).map(([k, l, ic, x, y, r]) => { const soon = !!gated(r), w = k === "meal" && warn;
+    return `<button class="p282${soon ? " soon" : ""}${w ? " wn" : ""}" data-pin="${k}" style="--x:${x};--y:${y}" onclick="act282('${k}')" aria-label="${l}${soon ? " (준비 중)" : w ? " (오늘 알레르기 확인 필요)" : ""}">${ico(ic, 18, "none")}<span>${l}</span>${soon ? `<small>준비 중</small>` : w ? `<b aria-hidden="true">!</b>` : ""}</button>`; }).join("");
+}
+function home282More() {   /* 그림 표지에 없는 메뉴만(유치원·인기 도서·혜택·날씨) — 공개 상태 _status.json 그대로 */
+  const M = [["kinders", "bear", "유치원"], ["books", "books", "인기 도서"], ["bene", "gift", "혜택"], ["weather", "sun", "날씨"]];
+  return `<nav class="m282" aria-label="더 보기 메뉴">${M.filter(([r]) => r === "weather" || !gated(r)).map(([r, ic, l]) => { const soon = !!gated(r);
+    return `<button class="m282-b${soon ? " soon" : ""}" data-menu="${r}" onclick="${r === "weather" && !soon ? "document.getElementById('today282')&&document.getElementById('today282').scrollIntoView()" : `go('${r}')`}">${ico(ic, 22, "none")}<span>${l}</span>${soon ? `<small>준비 중</small>` : ""}</button>`; }).join("")}</nav>`;
+}
+function home282Today(ks, locked) {   /* '오늘 한눈에' — 학교 일정·급식(공개 자료). 아이가 있으면 homeToday(알레르기 경고)를 위에서 따로 보여 줌 */
+  const now = new Date(), sc = locked ? null : kidSchool282(), rows = [];
+  const row = (k, b, v, act, w) => `<button class="r282" data-today="${k}" onclick="${act}"><b>${b}</b><span${w ? ' class="w"' : ""}>${v}</span><i aria-hidden="true">›</i></button>`;
+  if (sc) { const g = upcoming(group(sc.events || []))[0], d = g ? dday(g.date) : 0; rows.push(row("school", "학교 일정", g ? `${d <= 0 ? "오늘" : d === 1 ? "내일" : esc(mdw(g.date))} ${esc(g.name)}` : "등록된 일정 없음", "act282('school')")); }
+  else { const n = k => regionSchools().reduce((s, x) => s + group(x.events || []).filter(g => dday(g.date) <= k && dday(g.end) >= k).length, 0), a = n(0), b = n(1);
+    rows.push(row("school", "학교 일정", a + b ? `오늘 ${a}건 · 내일 ${b}건` : "오늘·내일 일정 없음", "go('schools')")); }
+  if (!gated("meals")) { let v, w = 0;
+    if (!sc) v = "학교 고르면 오늘 메뉴"; else if (!MEALS || !mealsHas(sc.code)) { v = "급식 정보 확인 불가"; w = 1; }
+    else { const day = schoolMeals(sc.code).filter(m => m[0] === todayYmd()), m = day.find(x => x[1] === "중식") || day[0]; v = m ? esc(m[2].slice(0, 2).map(d => d[0].replace(/\(.*?\)/g, "")).join(", ")) + (m[2].length > 2 ? " 외" : "") : "오늘은 급식이 없어요"; }
+    rows.push(row("meal", "오늘 급식", v, "act282('meal')", w)); }
+  return `<section class="section t282" id="today282"><div class="sec-head"><h2>오늘 한눈에</h2><span class="d282">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}</span></div><div class="lift">${rows.join("")}</div></section>`;
+}
+function home282Install() {   /* '내 휴대폰에 효숲 설치하기' — 기존 설치 안내 창(openInstall) 그대로. 아이콘은 새 로고 04(icon-192.png) */
+  const d = devInfo();
+  if (d.standalone) return moveCard();
+  if (store("edu.installHide") === "1") return "";
+  return `<section class="section"><div class="lift i282"><img src="icon-192.png?v=64" width="44" height="44" alt="" loading="lazy" decoding="async"><button class="btn btn-3d i282-b" onclick="openInstall()">${d.inApp ? "크롬으로 열어 효숲 설치하기" : "내 휴대폰에 효숲 설치하기"}</button><button class="i282-x" onclick="store('edu.installHide','1');render()" aria-label="설치 안내 닫기">×</button></div></section>`;
+}
+function viewHome282() {
+  const ks = kids(), locked = !KID_OFF && lockOn() && !lockOpen();
+  if (homeKid !== "all" && !ks.some(k => k.id === homeKid)) homeKid = "all";
+  const today = ks.length ? homeToday(ks) : "";   /* 알레르기 경고(빨강·주황·확인 불가)는 지금 앱과 같은 함수 */
+  const kidCard = KID_OFF ? "" : locked ? `<div class="lift k282"><button class="kidadd" onclick="lockPad('open')"><span class="kid-ic">🔒</span><span style="min-width:0"><b>우리 아이 정보 잠김</b><small>잠금 번호를 넣으면 열려요</small></span></button></div>`
+    : ks.length ? "" : `<div class="lift k282"><button class="kidadd" onclick="go('kid/new')"><span class="kid-ic">${KID_ICON}</span><span style="min-width:0"><b>우리 아이 추가</b><small>급식 알레르기·학교 일정을 첫 화면에서 봐요</small></span><span class="plus" aria-hidden="true">+</span></button></div>`;
+  const pic = `<div class="v282">
+    <p class="ai282">AI로 만든 가상 이미지입니다. 실제 장소나 학교의 모습이 아닙니다.</p>
+    <div class="pic282"><img class="town282" src="${V282}town-800.webp" srcset="${V282}town-800.webp 800w, ${V282}town-1100.webp 1100w" sizes="(min-width:1000px) 400px, 92vw" width="800" height="800" alt="학교와 도서관, 문화시설, 상가가 보이는 가상의 동네를 바라보는 가족의 뒷모습" fetchpriority="high" decoding="async">
+    <div class="pins282">${home282Pins(locked ? [] : ks)}</div></div>
+    <button class="btn btn-soft tour282" onclick="go('tour')">${ico("school", 20, "none")}학교 안 둘러보기</button></div>`;
+  const head = `<div class="ttl282"><h1>아이와 가족이 <span>더 행복한</span> {{name}}</h1>${ks.length ? "" : `<p>${homeTagline()}</p>`}</div>`;
+  const evs = ks.length ? kidEvents(homeKid) : [];
+  $view.innerHTML = `<div class="scape h282"><div class="top282">${topBarV3()}</div>${homeUpdated()}
+    ${today ? `<div class="al282">${today}</div>` : ""}
+    <div class="g282">${head}<div class="g282-pic">${pic}</div><div class="g282-side">${home282More()}${homeSearch()}${home282Quick()}</div></div>
+    ${home282Today(ks, locked)}${kidCard}${ks.length ? homeMine(ks, evs) : ""}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${homeSaved()}${home282Install()}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}</div>`;
+  fit282(); if (document.fonts) document.fonts.ready.then(fit282);
+}
+function home282Quick() {   /* 메뉴·표지와 겹치지 않는 바로가기만(소아과 진료시간·약국) */
+  if (gated("hosp")) return "";
+  return `<div class="q-chips" aria-label="자주 찾는 것"><button class="q-chip" onclick="hsKidsHours()">${ico("stethoscope", 16, "none")}소아과 진료시간 보기</button><button class="q-chip" onclick="hsTab='pharm';go('hosp')">${ico("pill", 16, "none")}약국</button></div>`;
+}
+/* 학교 안 둘러보기: 그림 5장을 넘겨 봄(정지 그림, 3D·WebGL 없음). 그림은 이 화면에서만, 지금 장과 다음 장만 불러옴 */
+const TOUR282 = [["front", "정문", "학교 건물 정문과 꽃나무가 있는 앞마당"], ["lobby", "로비", "밝은 학교 로비와 안내 데스크"], ["lunch", "급식실", "초록 의자가 놓인 학교 급식실"], ["lib", "도서관", "책장과 둥근 의자가 있는 학교 도서관"], ["health", "보건실", "침대와 책상이 있는 학교 보건실"]];
+let tour282At = 0;
+function tour282Info(i) {
+  const sc = kidSchool282(), k = TOUR282[i][0], c = (t, v, a) => `<button class="r282" data-tour-go="${k}" onclick="${a}"><b>${t}</b><span>${v}</span><i aria-hidden="true">›</i></button>`;
+  if (k === "front") return c("학교 일정", sc ? esc(sc.name) : "우리 동네 학교 일정 보기", "act282('school')");
+  if (k === "lobby") return c("학교 찾기", `우리 동네 학교 ${regionSchools().length}곳`, "go('schools')");
+  if (k === "lunch") return gated("meals") ? `<p class="n282">급식 정보는 준비 중이에요.</p>` : c("오늘 급식·알레르기", sc ? "우리 아이 학교 급식 보기" : "학교를 고르면 급식을 볼 수 있어요", "act282('meal')");
+  if (k === "lib") return gated("library") ? `<p class="n282">도서관 정보는 준비 중이에요.</p>` : c("우리 동네 도서관", "그림 속 학교 도서관이 아닌 실제 동네 도서관이에요", "go('library')");
+  return gated("hosp") ? `<p class="n282">병원 정보는 준비 중이에요.</p>` : c("우리 동네 소아과", "진료시간 보기 · 방문 전 전화 확인", "hsKidsHours()");
+}
+function tour282Go(i) {
+  tour282At = (i + TOUR282.length) % TOUR282.length; const t = TOUR282[tour282At], im = document.getElementById("t282img"); if (!im) return;
+  im.src = `${V282}tour-${t[0]}.webp`; im.alt = t[2] + " (AI 가상 그림)";
+  document.getElementById("t282n").textContent = `${t[1]} · ${tour282At + 1}/${TOUR282.length}`;
+  document.querySelectorAll(".t282-rooms button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === tour282At)));
+  document.getElementById("t282i").innerHTML = tour282Info(tour282At);
+  im.onload = () => { const nx = new Image(); nx.src = `${V282}tour-${TOUR282[(tour282At + 1) % TOUR282.length][0]}.webp`; };   /* 다음 장만 미리 */
+}
+function viewTour282() {
+  $view.innerHTML = `<div class="scape tour282v"><button class="back glass" onclick="go('home')" aria-label="홈으로">${icon.back}</button><h1>학교 안 둘러보기</h1>
+    <p class="ai282">AI로 만든 가상 이미지입니다. 실제 장소나 학교의 모습이 아닙니다.</p>
+    <div class="t282-stage" id="t282s" tabindex="0" role="group" aria-label="학교 안 그림. 좌우로 밀거나 화살표 단추로 넘겨요"><img id="t282img" width="1024" height="683" alt="" decoding="async"><span class="t282-n" id="t282n"></span>
+      <button class="t282-a l" onclick="tour282Go(tour282At-1)" aria-label="이전 그림">‹</button><button class="t282-a r" onclick="tour282Go(tour282At+1)" aria-label="다음 그림">›</button></div>
+    <nav class="t282-rooms" aria-label="장소 고르기">${TOUR282.map((t, i) => `<button class="btn btn-soft" data-room="${t[0]}" onclick="tour282Go(${i})">${t[1]}</button>`).join("")}</nav>
+    <div class="lift" id="t282i"></div>
+    <p class="n282">그림은 AI로 만든 가상 그림이에요. 누르면 나오는 정보는 실제 공공 자료예요.</p>${footer()}</div>`;
+  const s = document.getElementById("t282s"); let sx = null;
+  s.addEventListener("pointerdown", e => { if (!e.target.closest("button")) sx = e.clientX; });
+  s.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) tour282Go(tour282At + (dx < 0 ? 1 : -1)); });
+  s.addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && e.target === s) { e.preventDefault(); tour282Go(tour282At + d); } });
+  tour282Go(tour282At);
+}
 // ---------- 통합 검색 (2026-11-02 디자인 통합: 첫 화면에 검색을 가장 위로) ----------
 function homeSearch() {   // 026 홈5(고요한 검색): 그림 바로 아래, 크고 조용하게
   return `<form class="search-v2" role="search" style="margin-top:14px" onsubmit="event.preventDefault();const q=this.q.value.trim();if(q)go('find/'+encodeURIComponent(q))">
@@ -3633,7 +3798,7 @@ function viewBene(keepFocus) {
 function render() {
   if (!DATA) return;
   const r = (location.hash || "#home").slice(1);
-  const tab = r.startsWith("school") || r.startsWith("find") || r.startsWith("aca") || r.startsWith("kinder") /* 2026-11-13 129: 학원·유치원도 홈에서 들어가므로 '홈'에 불(전엔 '마이') */ ? "home" : r === "saved" ? "saved" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
+  const tab = r === "tour" ? "home" : r.startsWith("school") || r.startsWith("find") || r.startsWith("aca") || r.startsWith("kinder") /* 2026-11-13 129: 학원·유치원도 홈에서 들어가므로 '홈'에 불(전엔 '마이') */ ? "home" : r === "saved" ? "saved" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
   closeSheet();
   document.querySelectorAll(".navi").forEach(b => { b.classList.toggle("on", b.dataset.tab === tab); b.hidden = b.dataset.tab === "bene" && !!gated("bene"); });   /* 208(HYO-026 피트·대표 승인): 혜택 공개 전에는 하단 '혜택' 탭 숨김 */
 {{#if yongin}}
@@ -3680,6 +3845,7 @@ function render() {
   else if (r.startsWith("myev/")) viewMyEv(r.slice(5));
   else if (r.startsWith("library/")) viewLibraryDetail(r.slice(8));
   else if (r === "my") viewMy();
+  else if (r === "tour" && HOME282) viewTour282();   /* 282: 학교 안 둘러보기(그림만, 자료는 기존 화면으로 연결) */
   else viewHome();
   { const ts = document.getElementById("topscape"); if (ts) { ts.hidden = !!$view.querySelector(".scape");
       const im = ts.querySelector("img"), sc = sceneSrc(r);   // v3: 메뉴별 장면 사진(AI 생성) — 없는 메뉴는 기존 도시 그림

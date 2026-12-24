@@ -23,7 +23,7 @@ for (const key of GU) for (const [w, h] of SIZES) {
       const nav = document.querySelector("nav.nav").getBoundingClientRect();
       const dockTop = innerHeight - 104;   // PC 바닥 받침(body::after) 높이
       const coverTop = Math.min(nav.top, innerWidth >= 700 ? dockTop : nav.top);
-      return { formBottom: Math.round(f.bottom), btnBottom: Math.round(btn.bottom), coverTop: Math.round(coverTop), photoH: Math.round(document.querySelector(".hero-v3 .ph").getBoundingClientRect().height) };
+      return { formBottom: Math.round(f.bottom), btnBottom: Math.round(btn.bottom), coverTop: Math.round(coverTop), photoH: Math.round(document.querySelector(".hero-v3 .ph, .town282").getBoundingClientRect().height)   /* 282: 새 홈 마을 그림 */ };
     });
     test.info().annotations.push({ type: "측정", description: JSON.stringify(r) });
     expect(r.formBottom, `검색창 아래끝 ${r.formBottom} ≤ 가림 시작 ${r.coverTop}`).toBeLessThanOrEqual(r.coverTop);
