@@ -172,16 +172,19 @@
     },
     "books.json": {
       "label": "인기도서",
-      "verify_status": "미확인",
+      "verify_status": "확인 완료",
       "source_org": "도서관 정보나루",
       "source_url": "https://www.data4library.kr",
       "required": [
-        "updated_at"
+        "updated_at",
+        "lists"
       ],
-      "note": "승인 대기 — 제외",
-      "official_verify": "미확인",
-      "verified_at": "",
-      "verified_by": ""
+      "official_verify": "확인 완료",
+      "verified_at": "2026-12-24",
+      "verified_by": "클로드 278: 도서관 정보나루 공식 인기대출도서 API(loanItemSrch) 대전 세부지역 코드 25010~25050 구별 최근 30일 — 12-24 읽기 전용 실제 수집(airang-cities run 51516260990) 5개 구 모두 구별 목록 정상, 청소년 목록 제외(피트 권고), 구 조회 실패 시 대전 전체로 대신하지 않음. 피트·제미나이 통과",
+      "max_age_days": 3,
+      "valid_days": 30,
+      "updated_key": "updated_at"
     },
     "events.json": {
       "label": "행사",
