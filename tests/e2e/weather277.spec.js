@@ -1,0 +1,14 @@
+// 277 날씨: 가상 자료로 홈 날씨 칸에 최고·최저·비 확률과 '기상청 예보 · HH:MM 발표'가 보이는지(외부 접속 없음)
+const { test, expect } = require("@playwright/test");
+test.use({ serviceWorkers: "block" });
+test("277 날씨: 최고·최저·비 확률과 기상청 예보 발표 시각 표시", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+  const WX = { city: "유성", date: "2026-12-24", updated: "2026-12-24 20:30", now: { sky: "흐림", icon: "☁️", lo: 2, hi: 8, pop: 30 }, base: "2026-12-24 20:00", fallback: false, air: { pm10: "보통", pm25: "보통" } };
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "weather.json": { published: true } } }) }));
+  await page.route(/weather\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(WX) }));
+  await page.goto("/yuseong/?t=wx277"); await page.waitForLoadState("networkidle");
+  const v = page.locator("#view");
+  await expect(v).toContainText("최고 8° · 최저 2° · 비 30%");
+  await expect(v).toContainText("기상청 예보 · 20:00 발표");
+  await expect(v).toContainText("흐림");
+});

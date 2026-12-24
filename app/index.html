@@ -1444,7 +1444,7 @@ function wxBlock(w) {  // 오늘 아침 체크 — 날씨 크게 (실제 날씨 
   return `<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);">
     <div style="display:flex;align-items:center;gap:8px;flex:1 1 52%;min-width:0">${e3d(w.icon || "🌤️", 46)}
       <div style="min-width:0"><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><b style="font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.1">${w.hi}°</b><span style="font-size:14px;font-weight:700">${esc(w.sky)}</span></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:2px">최저 ${w.lo}°${w.pop ? ` · 비 ${w.pop}%` : ""}</div></div></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">최고 ${w.hi}° · 최저 ${w.lo}°${w.pop ? ` · 비 ${w.pop}%` : ""}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">기상청 예보${WEATHER.base ? " · " + esc(String(WEATHER.base).slice(11, 16)) + " 발표" : ""}</div></div></div>
     <div style="flex:1 1 48%;min-width:0;border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45">
       <div style="color:var(--city-ink);font-weight:700">${esc(weatherTip({ ...w, air }))}</div>
       ${air ? `<div>미세먼지 <b>${esc(air.pm10)}</b>${air.pm25 ? ` · 초미세 <b>${esc(air.pm25)}</b>` : ""}</div>` : ""}</div></div>`;
