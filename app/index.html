@@ -1329,10 +1329,10 @@ function homeMine(ks, evs) {
    - 우리 아이가 있고 잠기지 않았으면 '오늘 아침 체크'(homeToday, 알레르기 경고 그대로)를 그림보다 위에 둠 — 경고가 첫 화면에서 밀리지 않게
    - 그림 자리(%)는 v31 PIN_S(사진 느낌 마을 그림)와 같음. 학교 안 둘러보기 그림은 단추를 누를 때만 불러옴
    - 아이 정보는 이 휴대폰 안에서만 읽음(보내지 않음). 통계로 보내는 이름은 기존 허용 목록 그대로 */
-const V282 = "assets/village282/";
+const V282 = "assets/village286/";   /* 286: 피트 새 그림(출처 기록 있음)으로 교체 — 옛 village282 는 보존 */
 const PIN282 = [   /* [키, 표지 글자, 아이콘, 가로%, 세로%, 공개 상태를 볼 route] */
-  ["library", "도서관", "book", 19.5, 26, "library"], ["school", "학교", "school", 45, 37, "schools"], ["meal", "급식", "rice", 72, 41, "meals"],
-  ["culture", "문화", "ticket", 87, 24, "events"], ["hosp", "병원", "hospital", 17, 49, "hosp"], ["aca", "학원", "pencil", 86, 59, "acas"]];   /* v31 PIN_S 를 바탕으로, 360 폭에서 표지끼리 겹치지 않게 조금 옮김 */
+  ["library", "도서관", "book", 15, 32, "library"], ["school", "학교", "school", 46, 36, "schools"], ["meal", "급식", "rice", 71, 46, "meals"],
+  ["culture", "문화", "ticket", 88, 28, "events"], ["hosp", "병원", "hospital", 12, 49, "hosp"], ["aca", "학원", "pencil", 90, 60, "acas"]];   /* 286: 새 마을 그림 건물 꼭대기 위치(피트 권장 좌표 바탕) */   /* v31 PIN_S 를 바탕으로, 360 폭에서 표지끼리 겹치지 않게 조금 옮김 */
 function fit282() {   /* 표지가 그림 밖으로 나가지 않게 안쪽으로 밀고, 꼬리는 원래 자리를 가리키게 */
   const b = document.querySelector(".pic282"); if (!b || matchMedia("(max-width:340px)").matches) return; const r = b.getBoundingClientRect();
   b.querySelectorAll(".p282").forEach(p => { p.style.marginLeft = "0"; const q = p.getBoundingClientRect(), d = q.left < r.left + 4 ? r.left + 4 - q.left : q.right > r.right - 4 ? r.right - 4 - q.right : 0; p.style.marginLeft = d + "px"; p.style.setProperty("--t", -d + "px"); });
