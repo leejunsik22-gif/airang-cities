@@ -680,11 +680,44 @@ const RAW = "https://raw.githubusercontent.com/" + REPO + "/main/data/{{key}}/";
 // 공개 검문 상태(_status.json · tools/gate.py가 만듦): 공식 자료 확인 전인 메뉴는 열지 않는다 (2026-11-02 작업 가지)
 const GATE_FILE = { hosp: "hospitals.json", bene: "benefits.json", schools: "latest.json", acas: "academies.json", kinders: "kinder.json", library: "libs.json", books: "books.json", deals: "deals.json", sports: "sports.json", jobs: "jobs.json", culture: "events.json", events: "events.json", elite: "elite.json", meals: "meals.json", weather: "weather.json" };
 let GATE = null;
-function loadGate() { return dataFetch("_status.json").then(r => r.ok ? r.json() : null).then(j => { GATE = (j && j.files) || {}; }).catch(() => { GATE = {}; }); }
+/* 287 v2(피트 불합격 보완 P1-01~04, 12-25): 검문 상태(_status.json)는 '허용 목록'으로만 쓴다 — published === true 로 확인된 자료만 연다.
+   못 읽음·빈 응답·형식 오류·목록에 없음·오래된 사본 → 모두 닫힘('검문 상태 확인 중'). 원본은 3번까지(바로·1.5초·3초 뒤) 다시 묻는다.
+   배포 사본(GATE_SNAPSHOT)은 오래된 공개 상태로 보류 자료를 열 수 있어 쓰지 않는다(P1-02). 서비스워커도 _status.json 은 저장본을 쓰지 않는다. */
+let GATE_SRC = "none", GATE_P = null, OFFLINE_AT = 0;   /* OFFLINE_AT: 인터넷 끊김 때 학교 일정 저장본을 허용한 마지막 공개 확인 시각 */
+const OFFLINE_MAX_MS = 72 * 3600e3;
+addEventListener("online", () => { if (GATE_SRC === "failclosed") location.reload(); });
+/* 287 v4(피트 확인 질문): 이미 열린 화면에서 공개 상태가 '보류'로 바뀌면 — 화면으로 돌아올 때(그리고 30분마다) 다시 읽어, 열려 있던 자료가 하나라도 닫히면 새로고침해 숨김 */
+function gateRecheck() { if (!GATE || GATE_P) return; if (OFFLINE_AT && (navigator.onLine !== false || Date.now() - OFFLINE_AT > OFFLINE_MAX_MS)) { location.reload(); return; }   /* 287 v5: 오프라인 예외가 만료·인터넷 복구되면 바로 다시 판단 */ const was = [...GATED].filter(f => allowed(f));
+  loadGate().then(() => { if (was.some(f => !allowed(f))) location.reload(); }); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") gateRecheck(); });
+setInterval(gateRecheck, 30 * 60e3);
+setInterval(() => { if (OFFLINE_AT && Date.now() - OFFLINE_AT > OFFLINE_MAX_MS) location.reload(); }, 10 * 60e3);   /* 287 v5: 화면을 열어 둔 채 72시간이 지나면 학교 일정 저장본도 숨김 */   /* 287 v3: 인터넷이 돌아오면 공개 여부·최신 정보 다시 확인 */
+const GATED = new Set(Object.values(GATE_FILE));
+function gateFailClosed() { const o = {}; GATED.forEach(f => { o[f] = { published: false, reason: "검문 상태 확인 중", failsafe: true }; }); return o; }
+function gateValid(j) { return !!(j && typeof j === "object" && j.files && typeof j.files === "object" && !Array.isArray(j.files)); }
+function gateTry() { return fetch(RAW + "_status.json", { cache: "no-store" }).then(r => r.ok ? r : Promise.reject(r.status)).catch(() => fetch("./data/_status.json", { cache: "no-store" }))
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { if (!gateValid(j)) throw new Error("bad status"); return j.files; }); }
+function loadGate() {
+  if (GATE_P) return GATE_P;
+  const wait = ms => new Promise(ok => setTimeout(ok, ms));
+  OFFLINE_AT = 0;   /* 287 v5(피트): 다시 읽을 때마다 오프라인 예외를 먼저 지우고 새로 판단 */
+  GATE_P = gateTry().catch(() => wait(1500).then(gateTry)).catch(() => wait(3000).then(gateTry))
+    .then(f => { GATE = f; GATE_SRC = "live"; OFFLINE_AT = 0;
+      try { localStorage.setItem(NS + "edu.gateLive", JSON.stringify({ at: Date.now(), latest: !!(f["latest.json"] && f["latest.json"].published === true) })); } catch (e) {} })
+    .catch(() => { GATE = gateFailClosed(); GATE_SRC = "failclosed";
+      /* 287 v3(피트 나안, 대표 12-25 19:14): 인터넷이 끊긴 때(검문 서버 오류 503 아님)만, 72시간 안에 '학교 일정 공개'로 확인된 기록이 있으면 학교 일정 저장본만 보여 줌 */
+      try { const g = JSON.parse(localStorage.getItem(NS + "edu.gateLive") || "null");
+        if (navigator.onLine === false && g && g.latest === true && Date.now() - g.at <= OFFLINE_MAX_MS) OFFLINE_AT = g.at; } catch (e) {} })
+    .then(() => { GATE_P = null; });
+  return GATE_P;
+}
+function allowed(file) { if (HOLD_FILES[file]) return false; if (file === "latest.json" && OFFLINE_AT && navigator.onLine === false && Date.now() - OFFLINE_AT <= OFFLINE_MAX_MS) return true;   /* 287 v5: 쓸 때마다 72시간·끊김 다시 확인 */   /* 287 v3: 학교 일정만 오프라인 예외 */ if (!GATED.has(file)) return true; const st = GATE && GATE[file]; return !!(st && st.published === true); }   /* 287 v2: 확인된 공개만 true */
+function savedIf(file, key) { if (!allowed(file)) return null; try { return JSON.parse(store(key) || "null"); } catch (e) { return null; } }   /* 287 v2(P1-03): 휴대폰 저장본도 공개 확인된 자료만 */
 const HOLD_FILES = { "weather.json": { published: false, reason: "운영 대조 중", official_verify: "부분 확인" } };   /* 277 되돌림(12-25 08:40): 반영 직후 기상청 대조에서 오늘 최저 기온이 실제와 크게 달라(효숲 -5~-6°, 기상청 1°·08시 현재 3.6°) 날씨만 다시 닫음 — 피트 조건 '오류 시 해당 기능만 원복' */
-function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f) return null; if (HOLD_FILES[f]) return HOLD_FILES[f]; if (!GATE) return null; const st = GATE[f]; return st && st.published === false ? st : null; }
+function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f) return null; if (HOLD_FILES[f]) return HOLD_FILES[f]; if (allowed(f)) return null; return (GATE && GATE[f]) || { published: false, reason: "검문 상태 확인 중", failsafe: true }; }   /* 287 v2: 허용 목록 — 확인 안 되면 닫힘 */
 function gateNote(route) { const st = gated(route); return st ? ` <span class="pill pill-gray" style="margin-left:4px">준비 중</span>` : ""; }
-function dataFetch(name) {
+async function dataFetch(name) {
+  if (GATED.has(name)) { if (!GATE) await loadGate(); if (!allowed(name)) return new Response(null, { status: 404, statusText: "held" }); }   /* 287 v2(P1-03): 모든 자료 요청(홈·상세·검색)이 같은 허용 목록을 지남 */
   // 2026-11-08 자동검사 발견: 공개 보류(검문 published=false) 자료는 운영에 파일이 없어 매 방문 404 요청 10건이 났음 → 요청하지 않고 '없음'으로 처리(화면 동작은 동일)
   const held = GATE && GATE[name]; if (held && held.published === false) return Promise.resolve(new Response(null, { status: 404, statusText: "held" }));
   return fetch(RAW + name, { cache: "no-cache" }).then(r => r.ok ? r : Promise.reject(r.status))   // 앱 서버엔 데이터가 없어서 원본에 바로 묻기
@@ -4127,7 +4160,7 @@ async function loadSeats() {
     const res = await dataFetch(SEATS_URL);
     if (!res.ok) throw new Error(res.status);
     SEATS = await res.json(); store(KEY_SEATS, JSON.stringify(SEATS));
-  } catch (e) { try { SEATS = JSON.parse(store(KEY_SEATS) || "null"); } catch (e2) { SEATS = null; } }
+  } catch (e) { SEATS = savedIf(SEATS_URL, KEY_SEATS); }
   if (DATA) render();
 }
 async function loadBooks() {
@@ -4135,7 +4168,7 @@ async function loadBooks() {
     const res = await dataFetch(BOOKS_URL);
     if (!res.ok) throw new Error(res.status);
     BOOKS = await res.json(); store(KEY_BOOKS, JSON.stringify(BOOKS));
-  } catch (e) { try { BOOKS = JSON.parse(store(KEY_BOOKS) || "null"); } catch (e2) { BOOKS = null; } }
+  } catch (e) { BOOKS = savedIf(BOOKS_URL, KEY_BOOKS); }
   if (DATA) render();
 }
 async function loadMeals() {
@@ -4143,7 +4176,7 @@ async function loadMeals() {
     const res = await dataFetch(MEALS_URL);
     if (!res.ok) throw new Error(res.status);
     MEALS = await res.json(); store("edu.meals", JSON.stringify(MEALS));
-  } catch (e) { try { MEALS = JSON.parse(store("edu.meals") || "null"); } catch (e2) { MEALS = null; } }
+  } catch (e) { MEALS = savedIf(MEALS_URL, "edu.meals"); }
   if (DATA) render();
 }
 async function loadEvents() {
@@ -4151,12 +4184,12 @@ async function loadEvents() {
     const res = await dataFetch(EVENTS_URL);
     if (!res.ok) throw new Error(res.status);
     EVENTS = await res.json(); store(KEY_EVENTS, JSON.stringify(EVENTS));
-  } catch (e) { try { EVENTS = JSON.parse(store(KEY_EVENTS) || "null"); } catch (e2) { EVENTS = null; } }
+  } catch (e) { EVENTS = savedIf(EVENTS_URL, KEY_EVENTS); }
   if (DATA) render();
 }
 async function load() {
   try { localStorage.setItem("airang.city", "{{key}}"); } catch (e) {}   // 037: 입구(/)의 '지난번에 본 도시 바로 가기'가 직접 들어온 경우도 기억하도록(같은 주소라 저장소 공유)
-  await loadGate();   // 검문 상태 먼저(없으면 빈 객체 → 모든 메뉴 평소대로)
+  await loadGate();   // 검문 상태 먼저(287 v2: 3번까지 다시 묻고, 확인 못 하면 보류 대상 자료 모두 닫음 — 허용 목록)
   loadSeats(); loadBooks(); loadEvents(); loadMeals(); loadWeather();
   try {
     const res = await dataFetch(DATA_URL);
@@ -4164,8 +4197,10 @@ async function load() {
     DATA = await res.json();
     store(KEY_DATA, JSON.stringify(DATA));
   } catch (e) {
-    const saved = store(KEY_DATA);
-    if (saved) { DATA = JSON.parse(saved); toast("인터넷 연결이 없어 저장된 정보를 보여드려요"); }
+    const saved = allowed(DATA_URL) ? store(KEY_DATA) : null;   /* 287 v2: 학교 자료 공개 확인 안 되면 저장본도 안 씀 */
+    if (saved) { DATA = JSON.parse(saved); toast("인터넷 연결이 없어 저장된 정보를 보여드려요");
+      if (OFFLINE_AT) { const d = new Date(OFFLINE_AT), t = `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+        $view.insertAdjacentHTML("beforebegin", `<div id="off287" role="status" style="margin:8px 12px 0;padding:10px 12px;border-radius:12px;background:#FFF1E0;border:1px solid #E8C9A6;color:#5C3A12;font-size:14.5px;line-height:1.5;word-break:keep-all"><b>인터넷 연결이 끊겼어요.</b> ${t}에 마지막으로 확인한 <b>학교 일정</b>만 보여 드려요. 임시휴업·일정 변경이 반영되지 않았을 수 있어요. 다른 정보는 인터넷이 연결되면 다시 확인해요.</div>`); } }
     else { $view.innerHTML = `<div class="loading">정보를 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 열어 주세요.</div>`; return; }
   }
   render();

@@ -14,7 +14,7 @@ async function noOutside(page) { await page.route(/^https?:\/\/(?!localhost|127\
 /* _status.json 을 가로채 공개 여부를 바꾼다: patch = { "meals.json": {published:false}, ... } */
 async function patchStatus(page, patch) {
   /* 원격(운영 main) 상태 파일을 읽지 않고 가상 상태를 통째로 준다 — 네트워크에 따라 결과가 흔들리지 않게 */
-  const files = {};
+  const files = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "yuseong", "_status.json"), "utf8")).files;   /* 287 v2: 허용 목록 — 실제 공개 상태를 바탕에 깔고 바꿀 것만 바꿈 */
   for (const [f, v] of Object.entries(patch)) files[f] = Object.assign({ label: f }, v);
   await page.route(/_status\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files }) }));
 }

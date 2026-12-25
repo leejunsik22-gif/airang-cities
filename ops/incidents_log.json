@@ -2,6 +2,16 @@
  "_설명": "장애·검증 필요가 사라진 시각을 감시가 자동 기록(복구 완료). 사람이 적는 복구 이력은 ops/recovery_log.json",
  "items": [
   {
+   "id": "reverify_pending:djseogu",
+   "kind": "reverify_pending",
+   "state": "검증 필요",
+   "city": "djseogu",
+   "title": "서구 의미 변경 재검증 대기 4건: academies.json, hospitals.json",
+   "since": "2026-11-15 06:41",
+   "resolved_at": "2026-12-25 14:52",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
    "id": "source_outage:djseogu",
    "kind": "source_outage",
    "state": "검증 필요",
