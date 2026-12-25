@@ -1,0 +1,20 @@
+name: diag292 (날씨 원본 진단 — 읽기 전용 1회)
+on:
+  push:
+    branches: [diag-292]
+    paths: [".github/workflows/diag292.yml"]
+permissions:
+  contents: read
+concurrency: { group: diag292, cancel-in-progress: true }
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: diag-292 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: CITY=유성 python -u tools/diag292.py
+        env:
+          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
