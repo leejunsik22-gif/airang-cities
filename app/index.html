@@ -3887,7 +3887,18 @@ function viewBene(keepFocus) {
   inp.oninput = () => { bnQ = inp.value; bnMore = 30; viewBene(true); };
   if (keepFocus) refocus(inp, bnQ.length);
 }
+let DATA_OFFLINE = false;   /* 287 v6: 학교 일정을 오프라인 예외 저장본으로 띄웠는지 */
+function offlineExpired() {   /* 287 v6(피트 v5 지적): 저장본을 띄운 뒤 예외가 끝났으면(72시간·인터넷 복구) 메모리 속 자료까지 바로 비우고 막음 */
+  if (!DATA_OFFLINE || allowed(DATA_URL)) return false;
+  DATA = null; DATA_OFFLINE = false; OFFLINE_AT = 0; const o = document.getElementById("off287"); if (o) o.remove();
+  $view.innerHTML = `<div class="loading">마지막으로 확인한 학교 일정의 보관 기간(72시간)이 지났어요.<br>인터넷에 연결한 뒤 다시 열어 주세요.</div>`;
+  setTimeout(() => { if (navigator.onLine !== false) location.reload(); }, 50);
+  return true;
+}
+addEventListener("hashchange", offlineExpired, true);   /* 홈·학교 목록·상세·검색 어디로 옮겨도 먼저 확인 */
+setInterval(offlineExpired, 60e3);
 function render() {
+  if (offlineExpired()) return;
   if (!DATA) return;
   const r = (location.hash || "#home").slice(1);
   const tab = r === "tour" ? "home" : r.startsWith("school") || r.startsWith("find") || r.startsWith("aca") || r.startsWith("kinder") /* 2026-11-13 129: 학원·유치원도 홈에서 들어가므로 '홈'에 불(전엔 '마이') */ ? "home" : r === "saved" ? "saved" : r === "bene" ? "bene" : r === "hosp" ? "hosp" : r === "home" || r === "" ? "home" : r.startsWith("myev/") ? "home" : "my";
@@ -4198,7 +4209,7 @@ async function load() {
     store(KEY_DATA, JSON.stringify(DATA));
   } catch (e) {
     const saved = allowed(DATA_URL) ? store(KEY_DATA) : null;   /* 287 v2: 학교 자료 공개 확인 안 되면 저장본도 안 씀 */
-    if (saved) { DATA = JSON.parse(saved); toast("인터넷 연결이 없어 저장된 정보를 보여드려요");
+    if (saved) { DATA = JSON.parse(saved); DATA_OFFLINE = !!OFFLINE_AT; toast("인터넷 연결이 없어 저장된 정보를 보여드려요");
       if (OFFLINE_AT) { const d = new Date(OFFLINE_AT), t = `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
         $view.insertAdjacentHTML("beforebegin", `<div id="off287" role="status" style="margin:8px 12px 0;padding:10px 12px;border-radius:12px;background:#FFF1E0;border:1px solid #E8C9A6;color:#5C3A12;font-size:14.5px;line-height:1.5;word-break:keep-all"><b>인터넷 연결이 끊겼어요.</b> ${t}에 마지막으로 확인한 <b>학교 일정</b>만 보여 드려요. 임시휴업·일정 변경이 반영되지 않았을 수 있어요. 다른 정보는 인터넷이 연결되면 다시 확인해요.</div>`); } }
     else { $view.innerHTML = `<div class="loading">정보를 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 열어 주세요.</div>`; return; }

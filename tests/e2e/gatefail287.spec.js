@@ -121,3 +121,22 @@ test.describe("287 v5 오프라인 예외 만료(피트 v4 지적)", () => {
     expect(await page.evaluate(() => [OFFLINE_AT, allowed("latest.json")])).toEqual([0, false]);
   });
 });
+test.describe("287 v6 만료 뒤 이미 불러온 학교 일정도 차단(피트 v5 지적)", () => {
+  test.use({ serviceWorkers: "allow" });
+  for (const h of ["home", "schools", "find/초등", "school/__first__"]) {
+    test(`인터넷 끊김 상태에서 72시간 경과 → #${h.split("/")[0]} 로 옮겨도 학교 자료 안 보임`, async ({ page, context }) => {
+      await openOnlineThenOffline(page, context);
+      expect(await page.evaluate(() => [DATA_OFFLINE, !!DATA])).toEqual([true, true]);
+      const first = await page.evaluate(() => (DATA.schools || DATA.items || [])[0]);
+      const code = first && (first.code || first.sc || first.id);
+      const name = first && (first.name || first.nm || "");
+      await page.evaluate(() => { OFFLINE_AT = Date.now() - 73 * 3600e3; });
+      await page.evaluate((hh) => { location.hash = hh; }, h.replace("__first__", code || "x"));
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => DATA), "메모리 속 학교 자료도 비움").toBeNull();
+      await expect(page.locator("#view")).toContainText("72시간");
+      if (name) expect(await page.locator("#view").innerText()).not.toContain(name);
+      await context.setOffline(false);
+    });
+  }
+});
