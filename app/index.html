@@ -592,6 +592,13 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 }
 @media (max-width:170px){.hs-tabs>.btn{flex-basis:100%!important}}
 </style>
+<style>/* 291(2026-12-25 대표 지시 "1번부터 차례대로"): 인기 도서·소식 화면 큰 글자 — 글자 약 170% 이상(폭 240px 이하) */
+@media (max-width:240px){
+.book{flex-wrap:wrap!important;gap:6px 10px!important;padding:10px 8px!important}.book>div{flex:1 1 100%!important;order:3}.book .cv{width:44px!important;height:62px!important}.book>span:last-child{margin-left:auto}/* 순위·표지 다음 줄에 제목·저자를 전체 폭으로(제목 칸이 0px 로 줄어 안 보이고 가로로 넘치던 것) */
+.book .au{white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere}
+.news-head{flex-wrap:wrap!important}.news-head>b{flex:1 1 100%;min-width:0}
+}
+</style>
 <nav class="nav glass" aria-label="주요 메뉴">
   <button class="navi" data-tab="home"><span class="ic">{{icon:home}}</span>홈</button>
   <button class="navi" data-tab="hosp"><span class="ic">{{icon:hospital}}</span>동네병원</button>
@@ -3186,7 +3193,7 @@ function viewNews() {
     <p style="font-size:13px;color:var(--muted);margin:6px 0 0">써 주시는 분들 의견을 듣고 계속 고쳐 나가고 있어요</p>
     ${byDay.map(g => `<section class="section"><div class="sec-head"><h2 style="font-size:17px">${esc(newsDate(g.d))}</h2></div>
       <div class="lift card-pad">${g.list.map((n, i) => `<div style="padding:12px 0;${i ? "border-top:1px solid var(--line)" : ""}">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px">${esc(n.t)}</b><span style="font-size:11px;color:var(--muted);white-space:nowrap">${esc(n.v)}</span></div>
+        <div class="news-head" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:15px">${esc(n.t)}</b><span style="font-size:11px;color:var(--muted);white-space:nowrap">${esc(n.v)}</span></div>
         <ul style="margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7">${n.items.map(x => `<li style="margin:3px 0">${x}</li>`).join("")}</ul></div>`).join("")}</div></section>`).join("")}
     <div class="foot">바라는 기능이나 불편한 점은 <a href="${inqUrl('use', '업데이트 소식')}">문의하기</a>로 알려 주세요.</div>`;
 }
