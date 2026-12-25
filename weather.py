@@ -145,6 +145,14 @@ def summarize(today, rows_latest, rows_early, now_hhmm=None):
         hi = max(d) if d else None
     if lo is None or hi is None:
         return None
+    if lo > hi:   # 292 v2(피트 지적): 자료가 빠져 최저가 최고보다 높게 나오면 만들지 않음(직전 공개본 유지)
+        print(f"  최저({lo})가 최고({hi})보다 높아 날씨를 만들지 않음")
+        return None
+
+    # 292 v2(피트 지적): 낮(7~19시) 하늘(SKY)·비 확률(POP) 자료가 절반도 안 오면 '맑음·0%'로 잘못 보일 수 있어 만들지 않음
+    if len(day("SKY")) < 7 or len(day("POP")) < 7:
+        print(f"  낮 하늘·비 자료 부족(SKY {len(day('SKY'))}·POP {len(day('POP'))} / 13시간) → 만들지 않음")
+        return None
 
     pops = [int(num(v)) for _, v in day("POP")]
     pty = [v for _, v in day("PTY") if str(v) != "0"]
