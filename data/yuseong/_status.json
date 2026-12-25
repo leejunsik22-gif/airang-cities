@@ -121,7 +121,7 @@
    "checked_at": "2026-12-25",
    "published": false,
    "count": null,
-   "reason": "공개 보류: 공식기관 원문 확인 부분 확인 (자동 검사 통과) — 표본 대조 후 official_verify 갱신 필요 (기존 공개본 치움)",
+   "reason": "공개 보류: 공식기관 원문 확인 부분 확인 (자동 검사 통과) — 표본 대조 후 official_verify 갱신 필요",
    "auto_check": "통과",
    "official_verify": "부분 확인",
    "verified_at": "2026-12-25",
