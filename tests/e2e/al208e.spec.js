@@ -3,6 +3,7 @@
    2) 백업: 알레르기 번호·학교급·학교/학원/병원 장소를 담지도 받지도 않음(옛 형식 코드 포함)
    3) 처리방침: 운영 '곁나루' · 보호 담당 '곁나루 개인정보 담당' · hyoforest.kr@gmail.com, '개인 〔…〕' 문구·다른 사업 정보 없음
    4) 알레르기 지우기 실패 때 '지웠어요' 알림 금지 · 숙소 광고(펜션·객실 예약) 화면에 없음 */
+const ST287 = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "yuseong", "_status.json"), "utf8")).files;   /* 287 v2: 검문은 허용 목록 — 실제 공개 상태를 바탕에 깔고 시험할 자료만 바꿈 */
 const { test, expect } = require("@playwright/test");
 const fs = require("fs"), path = require("path");
 const DATA = (g, f) => path.join(__dirname, "..", "..", "data", g, f);
@@ -154,7 +155,7 @@ test("208f 급식(가상 식단 자료) — 알레르기 꺼짐: 식단표 공�
   const t = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
   const MEALS = { updated_at: "2026-12-14", from: t, to: t, schools: { [CODE]: [[t, "중식", [["가상우유", "2"], ["가상밥", ""], ["가상땅콩조림", "4.5"]], "600"]] } };
   await page.route(/meals\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(MEALS) }));
-  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "meals.json": { published: true }, "hospitals.json": { published: false }, "benefits.json": { published: false } } }) }));
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { ...ST287, "meals.json": { published: true }, "hospitals.json": { published: false }, "benefits.json": { published: false } } }) }));
   await page.goto("/yuseong/#my"); await page.waitForLoadState("networkidle");
   await page.evaluate(() => { localStorage.setItem(NS + "edu.installDone", "1"); store("edu.al", "[2,5]"); store("edu.alOk", "1"); });
   await page.goto(`/yuseong/#school/${CODE}`); await page.waitForLoadState("networkidle"); await page.waitForTimeout(800);

@@ -149,12 +149,6 @@ def build(city, out):
             c0 = CFG["cities"][city]; sgg = c0.get("sgg") or c0["name"]
             gu = sgg if sgg.startswith(c0.get("sido", "")) else f'{c0.get("sido", "")} {sgg}'.strip()
             txt = seo_head(txt, f"{BASE}/{city}/", f"효숲 {c0['name']} | {gu} 학교 일정·급식·학원·병원 정보")
-        if f == "index.html":   # 287: 검문 상태 사본을 넣어 둔다 — 실행 때 원본(_status.json)을 못 읽으면 이 사본으로 보류 메뉴를 닫힌 채 유지
-            sp = os.path.join(HERE, "..", "data", city, "_status.json")
-            snap = _load_json(sp, None)
-            if snap and isinstance(snap.get("files"), dict):
-                slim = {"checked_at": snap.get("checked_at"), "files": {k: {"published": bool(v.get("published"))} for k, v in snap["files"].items()}}
-                txt = txt.replace("/*GATE_SNAPSHOT*/null/*/GATE_SNAPSHOT*/", "/*GATE_SNAPSHOT*/" + json.dumps(slim, ensure_ascii=False, separators=(",", ":")) + "/*/GATE_SNAPSHOT*/", 1)
         if f == "index.html" and NAVER.get(city):                                     # 네이버 서치어드바이저 소유확인 (도시마다 다름 → app/naver.json)
             txt = txt.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="naver-site-verification" content="{NAVER[city]}" />', 1)
         if f == "index.html" and tokens(city).get("f.season"):

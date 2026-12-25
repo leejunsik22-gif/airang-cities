@@ -1,4 +1,5 @@
 // 284 도서관 공휴일: 공휴일에 '공휴일·국경일·법정' 휴관 문구가 있으면 '오늘 휴관일', 확실치 않으면 '오늘 운영 확인 필요', 평일은 그대로 (가상 자료·시계 고정, 외부 접속 없음)
+const ST287 = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "yuseong", "_status.json"), "utf8")).files;   /* 287 v2: 검문은 허용 목록 — 실제 공개 상태를 바탕에 깔고 시험할 자료만 바꿈 */
 const { test, expect } = require("@playwright/test");
 test.use({ serviceWorkers: "block", timezoneId: "Asia/Seoul" });
 const lib = (name, closed) => ({ name, gu: "유성구", status: "none", message: "", rooms: [], link: "", home: "", code: "", addr: "대전광역시 유성구 가상로 " + name.length, tel: "", hours: "09:00~18:00", closed, seen_at: "2026-12-24" });
@@ -10,7 +11,7 @@ const LIBS = { updated_at: "2026-12-24 05:40:00", source: "가상", libraries: [
 async function setup(page, iso) {
   await page.clock.setFixedTime(new Date(iso));
   await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "libs.json": { published: true } } }) }));
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { ...ST287, "libs.json": { published: true } } }) }));
   await page.route(/libs\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(LIBS) }));
 }
 const pill = async (page, name) => (await page.locator("#view button", { hasText: name }).first().innerText());
