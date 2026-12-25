@@ -131,13 +131,18 @@ def summarize(today, rows_latest, rows_early, now_hhmm=None):
     day = lambda cat: [(t, v) for t, v in sorted(by.get(cat, {}).items()) if start <= t <= "1900"]
     num = lambda v: float(str(v).replace("℃", "").strip())
 
-    tmp = [num(v) for _, v in sorted(by.get("TMP", {}).items())]
     first = lambda cat: num(next(iter(by[cat].values()))) if by.get(cat) else None
     lo, hi = first("TMN"), first("TMX")
-    if lo is None and tmp:
-        lo = min(tmp)
-    if hi is None and tmp:
-        hi = max(tmp)
+    # 292(2026-12-25 원인): 오늘 최저(TMN)는 02시 발표에만 있고 05시 발표부터는 빠진다. TMN 이 없을 때 하루 전체 시간별 기온(TMP)의
+    # 가장 낮은 값을 쓰던 탓에, 12-25 처럼 밤에 찬 공기가 내려오면 밤 기온(-5~-6)이 '아침 최저'로 나왔다(02시 발표는 1도).
+    # → TMN·TMX 가 없을 때는 아침(00~09시)·낮(12~18시) 시간대 값만으로 대신하고, 그것도 없으면 만들지 않는다(직전 공개본 유지).
+    band = lambda a, b: [num(v) for t, v in sorted(by.get("TMP", {}).items()) if a <= t <= b]
+    if lo is None:
+        m = band("0000", "0900")
+        lo = min(m) if m else None
+    if hi is None:
+        d = band("1200", "1800")
+        hi = max(d) if d else None
     if lo is None or hi is None:
         return None
 
@@ -238,13 +243,11 @@ def main():
             print(f"  발표 {base_dt:%m-%d %H:%M} 자료는 7시간 넘게 지나 사용하지 않음 → 이전 파일 유지")
             latest = []
     early = []
-    early_bt = "0500" if (now.hour, now.minute) >= (5, 15) else "0200"   # 277: 오늘 최저기온(06시)이 들어 있는 발표 중 가장 새것 — 05시 발표가 02시보다 최신(날씨누리와 같은 값)
-    if not (bd == today and bt in ("0200", "0500") and bt >= early_bt) and now.hour >= 2:
-        early = forecast(nx, ny, today, early_bt)
-        print(f"  단기예보 {today} {early_bt}: {len(early)}건")
-        if not early and early_bt == "0500":
-            early = forecast(nx, ny, today, "0200")
-            print(f"  단기예보 {today} 0200(대신): {len(early)}건")
+    # 292: 오늘 최저(TMN)는 02시 발표에만 들어 있다(05시 발표엔 없음 — 277 의 '05시가 더 새것' 가정이 틀렸음). 그래서 늘 02시 발표를 함께 받는다.
+    #      최고(TMX, 15시)도 02시 발표에 있으므로 오후·저녁 수집에서도 '남은 시간만의 최고'로 잘못 나오지 않는다.
+    if not (bd == today and used_base == (today, "0200")) and (now.hour, now.minute) >= (2, 15):
+        early = forecast(nx, ny, today, "0200")
+        print(f"  단기예보 {today} 0200(오늘 최저·최고용): {len(early)}건")
     if not latest:   # 최신·대체 발표가 모두 없으면 새벽 자료만으로 만들지 않는다(오래된 하늘 상태를 '지금'처럼 보일 수 있음)
         print("날씨를 만들지 못했어요(단기예보 없음). 이전 파일을 그대로 둡니다.")
         return 2
