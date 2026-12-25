@@ -80,3 +80,27 @@ test.describe("284 v4 해외 시간대 기기(뉴욕, 한국 12-25 10:00 = 뉴�
     expect(await pill(page, "가상법정도서관")).toContain("오늘 휴관일");
   });
 });
+test("284 v5 겹침(피트 P1-01): 2027-02-09(화·대체공휴일) '매주 화요일(공휴일 제외)' → 확인 필요 · 2027-06-06(일·현충일) '금요일 / 일요일을 제외한 법정공휴일' → 확인 필요", async ({ page }) => {
+  await setup(page, "2027-02-09T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284j#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상공휴일제외도서관")).toContain("오늘 운영 확인 필요");
+  await setup(page, "2027-06-06T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284k#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상일요일제외도서관")).toContain("오늘 운영 확인 필요");
+});
+test("284 v5 평범한 일요일(2026-12-27): '금요일 / 일요일을 제외한 법정공휴일'을 일요일 휴관으로 잘못 읽지 않음 → 운영", async ({ page }) => {
+  await setup(page, "2026-12-27T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284l#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상일요일제외도서관")).toContain("오늘 운영");
+  expect(await pill(page, "가상일요일제외도서관")).not.toContain("확인");
+});
+test.describe("284 v5 서머타임 시간대(칠레 산티아고, 한국 2027-04-04 00:30)", () => {
+  test.use({ timezoneId: "America/Santiago" });
+  test("한국 날짜 04-04(일)로 판단 — 일요일 휴관 도서관은 휴관", async ({ page }) => {
+    await setup(page, "2027-04-04T00:30:00+09:00");
+    const LIB2 = { ...LIBS, libraries: [lib("가상일요휴관도서관", "매주 일요일")] };
+    await page.route(/libs\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(LIB2) }));
+    await page.goto("/yuseong/?t=lib284m#library"); await page.waitForLoadState("networkidle");
+    expect(await pill(page, "가상일요휴관도서관")).toContain("오늘 휴관일");
+  });
+});
