@@ -1992,7 +1992,8 @@ function pubHolidayToday(d = new Date()) {
 }
 function libToday(l, d = new Date()) {   /* "off" 휴관 · "check" 확인 필요 · "open" 운영 */
   if (closedByWeekday(l, d)) return "off";
-  if (!pubHolidayToday(d)) return "open";
+  const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  if (!pubHolidayToday(d)) return ymd > KR_HOLIDAYS_UNTIL ? "check" : "open";   /* 284 v3(피트): 공휴일 목록 유효기간이 지나면 공휴일 아님을 확인할 수 없으므로 '확인 필요' */
   const c = l.closed || "";
   if (/개방/.test(c)) return "check";
   if (d.getDay() === 0 && /일요일을\s*제외한/.test(c)) return "check";

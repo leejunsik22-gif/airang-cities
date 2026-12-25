@@ -48,3 +48,18 @@ test("284 공휴일 목록 갱신 알림: 2027-11-01 이후엔 2028 월력요항
   const left = (new Date(until) - Date.now()) / 864e5;
   expect(left, `공휴일 목록이 ${until} 에 끝남 — 다음 해 월력요항으로 갱신 필요`).toBeGreaterThan(60);
 });
+test("284 v3 목록 유효기간 뒤(2028-03-07 화, 평일): 공휴일 아님을 확인 못 하므로 '오늘 운영 확인 필요' · 요일 휴관은 그대로 휴관 · 첫 화면 '오늘 여는 도서관'에 안 나옴", async ({ page }) => {
+  await setup(page, "2028-03-07T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284e#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상법정도서관")).toContain("오늘 운영 확인 필요");
+  expect(await pill(page, "가상요일만도서관")).toContain("오늘 휴관일");
+  await page.goto("/yuseong/?t=lib284f#home"); await page.waitForLoadState("networkidle");
+  expect(await page.locator("#view").innerText()).not.toContain("가상법정도서관");
+});
+test("284 성탄절 상세 화면도 같은 판정(휴관)", async ({ page }) => {
+  await setup(page, "2026-12-25T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284g#library"); await page.waitForLoadState("networkidle");
+  await page.locator("#view button", { hasText: "가상법정도서관" }).first().click();
+  await expect(page.locator("#view")).toContainText("오늘 휴관일");
+  expect(await page.locator("#view").innerText()).not.toMatch(/오늘 운영(?! 확인| 여부)/);
+});
