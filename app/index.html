@@ -635,10 +635,11 @@ let GATE_SRC = "none", GATE_P = null, OFFLINE_AT = 0;   /* OFFLINE_AT: 인터넷
 const OFFLINE_MAX_MS = 72 * 3600e3;
 addEventListener("online", () => { if (GATE_SRC === "failclosed") location.reload(); });
 /* 287 v4(피트 확인 질문): 이미 열린 화면에서 공개 상태가 '보류'로 바뀌면 — 화면으로 돌아올 때(그리고 30분마다) 다시 읽어, 열려 있던 자료가 하나라도 닫히면 새로고침해 숨김 */
-function gateRecheck() { if (!GATE || GATE_P) return; const was = [...GATED].filter(f => allowed(f));
+function gateRecheck() { if (!GATE || GATE_P) return; if (OFFLINE_AT && (navigator.onLine !== false || Date.now() - OFFLINE_AT > OFFLINE_MAX_MS)) { location.reload(); return; }   /* 287 v5: 오프라인 예외가 만료·인터넷 복구되면 바로 다시 판단 */ const was = [...GATED].filter(f => allowed(f));
   loadGate().then(() => { if (was.some(f => !allowed(f))) location.reload(); }); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") gateRecheck(); });
-setInterval(gateRecheck, 30 * 60e3);   /* 287 v3: 인터넷이 돌아오면 공개 여부·최신 정보 다시 확인 */
+setInterval(gateRecheck, 30 * 60e3);
+setInterval(() => { if (OFFLINE_AT && Date.now() - OFFLINE_AT > OFFLINE_MAX_MS) location.reload(); }, 10 * 60e3);   /* 287 v5: 화면을 열어 둔 채 72시간이 지나면 학교 일정 저장본도 숨김 */   /* 287 v3: 인터넷이 돌아오면 공개 여부·최신 정보 다시 확인 */
 const GATED = new Set(Object.values(GATE_FILE));
 function gateFailClosed() { const o = {}; GATED.forEach(f => { o[f] = { published: false, reason: "검문 상태 확인 중", failsafe: true }; }); return o; }
 function gateValid(j) { return !!(j && typeof j === "object" && j.files && typeof j.files === "object" && !Array.isArray(j.files)); }
@@ -647,6 +648,7 @@ function gateTry() { return fetch(RAW + "_status.json", { cache: "no-store" }).t
 function loadGate() {
   if (GATE_P) return GATE_P;
   const wait = ms => new Promise(ok => setTimeout(ok, ms));
+  OFFLINE_AT = 0;   /* 287 v5(피트): 다시 읽을 때마다 오프라인 예외를 먼저 지우고 새로 판단 */
   GATE_P = gateTry().catch(() => wait(1500).then(gateTry)).catch(() => wait(3000).then(gateTry))
     .then(f => { GATE = f; GATE_SRC = "live"; OFFLINE_AT = 0;
       try { localStorage.setItem(NS + "edu.gateLive", JSON.stringify({ at: Date.now(), latest: !!(f["latest.json"] && f["latest.json"].published === true) })); } catch (e) {} })
@@ -657,7 +659,7 @@ function loadGate() {
     .then(() => { GATE_P = null; });
   return GATE_P;
 }
-function allowed(file) { if (HOLD_FILES[file]) return false; if (file === "latest.json" && OFFLINE_AT) return true;   /* 287 v3: 학교 일정만 오프라인 예외 */ if (!GATED.has(file)) return true; const st = GATE && GATE[file]; return !!(st && st.published === true); }   /* 287 v2: 확인된 공개만 true */
+function allowed(file) { if (HOLD_FILES[file]) return false; if (file === "latest.json" && OFFLINE_AT && navigator.onLine === false && Date.now() - OFFLINE_AT <= OFFLINE_MAX_MS) return true;   /* 287 v5: 쓸 때마다 72시간·끊김 다시 확인 */   /* 287 v3: 학교 일정만 오프라인 예외 */ if (!GATED.has(file)) return true; const st = GATE && GATE[file]; return !!(st && st.published === true); }   /* 287 v2: 확인된 공개만 true */
 function savedIf(file, key) { if (!allowed(file)) return null; try { return JSON.parse(store(key) || "null"); } catch (e) { return null; } }   /* 287 v2(P1-03): 휴대폰 저장본도 공개 확인된 자료만 */
 const HOLD_FILES = { "weather.json": { published: false, reason: "운영 대조 중", official_verify: "부분 확인" } };   /* 277 되돌림(12-25 08:40): 반영 직후 기상청 대조에서 오늘 최저 기온이 실제와 크게 달라(효숲 -5~-6°, 기상청 1°·08시 현재 3.6°) 날씨만 다시 닫음 — 피트 조건 '오류 시 해당 기능만 원복' */
 function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f) return null; if (HOLD_FILES[f]) return HOLD_FILES[f]; if (allowed(f)) return null; return (GATE && GATE[f]) || { published: false, reason: "검문 상태 확인 중", failsafe: true }; }   /* 287 v2: 허용 목록 — 확인 안 되면 닫힘 */

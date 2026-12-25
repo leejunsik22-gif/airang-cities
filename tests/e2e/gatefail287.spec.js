@@ -102,3 +102,22 @@ test("287 v4 열린 화면에서 공개 → 보류로 바뀌면, 화면으로 �
   await nav; await page.waitForLoadState("networkidle");
   expect(await page.evaluate(() => allowed("libs.json")), "새로고침 뒤 닫힘").toBe(false);
 });
+test.describe("287 v5 오프라인 예외 만료(피트 v4 지적)", () => {
+  test.use({ serviceWorkers: "allow" });
+  test("화면을 닫지 않고 72시간이 지나면 학교 일정 저장본도 닫힘", async ({ page, context }) => {
+    await openOnlineThenOffline(page, context);
+    expect(await page.evaluate(() => allowed("latest.json"))).toBe(true);
+    await page.evaluate(() => { OFFLINE_AT = Date.now() - 73 * 3600e3; });
+    expect(await page.evaluate(() => allowed("latest.json")), "쓸 때 다시 확인").toBe(false);
+    await context.setOffline(false);
+  });
+  test("온라인 복귀 뒤 검문 서버 503 → 오프라인 예외 지워지고 학교 일정도 닫힘", async ({ page, context }) => {
+    await openOnlineThenOffline(page, context);
+    expect(await page.evaluate(() => allowed("latest.json"))).toBe(true);
+    await context.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 503, body: "down" }));   /* 서비스워커 요청도 막도록 context 에 */
+    const nav = page.waitForEvent("framenavigated");   /* 인터넷이 돌아오면 앱이 스스로 새로고침해 다시 확인 */
+    await context.setOffline(false);
+    await nav; await page.waitForLoadState("networkidle"); await page.waitForTimeout(5500);
+    expect(await page.evaluate(() => [OFFLINE_AT, allowed("latest.json")])).toEqual([0, false]);
+  });
+});
