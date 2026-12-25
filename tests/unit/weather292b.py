@@ -46,4 +46,12 @@ for e in [ur.HTTPError("https://x/?serviceKey=" + urllib.parse.quote(FAKE, safe=
 chk('raw[:200]' not in src, "응답 본문을 오류 기록에 옮겨 적지 않음")
 chk(all(u.startswith("https://") for u in (w.FCST, w.AIR_FC, w.AIR_NOW)), "기상청·에어코리아 주소 모두 https")
 chk("CALLS" in src and "재시도 포함" in src, "실제 호출 수(재시도 포함)를 기록에 남김")
+# 292 v6
+ENC = urllib.parse.quote(FAKE, safe="")
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf): r = w.items({"response": {"header": {"resultCode": "30", "resultMsg": "SERVICE KEY IS NOT REGISTERED " + ENC + " " + FAKE}}})
+chk(r == [] and FAKE not in buf.getvalue() and ENC not in buf.getvalue() and "30" in buf.getvalue(), "결과 오류 문구(resultMsg)에 키가 섞여 와도 기록에 안 남음(결과 코드만) → %s" % buf.getvalue().strip())
+r, out = run("https://evil.example/" )
+chk(r is None and "공식" in out, "공공데이터포털 공식 https 주소가 아니면 호출 안 함")
+chk('rc = main()' in src.replace(open(w.__file__, encoding="utf-8").read(), src) or "finally:" in open(w.__file__, encoding="utf-8").read(), "실패해도 호출 시도 수를 기록(finally)")
 print("합계: 실패", len(fails)); srv.shutdown(); sys.exit(1 if fails else 0)

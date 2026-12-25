@@ -60,8 +60,8 @@ def _safe_err(e):
 
 
 def get_json(url, params, tries=4):   # 2026-11-03: 기상청 응답 지연(11/03 12:07 5구 전부 timed out) → 짧게 여러 번, 간격은 늘려서
-    if not url.startswith("https://"):
-        print("  응답 오류: https 가 아닌 주소는 호출하지 않음"); return None
+    if not url.startswith("https://apis.data.go.kr/"):   # 292 v6: 공공데이터포털 공식 https 주소만
+        print("  응답 오류: 공식 https 주소가 아니어서 호출하지 않음"); return None
     full = url + "?serviceKey=" + key_param() + "&" + urllib.parse.urlencode(params)
     last = ""
     for i in range(tries):
@@ -87,7 +87,7 @@ def items(js):
     try:
         head = js["response"]["header"]
         if str(head.get("resultCode")) not in ("00", "0"):
-            print("  결과 코드:", head.get("resultCode"), head.get("resultMsg"))
+            print("  결과 코드:", str(head.get("resultCode"))[:4])   # 292 v6(피트 지적): 결과 문구(resultMsg)는 출력 안 함 — 키가 섞여 돌아올 수 있음
             return []
         it = js["response"]["body"]["items"]
         if isinstance(it, dict):
@@ -295,9 +295,12 @@ def main():
     with open("output/weather.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("저장: output/weather.json")
-    print(f"  기상청·에어코리아 실제 호출 수(재시도 포함): {CALLS['n']}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        rc = main()
+    finally:   # 292 v6(피트 지적): 성공·실패와 상관없이 재시도 포함 실제 호출 수를 기록
+        print(f"  기상청·에어코리아 실제 호출 시도 수(재시도 포함): {CALLS['n']}")
+    sys.exit(rc)
