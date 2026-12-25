@@ -4,6 +4,8 @@ test.use({ serviceWorkers: "block", timezoneId: "Asia/Seoul" });
 const lib = (name, closed) => ({ name, gu: "유성구", status: "none", message: "", rooms: [], link: "", home: "", code: "", addr: "대전광역시 유성구 가상로 " + name.length, tel: "", hours: "09:00~18:00", closed, seen_at: "2026-12-24" });
 const LIBS = { updated_at: "2026-12-24 05:40:00", source: "가상", libraries: [
   lib("가상법정도서관", "매주 월요일 / 법정공휴일"), lib("가상요일만도서관", "매주화요일"),
+  lib("가상공휴일운영도서관", "매주 월요일 / 공휴일 정상 운영"), lib("가상공휴일제외도서관", "매주 화요일(공휴일 제외)"),
+  lib("가상일요일제외도서관", "매주 금요일 / 일요일을 제외한 법정공휴일"),
   lib("가상개방도서관", "매주 월요일 / 1월1일, 설날, 추석당일(단, 일요일을 제외한 정부지정공휴일에는 3, 4층 열람실만 개방)")] };
 async function setup(page, iso) {
   await page.clock.setFixedTime(new Date(iso));
@@ -62,4 +64,19 @@ test("284 성탄절 상세 화면도 같은 판정(휴관)", async ({ page }) =>
   await page.locator("#view button", { hasText: "가상법정도서관" }).first().click();
   await expect(page.locator("#view")).toContainText("오늘 휴관일");
   expect(await page.locator("#view").innerText()).not.toMatch(/오늘 운영(?! 확인| 여부)/);
+});
+test("284 v4 예외 문구(제미나이): '공휴일 정상 운영'·'(공휴일 제외)'는 확인 필요, '일요일을 제외한 법정공휴일'은 평일 공휴일엔 휴관", async ({ page }) => {
+  await setup(page, "2026-12-25T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284h#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상공휴일운영도서관")).toContain("오늘 운영 확인 필요");
+  expect(await pill(page, "가상공휴일제외도서관")).toContain("오늘 운영 확인 필요");
+  expect(await pill(page, "가상일요일제외도서관")).toContain("오늘 휴관일");
+});
+test.describe("284 v4 해외 시간대 기기(뉴욕, 한국 12-25 10:00 = 뉴욕 12-24 20:00)", () => {
+  test.use({ timezoneId: "America/New_York" });
+  test("한국 날짜(성탄절)로 판단", async ({ page }) => {
+    await setup(page, "2026-12-25T10:00:00+09:00");
+    await page.goto("/yuseong/?t=lib284i#library"); await page.waitForLoadState("networkidle");
+    expect(await pill(page, "가상법정도서관")).toContain("오늘 휴관일");
+  });
 });
