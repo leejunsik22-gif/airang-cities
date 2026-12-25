@@ -27,3 +27,24 @@ test("284 평일(12-24 목): 요일 휴관이 아니면 '오늘 운영' 그대�
   expect(await pill(page, "가상법정도서관")).toContain("오늘 운영");
   expect(await pill(page, "가상법정도서관")).not.toContain("확인");
 });
+test("284 v2 학교 방학일(2027-01-12 화, 학교 자료엔 '공휴일'로 섞임)은 도서관 공휴일로 보지 않음 → '오늘 운영'", async ({ page }) => {
+  await setup(page, "2027-01-12T10:00:00+09:00");
+  await page.goto("/yuseong/?t=lib284c#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상법정도서관")).toContain("오늘 운영");
+  expect(await pill(page, "가상법정도서관")).not.toContain("확인");
+});
+test("284 v2 대체공휴일(2027-02-09 화)·부처님오신날(2027-05-13 목)은 공휴일로 봄", async ({ page }) => {
+  for (const [iso, t, other] of [["2027-02-09T10:00:00+09:00", "b", "오늘 휴관일"], ["2027-05-13T10:00:00+09:00", "c", "오늘 운영 확인 필요"]]) {   /* 02-09 는 화요일이라 '매주화요일' 도서관은 요일 휴관 */
+    await setup(page, iso);
+    await page.goto(`/yuseong/?t=lib284d${t}#library`); await page.waitForLoadState("networkidle");
+    expect(await pill(page, "가상법정도서관")).toContain("오늘 휴관일");
+    expect(await pill(page, "가상요일만도서관")).toContain(other);
+  }
+});
+test("284 공휴일 목록 갱신 알림: 2027-11-01 이후엔 2028 월력요항으로 KR_HOLIDAYS 를 늘려야 함", async () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../../app/index.html"), "utf8");
+  const until = (src.match(/KR_HOLIDAYS_UNTIL = "(\d{4}-\d{2}-\d{2})"/) || [])[1];
+  expect(until, "KR_HOLIDAYS_UNTIL 없음").toBeTruthy();
+  const left = (new Date(until) - Date.now()) / 864e5;
+  expect(left, `공휴일 목록이 ${until} 에 끝남 — 다음 해 월력요항으로 갱신 필요`).toBeGreaterThan(60);
+});
