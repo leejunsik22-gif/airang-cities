@@ -14,7 +14,7 @@ def safe_get(url, params, tries=2):   # 호출 수 최소(재시도 2번), 오�
     print(buf.getvalue().replace(KEY, "***").replace(urllib.parse.quote(KEY), "***").replace(urllib.parse.quote_plus(KEY), "***"), end="")
     return r
 w.get_json = safe_get
-today = datetime.now(w.KST).strftime("%Y%m%d"); calls = 0
+today = os.environ.get("DIAG_DATE") or datetime.now(w.KST).strftime("%Y%m%d"); calls = 0   # DIAG_DATE: 확인할 발표 날짜(기상청은 하루 전 발표까지 조회 가능)
 print(f"진단 날짜 {today} · 실행 {datetime.now(w.KST):%H:%M} KST")
 for c in ["대전동구", "대전중구", "대전서구", "유성", "대덕"]:
     nx, ny = w.KMA_GRID[c]
