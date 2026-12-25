@@ -135,14 +135,7 @@ def summarize(today, rows_latest, rows_early, now_hhmm=None):
     lo, hi = first("TMN"), first("TMX")
     # 292(2026-12-25 원인): 오늘 최저(TMN)는 02시 발표에만 있고 05시 발표부터는 빠진다. TMN 이 없을 때 하루 전체 시간별 기온(TMP)의
     # 가장 낮은 값을 쓰던 탓에, 12-25 처럼 밤에 찬 공기가 내려오면 밤 기온(-5~-6)이 '아침 최저'로 나왔다(02시 발표는 1도).
-    # → TMN·TMX 가 없을 때는 아침(00~09시)·낮(12~18시) 시간대 값만으로 대신하고, 그것도 없으면 만들지 않는다(직전 공개본 유지).
-    band = lambda a, b: [num(v) for t, v in sorted(by.get("TMP", {}).items()) if a <= t <= b]
-    if lo is None:
-        m = band("0000", "0900")
-        lo = min(m) if m else None
-    if hi is None:
-        d = band("1200", "1800")
-        hi = max(d) if d else None
+    # 292 v3(피트 지적): 기상청 공식 최저·최고(TMN·TMX)가 없으면 시간별 기온으로 대신 계산하지 않고 만들지 않는다(직전 공개본 유지).
     if lo is None or hi is None:
         return None
     if lo > hi:   # 292 v2(피트 지적): 자료가 빠져 최저가 최고보다 높게 나오면 만들지 않음(직전 공개본 유지)
