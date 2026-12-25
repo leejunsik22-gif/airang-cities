@@ -104,3 +104,15 @@ test.describe("284 v5 서머타임 시간대(칠레 산티아고, 한국 2027-04
     expect(await pill(page, "가상일요휴관도서관")).toContain("오늘 휴관일");
   });
 });
+test("284 v5 요일 문구 읽기: '월, 공휴일'은 월요일 휴관 · '공휴일과 일요일이 겹치는 날은 휴원'은 평범한 일요일 운영", async ({ page }) => {
+  await setup(page, "2026-12-28T10:00:00+09:00");   /* 월요일 */
+  const L = { ...LIBS, libraries: [lib("가상한글자도서관", "월, 공휴일"), lib("가상겹침도서관", "매주 화요일 / 일요일을 제외한 관공서의 공휴일 (※ 관공서의 공휴일과 일요일이 겹치는 날은 휴원)")] };
+  await page.route(/libs\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(L) }));
+  await page.goto("/yuseong/?t=lib284n#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상한글자도서관")).toContain("오늘 휴관일");
+  await setup(page, "2026-12-27T10:00:00+09:00");   /* 평범한 일요일 */
+  await page.route(/libs\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(L) }));
+  await page.goto("/yuseong/?t=lib284o#library"); await page.waitForLoadState("networkidle");
+  expect(await pill(page, "가상겹침도서관")).toContain("오늘 운영");
+  expect(await pill(page, "가상겹침도서관")).not.toContain("확인");
+});

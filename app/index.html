@@ -2011,7 +2011,10 @@ function closedToday(l, d = new Date()) { return libToday(l, d) !== "open"; }
 function libPill(l) { const t = libToday(l); return t === "off" ? ["pill-gray", "오늘 휴관일"] : t === "check" ? ["pill-gray", "오늘 운영 확인 필요"] : ["pill-mint", "오늘 운영"]; }
 /* 휴관일 문구로 오늘 쉬는지 대략 판단 (예: "매주 월요일", "매월 둘째·넷째 화요일", "둘째,넷째 월요일") */
 function closedByWeekday(l, d = new Date()) {
-  const c = (l.closed || "").replace(/[월화수목금토일]요일을\s*제외(한|하고)?/g, "");   /* 284 v5(피트 P1-01): '일요일을 제외한 법정공휴일'의 '일요일'을 휴관 요일로 잘못 읽지 않게 */
+  const c = (l.closed || "")
+    .replace(/[월화수목금토일]요일을\s*제외(한|하고)?/g, "")   /* 284 v5(피트 P1-01): '일요일을 제외한 법정공휴일'의 '일요일'을 휴관 요일로 잘못 읽지 않게 */
+    .replace(/[월화수목금토일]요일(이|과|와)\s*겹치는/g, "")   /* 284 v5: '공휴일과 일요일이 겹치는 날은 휴원'의 일요일도 정기 휴관 아님 */
+    .replace(/(^|[\s,/·])([월화수목금토일])(?=\s*(,|\/|·|$))/g, "$1$2요일");   /* 284 v5: '월, 공휴일'처럼 한 글자 요일도 읽음 */
   if (!c) return false;
   const wd = WD[d.getDay()] + "요일", nth = Math.ceil(d.getDate() / 7);
   const ORDN = ["", "첫째", "둘째", "셋째", "넷째", "다섯째"];
