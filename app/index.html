@@ -581,6 +581,17 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 /* 2026-11-14 129 v02: 갤럭시 실제 글자 최대(약 300%)에선 그래도 '소··'만 보임 → 아주 좁은 화면(폭 200 이하)은 입력칸 한 줄 + 찾기 버튼 아래 줄로 */
 @media (max-width:200px){.acarow{flex-wrap:wrap}.search-v2{flex-wrap:wrap!important;padding:8px!important}.search-v2 input{flex:1 1 100%!important;padding:0 6px}.search-v2 .btn{flex:1 1 100%!important;min-height:48px;justify-content:center}}
 </style>
+<style>/* 290(2026-12-25 대표 갤럭시 글자 최대 영상): 동네병원·혜택 화면 큰 글자 보완 — 글자 약 170% 이상(폭 240px 이하) */
+@media (max-width:240px){
+.lift .fav-btn .bi{display:inline-flex!important}/* 574 '.lift .bi' 숨김이 저장(별) 아이콘까지 지워 빈 네모로 보이던 것 */
+.hs-head,.bene-head{flex-wrap:wrap!important}.hs-head>button:not(.fav-btn){flex:1 1 100%!important;order:2}.hs-head>.fav-btn{order:1;margin-left:auto}
+.bene-head>div{flex:1 1 100%!important;order:2}.bene-head>.fav-btn{order:1;margin-left:auto}
+.lift span[style*="border-radius:8px"]{max-width:100%;overflow-wrap:normal;word-break:keep-all}/* 꼬리표(온라인 신청·전자바우처)가 한 글자씩 세로로 쌓이지 않게 */
+.hs-tabs{flex-wrap:wrap!important;gap:6px!important}.hs-tabs>.btn{flex:1 1 calc(50% - 6px)!important;height:auto!important;min-height:44px;white-space:normal!important;padding:6px 4px!important;line-height:1.3}
+.chips-wrap .btn{white-space:normal!important;height:auto!important;min-height:44px;max-width:100%;padding:6px 10px!important;line-height:1.3;text-align:left}
+}
+@media (max-width:170px){.hs-tabs>.btn{flex-basis:100%!important}}
+</style>
 <nav class="nav glass" aria-label="주요 메뉴">
   <button class="navi" data-tab="home"><span class="ic">{{icon:home}}</span>홈</button>
   <button class="navi" data-tab="hosp"><span class="ic">{{icon:hospital}}</span>동네병원</button>
@@ -3735,6 +3746,8 @@ function hsSheet(x) {
     </div></div>`;
   document.body.insertAdjacentHTML("beforeend", html); trackEvent("병원-상세");
 }
+/* 290: 진료 시간 "09:30~18:30" 이 큰 글자에서 "18:3 / 0" 처럼 숫자 중간에서 끊기지 않게 — 시각 하나(09:30)는 한 덩어리, "~" 앞뒤에서만 줄바꿈 */
+function nwTime(t) { return esc(t).replace(/\d{1,2}:\d{2}/g, m => `<span style="white-space:nowrap">${m}</span>`); }
 function hsRow(x, er) {
   const tag = (t, bg, c) => `<span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:${bg};color:${c}">${esc(t)}</span>`;
   const td = hsToday(x), km = hsKm(x), tel = (x.t || "").replace(/[^\d-]/g, "");
@@ -3748,8 +3761,8 @@ function hsRow(x, er) {
   const favB = favBtn({ t: "hosp", id: (x.n || "") + "|" + (x.a || ""), n: x.n, sub: x.p || k, route: "hosp" });
   return `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${kindTag}${x.rv ? tag("확인 중", "#FFF6E5", "#8A5A00") : ""}${x.chg && x.chg.since ? tag("정보 바뀜 " + String(x.chg.since).slice(5), "#EEF0F6", "#3A4256") : ""}${td ? (td.open ? tag(k === "약국" ? "지금 영업 중" : "진료 예정 시간 안", "#E6F6EF", "#127A52") : tag(k === "약국" ? "영업 시간 아님" : "진료 예정 시간 아님", "#F1F3F8", "#5C6478")) : ""}${km != null ? tag(km < 1 ? Math.round(km * 1000) + "m" : km.toFixed(1) + "km", "#F4F2FF", "#5B4FD6") : ""}</div>
-    <div style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:44px" onclick="hsOpenByKey(${esc(JSON.stringify((x.n || "") + "|" + (x.a || "")))})"><div style="font-size:15.5px;font-weight:800;line-height:1.4">${esc(x.n)} <span class="sub" style="font-weight:700;color:var(--navy)">상세 ›</span></div>
-    <div class="hs-sub">${deptLine(x)}${x.a ? `<span class="hs-addr">${esc(x.a)}</span>` : ""}${td ? `<span style="display:block">${esc(td.text)}</span>` : ""}</div></button>${favB}</div>${rvNote}
+    <div class="hs-head" style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:44px" onclick="hsOpenByKey(${esc(JSON.stringify((x.n || "") + "|" + (x.a || "")))})"><div style="font-size:15.5px;font-weight:800;line-height:1.4">${esc(x.n)} <span class="sub" style="font-weight:700;color:var(--navy)">상세 ›</span></div>
+    <div class="hs-sub">${deptLine(x)}${x.a ? `<span class="hs-addr">${esc(x.a)}</span>` : ""}${td ? `<span style="display:block">${nwTime(td.text)}</span>` : ""}</div></button>${favB}</div>${rvNote}
     <div style="display:flex;gap:8px;margin-top:10px">${tel && !er ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="tel:${esc(tel)}" onclick="trackEvent('병원-전화')">📞 전화</a>` : ""}<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(map)}" target="_blank" rel="noopener" onclick="trackEvent('병원-길찾기')">📍 길찾기</a>${x.u ? `<a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener" onclick="trackEvent('병원-홈페이지')">홈페이지 ›</a>` : ""}</div></div>`;
 }
 function homeOpenKids() {   /* 208(HYO-026 피트): 홈 소아과 바로가기 — '지금 문 연' 대신 진료시간 보기, 공공자료상 예정 시간임을 밝힘 */
@@ -3814,7 +3827,7 @@ function viewHosp(keepFocus) {
   const erZero = hsTab === "er" && !list.length && !hsQ && hsGu === "전체" ? `<div class="lift empty er-zero" style="margin-top:8px">${erZ ? `이 지역에 등록된 응급실이 없어요${erZ.confirmed_at ? ` (확인일 ${esc(erZ.confirmed_at)})` : ""}. 가까운 응급실은 위 응급의료포털에서 찾아 주세요.` : "지역 응급실 정보 확인 중이에요. 위 응급의료포털에서 찾아 주세요."}</div>` : "";
   const more = list.length > hsMore ? `<button class="btn btn-soft" style="width:100%;height:46px;font-size:14px" onclick="hsSet('more')">더 보기 (${list.length - hsMore}곳 더)</button>` : "";
   const nearNote = hsNear ? `<div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px">내 위치는 이 휴대폰 안에서 거리 계산에만 쓰고, 어디에도 보내지 않아요.</div>` : "";
-  $view.innerHTML = head + `<div style="display:flex;gap:8px;margin-top:16px">${seg}</div>` + filters + erNote + erZero +
+  $view.innerHTML = head + `<div class="hs-tabs" style="display:flex;gap:8px;margin-top:16px">${seg}</div>` + filters + erNote + erZero +
     `<div style="font-size:12.5px;color:var(--muted);margin:12px 2px 8px">${list.length}곳${hsNear ? " · 가까운 순" : ""}</div>` + nearNote +
     (shown.map(x => hsRow(x, hsTab === "er")).join("") || `<div class="lift empty">조건에 맞는 곳이 없어요.</div>`) + more +
     `<div class="foot">⚠️ 진료 과목·진료 시간·휴진일은 바뀔 수 있어요. <b>가기 전에 꼭 병원에 전화로 확인해 주세요.</b><br>위급한 상황이면 바로 119에 전화하세요.<br>
@@ -3847,7 +3860,7 @@ function bnCard(x) {
   const tel = (x.tel || "").replace(/[^\d-]/g, "");
   if (x.link) x = Object.assign({}, x, { link: String(x.link).replace(/&amp;/g, "&") });   /* 276: 옛 수집본의 '&amp;' 이중 표기 링크 바로잡기 */
   return `<div class="lift" style="padding:14px 16px;margin-bottom:10px">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><div style="flex:1;display:flex;gap:6px;flex-wrap:wrap">${x.scope === "local" ? tag("우리 구", "var(--city-soft)", "var(--city-ink)") : x.scope === "sido" ? tag("{{f.sidoShort}}시", "#EDF3F0", "#2E5A4B") : tag("나라", "#EEF0F6", "#3A4256")}${x.online ? tag("온라인 신청", "#E6F6EF", "#127A52") : ""}${x.kind ? tag(x.kind, "#F4F2FF", "#5B4FD6") : ""}${x.cyc ? tag(x.cyc, "#F1F3F8", "#5C6478") : ""}</div>${favBtn({ t: "bene", id: x.id || x.n, n: x.n, sub: x.org || "", route: "bene" })}</div>
+    <div class="bene-head" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><div style="flex:1;display:flex;gap:6px;flex-wrap:wrap">${x.scope === "local" ? tag("우리 구", "var(--city-soft)", "var(--city-ink)") : x.scope === "sido" ? tag("{{f.sidoShort}}시", "#EDF3F0", "#2E5A4B") : tag("나라", "#EEF0F6", "#3A4256")}${x.online ? tag("온라인 신청", "#E6F6EF", "#127A52") : ""}${x.kind ? tag(x.kind, "#F4F2FF", "#5B4FD6") : ""}${x.cyc ? tag(x.cyc, "#F1F3F8", "#5C6478") : ""}</div>${favBtn({ t: "bene", id: x.id || x.n, n: x.n, sub: x.org || "", route: "bene" })}</div>
     <div style="font-size:15.5px;font-weight:800;margin-top:7px;line-height:1.4">${esc(x.n)}</div>
     ${x.org ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(x.org)}</div>` : ""}
     ${x.sum ? `<div style="font-size:13px;margin-top:7px;line-height:1.55">${esc(x.sum)}</div>` : ""}
