@@ -544,9 +544,10 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 @media (max-width:340px){.pins282{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0}.p282{position:static;transform:none;flex:1 1 auto;justify-content:center;white-space:normal;margin:0!important}.p282::after{display:none}.pic282{overflow:visible;aspect-ratio:auto;border-radius:0}.town282{position:static;aspect-ratio:1.15;border-radius:0 0 18px 18px;height:auto}.m282{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:200px){.m282{grid-template-columns:minmax(0,1fr)}.r282{grid-template-columns:minmax(0,1fr)}.r282 i{display:none}.i282{flex-wrap:wrap}}
 /* 286 v2 숲 초록 혼합형(피트 색표 12-25 18:21): 숲 초록 #285C43 = 제목·주요 메뉴·선택 단추 / 연한 숲색 #E7EFE3 = 메뉴 배경·선택 영역 / 주황 #C5793E = 아이 추가·강조만 / 아이보리 #FFF8ED = 전체 배경. html.th-green 일 때만 */
-.th-green{--forest:#285C43;--forest-ink:#285C43;--forest-soft:#E7EFE3;--ivory:#FFF8ED;--ground:#FFF8ED;--orange:#C5793E;--orange-ink:#C5793E}
+.th-green{--forest:#285C43;--forest-ink:#285C43;--forest-soft:#E7EFE3;--ivory:#FFF8ED;--ground:#FFF8ED;--orange:#C5793E;--orange-ink:#A85D2D}   /* 286 v3: 글자에 쓰는 주황은 #A85D2D(대비 4.66:1), #C5793E 는 바탕·장식만 */
 .th-green body{background:#FFF8ED}
-.th-green .ttl282 h1{color:var(--forest)}
+.th-green .ttl282 h1{color:var(--forest)}.th-green .ttl282 h1 span{color:#A85D2D}   /* 286 v3(피트): 강조 글자는 진한 주황 #A85D2D — 아이보리 대비 4.5:1 이상 */
+.th-green .ttl282 p{font-size:16px;color:#4F463E}   /* 286 v3(피트): 소개 문구 16px */
 .th-green .p282{border-color:var(--forest)!important}.th-green .p282::after{border-top-color:var(--forest)}
 .th-green .p282 .bi,.th-green .m282-b .bi,.th-green .home-menu .hm .bi{color:var(--forest)!important}
 .th-green .m282-b{background:var(--forest-soft);border-color:#CFDFCB;color:var(--forest)}
