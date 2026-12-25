@@ -1262,8 +1262,8 @@ function heroV3(inner) {
    되돌리기: HOME282 = false 로 바꾸면 예전 홈(viewHomeV3, 2026-11-04 v3 사진 홈)이 그대로 나온다. 새 홈 코드·CSS 는 '282' 묶음 한 곳에 모아 둠 */
 const HOME282 = true;
 /* 286 색 비교: 기본은 지금 주황. 주소에 ?theme=green 이면 숲 초록 혼합형(대표·피트 비교용). 대표 결정 뒤 THEME286 기본값만 바꾸면 됨 */
-const THEME286 = "orange";
-try { const th = (new URLSearchParams(location.search).get("theme") || THEME286); if (th === "green") document.documentElement.classList.add("th-green"); } catch (e) {}
+const THEME286 = "green";   /* 286 대표 결정 12-25 13:28 "피트 권고대로 혼합으로" — ?theme=orange 로 예전 색 비교 가능 */
+try { const th = (new URLSearchParams(location.search).get("theme") || THEME286); if (th === "green") document.documentElement.classList.add("th-green");   /* ?theme=orange 이면 초록 끔 */ } catch (e) {}
 function viewHome() { return HOME282 ? viewHome282() : viewHomeV3(); }
 function viewHomeV3() {
   const ks = kids();
