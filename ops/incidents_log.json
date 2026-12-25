@@ -2,6 +2,46 @@
  "_설명": "장애·검증 필요가 사라진 시각을 감시가 자동 기록(복구 완료). 사람이 적는 복구 이력은 ops/recovery_log.json",
  "items": [
   {
+   "id": "deploy_log:-",
+   "kind": "deploy_log",
+   "state": "장애",
+   "city": "",
+   "title": "배포 기록(cf-apps.txt)을 읽지 못함",
+   "since": "2026-12-25 14:52",
+   "resolved_at": "2026-12-25 18:10",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "status_unreadable:djjunggu",
+   "kind": "status_unreadable",
+   "state": "장애",
+   "city": "djjunggu",
+   "title": "중구 검문 결과(_status.json)를 앱 가지에서 읽지 못함(HTTP 503)",
+   "since": "2026-12-25 14:52",
+   "resolved_at": "2026-12-25 18:10",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "status_unreadable:djdonggu",
+   "kind": "status_unreadable",
+   "state": "장애",
+   "city": "djdonggu",
+   "title": "동구 검문 결과(_status.json)를 앱 가지에서 읽지 못함(HTTP 503)",
+   "since": "2026-12-25 14:52",
+   "resolved_at": "2026-12-25 18:10",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
+   "city": "",
+   "title": "'weather' 마지막 실행 실패(cancelled)",
+   "since": "2026-12-25 09:58",
+   "resolved_at": "2026-12-25 18:10",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
    "id": "reverify_pending:djseogu",
    "kind": "reverify_pending",
    "state": "검증 필요",
