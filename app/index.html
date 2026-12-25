@@ -1415,7 +1415,7 @@ function home282Quick() {   /* 메뉴·표지와 겹치지 않는 바로가기�
   return `<div class="q-chips" aria-label="자주 찾는 것"><button class="q-chip" onclick="hsKidsHours()">${ico("stethoscope", 16, "none")}소아과 진료시간 보기</button><button class="q-chip" onclick="hsTab='pharm';go('hosp')">${ico("pill", 16, "none")}약국</button></div>`;
 }
 /* 학교 안 둘러보기: 그림 5장을 넘겨 봄(정지 그림, 3D·WebGL 없음). 그림은 이 화면에서만, 지금 장과 다음 장만 불러옴 */
-const TOUR282 = [["front", "정문", "학교 건물 정문과 꽃나무가 있는 앞마당"], ["lobby", "로비", "밝은 학교 로비와 안내 데스크"], ["lunch", "급식실", "초록 의자가 놓인 학교 급식실"], ["lib", "도서관", "책장과 둥근 의자가 있는 학교 도서관"], ["health", "보건실", "침대와 책상이 있는 학교 보건실"]];
+const TOUR282 = [["front", "정문", "붉은 벽돌 학교 건물과 열린 정문, 벚꽃 핀 보행로"], ["lobby", "로비", "큰 창과 원목 신발장·긴 의자, 연두색 난간 계단이 있는 밝은 로비"], ["lunch", "급식실", "연두색·주황색 의자와 원목 식탁, 뒤쪽 배식대가 있는 급식실"], ["lib", "도서관", "원목 책장과 창가 긴 의자, 둥근 탁자와 연두색 의자가 있는 도서관"], ["health", "보건실", "침대 두 개와 연두색 커튼, 책상·세면대가 있는 보건실"]];   /* 288: 새 그림에 맞춘 대체 설명(피트 권고) */
 let tour282At = 0;
 function tour282Info(i) {
   const sc = kidSchool282(), k = TOUR282[i][0], c = (t, v, a) => `<button class="r282" data-tour-go="${k}" onclick="${a}"><b>${t}</b><span>${v}</span><i aria-hidden="true">›</i></button>`;
