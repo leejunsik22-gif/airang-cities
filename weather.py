@@ -87,7 +87,8 @@ def items(js):
     try:
         head = js["response"]["header"]
         if str(head.get("resultCode")) not in ("00", "0"):
-            print("  결과 코드:", str(head.get("resultCode"))[:4])   # 292 v6(피트 지적): 결과 문구(resultMsg)는 출력 안 함 — 키가 섞여 돌아올 수 있음
+            rc = str(head.get("resultCode"))
+            print("  결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 3 else "알 수 없음")   # 292 v7(피트 지적): 숫자 3자리 이하 코드만, 그 밖은 고정 문구. 결과 문구(resultMsg)는 출력 안 함
             return []
         it = js["response"]["body"]["items"]
         if isinstance(it, dict):

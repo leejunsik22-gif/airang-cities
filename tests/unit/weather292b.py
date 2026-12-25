@@ -54,4 +54,13 @@ chk(r == [] and FAKE not in buf.getvalue() and ENC not in buf.getvalue() and "30
 r, out = run("https://evil.example/" )
 chk(r is None and "공식" in out, "공공데이터포털 공식 https 주소가 아니면 호출 안 함")
 chk('rc = main()' in src.replace(open(w.__file__, encoding="utf-8").read(), src) or "finally:" in open(w.__file__, encoding="utf-8").read(), "실패해도 호출 시도 수를 기록(finally)")
+# 292 v7: 결과 코드도 허용된 값(숫자 3자리 이하)만
+for bad in [FAKE[:4], "1\n" + FAKE, ENC[:4], "abcd", "１２"]:
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): w.items({"response": {"header": {"resultCode": bad, "resultMsg": FAKE}}})
+    o = buf.getvalue()
+    chk("알 수 없음" in o and FAKE[:3] not in o and o.count("\n") == 1, "이상한 결과 코드 %r → 고정 문구만 → %s" % (bad, o.strip()))
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf): w.items({"response": {"header": {"resultCode": "22", "resultMsg": FAKE}}})
+chk(buf.getvalue().strip() == "결과 코드: 22", "정상 숫자 코드(22)는 그대로 → %s" % buf.getvalue().strip())
 print("합계: 실패", len(fails)); srv.shutdown(); sys.exit(1 if fails else 0)
