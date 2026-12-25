@@ -89,3 +89,16 @@ test("287 v3 인터넷은 되는데 검문만 503 → 오프라인 예외 적용
   await page.goto("/yuseong/?t=g287p"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(5500);
   expect(await page.evaluate(() => [allowed("latest.json"), OFFLINE_AT])).toEqual([false, 0]);
 });
+test("287 v4 열린 화면에서 공개 → 보류로 바뀌면, 화면으로 돌아올 때 다시 읽고 새로고침해 숨김", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+  const ST = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../../data/yuseong/_status.json"), "utf8")).files;
+  let held = false;
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { ...ST, "libs.json": { published: !held } } }) }));
+  await page.goto("/yuseong/?t=g287v4#library"); await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => allowed("libs.json"))).toBe(true);
+  held = true;
+  const nav = page.waitForEvent("framenavigated");
+  await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+  await nav; await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(() => allowed("libs.json")), "새로고침 뒤 닫힘").toBe(false);
+});

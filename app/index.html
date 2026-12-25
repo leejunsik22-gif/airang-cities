@@ -633,7 +633,12 @@ let GATE = null;
    배포 사본(GATE_SNAPSHOT)은 오래된 공개 상태로 보류 자료를 열 수 있어 쓰지 않는다(P1-02). 서비스워커도 _status.json 은 저장본을 쓰지 않는다. */
 let GATE_SRC = "none", GATE_P = null, OFFLINE_AT = 0;   /* OFFLINE_AT: 인터넷 끊김 때 학교 일정 저장본을 허용한 마지막 공개 확인 시각 */
 const OFFLINE_MAX_MS = 72 * 3600e3;
-addEventListener("online", () => { if (GATE_SRC === "failclosed") location.reload(); });   /* 287 v3: 인터넷이 돌아오면 공개 여부·최신 정보 다시 확인 */
+addEventListener("online", () => { if (GATE_SRC === "failclosed") location.reload(); });
+/* 287 v4(피트 확인 질문): 이미 열린 화면에서 공개 상태가 '보류'로 바뀌면 — 화면으로 돌아올 때(그리고 30분마다) 다시 읽어, 열려 있던 자료가 하나라도 닫히면 새로고침해 숨김 */
+function gateRecheck() { if (!GATE || GATE_P) return; const was = [...GATED].filter(f => allowed(f));
+  loadGate().then(() => { if (was.some(f => !allowed(f))) location.reload(); }); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") gateRecheck(); });
+setInterval(gateRecheck, 30 * 60e3);   /* 287 v3: 인터넷이 돌아오면 공개 여부·최신 정보 다시 확인 */
 const GATED = new Set(Object.values(GATE_FILE));
 function gateFailClosed() { const o = {}; GATED.forEach(f => { o[f] = { published: false, reason: "검문 상태 확인 중", failsafe: true }; }); return o; }
 function gateValid(j) { return !!(j && typeof j === "object" && j.files && typeof j.files === "object" && !Array.isArray(j.files)); }
