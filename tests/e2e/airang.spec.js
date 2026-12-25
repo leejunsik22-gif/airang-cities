@@ -57,7 +57,7 @@ test("제목·로고 글꼴 지정과 실제 불러오기", async ({ page }) => 
   const fontReq = [];
   page.on("requestfailed", (r) => { if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) fontReq.push(r.url()); });
   await openGu(page, "yuseong");
-  const fam = await page.locator(".hero-v3 h1").first().evaluate((e) => getComputedStyle(e).fontFamily);
+  const fam = await page.locator(".hero-v3 h1, .ttl282 h1").first()   /* 282: 새 홈 제목(.ttl282) */.evaluate((e) => getComputedStyle(e).fontFamily);
   expect(fam, "제목 글꼴 지정").toMatch(/^"?Gothic A1/);
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(() => [...document.fonts].filter((f) => /Gothic A1/.test(f.family) && f.status === "loaded").length);
@@ -88,11 +88,11 @@ test("사진: 깨짐 없음·화질 충분·AI 표기가 상단 바와 안 겹�
   const blurry = imgs.filter((i) => i.shown >= 200 && i.nat < i.shown * dpr);
   expect(blurry, "확대돼 흐려질 사진").toEqual([]);
   // 첫 사진은 휴대폰용 고해상도 판(m2)을 써야 함
-  const hero = await page.locator(".hero-v3 img.ph").first().evaluate((i) => (i.currentSrc || i.src).split("/").pop());
-  expect(hero, "첫 화면 사진 파일").toMatch(/home-m2?\.webp/);
+  const hero = await page.locator(".hero-v3 img.ph, img.town282").first().evaluate((i) => (i.currentSrc || i.src).split("/").pop());
+  expect(hero, "첫 화면 사진 파일").toMatch(/home-m2?\.webp|town-(800|1100)\.webp/);   /* 282: 새 홈 첫 그림 = 마을 그림(800/1100) */
   // 얼굴 영역 보호: AI 표기·상단 바가 서로 겹치지 않는지(얼굴 자체 판정은 실기기·육안)
   const box = await page.evaluate(() => {
-    const t = document.querySelector(".top3")?.getBoundingClientRect(), a = [...document.querySelectorAll(".hero-v3 *")].find((e) => /AI 생성/.test(e.textContent) && e.children.length === 0)?.getBoundingClientRect();
+    const t = document.querySelector(".top3")?.getBoundingClientRect(), a = [...document.querySelectorAll(".hero-v3 *, .ai282")].find((e) => /AI 생성|AI로 만든/.test(e.textContent) && e.children.length === 0)?.getBoundingClientRect();   /* 282: 새 홈 AI 표기 띠 */
     return t && a ? { overlap: a.top < t.bottom && a.bottom > t.top } : null;
   });
   if (box) expect(box.overlap, "AI 표기와 상단 바 겹침").toBe(false);
@@ -186,7 +186,7 @@ test("뒤로가기: 검색 → 홈으로 돌아옴(앱이 꺼지지 않음)", as
   await expect(page).toHaveURL(/#find\//);
   await page.goBack();
   await expect(page).toHaveURL(/\/yuseong\/(#home)?$/);
-  await expect(page.locator(".hero-v3")).toBeVisible();
+  await expect(page.locator(".hero-v3, .h282").first()).toBeVisible();   /* 282: 새 홈 */
 });
 
 test("새로고침: 보던 화면 유지", async ({ page }) => {

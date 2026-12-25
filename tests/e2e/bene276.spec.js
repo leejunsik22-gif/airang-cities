@@ -1,5 +1,6 @@
 // 276 혜택 화면(가상 자료) — 복지로 최신 내용 안내, 옛 수집본 '&amp;' 링크 바로잡기, 구 사업 전화 버튼, 글자 확대 때 가로 밀림 없음
 // 혜택은 아직 공개 보류라, 이 시험은 _status·benefits.json 을 가상 자료로 바꿔 화면만 본다(실제 자료·외부 접속 없음).
+const ST287 = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "yuseong", "_status.json"), "utf8")).files;   /* 287 v2: 검문은 허용 목록 — 실제 공개 상태를 바탕에 깔고 시험할 자료만 바꿈 */
 const { test, expect } = require("@playwright/test");
 
 test.use({ serviceWorkers: "block" });   // 서비스 워커가 자료 요청을 가로채면 가상 자료(page.route)가 안 먹어 결과가 들쭉날쭉함
@@ -24,7 +25,7 @@ const BENE = {
 };
 async function openBene(page) {
   await noOutside(page);
-  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "benefits.json": { published: true } } }) }));
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { ...ST287, "benefits.json": { published: true } } }) }));
   await page.route(/benefits\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(BENE) }));
   await page.goto("/yuseong/?t=bene276#bene"); await page.waitForLoadState("networkidle");
   await expect(page.locator("#view")).toContainText("가상 출산장려금");
@@ -77,7 +78,7 @@ test("276 도서관: 이전 자료로 유지한 곳은 '마지막 확인' 날짜
   const LIBS = { updated_at: "2026-12-24 05:40:00", source: "가상", libraries: [
     { name: "가상새도서관", gu: "유성구", status: "none", message: "", rooms: [], link: "", home: "", code: "", addr: "대전광역시 유성구 가상로 1", tel: "", hours: "09:00~18:00", closed: "매주 월요일", seen_at: "2026-12-24" },
     { name: "가상옛도서관", gu: "유성구", status: "none", message: "", rooms: [], link: "", home: "", code: "", addr: "대전광역시 유성구 가상로 2", tel: "", hours: "09:00~18:00", closed: "매주 월요일", seen_at: "2026-12-20", carried: true }] };
-  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { "libs.json": { published: true } } }) }));
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: { ...ST287, "libs.json": { published: true } } }) }));
   await page.route(/libs\.json(\?.*)?$/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(LIBS) }));
   await page.goto("/yuseong/?t=libs276#library"); await page.waitForLoadState("networkidle");
   const v = page.locator("#view");

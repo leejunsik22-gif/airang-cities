@@ -14,7 +14,7 @@ async function noOutside(page) { await page.route(/^https?:\/\/(?!localhost|127\
 /* _status.json 을 가로채 공개 여부를 바꾼다: patch = { "meals.json": {published:false}, ... } */
 async function patchStatus(page, patch) {
   /* 원격(운영 main) 상태 파일을 읽지 않고 가상 상태를 통째로 준다 — 네트워크에 따라 결과가 흔들리지 않게 */
-  const files = {};
+  const files = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "yuseong", "_status.json"), "utf8")).files;   /* 287 v2: 허용 목록 — 실제 공개 상태를 바탕에 깔고 바꿀 것만 바꿈 */
   for (const [f, v] of Object.entries(patch)) files[f] = Object.assign({ label: f }, v);
   await page.route(/_status\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files }) }));
 }
@@ -24,7 +24,7 @@ test("208 병원 공개·혜택 보류·급식 보류 → 소개 문구에 '급�
   await noOutside(page);
   await patchStatus(page, { "hospitals.json": { published: true }, "benefits.json": { published: false }, "meals.json": { published: false } });
   await page.goto("/yuseong/"); await page.waitForLoadState("networkidle");
-  await expect(page.locator(".hero-v3 .t3 p")).toHaveText("학교·학원·병원, 우리 동네 정보를 한곳에");
+  await expect(page.locator(".hero-v3 .t3 p, .ttl282 p")).toHaveText("학교·학원·병원, 우리 동네 정보를 한곳에");
   await expect(page.locator(".q-chips .q-chip").first()).toHaveText("소아과 진료시간 보기");
   await expect(page.locator("body")).not.toContainText("지금 문 연");
   await expect(page.locator('nav.nav .navi[data-tab="bene"]')).toBeHidden();
@@ -35,7 +35,7 @@ test("208 병원 공개·혜택 보류·급식 공개 → '학교·급식·학�
   await noOutside(page);
   await patchStatus(page, { "hospitals.json": { published: true }, "benefits.json": { published: false }, "meals.json": { published: true } });
   await page.goto("/yuseong/"); await page.waitForLoadState("networkidle");
-  await expect(page.locator(".hero-v3 .t3 p")).toHaveText("학교·급식·학원·병원, 우리 동네 정보를 한곳에");
+  await expect(page.locator(".hero-v3 .t3 p, .ttl282 p")).toHaveText("학교·급식·학원·병원, 우리 동네 정보를 한곳에");
 });
 
 test("208 소아과 진료시간 보기 → 소아청소년과 목록, 시간 거르기 없음", async ({ page }, info) => {
