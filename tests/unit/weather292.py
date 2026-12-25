@@ -37,4 +37,5 @@ chk(f is None, "피트 재현②: 하늘·비 자료 없이 기온만 옴 → '�
 g = w.summarize(T, rows("SKY", [(h, "1") for h in hrs(7, 9)]) + rows("POP", [(h, "0") for h in hrs(7, 9)]) + rows("TMP", tmp_day) + rows("TMN", [("0600", "1")]) + rows("TMX", [("1500", "5")]), [], "0900")
 chk(g is None, "낮 하늘 자료가 13시간 중 3시간뿐 → 만들지 않음 → %s" % g)
 chk(w.summarize(T, rel05, rel02, "0757") is not None, "정상 자료(낮 13시간)는 그대로 만듦")
+chk(all(u.startswith("https://") for u in (w.FCST, w.AIR_FC, w.AIR_NOW)), "292 v4(피트 보안 지적): 기상청·에어코리아 주소가 모두 https(인증키 암호화 전송)")
 print("합계: 실패", len(fails)); sys.exit(1 if fails else 0)

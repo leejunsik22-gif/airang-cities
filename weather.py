@@ -25,14 +25,14 @@ PLACES = {
     "성남": {"lat": 37.4200, "lon": 127.1265, "stations": ["정자동", "수내동", "운중동", "대왕판교로(백현동)", "단대동", "복정동", "상대원동", "성남대로(모란역)"], "region": "경기남부"},
     "수원": {"lat": 37.2636, "lon": 127.0286, "stations": ["인계동", "광교동", "신풍동", "고색동", "천천동", "영통동", "호매실동", "우만동"], "region": "경기남부"},
 }
-FCST = "http://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
-AIR_FC = "http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth"
+FCST = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
+AIR_FC = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth"
 try:
     import city as _cc0
     AIR_SIDO = _cc0.SIDO["air"]
 except (ImportError, SystemExit):
     AIR_SIDO = "경기"
-AIR_NOW = "http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty"
+AIR_NOW = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty"
 
 
 def key_param():
