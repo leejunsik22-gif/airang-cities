@@ -13,6 +13,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -40,20 +41,43 @@ def key_param():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292 v5(피트 보안 지적): 다른 주소로 옮기라는 응답(3xx)을 따라가지 않는다 — https 에서 http 나 다른 서버로 키가 넘어가는 일 차단"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_OPENER = urllib.request.build_opener(_NoRedirect)
+CALLS = {"n": 0}   # 292 v5: 재시도를 포함한 실제 호출 수(기록용)
+
+
+def _safe_err(e):
+    """292 v5: 오류 기록에는 오류 종류·상태 번호만. 주소·인증키(원문·인코딩)는 절대 출력하지 않는다."""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, urllib.error.URLError):
+        r = getattr(e, "reason", None)
+        return f"연결 오류({type(r).__name__ if r is not None else 'URLError'})"
+    return type(e).__name__
+
+
 def get_json(url, params, tries=4):   # 2026-11-03: 기상청 응답 지연(11/03 12:07 5구 전부 timed out) → 짧게 여러 번, 간격은 늘려서
+    if not url.startswith("https://"):
+        print("  응답 오류: https 가 아닌 주소는 호출하지 않음"); return None
     full = url + "?serviceKey=" + key_param() + "&" + urllib.parse.urlencode(params)
     last = ""
     for i in range(tries):
+        CALLS["n"] += 1
         try:
             req = urllib.request.Request(full, headers={"User-Agent": "Mozilla/5.0 (edu-collector weather)"})
-            with urllib.request.urlopen(req, timeout=20) as res:
+            with _OPENER.open(req, timeout=20) as res:
+                if not res.geturl().startswith("https://"):
+                    raise urllib.error.URLError("non-https")
                 raw = res.read().decode("utf-8", errors="replace")
             try:
                 return json.loads(raw)
             except ValueError:
-                last = raw[:200].replace(KEY, "***")
+                last = "JSON 아님(응답 형식 오류)"   # 292 v5: 응답 본문은 기록하지 않음(키가 되돌아올 수 있음)
         except Exception as e:
-            last = str(e).replace(KEY, "***")
+            last = _safe_err(e)
         time.sleep(5 * (i + 1))   # 5·10·15초
     print("  응답 오류:", last)
     return None
@@ -271,6 +295,7 @@ def main():
     with open("output/weather.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("저장: output/weather.json")
+    print(f"  기상청·에어코리아 실제 호출 수(재시도 포함): {CALLS['n']}")
     return 0
 
 
