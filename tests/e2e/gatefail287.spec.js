@@ -50,3 +50,42 @@ test("287 v2 서비스워커: _status.json 은 저장본 없이 네트워크만"
   const src = require("fs").readFileSync(require("path").join(__dirname, "../../app/sw.js"), "utf8");
   expect(src).toMatch(/_status\.json"\)\) \{ e\.respondWith\(fetch\(e\.request, \{ cache: "no-store" \}\)\)/);
 });
+/* 287 v3 오프라인 예외(피트 나안 조건): 학교 일정만, 72시간 안 공개 확인 기록이 있을 때만, 끊김·마지막 확인 시각·변경 미반영 안내 */
+async function openOnlineThenOffline(page, context, gateLiveOverride) {
+  await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+  await page.goto("/yuseong/?t=g287o"); await page.waitForLoadState("networkidle");
+  if (gateLiveOverride) await page.evaluate((v) => localStorage.setItem("yuseong:edu.gateLive", JSON.stringify(v)), gateLiveOverride);
+  const reqs = []; page.on("request", (q) => { const m = q.url().match(/\/([a-z]+\.json)(\?|$)/); if (m) reqs.push(m[1]); });
+  await context.setOffline(true);
+  await page.reload().catch(() => {}); await page.waitForTimeout(6000);
+  return reqs;
+}
+test.describe("287 v3 오프라인(서비스워커 허용)", () => {
+  test.use({ serviceWorkers: "allow" });
+  test("72시간 안 공개 확인 → 학교 일정 저장본 + 안내 띠, 다른 보류 대상은 닫힘", async ({ page, context }) => {
+    await openOnlineThenOffline(page, context);
+    await expect(page.locator("#off287")).toContainText("인터넷 연결이 끊겼어요");
+    await expect(page.locator("#off287")).toContainText("임시휴업·일정 변경이 반영되지 않았을 수 있어요");
+    expect(await page.evaluate(() => [allowed("latest.json"), allowed("hospitals.json"), allowed("meals.json"), allowed("benefits.json"), allowed("libs.json")])).toEqual([true, false, false, false, false]);
+    await context.setOffline(false);
+  });
+  test("마지막 공개 확인이 72시간 넘음 → 학교 일정도 안 보여 줌", async ({ page, context }) => {
+    await openOnlineThenOffline(page, context, { at: Date.now() - 73 * 3600e3, latest: true });
+    await expect(page.locator("#off287")).toHaveCount(0);
+    expect(await page.evaluate(() => allowed("latest.json"))).toBe(false);
+    await context.setOffline(false);
+  });
+  test("마지막 확인 때 학교 일정이 보류였음 → 저장본도 차단", async ({ page, context }) => {
+    await openOnlineThenOffline(page, context, { at: Date.now() - 3600e3, latest: false });
+    expect(await page.evaluate(() => allowed("latest.json"))).toBe(false);
+    await expect(page.locator("#off287")).toHaveCount(0);
+    await context.setOffline(false);
+  });
+});
+test("287 v3 인터넷은 되는데 검문만 503 → 오프라인 예외 적용 안 함(학교 일정도 닫힘)", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+  await page.addInitScript(() => localStorage.setItem("yuseong:edu.gateLive", JSON.stringify({ at: Date.now(), latest: true })));
+  await page.route(/_status\.json(\?.*)?$/, (r) => r.fulfill({ status: 503, body: "down" }));
+  await page.goto("/yuseong/?t=g287p"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(5500);
+  expect(await page.evaluate(() => [allowed("latest.json"), OFFLINE_AT])).toEqual([false, 0]);
+});
