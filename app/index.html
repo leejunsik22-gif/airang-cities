@@ -543,6 +543,15 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 @media (min-width:1000px){.g282{grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"p t" "p m";column-gap:24px;align-items:start}.ttl282 h1{font-size:28px}.h282 .top282 .top3 .brand3 .logo3{height:56px!important}.m282{grid-template-columns:repeat(4,minmax(0,1fr))}.m282-b{min-height:76px}.t282-stage{max-height:520px}}
 @media (max-width:340px){.pins282{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0}.p282{position:static;transform:none;flex:1 1 auto;justify-content:center;white-space:normal;margin:0!important}.p282::after{display:none}.pic282{overflow:visible;aspect-ratio:auto;border-radius:0}.town282{position:static;aspect-ratio:1.15;border-radius:0 0 18px 18px;height:auto}.m282{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:200px){.m282{grid-template-columns:minmax(0,1fr)}.r282{grid-template-columns:minmax(0,1fr)}.r282 i{display:none}.i282{flex-wrap:wrap}}
+/* 286 색 비교(피트 권장 '아이보리 + 숲 초록 + 따뜻한 주황'): html.th-green 일 때만. 숲 초록 = 브랜드·주요 메뉴, 주황 = 강조·선택(더하기 단추·D-day·선택 칩)은 그대로 */
+.th-green{--forest:#2F6B4F;--forest-ink:#1F5038;--forest-soft:#E3EFE8}
+.th-green .ttl282 h1{color:var(--forest-ink)}
+.th-green .p282 .bi,.th-green .m282-b .bi,.th-green .home-menu .hm .bi{color:var(--forest-ink)!important}
+.th-green .p282::after{border-top-color:var(--forest-ink)}
+.th-green .m282-b small{color:var(--forest-ink)}
+.th-green .r282 b{color:var(--forest-ink)}
+.th-green .navi.on{color:var(--forest-ink)!important}.th-green .navi.on .ic{background:var(--forest-soft)!important}
+.th-green .sec-head h2::before,.th-green .sec282 h2::before{background:var(--forest)!important}
 </style>
 <!-- 208i(피트 HYO-033): 통계 스크립트는 이 화면에서 직접 돌리지 않고, 저장 칸에 닿을 수 없는 격리 틀(sandbox iframe) 안에서만 돌린다 — gcFrame() -->
 </head>
@@ -1252,6 +1261,9 @@ function heroV3(inner) {
 /* 282(대표 12-25 · 피트 최종 권고 '나 안 기반 기능 중심 혼합형' · v31 마을 그림 기준): 새 홈은 HOME282 하나로 켜고 끔.
    되돌리기: HOME282 = false 로 바꾸면 예전 홈(viewHomeV3, 2026-11-04 v3 사진 홈)이 그대로 나온다. 새 홈 코드·CSS 는 '282' 묶음 한 곳에 모아 둠 */
 const HOME282 = true;
+/* 286 색 비교: 기본은 지금 주황. 주소에 ?theme=green 이면 숲 초록 혼합형(대표·피트 비교용). 대표 결정 뒤 THEME286 기본값만 바꾸면 됨 */
+const THEME286 = "orange";
+try { const th = (new URLSearchParams(location.search).get("theme") || THEME286); if (th === "green") document.documentElement.classList.add("th-green"); } catch (e) {}
 function viewHome() { return HOME282 ? viewHome282() : viewHomeV3(); }
 function viewHomeV3() {
   const ks = kids();
