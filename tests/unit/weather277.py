@@ -18,9 +18,9 @@ chk(a["lo"] == 3 and a["hi"] == 9, "반올림 2.5→3, 8.5→9 → %s/%s" % (a["
 chk(a["pop"] == 20, "비 확률 남은 시간 최대 20")
 b = w.summarize(T, base, early, "2100")
 chk(b["sky"] == "구름 많음", "저녁(남은 낮 없음): 낮 전체 — 8시간 구름 많음")
-tie = rows("SKY", [(h, "1" if i % 2 else "3") for i, h in enumerate(["1200", "1300", "1400", "1500"])]) + rows("TMP", [("1200", "5")])
+tie = rows("SKY", [(h, "1" if i % 2 else "3") for i, h in enumerate(hours[:12])]) + rows("POP", [(h, "0") for h in hours]) + rows("TMP", [("1200", "5")])   # 292 v2: 낮 자료 7시간 이상이어야 만듦 → 12시간(맑음 6·구름 6)으로 같은 수 시험
 c = w.summarize(T, tie, early, "1200")
-chk(c["sky"] == "구름 많음", "같은 수(맑음 2·구름 2)면 더 흐린 쪽")
+chk(c["sky"] == "구름 많음", "같은 수(맑음 6·구름 6)면 더 흐린 쪽")
 rain = rows("PTY", [("1600", "1")]) + base   # 먼저 넣은 값이 우선
 chk(w.summarize(T, rain, early, "1000")["sky"] == "비", "비 예보가 있으면 비")
 for c, g in {"대전동구": (68, 100), "대전중구": (68, 100), "대전서구": (67, 99), "유성": (68, 101), "대덕": (68, 101)}.items():

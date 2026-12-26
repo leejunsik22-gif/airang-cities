@@ -16,6 +16,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -56,17 +57,45 @@ def kq():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292(키 보호): 키를 붙인 공공데이터포털 호출은 다른 주소로 옮기라는 응답을 따라가지 않음"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_NO_REDIRECT = urllib.request.build_opener(_NoRedirect)
+
+
+def _safe_err(e):
+    """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, (_SafeErr, _Fixed)):   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
+        return str(e)
+    if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
+        return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
+    return type(e).__name__
+
+
+class _Fixed(RuntimeError):
+    """292 v12: 고정 문구만 담는 오류(응답 본문·키를 싣지 않음)"""
+
+
+class _SafeErr(RuntimeError):
+    """292(피트 v07): 밖으로 올리는 오류는 종류·상태 번호만 담음. 다시 시도 판단용 표시(retry)만 함께 들고 감"""
+    def __init__(self, e, retry=False):
+        super().__init__("[안전] " + _safe_err(e)); self.retry = retry
+
+
 def get(url, params, tries=3):
     q = "ServiceKey=" + kq() + "&" + urllib.parse.urlencode(params)
     last = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:
+            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:   # 292: 옮기기 안 따라감
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
             last = e
             time.sleep(2 + i * 3)
-    raise last
+    raise _SafeErr(last) from None   # 292(피트 v07): 예외 문구에 응답 본문·키가 실려 나가지 않게(종류·상태 번호만)
 
 
 def hira(params):
@@ -75,7 +104,7 @@ def hira(params):
     while True:
         txt = get(HIRA, dict(params, pageNo=page, numOfRows=500, _type="json"))
         if txt.lstrip().startswith("<"):
-            raise RuntimeError("심평원 응답이 JSON 이 아님(활용신청 확인): " + re.sub(r"\s+", " ", txt)[:160])
+            raise _Fixed("[안전] 심평원 응답이 JSON 이 아님(활용신청 확인)")   # 292: 응답 본문은 기록 안 함
         body = json.loads(txt).get("response", {}).get("body", {}) or {}
         items = (body.get("items") or {}).get("item") or []
         if isinstance(items, dict):
@@ -92,7 +121,8 @@ def xml_items(txt):
     root = ET.fromstring(txt)
     code = root.findtext(".//resultCode")
     if code not in (None, "00", "0000"):
-        raise RuntimeError("응답 코드 " + str(code) + " " + str(root.findtext(".//resultMsg")))
+        rc = str(code)
+        raise _Fixed("[안전] 응답 코드 " + (rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음"))   # 292 v12(피트 v08): 결과 문구(resultMsg)·이상한 코드는 싣지 않음
     return [{c.tag: (c.text or "").strip() for c in it} for it in root.iter("item")]
 
 
@@ -101,7 +131,7 @@ def nmc(url, params):
     while True:
         txt = get(url, dict(params, pageNo=page, numOfRows=500))
         if not txt.lstrip().startswith("<"):
-            raise RuntimeError("국립중앙의료원 응답이 XML 이 아님: " + txt[:160])
+            raise _Fixed("[안전] 국립중앙의료원 응답이 XML 이 아님")   # 292: 응답 본문은 기록 안 함
         items = xml_items(txt)
         out += items
         m = re.search(r"<totalCount>(\d+)</totalCount>", txt)
@@ -197,7 +227,7 @@ def nmc_depts(items_by_id):
         try:
             ids = {it.get("hpid") for it in nmc(HOURS, {"Q0": SIDO, "Q1": SGG, "QD": code})} & set(items_by_id)
         except Exception as e:
-            print(f"  진료과 {dept}({code}) 실패:", e)
+            print(f"  진료과 {dept}({code}) 실패:", _safe_err(e))
             continue
         named = {i for i, r in items_by_id.items() if re.search(DEPT_NAME_HINT[dept], r["n"])}
         cover = len(ids & named) / len(named) if named else 1
@@ -246,7 +276,7 @@ def main():
         result["src"]["nmc"] = bool(clinics or hosps)
         print(f"  의원 {len(clinics)}곳, 병원 {len(hosps)}곳")
     except Exception as e:
-        print("  병·의원 찾기 실패:", e)
+        print("  병·의원 찾기 실패:", _safe_err(e))
 
     # 2) 응급실 — 응급의료기관 서비스(응급실 전화 포함)가 되면 그것, 아니면 병·의원 목록의 '응급실 운영' 표시
     rank = {"권역응급의료센터": 0, "지역응급의료센터": 1, "지역응급의료기관": 2}
@@ -258,7 +288,7 @@ def main():
             result["er"].append(r)
         result["src"]["er"] = "er"
     except Exception as e:
-        print("  응급의료기관 서비스 실패 → 병·의원 목록에서 응급실 운영 기관을 씀:", e)
+        print("  응급의료기관 서비스 실패 → 병·의원 목록에서 응급실 운영 기관을 씀:", _safe_err(e))
         for it in nmc_all:
             if str(it.get("dutyEryn", "")).strip() == "1":
                 r = nmc_row(it, (it.get("dutyEmclsName") or "").strip() or "응급실 운영")
@@ -288,7 +318,7 @@ def main():
         result["src"]["pharm"] = bool(result["pharm"])
         print(f"  약국 {len(result['pharm'])}곳 (전화 있는 곳 {sum(1 for r in result['pharm'] if r['t'])})")
     except Exception as e:
-        print("  약국 실패:", e)
+        print("  약국 실패:", _safe_err(e))
         try:
             result["pharm"] = json.load(open("output/hospitals.json", encoding="utf-8")).get("pharm", [])
             result["src"]["pharm"] = "prev" if result["pharm"] else False

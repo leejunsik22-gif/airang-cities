@@ -48,6 +48,8 @@ LIST_WAIT = (3, 6)    # 다시 시도 전 기다리는 초(1번째·2번째 다�
 def transient(e):
     """다시 해 볼 만한 일시 오류인가: 시간 초과·연결 끊김·연결 거절·SSL 악수 시간 초과·서버 일시 오류(5xx).
     401·403(활용신청 전)과 그 밖의 4xx, 응답 해석 오류는 다시 해도 같으므로 False."""
+    if isinstance(e, _SafeErr):   # 292: get() 이 올린 안전 오류는 들고 온 표시로 판단
+        return e.retry
     if isinstance(e, urllib.error.HTTPError):
         return 500 <= e.code < 600
     if isinstance(e, urllib.error.URLError):
@@ -57,19 +59,47 @@ def transient(e):
                           http.client.IncompleteRead, ssl.SSLError))
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292(키 보호): 키를 붙인 공공데이터포털 호출은 다른 주소로 옮기라는 응답을 따라가지 않음"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_NO_REDIRECT = urllib.request.build_opener(_NoRedirect)
+
+
+def _safe_err(e):
+    """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, (_SafeErr, _Fixed)):   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
+        return str(e)
+    if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
+        return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
+    return type(e).__name__
+
+
+class _Fixed(RuntimeError):
+    """292 v12: 고정 문구만 담는 오류(응답 본문·키를 싣지 않음)"""
+
+
+class _SafeErr(RuntimeError):
+    """292(피트 v07): 밖으로 올리는 오류는 종류·상태 번호만 담음. 다시 시도 판단용 표시(retry)만 함께 들고 감"""
+    def __init__(self, e, retry=False):
+        super().__init__("[안전] " + _safe_err(e)); self.retry = retry
+
+
 def get(url, params, tries=LIST_TRIES):
     """요청 1번. tries 는 '전체 시도 수'(목록 3 = 처음 + 2번 더, 상세조회는 DTL_TRIES=1 로 다시 시도 없음).
     일시 오류(transient)일 때만 LIST_WAIT 만큼 쉬고 다시 하고, 끝까지 안 되면 마지막 오류를 그대로 올린다(→ 그 목록은 실패, 운영은 직전본 유지)."""
     q = "serviceKey=" + kq() + "&" + urllib.parse.urlencode(params)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:
+            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:   # 292: 옮기기 안 따라감
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
             if not transient(e) or i + 1 >= tries:
-                raise          # 401·403 등은 바로, 일시 오류도 tries 번째면 그만
+                raise _SafeErr(e, transient(e)) from None   # 401·403 등은 바로, 일시 오류도 tries 번째면 그만 — 292(피트 v07): 예외 문구는 종류·상태 번호만
             wait = LIST_WAIT[min(i, len(LIST_WAIT) - 1)]
-            print(f"    목록 조회 다시 시도 {i + 1}/{tries - 1} ({str(e)[:50]}) — {wait}초 뒤")
+            print(f"    목록 조회 다시 시도 {i + 1}/{tries - 1} ({_safe_err(e)}) — {wait}초 뒤")
             time.sleep(wait)
 
 
@@ -91,7 +121,7 @@ def all_pages(url, params, tag="servList", rows=100):
     while True:
         txt = get(url, dict(params, pageNo=page, numOfRows=rows))
         if "SERVICE_KEY_IS_NOT_REGISTERED" in txt or "<resultCode>3" in txt:
-            raise RuntimeError("활용신청 안 됨: " + re.sub(r"\s+", " ", txt)[:120])
+            raise _Fixed("[안전] 활용신청 안 됨(응답이 목록이 아님)")   # 292: 응답 본문은 기록 안 함
         its = items(txt, tag)
         out += its
         m = re.search(r"<totalCount>(\d+)</totalCount>", txt)
@@ -194,7 +224,7 @@ def fill_local_tel(rows, fetch=None):
             tel, txt = dtl_contact(body)
             st, en = dtl_period(body)
         except Exception as e:
-            print("  상세조회 실패", r["id"], str(e)[:60])
+            print("  상세조회 실패", r["id"], _safe_err(e))
             fail += 1
             if fail >= 3:   # 같은 실패 3번이면 멈춤(공통 지침 — 무한 재시도 금지)
                 print("  상세조회 3번 연속 실패 — 이번 실행은 그만")
@@ -254,7 +284,7 @@ def main():
         res["src"]["nat"] = True
         print(f"  나라 혜택 {len(nat)}건 중 아이·가족 {len(kid)}건")
     except Exception as e:
-        print("  중앙부처 복지 실패:", e)
+        print("  중앙부처 복지 실패:", _safe_err(e))
     try:
         import city as _cc
         raw = all_pages(LOC, {"ctpvNm": _cc.SIDO["full"], "sggNm": _cc.SGG})
@@ -270,18 +300,18 @@ def main():
             loc += [row(it, "sido") for it in sido_only]
             print(f"  {_cc.SIDO['full']} 단위 혜택 {len(sido_only)}건(전체 {len(sido_raw)}건 중)")
         except Exception as e:
-            print("  시·도 단위 혜택 건너뜀:", e)
+            print("  시·도 단위 혜택 건너뜀:", _safe_err(e))
         kid = [r for r in loc if r["n"] and (for_kids(r) or (KID_WORDS.search(r["n"]) and not SKIP.search(r["n"])))]
         try:   # 276: 목록엔 문의 전화가 없음 → 상세조회로 채움
             n, done = fill_local_tel(kid)
             print(f"  구·시 혜택 문의 전화: 상세조회 {n}회, 채움 {done}건")
         except Exception as e:
-            print("  상세조회(전화) 건너뜀:", str(e)[:80])
+            print("  상세조회(전화) 건너뜀:", _safe_err(e))
         res["items"] = kid + res["items"]
         res["src"]["local"] = len(kid)
         print(f"  {CITY}시 혜택 {len(loc)}건 중 아이·가족 {len(kid)}건")
     except Exception as e:
-        print("  지자체 복지(시 혜택) 건너뜀:", e)
+        print("  지자체 복지(시 혜택) 건너뜀:", _safe_err(e))
     # 서버가 가끔 빈 목록·시간 초과를 돌려줌 → 이번에 못 받은 쪽은 지난번 것을 그대로 둔다
     try:
         prev = json.load(open("output/benefits.json", encoding="utf-8"))

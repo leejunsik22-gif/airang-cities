@@ -16,6 +16,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 
@@ -37,15 +38,38 @@ NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인�
 KID_TARGET = re.compile(r"유아|어린이|아동|초등|가족|부모|자녀|아이|키즈|[1-9]\s*세|\d{4}년생|1\s*학년|전\s*연령|누구나|전체")
 
 
-def get(url, params=None, tries=3, timeout=40):
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292(키 보호): 키를 붙인 호출은 다른 주소로 옮기라는 응답을 따라가지 않음"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_NO_REDIRECT = urllib.request.build_opener(_NoRedirect)
+
+
+def _safe_err(e):
+    """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키(원문·인코딩)가 섞이지 않게"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    return type(e).__name__
+
+
+def _safe_code(data):
+    """292: 응답 결과 코드는 숫자 4자리 이하만, 그 밖은 고정 문구(응답 본문은 기록 안 함)"""
+    try:
+        c = str(((data.get("response") or {}).get("header") or {}).get("resultCode", ""))
+    except Exception:
+        c = ""
+    return c if c.isascii() and c.isdigit() and len(c) <= 4 else "알 수 없음"
+
+
+def get(url, params=None, tries=3, timeout=40, follow=True):
     full = url + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(full, headers=UA)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as res:
+            with (urllib.request.urlopen(req, timeout=timeout) if follow else _NO_REDIRECT.open(req, timeout=timeout)) as res:
                 return res.read().decode("utf-8", errors="replace")
         except Exception as e:
-            print(f"  다시 시도 {i + 1}/{tries}: {e}")
+            print(f"  다시 시도 {i + 1}/{tries}: {_safe_err(e)}")   # 292: 오류 문구 그대로 출력하지 않음
             time.sleep(4)
     raise RuntimeError("접속 실패: " + full.split("?")[0])  # 주소 뒤 키는 기록에 남기지 않음
 
@@ -74,7 +98,7 @@ def swcf_list(page_id, today):
         try:
             t = Tree(); t.feed(get(SWCF, {"p": page_id, "curYear": y, "curMonth": m}))
         except Exception as e:
-            print(f"  {page_id} {y}-{m} 목록 실패:", e)
+            print(f"  {page_id} {y}-{m} 목록 실패:", _safe_err(e))
             continue
         tables = [x for x in t.root.find_all("table") if "b_list" in x.cls()]
         # 열 이름은 표 머리(th)에서 읽는다 (data-cell-header1 은 브라우저 스크립트가 나중에 붙여서 원본 HTML에는 없음)
@@ -157,7 +181,7 @@ def foundation_events(today):
         try:
             info, body, book = swcf_detail(r["link"])
         except Exception as e:
-            print("  상세 실패:", r["idx"], e)
+            print("  상세 실패:", r["idx"], _safe_err(e))
             info, body, book = {}, "", ""
         grade = grade_of(body)
         age = min_age(grade)
@@ -191,7 +215,7 @@ def foundation_programs(today):
         try:
             info, body, book = swcf_detail(r["link"])
         except Exception as e:
-            print("  상세 실패:", r["idx"], e)
+            print("  상세 실패:", r["idx"], _safe_err(e))
             continue
         target = grade_of(body)
         if not KID_TARGET.search(target + " " + r["title"] + " " + r["cell"].get("분류", "")):
@@ -230,7 +254,7 @@ def post(url, form, tries=3, timeout=40):
             with urllib.request.urlopen(req, timeout=timeout) as res:
                 return res.read().decode("utf-8", errors="replace")
         except Exception as e:
-            print(f"  다시 시도 {i + 1}/{tries}: {e}")
+            print(f"  다시 시도 {i + 1}/{tries}: {_safe_err(e)}")
             time.sleep(4)
     raise RuntimeError("접속 실패: " + url)
 
@@ -249,7 +273,7 @@ def ggac_events(today):
             try:
                 t = Tree(); t.feed(post(GGAC_LIST, form))
             except Exception as e:
-                print(f"  경기아트센터 {y}-{m} {page}쪽 실패:", e); break
+                print(f"  경기아트센터 {y}-{m} {page}쪽 실패:", _safe_err(e)); break
             items = [x for x in t.root.find_all("div") if "item" in x.cls()]
             new = 0
             for it in items:
@@ -282,7 +306,7 @@ def ggac_events(today):
                 if dt_ and dd:
                     info[sp(dt_.all_text())] = sp(dd.all_text())
         except Exception as e:
-            print("  경기아트센터 상세 실패:", f["idx"], e)
+            print("  경기아트센터 상세 실패:", f["idx"], _safe_err(e))
         grade = info.get("관람연령", "")
         age = min_age(grade)
         # 일반 음악회(만 7세 이상 등)는 빼고, 제목이 가족·어린이용이거나 영유아도 볼 수 있는 공연만
@@ -336,7 +360,7 @@ def kopis_events(today):
                     raw = get(KOPIS_API_HTTP, q, tries=1, timeout=40)
                 root, items = xml_items(raw, "db")
             except Exception as e:
-                print("  KOPIS 실패:", str(e).replace(KOPIS_KEY, "***")[:150]); return []
+                print("  KOPIS 실패:", _safe_err(e)); return []
             if page == 1 and not items:
                 msg = sp(root.findtext(".//returncode") or root.findtext(".//errmsg") or "")
                 if msg:
@@ -381,15 +405,15 @@ def tour_festivals(today):
         url = (f"{TOUR_API}?serviceKey={key}&MobileOS=ETC&MobileApp=Airang&_type=json&arrange=A"
                f"&eventStartDate={(today - timedelta(days=90)).strftime('%Y%m%d')}&areaCode={TOUR_AREA}&numOfRows=100&pageNo={page}")
         try:
-            data = json.loads(get(url, tries=2, timeout=40))
+            data = json.loads(get(url, tries=2, timeout=40, follow=False))   # 292: 키 붙인 호출은 옮기기 안 따라감
         except Exception as e:
-            print("  관광공사 실패:", str(e).replace(TOUR_KEY, "***")[:150]); break
+            print("  관광공사 실패:", _safe_err(e)); break
         body = (data.get("response") or {}).get("body") or {}
         got = ((body.get("items") or {}) or {}).get("item") or []
         if isinstance(got, dict):
             got = [got]
         if page == 1 and not got:
-            print("  관광공사 응답:", str(data)[:200].replace(TOUR_KEY, "***"))
+            print("  관광공사 응답 결과 코드:", _safe_code(data))   # 292: 응답 본문은 기록 안 함
         items += got
         if len(got) < 100:
             break
@@ -438,7 +462,7 @@ def culture_events(today):
             raw = get(url, tries=1 if page == 1 else 2, timeout=60)
             root = ET.fromstring(raw.encode("utf-8"))
         except Exception as e:
-            print("  문화포털 건너뜀:", str(e).replace(CULTURE_KEY, "***")[:120]); break
+            print("  문화포털 건너뜀:", _safe_err(e)); break
         items = root.findall(".//item")
         if not items:
             break
@@ -491,7 +515,7 @@ def libcms_events(today):
             try:
                 html_ = get(lst + "?" + urllib.parse.urlencode(q), tries=2)
             except Exception as e:
-                print("  도서관 목록 실패:", e); break
+                print("  도서관 목록 실패:", _safe_err(e)); break
             items = html_.split('<div class="program-item">')[1:]
             for it in items:
                 m = re.search(r"fnDetail\('(\d+)'\)", it)
@@ -544,7 +568,7 @@ def ayac_events(today):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40, context=ctx) as res:
                 page = res.read().decode("utf-8", errors="replace")
         except Exception as e:
-            print("  안양문화예술재단 실패:", e); break
+            print("  안양문화예술재단 실패:", _safe_err(e)); break
         for it in page.split('class="ticketing-list-item"')[1:]:
             m = re.search(r'performanceNo=(\d+)', it)
             if not m or m.group(1) in seen:
@@ -680,19 +704,19 @@ def main():
         try:
             city += [e for e in fn(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
         except Exception as e:
-            print(f"{name} 실패:", e)
+            print(f"{name} 실패:", _safe_err(e))
     try:
         city += [e for e in culture_events(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
     except Exception as e:
-        print("문화포털 실패:", e)
+        print("문화포털 실패:", _safe_err(e))
     try:
         lib += libcms_events(today)
     except Exception as e:
-        print("도서관 프로그램 실패:", e)
+        print("도서관 프로그램 실패:", _safe_err(e))
     try:
         lib += seoul_yeyak(today)
     except Exception as e:
-        print("서울시 공공서비스예약 실패:", e)
+        print("서울시 공공서비스예약 실패:", _safe_err(e))
     old = {}
     if os.path.exists("output/events.json"):
         try:

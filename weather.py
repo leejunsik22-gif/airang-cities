@@ -13,6 +13,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -25,14 +26,14 @@ PLACES = {
     "성남": {"lat": 37.4200, "lon": 127.1265, "stations": ["정자동", "수내동", "운중동", "대왕판교로(백현동)", "단대동", "복정동", "상대원동", "성남대로(모란역)"], "region": "경기남부"},
     "수원": {"lat": 37.2636, "lon": 127.0286, "stations": ["인계동", "광교동", "신풍동", "고색동", "천천동", "영통동", "호매실동", "우만동"], "region": "경기남부"},
 }
-FCST = "http://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
-AIR_FC = "http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth"
+FCST = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
+AIR_FC = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth"
 try:
     import city as _cc0
     AIR_SIDO = _cc0.SIDO["air"]
 except (ImportError, SystemExit):
     AIR_SIDO = "경기"
-AIR_NOW = "http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty"
+AIR_NOW = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty"
 
 
 def key_param():
@@ -40,20 +41,43 @@ def key_param():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292 v5(피트 보안 지적): 다른 주소로 옮기라는 응답(3xx)을 따라가지 않는다 — https 에서 http 나 다른 서버로 키가 넘어가는 일 차단"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_OPENER = urllib.request.build_opener(_NoRedirect)
+CALLS = {"n": 0}   # 292 v5: 재시도를 포함한 실제 호출 수(기록용)
+
+
+def _safe_err(e):
+    """292 v5: 오류 기록에는 오류 종류·상태 번호만. 주소·인증키(원문·인코딩)는 절대 출력하지 않는다."""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, urllib.error.URLError):
+        r = getattr(e, "reason", None)
+        return f"연결 오류({type(r).__name__ if r is not None else 'URLError'})"
+    return type(e).__name__
+
+
 def get_json(url, params, tries=4):   # 2026-11-03: 기상청 응답 지연(11/03 12:07 5구 전부 timed out) → 짧게 여러 번, 간격은 늘려서
+    if not url.startswith("https://apis.data.go.kr/"):   # 292 v6: 공공데이터포털 공식 https 주소만
+        print("  응답 오류: 공식 https 주소가 아니어서 호출하지 않음"); return None
     full = url + "?serviceKey=" + key_param() + "&" + urllib.parse.urlencode(params)
     last = ""
     for i in range(tries):
+        CALLS["n"] += 1
         try:
             req = urllib.request.Request(full, headers={"User-Agent": "Mozilla/5.0 (edu-collector weather)"})
-            with urllib.request.urlopen(req, timeout=20) as res:
+            with _OPENER.open(req, timeout=20) as res:
+                if not res.geturl().startswith("https://"):
+                    raise urllib.error.URLError("non-https")
                 raw = res.read().decode("utf-8", errors="replace")
             try:
                 return json.loads(raw)
             except ValueError:
-                last = raw[:200].replace(KEY, "***")
+                last = "JSON 아님(응답 형식 오류)"   # 292 v5: 응답 본문은 기록하지 않음(키가 되돌아올 수 있음)
         except Exception as e:
-            last = str(e).replace(KEY, "***")
+            last = _safe_err(e)
         time.sleep(5 * (i + 1))   # 5·10·15초
     print("  응답 오류:", last)
     return None
@@ -63,7 +87,8 @@ def items(js):
     try:
         head = js["response"]["header"]
         if str(head.get("resultCode")) not in ("00", "0"):
-            print("  결과 코드:", head.get("resultCode"), head.get("resultMsg"))
+            rc = str(head.get("resultCode"))
+            print("  결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 3 else "알 수 없음")   # 292 v7(피트 지적): 숫자 3자리 이하 코드만, 그 밖은 고정 문구. 결과 문구(resultMsg)는 출력 안 함
             return []
         it = js["response"]["body"]["items"]
         if isinstance(it, dict):
@@ -131,14 +156,20 @@ def summarize(today, rows_latest, rows_early, now_hhmm=None):
     day = lambda cat: [(t, v) for t, v in sorted(by.get(cat, {}).items()) if start <= t <= "1900"]
     num = lambda v: float(str(v).replace("℃", "").strip())
 
-    tmp = [num(v) for _, v in sorted(by.get("TMP", {}).items())]
     first = lambda cat: num(next(iter(by[cat].values()))) if by.get(cat) else None
     lo, hi = first("TMN"), first("TMX")
-    if lo is None and tmp:
-        lo = min(tmp)
-    if hi is None and tmp:
-        hi = max(tmp)
+    # 292(2026-12-25 원인): 오늘 최저(TMN)는 02시 발표에만 있고 05시 발표부터는 빠진다. TMN 이 없을 때 하루 전체 시간별 기온(TMP)의
+    # 가장 낮은 값을 쓰던 탓에, 12-25 처럼 밤에 찬 공기가 내려오면 밤 기온(-5~-6)이 '아침 최저'로 나왔다(02시 발표는 1도).
+    # 292 v3(피트 지적): 기상청 공식 최저·최고(TMN·TMX)가 없으면 시간별 기온으로 대신 계산하지 않고 만들지 않는다(직전 공개본 유지).
     if lo is None or hi is None:
+        return None
+    if lo > hi:   # 292 v2(피트 지적): 자료가 빠져 최저가 최고보다 높게 나오면 만들지 않음(직전 공개본 유지)
+        print(f"  최저({lo})가 최고({hi})보다 높아 날씨를 만들지 않음")
+        return None
+
+    # 292 v2(피트 지적): 낮(7~19시) 하늘(SKY)·비 확률(POP) 자료가 절반도 안 오면 '맑음·0%'로 잘못 보일 수 있어 만들지 않음
+    if len(day("SKY")) < 7 or len(day("POP")) < 7:
+        print(f"  낮 하늘·비 자료 부족(SKY {len(day('SKY'))}·POP {len(day('POP'))} / 13시간) → 만들지 않음")
         return None
 
     pops = [int(num(v)) for _, v in day("POP")]
@@ -238,13 +269,11 @@ def main():
             print(f"  발표 {base_dt:%m-%d %H:%M} 자료는 7시간 넘게 지나 사용하지 않음 → 이전 파일 유지")
             latest = []
     early = []
-    early_bt = "0500" if (now.hour, now.minute) >= (5, 15) else "0200"   # 277: 오늘 최저기온(06시)이 들어 있는 발표 중 가장 새것 — 05시 발표가 02시보다 최신(날씨누리와 같은 값)
-    if not (bd == today and bt in ("0200", "0500") and bt >= early_bt) and now.hour >= 2:
-        early = forecast(nx, ny, today, early_bt)
-        print(f"  단기예보 {today} {early_bt}: {len(early)}건")
-        if not early and early_bt == "0500":
-            early = forecast(nx, ny, today, "0200")
-            print(f"  단기예보 {today} 0200(대신): {len(early)}건")
+    # 292: 오늘 최저(TMN)는 02시 발표에만 들어 있다(05시 발표엔 없음 — 277 의 '05시가 더 새것' 가정이 틀렸음). 그래서 늘 02시 발표를 함께 받는다.
+    #      최고(TMX, 15시)도 02시 발표에 있으므로 오후·저녁 수집에서도 '남은 시간만의 최고'로 잘못 나오지 않는다.
+    if not (bd == today and used_base == (today, "0200")) and (now.hour, now.minute) >= (2, 15):
+        early = forecast(nx, ny, today, "0200")
+        print(f"  단기예보 {today} 0200(오늘 최저·최고용): {len(early)}건")
     if not latest:   # 최신·대체 발표가 모두 없으면 새벽 자료만으로 만들지 않는다(오래된 하늘 상태를 '지금'처럼 보일 수 있음)
         print("날씨를 만들지 못했어요(단기예보 없음). 이전 파일을 그대로 둡니다.")
         return 2
@@ -261,8 +290,8 @@ def main():
 
     out = {"city": CITY, "date": ymd, "updated": now.strftime("%Y-%m-%d %H:%M"), "now": w,
            "base": f"{used_base[0][:4]}-{used_base[0][4:6]}-{used_base[0][6:]} {used_base[1][:2]}:{used_base[1][2:]}", "fallback": fallback}   # 기상청 발표 시각(대체 자료면 fallback=true) — 앱·관리자 표시용
-    if air.get("pm10") or air.get("pm25"):
-        out["air"] = {"pm10": air.get("pm10", air.get("pm25")), "pm25": air.get("pm25", "")}
+    if air.get("pm10") or air.get("pm25"):   # 292(피트 지적): 미세먼지·초미세먼지 등급을 서로 대신 넣지 않음 — 없는 쪽은 빈칸
+        out["air"] = {"pm10": air.get("pm10", ""), "pm25": air.get("pm25", "")}
     os.makedirs("output", exist_ok=True)
     with open("output/weather.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
@@ -271,4 +300,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        rc = main()
+    finally:   # 292 v6(피트 지적): 성공·실패와 상관없이 재시도 포함 실제 호출 수를 기록
+        print(f"  기상청·에어코리아 실제 호출 시도 수(재시도 포함): {CALLS['n']}")
+    sys.exit(rc)
