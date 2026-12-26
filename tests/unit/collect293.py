@@ -38,4 +38,20 @@ html = open(_os.path.join(root, "app", "index.html"), encoding="utf-8").read()
 blk = _re.search(r"const KR_HOLIDAY_NAMES = \{(.*?)\};", html, _re.S).group(1)
 appn = dict(_re.findall(r'"(\d{4}-\d\d-\d\d)": "([^"]+)"', blk))
 chk(appn == kh["names"] and f'KR_HOLIDAYS_UNTIL = "{kh["until"]}"' in html, f"앱 공휴일 목록 = tools/kr_holidays.json ({len(appn)}일)")
+# 293 v4(피트 v03): 공식 명칭이 모두 허용 목록에 있어야 함 + 수집 결과를 앱 pubHolidays 에 그대로 넣는 통합 시험
+offi = set(kh["names"].values())
+chk(offi <= c.PUB_EXACT, f"공식 명칭 전부 수집 허용 목록에 있음 (빠짐 {sorted(offi - c.PUB_EXACT)})")
+appx = set(_re.findall(r'"([^"]+)"', _re.search(r"const PUB_EXACT = new Set\(\[(.*?)\]\);", html, _re.S).group(1)))
+chk(appx == c.PUB_EXACT, f"앱 PUB_EXACT = 수집 PUB_EXACT (차이 {sorted(appx ^ c.PUB_EXACT)})")
+import subprocess
+rows[:] = [{"EVENT_NM": n, "AA_YMD": d, "SBTR_DD_SC_NM": "공휴일"} for n, d in [("신정", "20270101"), ("설날", "20270206"), ("설날", "20270207"), ("설 연휴", "20270208"), ("설날", "20270209"), ("겨울방학", "20270110")]]
+_, pub4 = c.school_events("x", "20270101", "20270301")
+js = "const fs=require('fs');const h=fs.readFileSync(process.argv[1],'utf8');const g=r=>h.match(r)[0];" \
+     "const code=[g(/const KR_HOLIDAY_NAMES = \\{[\\s\\S]*?\\};\\nconst KR_HOLIDAYS = new Set\\(Object\\.keys\\(KR_HOLIDAY_NAMES\\)\\);/),g(/const KR_HOLIDAYS_UNTIL = \"[^\"]+\";/),g(/const PUB_EXACT = new Set\\([\\s\\S]*?\\]\\);/),g(/function pubHolidays\\(\\) \\{[\\s\\S]*?\\n\\}/)].join('\\n');" \
+     "const DATA={public_holidays:JSON.parse(process.argv[2])};console.log(JSON.stringify(new Function('DATA',code+'\\nreturn pubHolidays();')(DATA).map(p=>p.date+' '+p.name).sort()))"
+try:
+    out = json.loads(subprocess.run(["node", "-e", js, _os.path.join(root, "app", "index.html"), json.dumps(pub4, ensure_ascii=False)], capture_output=True, text=True, timeout=30).stdout)
+except Exception as e:
+    out = ["node 실행 실패: " + type(e).__name__]
+chk(out == ["2027-01-01 1월1일", "2027-02-06 설날", "2027-02-07 설날", "2027-02-08 설날", "2027-02-09 대체공휴일"], f"수집 → 앱 통합: 5건 그대로 {out}")
 print("합계: 실패", len(fails)); sys.exit(1 if fails else 0)
