@@ -35,4 +35,6 @@ for d in [{"response": {"header": {"resultCode": "0000"}}}, {"response": {"heade
 src = open(ev.__file__, encoding="utf-8").read()
 chk('replace(TOUR_KEY, "***")' not in src and 'str(data)[:200]' not in src, "예전 '응답·오류 그대로 출력' 제거(관광공사)")
 chk('follow=False' in src.split("def tour_festivals")[1].split("def ")[0], "관광공사 호출은 follow=False")
+chk("KOPIS_API_HTTP" not in src and "http://kopis" not in src, "293: KOPIS 는 https 만(http 다시 시도 없음)")
+chk('print("  KOPIS 응답:", msg' not in src, "293: KOPIS 오류 문구 기록 안 함")
 s.shutdown(); print("합계: 실패", len(fails)); sys.exit(1 if fails else 0)

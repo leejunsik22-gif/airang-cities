@@ -326,7 +326,6 @@ def ggac_events(today):
 
 KOPIS_KEY = os.environ.get("KOPIS_KEY", "").strip()
 KOPIS_API = "https://www.kopis.or.kr/openApi/restful/pblprfr"  # https 우선 (키 보호)
-KOPIS_API_HTTP = "http://kopis.or.kr/openApi/restful/pblprfr"
 KOPIS_VIEW = "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id="
 TOUR_KEY = os.environ.get("TOUR_KEY", "").strip()
 TOUR_API = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
@@ -354,17 +353,14 @@ def kopis_events(today):
             if sub:
                 q["signgucodesub"] = sub
             try:
-                try:
-                    raw = get(KOPIS_API, q, tries=2, timeout=40)
-                except Exception:
-                    raw = get(KOPIS_API_HTTP, q, tries=1, timeout=40)
+                raw = get(KOPIS_API, q, tries=2, timeout=40, follow=False)   # 293: https 만(실패해도 http 로 다시 시도하지 않음 — 키 평문 전송 방지), 옮기기 안 따라감
                 root, items = xml_items(raw, "db")
             except Exception as e:
                 print("  KOPIS 실패:", _safe_err(e)); return []
             if page == 1 and not items:
-                msg = sp(root.findtext(".//returncode") or root.findtext(".//errmsg") or "")
-                if msg:
-                    print("  KOPIS 응답:", msg[:100])
+                rc = sp(root.findtext(".//returncode") or "")
+                if rc or root.findtext(".//errmsg"):
+                    print("  KOPIS 응답 결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음")   # 293: 오류 문구(errmsg)는 기록 안 함
             got += items
             if len(items) < 100:
                 break

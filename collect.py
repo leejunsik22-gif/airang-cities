@@ -16,6 +16,20 @@ SKIP_EVENTS = {"토요휴업일"}
 PUBLIC_HOLIDAYS = {"한글날", "개천절", "추석", "설날", "성탄절", "기독탄신일", "신정",
                    "삼일절", "어린이날", "부처님오신날", "석가탄신일", "현충일", "광복절",
                    "대체공휴일", "선거일"}
+# 293 v2(피트 지적): 관공서 공휴일은 '이름 전체가 정확히 같을 때'만(띄어쓰기 무시). '학생회 임원선거'·'어린이날 기념행사'·'추석맞이 행사'는 학교 일정으로 남김
+PUB_EXACT = {"신정", "설날", "설연휴", "설날연휴", "설날전날", "설날다음날", "추석", "추석연휴", "추석전날", "추석다음날", "삼일절", "3.1절", "3·1절",
+             "어린이날", "부처님오신날", "석가탄신일", "현충일", "광복절", "개천절", "한글날", "기독탄신일", "성탄절", "대체공휴일", "임시공휴일",
+             "제헌절", "노동절", "근로자의날", "1월1일", "새해첫날", "선거일", "지방선거일", "대통령선거일", "국회의원선거일", "전국동시지방선거일"}
+def is_pub_name(name):
+    return re.sub(r"\s+", "", name) in PUB_EXACT
+try:   # 293 v3(피트): 이름이 맞아도 날짜가 관공서 공휴일이 아니면 그 학교 일정으로 남김(목록 기간 안에서만)
+    _KH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "kr_holidays.json"), encoding="utf-8"))
+except Exception:
+    _KH = {"until": "0000-00-00", "names": {}}
+def is_pub_day(date, name):
+    if not is_pub_name(name):
+        return False
+    return date > _KH["until"] or date in _KH["names"]
 RENAMED = C.get("renamed", {})   # 이름이 바뀐 옛 동 이름 (city.py, 예: "옛이름": "새이름")
 HIGHLIGHT_WORDS = ["재량휴업", "방학", "개학", "졸업", "입학", "체험", "기념일", "운동회",
                    "한마당", "발표회", "축제", "상담", "공개수업"]
@@ -99,10 +113,12 @@ def school_events(code, start, end):
         ymd = r.get("AA_YMD", "")
         kind = (r.get("SBTR_DD_SC_NM") or "").strip()
         item = {"date": f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}", "name": name}
-        if kind == "공휴일" or name in PUBLIC_HOLIDAYS:
+        if is_pub_day(item["date"], name):
+            item["name"] = _KH["names"].get(item["date"], name)   # 293 v3: 목록 기간 안이면 그 날의 공식 명칭으로
             publics.append(item)          # 모든 학교 공통 공휴일은 따로 모음
             continue
-        item["holiday"] = kind == "휴업일"
+        # 293(12-26): '공휴일' 종류라도 이름이 방학·재량휴업 등이면 그 학교만의 쉬는 날(모든 학교 공통 공휴일로 넣지 않음)
+        item["holiday"] = kind in ("휴업일", "공휴일")
         events.append(item)
     return sorted(events, key=lambda e: e["date"]), publics
 
