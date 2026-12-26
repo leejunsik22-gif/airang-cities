@@ -66,6 +66,7 @@ def run_city(cityname, std_rows):
         def __exit__(self, *a): return False
         def read(self): return body
     L.urllib.request.urlopen = lambda *a, **k: R()
+    L._NO_REDIRECT = type("FakeOpener", (), {"open": staticmethod(lambda *a, **k: R())})()   # 292: 표준데이터 호출이 옮기기 차단 열기(_NO_REDIRECT)로 바뀌어 같은 가짜 응답을 여기에도 연결
     tmp = tempfile.mkdtemp(prefix="libs276_")
     cwd = os.getcwd(); os.chdir(tmp)
     try:

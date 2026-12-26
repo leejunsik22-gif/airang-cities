@@ -8,6 +8,7 @@
 import json
 import urllib.parse
 import urllib.request
+import urllib.error
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -142,6 +143,20 @@ def norm_lib(n):
     return re.sub(r"\W|구립|시립|군립|도립|인천광역시|서울특별시|경기도|교육청|" + re.escape(AREA[:-1]), "", n or "")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292(피트 보안 지적, 키 보호): 다른 주소로 옮기라는 응답을 따라가지 않음 — https 에서 http·다른 서버로 키가 넘어가는 일 차단"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_NO_REDIRECT = urllib.request.build_opener(_NoRedirect)
+
+
+def _safe_err(e):
+    """292: 기록에는 오류 종류·상태 번호만(주소·키 출력 안 함)"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    return type(e).__name__
+
+
 def std_libs(known):
     key = urllib.parse.unquote(os.environ.get("WEATHER_KEY", "").strip())
     if not key:
@@ -149,7 +164,7 @@ def std_libs(known):
     rows = []
     for page in range(1, 6):
         q = urllib.parse.urlencode({"serviceKey": key, "type": "json", "pageNo": page, "numOfRows": 1000, "ctprvnNm": SIDO["full"]})
-        with urllib.request.urlopen(urllib.request.Request("http://api.data.go.kr/openapi/tn_pubr_public_lbrry_api?" + q, headers={"User-Agent": "airang"}), timeout=90) as r:
+        with _NO_REDIRECT.open(urllib.request.Request("https://api.data.go.kr/openapi/tn_pubr_public_lbrry_api?" + q, headers={"User-Agent": "airang"}), timeout=90) as r:   # 292(키 보호): https 만, 다른 주소로 옮기기 안 따라감
             d = json.loads(r.read().decode("utf-8", "replace"))
         it = d["body"]["items"]
         it = it.get("item", []) if isinstance(it, dict) else it
@@ -234,7 +249,7 @@ def main():
         libs += extra
         print(f"  표준데이터로 더한 도서관 {len(extra)}곳")
     except Exception as e:
-        print("  표준데이터 건너뜀:", str(e)[:80])
+        print("  표준데이터 건너뜀:", _safe_err(e))   # 292: 오류 문구에 키·주소가 섞이지 않게
     if DROPPED:
         print(f"  주소 검사로 뺀 도서관 {len(DROPPED)}곳: " + ", ".join(f"{n}({why})" for _, n, _, why in DROPPED))
     libs = dedupe(carry_over(fix_addr(libs)))   # 276 v6(피트): 직전 자료를 합친 뒤 중복 제거를 다시
