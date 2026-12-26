@@ -1,0 +1,42 @@
+name: test293 (293 v4 실제 수집 재시험 — 시험 가지 전용, 운영 반영 없음)
+# 2026-12-26 대표 승인(피트 권고대로 — 293 재검수 1회, 조건: 5개 구 전체 자동 수집 재시험). main 에 합치지 않는다.
+on:
+  push:
+    branches: [fix-293]
+    paths: [".github/workflows/test293.yml", "tests/live/check293_live.py"]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { city: 대전동구, d: djdonggu }
+          - { city: 대전중구, d: djjunggu }
+          - { city: 대전서구, d: djseogu }
+          - { city: 유성, d: yuseong }
+          - { city: 대덕, d: daedeok }
+    env:
+      CITY: ${{ matrix.city }}
+      NEIS_KEY: ${{ secrets.NEIS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 학사일정 수집(collect.py 만 · 저장소에 올리지 않음)
+        run: |
+          set -o pipefail; mkdir -p output
+          timeout 1500 python -u collect.py 2>&1 | tail -5
+      - name: 점검 (수집 → 앱 · 운영 자료 비교)
+        run: python3 tests/live/check293_live.py output/latest.json data/${{ matrix.d }}/latest.json ${{ matrix.d }} | tee check-${{ matrix.d }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test293-${{ matrix.d }}
+          path: |
+            check-${{ matrix.d }}.txt
+            output/latest.json
