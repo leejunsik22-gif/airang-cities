@@ -290,8 +290,8 @@ def main():
 
     out = {"city": CITY, "date": ymd, "updated": now.strftime("%Y-%m-%d %H:%M"), "now": w,
            "base": f"{used_base[0][:4]}-{used_base[0][4:6]}-{used_base[0][6:]} {used_base[1][:2]}:{used_base[1][2:]}", "fallback": fallback}   # 기상청 발표 시각(대체 자료면 fallback=true) — 앱·관리자 표시용
-    if air.get("pm10") or air.get("pm25"):
-        out["air"] = {"pm10": air.get("pm10", air.get("pm25")), "pm25": air.get("pm25", "")}
+    if air.get("pm10") or air.get("pm25"):   # 292(피트 지적): 미세먼지·초미세먼지 등급을 서로 대신 넣지 않음 — 없는 쪽은 빈칸
+        out["air"] = {"pm10": air.get("pm10", ""), "pm25": air.get("pm25", "")}
     os.makedirs("output", exist_ok=True)
     with open("output/weather.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

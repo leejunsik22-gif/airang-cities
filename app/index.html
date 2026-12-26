@@ -1667,6 +1667,11 @@ function newEvCount() {
 async function loadWeather() { try { const r = await dataFetch("weather.json"); if (!r.ok) return; WEATHER = await r.json(); if (DATA) render(); } catch (e) {} }
 function markEvSeen() { if (EVENTS) store(KEY_SEEN_EV, JSON.stringify(evAll().map(e => e.id))); }
 function shortTitle(x) { x = x.replace(/^\[[^\]]*\]\s*/, "").replace(/\s*\(.*$/, "").replace(/[「」<>]/g, "").trim(); return x.length > 16 ? x.slice(0, 16) + "…" : x; }
+function wxIsToday(W) {   /* 292(피트 지적): 수집이 막혀 직전 판이 남아 있어도 '오늘 날씨'로 보이지 않게 — 날짜 필수, 한국 날짜(Asia/Seoul)로 비교 */
+  if (!W || typeof W.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(W.date)) return false;
+  const k = kstDay(new Date()); const t = `${k.getFullYear()}-${String(k.getMonth() + 1).padStart(2, "0")}-${String(k.getDate()).padStart(2, "0")}`;
+  return W.date === t;
+}
 const AIR_ON = false;   /* 277: 미세먼지 숨김 — 켜기 전 피트 재검수 */
 function wxBlock(w) {  // 오늘 아침 체크 — 날씨 크게 (실제 날씨 데이터)
   const air = AIR_ON ? WEATHER.air : null;   /* 277: 미세먼지는 에어코리아 원문 대조·PM10/PM2.5 구분 보완 뒤 연다(피트 12-25 조건부 합격) */
@@ -1676,7 +1681,7 @@ function wxBlock(w) {  // 오늘 아침 체크 — 날씨 크게 (실제 날씨 
       <div style="font-size:12px;color:var(--muted);margin-top:2px">최고 ${w.hi}° · 최저 ${w.lo}°${w.pop ? ` · 비 ${w.pop}%` : ""}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">기상청 예보${WEATHER.base ? " · " + esc(String(WEATHER.base).slice(11, 16)) + " 발표" : ""}</div></div></div>
     <div style="flex:1 1 48%;min-width:0;border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45">
       <div style="color:var(--city-ink);font-weight:700">${esc(weatherTip({ ...w, air }))}</div>
-      ${air ? `<div>미세먼지 <b>${esc(air.pm10)}</b>${air.pm25 ? ` · 초미세 <b>${esc(air.pm25)}</b>` : ""}</div>` : ""}</div></div>`;
+      ${air && (air.pm10 || air.pm25) ? `<div>${[air.pm10 ? `미세먼지 <b>${esc(air.pm10)}</b>` : "", air.pm25 ? `초미세 <b>${esc(air.pm25)}</b>` : ""].filter(Boolean).join(" · ")}</div>` : ""}</div></div>`;   /* 292: 없는 등급은 표시 안 함(서로 대신 넣지 않음) */
 }
 function weatherTip(w) {
   const t = [];
@@ -1693,7 +1698,7 @@ function homeToday(ks) {
   const row = (ic, label, body, act) => `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);${act ? "cursor:pointer" : ""}" ${act ? `onclick="${act}"` : ""}>
       <span style="flex:0 0 24px;font-size:17px;line-height:20px;text-align:center">${e3d(ic, 22)}</span>
       <div style="flex:1;min-width:0"><div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px">${label}</div><div style="font-size:13.5px;line-height:1.5">${body}</div></div>${act ? `<span style="color:var(--muted);font-size:13px;line-height:20px">›</span>` : ""}</div>`;
-  if (WEATHER && WEATHER.now && (!WEATHER.date || WEATHER.date === todayYmd())) {  // 어제 받은 날씨는 안 보여 줌
+  if (WEATHER && WEATHER.now && wxIsToday(WEATHER)) {  // 어제 받은 날씨는 안 보여 줌 — 292(피트): 날짜가 없거나 한국 날짜 오늘이 아니면 안 보임
     const w = WEATHER.now;
     rows.push(wxBlock(w));
   }
