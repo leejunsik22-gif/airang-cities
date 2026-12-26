@@ -16,6 +16,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -56,12 +57,28 @@ def kq():
     return KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """292(키 보호): 키를 붙인 공공데이터포털 호출은 다른 주소로 옮기라는 응답을 따라가지 않음"""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
+_NO_REDIRECT = urllib.request.build_opener(_NoRedirect)
+
+
+def _safe_err(e):
+    """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, RuntimeError) and str(e).startswith("[안전]"):
+        return str(e)
+    return type(e).__name__
+
+
 def get(url, params, tries=3):
     q = "ServiceKey=" + kq() + "&" + urllib.parse.urlencode(params)
     last = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:
+            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:   # 292: 옮기기 안 따라감
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
             last = e
@@ -75,7 +92,7 @@ def hira(params):
     while True:
         txt = get(HIRA, dict(params, pageNo=page, numOfRows=500, _type="json"))
         if txt.lstrip().startswith("<"):
-            raise RuntimeError("심평원 응답이 JSON 이 아님(활용신청 확인): " + re.sub(r"\s+", " ", txt)[:160])
+            raise RuntimeError("[안전] 심평원 응답이 JSON 이 아님(활용신청 확인)")   # 292: 응답 본문은 기록 안 함
         body = json.loads(txt).get("response", {}).get("body", {}) or {}
         items = (body.get("items") or {}).get("item") or []
         if isinstance(items, dict):
@@ -101,7 +118,7 @@ def nmc(url, params):
     while True:
         txt = get(url, dict(params, pageNo=page, numOfRows=500))
         if not txt.lstrip().startswith("<"):
-            raise RuntimeError("국립중앙의료원 응답이 XML 이 아님: " + txt[:160])
+            raise RuntimeError("[안전] 국립중앙의료원 응답이 XML 이 아님")   # 292: 응답 본문은 기록 안 함
         items = xml_items(txt)
         out += items
         m = re.search(r"<totalCount>(\d+)</totalCount>", txt)
@@ -197,7 +214,7 @@ def nmc_depts(items_by_id):
         try:
             ids = {it.get("hpid") for it in nmc(HOURS, {"Q0": SIDO, "Q1": SGG, "QD": code})} & set(items_by_id)
         except Exception as e:
-            print(f"  진료과 {dept}({code}) 실패:", e)
+            print(f"  진료과 {dept}({code}) 실패:", _safe_err(e))
             continue
         named = {i for i, r in items_by_id.items() if re.search(DEPT_NAME_HINT[dept], r["n"])}
         cover = len(ids & named) / len(named) if named else 1
@@ -246,7 +263,7 @@ def main():
         result["src"]["nmc"] = bool(clinics or hosps)
         print(f"  의원 {len(clinics)}곳, 병원 {len(hosps)}곳")
     except Exception as e:
-        print("  병·의원 찾기 실패:", e)
+        print("  병·의원 찾기 실패:", _safe_err(e))
 
     # 2) 응급실 — 응급의료기관 서비스(응급실 전화 포함)가 되면 그것, 아니면 병·의원 목록의 '응급실 운영' 표시
     rank = {"권역응급의료센터": 0, "지역응급의료센터": 1, "지역응급의료기관": 2}
@@ -258,7 +275,7 @@ def main():
             result["er"].append(r)
         result["src"]["er"] = "er"
     except Exception as e:
-        print("  응급의료기관 서비스 실패 → 병·의원 목록에서 응급실 운영 기관을 씀:", e)
+        print("  응급의료기관 서비스 실패 → 병·의원 목록에서 응급실 운영 기관을 씀:", _safe_err(e))
         for it in nmc_all:
             if str(it.get("dutyEryn", "")).strip() == "1":
                 r = nmc_row(it, (it.get("dutyEmclsName") or "").strip() or "응급실 운영")
@@ -288,7 +305,7 @@ def main():
         result["src"]["pharm"] = bool(result["pharm"])
         print(f"  약국 {len(result['pharm'])}곳 (전화 있는 곳 {sum(1 for r in result['pharm'] if r['t'])})")
     except Exception as e:
-        print("  약국 실패:", e)
+        print("  약국 실패:", _safe_err(e))
         try:
             result["pharm"] = json.load(open("output/hospitals.json", encoding="utf-8")).get("pharm", [])
             result["src"]["pharm"] = "prev" if result["pharm"] else False

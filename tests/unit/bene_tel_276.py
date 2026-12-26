@@ -113,6 +113,7 @@ check(any(x["scope"] == "nat" and x["tel"] == "129" for x in out["items"]), "mai
 # 6) 실제 HTTP 호출 수 상한: 진짜 get() 을 쓰고 urllib 의 urlopen 만 가짜로 바꿔 '서버로 나간 요청 수'를 센다
 import importlib, urllib.request as _ur  # noqa: E402
 B2 = importlib.reload(B); B2.time.sleep = lambda s: None; B2.KEY = "가짜"
+B2._NO_REDIRECT = type("UrlopenProxy", (), {"open": staticmethod(lambda req, timeout=None: _ur.urlopen(req, timeout=timeout))})()   # 292: get() 이 옮기기 차단 열기(_NO_REDIRECT)로 바뀌어, 아래 가짜 urlopen 이 그대로 쓰이도록 연결
 http = []
 class _R:
     def __init__(self, b): self.b = b
@@ -200,6 +201,7 @@ check(not any(x["id"] == "WLF00001230" for x in out2["items"]) and any(x["scope"
 # 목록 조회는 시간 초과·연결 끊김일 때만 최대 2번 더(전체 3번) 하고, 그래도 안 되면 지금처럼 실패한다.
 import socket, http.client as _hc  # noqa: E402
 B3 = importlib.reload(B); B3.KEY = "가짜"
+B3._NO_REDIRECT = type("UrlopenProxy", (), {"open": staticmethod(lambda req, timeout=None: _ur.urlopen(req, timeout=timeout))})()   # 292: 위와 같음
 waits = []; B3.time.sleep = lambda s: waits.append(s)
 def seq_open(errs, body=b"<r><totalCount>0</totalCount></r>"):
     """errs 를 차례로 던지고, 다 쓰면 body 를 돌려주는 가짜 urlopen. 요청 수는 http 에 쌓는다."""
