@@ -70,7 +70,15 @@ def _safe_err(e):
         return f"HTTP {e.code}"
     if isinstance(e, RuntimeError) and str(e).startswith("[안전]"):
         return str(e)
+    if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
+        return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
     return type(e).__name__
+
+
+class _SafeErr(RuntimeError):
+    """292(피트 v07): 밖으로 올리는 오류는 종류·상태 번호만 담음. 다시 시도 판단용 표시(retry)만 함께 들고 감"""
+    def __init__(self, e, retry=False):
+        super().__init__("[안전] " + _safe_err(e)); self.retry = retry
 
 
 def get(url, params, tries=3):
@@ -83,7 +91,7 @@ def get(url, params, tries=3):
         except Exception as e:
             last = e
             time.sleep(2 + i * 3)
-    raise last
+    raise _SafeErr(last) from None   # 292(피트 v07): 예외 문구에 응답 본문·키가 실려 나가지 않게(종류·상태 번호만)
 
 
 def hira(params):

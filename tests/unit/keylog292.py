@@ -18,4 +18,15 @@ import hospitals, benefits
 for m in (hospitals, benefits):
     for e in [urllib.error.HTTPError("https://x/?serviceKey=" + ENC, 403, FAKE, {}, None), urllib.error.URLError(FAKE), ValueError(ENC), RuntimeError("[안전] 고정 문구")]:
         t = m._safe_err(e); chk(FAKE[:5] not in t and ENC[:5] not in t, f"{m.__name__}: 오류 기록 '{t}' 에 키 없음")
+# 피트 v07 재현: 서버 오류 문구에 키가 실려 와도 get() 이 올리는 예외 문구에 키가 없음
+for m in (hospitals, benefits):
+    m.time.sleep = lambda s: None
+    def boom(req, timeout=None, _m=m): raise urllib.error.HTTPError(req.full_url, 403, "SERVICE KEY " + ENC + " " + FAKE, {}, None)
+    m._NO_REDIRECT = type("Boom", (), {"open": staticmethod(boom)})()
+    try:
+        m.get("https://apis.data.go.kr/x", {"a": 1}, tries=1) if m is benefits else m.get("https://apis.data.go.kr/x", {"a": 1}, tries=1)
+        msg = "예외 없음"
+    except Exception as e:
+        msg = str(e)
+    chk(FAKE[:5] not in msg and ENC[:5] not in msg and "serviceKey" not in msg.lower(), f"{m.__name__}.get 이 올린 예외 '{msg}' 에 키·주소 없음")
 print("합계: 실패", len(fails)); sys.exit(1 if fails else 0)

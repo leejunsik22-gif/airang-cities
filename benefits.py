@@ -48,6 +48,8 @@ LIST_WAIT = (3, 6)    # 다시 시도 전 기다리는 초(1번째·2번째 다�
 def transient(e):
     """다시 해 볼 만한 일시 오류인가: 시간 초과·연결 끊김·연결 거절·SSL 악수 시간 초과·서버 일시 오류(5xx).
     401·403(활용신청 전)과 그 밖의 4xx, 응답 해석 오류는 다시 해도 같으므로 False."""
+    if isinstance(e, _SafeErr):   # 292: get() 이 올린 안전 오류는 들고 온 표시로 판단
+        return e.retry
     if isinstance(e, urllib.error.HTTPError):
         return 500 <= e.code < 600
     if isinstance(e, urllib.error.URLError):
@@ -70,7 +72,15 @@ def _safe_err(e):
         return f"HTTP {e.code}"
     if isinstance(e, RuntimeError) and str(e).startswith("[안전]"):
         return str(e)
+    if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
+        return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
     return type(e).__name__
+
+
+class _SafeErr(RuntimeError):
+    """292(피트 v07): 밖으로 올리는 오류는 종류·상태 번호만 담음. 다시 시도 판단용 표시(retry)만 함께 들고 감"""
+    def __init__(self, e, retry=False):
+        super().__init__("[안전] " + _safe_err(e)); self.retry = retry
 
 
 def get(url, params, tries=LIST_TRIES):
@@ -83,7 +93,7 @@ def get(url, params, tries=LIST_TRIES):
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
             if not transient(e) or i + 1 >= tries:
-                raise          # 401·403 등은 바로, 일시 오류도 tries 번째면 그만
+                raise _SafeErr(e, transient(e)) from None   # 401·403 등은 바로, 일시 오류도 tries 번째면 그만 — 292(피트 v07): 예외 문구는 종류·상태 번호만
             wait = LIST_WAIT[min(i, len(LIST_WAIT) - 1)]
             print(f"    목록 조회 다시 시도 {i + 1}/{tries - 1} ({_safe_err(e)}) — {wait}초 뒤")
             time.sleep(wait)
