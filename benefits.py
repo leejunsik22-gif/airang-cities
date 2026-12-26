@@ -70,11 +70,15 @@ def _safe_err(e):
     """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
     if isinstance(e, urllib.error.HTTPError):
         return f"HTTP {e.code}"
-    if isinstance(e, RuntimeError) and str(e).startswith("[안전]"):
+    if isinstance(e, (_SafeErr, _Fixed)):   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
         return str(e)
     if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
         return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
     return type(e).__name__
+
+
+class _Fixed(RuntimeError):
+    """292 v12: 고정 문구만 담는 오류(응답 본문·키를 싣지 않음)"""
 
 
 class _SafeErr(RuntimeError):
@@ -117,7 +121,7 @@ def all_pages(url, params, tag="servList", rows=100):
     while True:
         txt = get(url, dict(params, pageNo=page, numOfRows=rows))
         if "SERVICE_KEY_IS_NOT_REGISTERED" in txt or "<resultCode>3" in txt:
-            raise RuntimeError("[안전] 활용신청 안 됨(응답이 목록이 아님)")   # 292: 응답 본문은 기록 안 함
+            raise _Fixed("[안전] 활용신청 안 됨(응답이 목록이 아님)")   # 292: 응답 본문은 기록 안 함
         its = items(txt, tag)
         out += its
         m = re.search(r"<totalCount>(\d+)</totalCount>", txt)

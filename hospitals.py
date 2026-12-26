@@ -68,11 +68,15 @@ def _safe_err(e):
     """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
     if isinstance(e, urllib.error.HTTPError):
         return f"HTTP {e.code}"
-    if isinstance(e, RuntimeError) and str(e).startswith("[안전]"):
+    if isinstance(e, (_SafeErr, _Fixed)):   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
         return str(e)
     if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
         return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
     return type(e).__name__
+
+
+class _Fixed(RuntimeError):
+    """292 v12: 고정 문구만 담는 오류(응답 본문·키를 싣지 않음)"""
 
 
 class _SafeErr(RuntimeError):
@@ -100,7 +104,7 @@ def hira(params):
     while True:
         txt = get(HIRA, dict(params, pageNo=page, numOfRows=500, _type="json"))
         if txt.lstrip().startswith("<"):
-            raise RuntimeError("[안전] 심평원 응답이 JSON 이 아님(활용신청 확인)")   # 292: 응답 본문은 기록 안 함
+            raise _Fixed("[안전] 심평원 응답이 JSON 이 아님(활용신청 확인)")   # 292: 응답 본문은 기록 안 함
         body = json.loads(txt).get("response", {}).get("body", {}) or {}
         items = (body.get("items") or {}).get("item") or []
         if isinstance(items, dict):
@@ -117,7 +121,8 @@ def xml_items(txt):
     root = ET.fromstring(txt)
     code = root.findtext(".//resultCode")
     if code not in (None, "00", "0000"):
-        raise RuntimeError("응답 코드 " + str(code) + " " + str(root.findtext(".//resultMsg")))
+        rc = str(code)
+        raise _Fixed("[안전] 응답 코드 " + (rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음"))   # 292 v12(피트 v08): 결과 문구(resultMsg)·이상한 코드는 싣지 않음
     return [{c.tag: (c.text or "").strip() for c in it} for it in root.iter("item")]
 
 
@@ -126,7 +131,7 @@ def nmc(url, params):
     while True:
         txt = get(url, dict(params, pageNo=page, numOfRows=500))
         if not txt.lstrip().startswith("<"):
-            raise RuntimeError("[안전] 국립중앙의료원 응답이 XML 이 아님")   # 292: 응답 본문은 기록 안 함
+            raise _Fixed("[안전] 국립중앙의료원 응답이 XML 이 아님")   # 292: 응답 본문은 기록 안 함
         items = xml_items(txt)
         out += items
         m = re.search(r"<totalCount>(\d+)</totalCount>", txt)

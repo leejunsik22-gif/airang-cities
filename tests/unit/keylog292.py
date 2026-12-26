@@ -29,4 +29,18 @@ for m in (hospitals, benefits):
     except Exception as e:
         msg = str(e)
     chk(FAKE[:5] not in msg and ENC[:5] not in msg and "serviceKey" not in msg.lower(), f"{m.__name__}.get 이 올린 예외 '{msg}' 에 키·주소 없음")
+# 292 v12(피트 v08 재현 2건)
+try:
+    hospitals.xml_items("<response><header><resultCode>30</resultCode><resultMsg>SERVICE KEY " + ENC + " " + FAKE + "</resultMsg></header></response>"); x = "예외 없음"
+except Exception as e:
+    x = hospitals._safe_err(e) + " | " + str(e)
+chk(FAKE[:5] not in x and ENC[:5] not in x and "30" in x, f"hospitals.xml_items 결과 오류: 결과 문구 안 싣고 코드만 → {x}")
+try:
+    hospitals.xml_items("<response><header><resultCode>" + ENC + "</resultCode></header></response>"); y = "예외 없음"
+except Exception as e:
+    y = str(e)
+chk(ENC[:5] not in y and "알 수 없음" in y, f"이상한 결과 코드는 고정 문구 → {y}")
+for m in (hospitals, benefits):
+    t = m._safe_err(RuntimeError("[안전] " + FAKE + ENC))
+    chk(FAKE[:5] not in t and ENC[:5] not in t, f"{m.__name__}: 바깥에서 만든 '[안전]…' 글은 믿지 않음 → {t}")
 print("합계: 실패", len(fails)); sys.exit(1 if fails else 0)
