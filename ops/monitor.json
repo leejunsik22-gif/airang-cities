@@ -1,7 +1,7 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2026-12-27 00:19",
- "checked_at_utc": "2026-12-26T15:19:27Z",
+ "checked_at": "2026-12-27 06:43",
+ "checked_at_utc": "2026-12-26T21:43:29Z",
  "ok": false,
  "summary": {
   "장애": 1,
@@ -20,7 +20,7 @@
    "detail": "2026-12-26T14:58:52Z — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)",
    "url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/51964705435",
    "since": "2026-12-27 00:19",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   },
   {
    "id": "reverify_pending:djseogu",
@@ -32,7 +32,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djseogu/_reverify.json",
    "since": "2026-12-25 18:10",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   },
   {
    "id": "hold:daedeok",
@@ -44,7 +44,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   },
   {
    "id": "hold:djdonggu",
@@ -56,7 +56,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-12-25 18:10",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   },
   {
    "id": "hold:djjunggu",
@@ -68,7 +68,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-12-25 18:10",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   },
   {
    "id": "hold:djseogu",
@@ -80,7 +80,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   },
   {
    "id": "hold:yuseong",
@@ -92,7 +92,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2026-12-27 00:19"
+   "last_seen": "2026-12-27 06:43"
   }
  ],
  "recovered": [
@@ -393,10 +393,10 @@
    "overdue": false
   },
   "cf-apps": {
-   "last_at": "2026-12-26T15:01:18Z",
+   "last_at": "2026-12-26T21:39:33Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/51965004996",
-   "last_success_at": "2026-12-26T15:01:18Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/52012539403",
+   "last_success_at": "2026-12-26T21:39:33Z",
    "overdue": false
   }
  },
@@ -404,8 +404,8 @@
   "default": "main",
   "app_branch": "main",
   "lag": false,
-  "default_head_at": "2026-12-26T15:01:14Z",
-  "app_head_at": "2026-12-26T15:01:14Z"
+  "default_head_at": "2026-12-26T15:19:33Z",
+  "app_head_at": "2026-12-26T15:19:33Z"
  },
  "customer_view": {
   "app_branch": "main",
