@@ -188,7 +188,7 @@ test("282 학교 안 둘러보기: 단추 누르기 전엔 그림을 받지 않�
   expect(req.filter((u) => /village28[2678]\/tour-/.test(u)), "홈에서 둘러보기 그림 요청 0").toEqual([]);
   await page.locator(".tour282").click();
   await expect(page).toHaveURL(/#tour$/);
-  await expect(page.locator(".tour282v .ai282")).toHaveText("AI로 만든 가상 이미지입니다. 실제 장소나 학교의 모습이 아닙니다.");
+  await expect(page.locator(".tour282v .ai282")).toHaveText("AI로 만든 가상 이미지 · 실제 장소 아님");
   const img = page.locator("#t282img");
   await expect(img).toHaveAttribute("src", /tour-front\.webp$/);
   await page.waitForFunction(() => { const i = document.getElementById("t282img"); return i && i.complete && i.naturalWidth > 0; });
