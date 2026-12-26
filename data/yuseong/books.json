@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 09:37:21",
+  "updated_at": "2026-12-26 09:31:07",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -11,12 +11,12 @@
           "title": "흔한남매",
           "author": "원작: 흔한남매, 유난희",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/36208/50/cover200/k712038303_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7046196",
-          "isbn": "9791173473968",
+          "cover": "https://image.aladin.co.kr/product/35371/5/cover200/k792035405_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6986836",
+          "isbn": "9791173114038",
           "loans": 9,
           "rank": 1,
-          "series": 7
+          "series": 5
         },
         {
           "title": "내일은 발명왕 :본격 대결 과학발명 만화",
@@ -41,6 +41,17 @@
           "series": 2
         },
         {
+          "title": "흔한남매 방방곡곡 한국사",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/38882/24/cover200/k102137303_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7241814",
+          "isbn": "9791175487468",
+          "loans": 8,
+          "rank": 4,
+          "series": 1
+        },
+        {
           "title": "소맥거핀 찰칵! 세계여행",
           "author": "원작: 샌드박스네트워크,소맥거핀",
           "publisher": "샌드박스네트워크",
@@ -48,7 +59,7 @@
           "link": "https://data4library.kr/bookV?seq=7255134",
           "isbn": "9791192504100",
           "loans": 8,
-          "rank": 4,
+          "rank": 5,
           "series": 1
         },
         {
@@ -59,7 +70,7 @@
           "link": "https://data4library.kr/bookV?seq=6397319",
           "isbn": "9788950993580",
           "loans": 7,
-          "rank": 5,
+          "rank": 6,
           "series": 1
         },
         {
@@ -70,7 +81,7 @@
           "link": "https://data4library.kr/bookV?seq=6456415",
           "isbn": "9791167390615",
           "loans": 7,
-          "rank": 6,
+          "rank": 7,
           "series": 1
         },
         {
@@ -81,7 +92,7 @@
           "link": "https://data4library.kr/bookV?seq=7218733",
           "isbn": "9791168091566",
           "loans": 7,
-          "rank": 7,
+          "rank": 8,
           "series": 1
         },
         {
@@ -92,7 +103,7 @@
           "link": "https://data4library.kr/bookV?seq=6812573",
           "isbn": "9791168416703",
           "loans": 7,
-          "rank": 8,
+          "rank": 9,
           "series": 1
         },
         {
@@ -103,7 +114,18 @@
           "link": "https://data4library.kr/bookV?seq=6890521",
           "isbn": "9791168418462",
           "loans": 7,
-          "rank": 9,
+          "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "물리박사 김상욱의 수상한 연구실 :어린이를 위한 세상의 모든 과학",
+          "author": "김하연, 정순규",
+          "publisher": "아울북(북이십일 아울북)",
+          "cover": "https://image.aladin.co.kr/product/38388/64/cover200/k032135562_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7205137",
+          "isbn": "9791171174836",
+          "loans": 7,
+          "rank": 11,
           "series": 1
         },
         {
@@ -114,18 +136,29 @@
           "link": "https://data4library.kr/bookV?seq=7031885",
           "isbn": "9791173571442",
           "loans": 7,
-          "rank": 10,
+          "rank": 12,
           "series": 1
         },
         {
-          "title": "흔한남매 방방곡곡 한국사",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/38882/24/cover200/k102137303_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7241814",
-          "isbn": "9791175487468",
+          "title": "Go go 카카오프렌즈 :자연탐사",
+          "author": "조주희, 이혜림",
+          "publisher": "아울북(북이십일 아울북)",
+          "cover": "https://image.aladin.co.kr/product/39065/96/cover200/k112137754_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7251837",
+          "isbn": "9791173575648",
           "loans": 7,
-          "rank": 11,
+          "rank": 13,
+          "series": 1
+        },
+        {
+          "title": "프로 야구 도감 :내 운명의 팀을 찾아라!",
+          "author": "익뚜 지음",
+          "publisher": "Who's Got My Tail(후즈갓마이테일)",
+          "cover": "https://image.aladin.co.kr/product/38853/6/cover200/k782137807_2.jpg",
+          "link": "https://data4library.kr/bookV?seq=7237949",
+          "isbn": "9791190007832",
+          "loans": 7,
+          "rank": 14,
           "series": 1
         },
         {
@@ -136,7 +169,7 @@
           "link": "https://data4library.kr/bookV?seq=6821942",
           "isbn": "9791192504322",
           "loans": 7,
-          "rank": 12,
+          "rank": 15,
           "series": 1
         },
         {
@@ -147,7 +180,7 @@
           "link": "https://data4library.kr/bookV?seq=7055376",
           "isbn": "9791192504568",
           "loans": 7,
-          "rank": 13,
+          "rank": 16,
           "series": 1
         },
         {
@@ -158,7 +191,18 @@
           "link": "https://data4library.kr/bookV?seq=7236313",
           "isbn": "9791193650332",
           "loans": 7,
-          "rank": 14,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "건방이의 건방진 수련기",
+          "author": "천효정 글, 강경수 그림",
+          "publisher": "비룡소",
+          "cover": "https://bookthumb-phinf.pstatic.net/cover/130/092/13009204.jpg?type=m1&udate=20180102",
+          "link": "https://data4library.kr/bookV?seq=3678466",
+          "isbn": "9788949195797",
+          "loans": 6,
+          "rank": 18,
           "series": 1
         },
         {
@@ -169,7 +213,7 @@
           "link": "https://data4library.kr/bookV?seq=6988651",
           "isbn": "9791142303814",
           "loans": 6,
-          "rank": 15,
+          "rank": 19,
           "series": 1
         },
         {
@@ -180,55 +224,11 @@
           "link": "https://data4library.kr/bookV?seq=7195761",
           "isbn": "9791155818893",
           "loans": 6,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "천재 의사 시건방 :슈퍼 초능력 판타지",
-          "author": "강효미, 유영근",
-          "publisher": "머스트비",
-          "cover": "https://image.aladin.co.kr/product/39145/24/cover200/k162138763_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7256739",
-          "isbn": "9791160342642",
-          "loans": 6,
-          "rank": 17,
-          "series": 1
-        },
-        {
-          "title": "고민을 들어줘 닥터 별냥 5",
-          "author": "이지음 (지은이), 문채빈 (그림)",
-          "publisher": "꿈터",
-          "cover": "https://image.aladin.co.kr/product/38874/68/cover200/k732137103_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7238422",
-          "isbn": "9791167391490",
-          "loans": 6,
-          "rank": 18,
-          "series": 1
-        },
-        {
-          "title": "(화학 영재를 위한 원소 지도) 주기율표",
-          "author": "존 판던, 옮김: 이진선",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/30175/18/cover/k992839799_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6563675",
-          "isbn": "9791168123908",
-          "loans": 6,
-          "rank": 19,
-          "series": 1
-        },
-        {
-          "title": "흔한남매 이상한 나라의 고전 읽기",
-          "author": "최재훈 글, 정주연 그림",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/31222/3/cover/k112831250_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6647602",
-          "isbn": "9791168415034",
-          "loans": 6,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2026-12-25 09:37:21"
+      "as_of": "2026-12-26 09:31:07"
     },
     {
       "key": "suwon",
