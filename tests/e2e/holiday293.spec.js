@@ -18,8 +18,8 @@ test("293 가짜 자료: 겨울방학(공휴일 종류)·설 연휴 변형 → �
   await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle");
   const r = await page.evaluate(() => {
     const keep = DATA.public_holidays;
-    DATA.public_holidays = [{ date: "2027-01-11", name: "겨울방학" }, { date: "2027-02-07", name: "설날연휴" }, { date: "2027-02-07", name: "설날" }, { date: "2027-02-07", name: "설 연휴" }, { date: "2027-02-09", name: "대체공휴일" }, { date: "2027-02-10", name: "겨울방학" }];
+    DATA.public_holidays = [{ date: "2027-01-11", name: "겨울방학" }, { date: "2027-02-07", name: "설날연휴" }, { date: "2027-02-07", name: "설날" }, { date: "2027-02-07", name: "설 연휴" }, { date: "2027-02-09", name: "대체공휴일" }, { date: "2027-02-10", name: "겨울방학" }, { date: "2027-05-05", name: "어린이날 기념행사" }, { date: "2027-07-17", name: "제헌절" }, { date: "2027-05-01", name: "노동절" }, { date: "2027-03-10", name: "학생회 임원선거" }];
     const p = pubHolidays().map(x => x.date + " " + x.name); DATA.public_holidays = keep; return p.sort();
   });
-  expect(r).toEqual(["2027-02-07 설날", "2027-02-09 대체공휴일"]);
+  expect(r).toEqual(["2027-02-07 설날", "2027-02-09 대체공휴일", "2027-05-01 노동절", "2027-07-17 제헌절"]);   /* 293 v2: 기념행사·임원선거 제외, 제헌절·노동절 포함 */
 });
