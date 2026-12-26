@@ -9,7 +9,7 @@
 {{/if}}
   "lang": "ko",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#EEF1F8",
   "theme_color": "#5161F7",
