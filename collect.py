@@ -16,6 +16,8 @@ SKIP_EVENTS = {"토요휴업일"}
 PUBLIC_HOLIDAYS = {"한글날", "개천절", "추석", "설날", "성탄절", "기독탄신일", "신정",
                    "삼일절", "어린이날", "부처님오신날", "석가탄신일", "현충일", "광복절",
                    "대체공휴일", "선거일"}
+PUB_NAME = re.compile(r"신정|설날|설\s*연휴|설연휴|추석|성탄|기독탄신|삼일절|3\.1절|어린이날|현충일|광복절|개천절|한글날|부처님|석가|대체\s*공휴일|선거|임시\s*공휴일")   # 293: 관공서 공휴일 이름
+NOT_PUB = re.compile(r"방학|재량|휴업|개교기념|체험")   # 293: 이 낱말이 있으면 공통 공휴일이 아님
 RENAMED = C.get("renamed", {})   # 이름이 바뀐 옛 동 이름 (city.py, 예: "옛이름": "새이름")
 HIGHLIGHT_WORDS = ["재량휴업", "방학", "개학", "졸업", "입학", "체험", "기념일", "운동회",
                    "한마당", "발표회", "축제", "상담", "공개수업"]
@@ -99,10 +101,12 @@ def school_events(code, start, end):
         ymd = r.get("AA_YMD", "")
         kind = (r.get("SBTR_DD_SC_NM") or "").strip()
         item = {"date": f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}", "name": name}
-        if kind == "공휴일" or name in PUBLIC_HOLIDAYS:
+        is_pub_name = name in PUBLIC_HOLIDAYS or bool(PUB_NAME.search(name))
+        if is_pub_name and not NOT_PUB.search(name):
             publics.append(item)          # 모든 학교 공통 공휴일은 따로 모음
             continue
-        item["holiday"] = kind == "휴업일"
+        # 293(12-26): '공휴일' 종류라도 이름이 방학·재량휴업 등이면 그 학교만의 쉬는 날(모든 학교 공통 공휴일로 넣지 않음)
+        item["holiday"] = kind in ("휴업일", "공휴일")
         events.append(item)
     return sorted(events, key=lambda e: e["date"]), publics
 

@@ -1018,6 +1018,17 @@ function group(events) {
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 function upcoming(list) { return list.filter(g => dday(g.end) >= 0); }
+function pubHolidays() {   /* 293(대표 지시 12-26): 학교가 '공휴일'로 적은 날 중 관공서 공휴일(KR_HOLIDAYS)만 '모든 학교 공통 공휴일'로 씀 — 한 학교가 겨울방학을 '공휴일' 종류로 적어 모든 학교에 방학이 공휴일로 보이던 문제. 같은 날 이름이 여러 개(설날·설 연휴·설날연휴)면 하나만 */
+  const byDate = {};
+  (DATA.public_holidays || []).forEach(p => {
+    if (!p || !p.date) return;
+    const ok = p.date <= KR_HOLIDAYS_UNTIL ? KR_HOLIDAYS.has(p.date) : /신정|설|추석|성탄|기독탄신|삼일|어린이|현충|광복|개천|한글|부처|석가|대체공휴|선거/.test(p.name || "");
+    if (!ok || /방학|재량|휴업|개교기념/.test(p.name || "")) return;
+    const cur = byDate[p.date], rank = n => (/연휴/.test(n) ? 1 : 0) * 100 + n.length;
+    if (!cur || rank(p.name) < rank(cur.name)) byDate[p.date] = { date: p.date, name: p.name };
+  });
+  return Object.values(byDate).map(p => ({ ...p, holiday: true, pub: true }));
+}
 
 // ---------- 지역(구 · 읍면동) ----------
 function region() { try { return JSON.parse(store(KEY_REGION) || "{}"); } catch (e) { return {}; } }
@@ -1190,7 +1201,7 @@ function kidEvents(filter) {
     const s = kidSchool(k); if (!s) return;
     upcoming(group(s.events || [])).forEach(g => rows.push({ ...g, kid: k, school: s.name }));
   });
-  upcoming(group((DATA.public_holidays || []).map(p => ({ ...p, holiday: true, pub: true })))).forEach(g => rows.push(g));
+  upcoming(group(pubHolidays())).forEach(g => rows.push(g));   /* 293 */
   const ks = kids();
   myEvents().forEach(e => {
     if (filter !== "all" && e.kid !== "all" && e.kid !== filter) return;
@@ -1200,7 +1211,7 @@ function kidEvents(filter) {
   return rows.sort((a, b) => a.date.localeCompare(b.date) || ((a.kid ? a.kid.color : -1) - (b.kid ? b.kid.color : -1)));
 }
 function schoolEvents(s) {
-  const pub = (DATA.public_holidays || []).map(p => ({ ...p, holiday: true, pub: true }));
+  const pub = pubHolidays();   /* 293 */
   return upcoming(group([...(s.events || []), ...pub]));
 }
 
