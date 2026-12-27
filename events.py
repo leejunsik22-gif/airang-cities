@@ -325,11 +325,15 @@ def ggac_events(today):
 
 
 KOPIS_KEY = os.environ.get("KOPIS_KEY", "").strip()
-KOPIS_API = "https://www.kopis.or.kr/openApi/restful/pblprfr"  # https 우선 (키 보호)
+KOPIS_API = "https://kopis.or.kr/openApi/restful/pblprfr"  # 300: www 주소는 이 주소로 넘김(301) — 293 이후 넘김을 안 따라가 실패했으므로 바로 이 주소로 부름(https 만)
 KOPIS_VIEW = "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id="
 TOUR_KEY = os.environ.get("TOUR_KEY", "").strip()
 TOUR_API = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
 TOUR_AREA = _SIDO.get("tour", 31)   # 관광공사 지역코드: city.py SIDOS["tour"] (없으면 경기 31)
+# 300: KorService2 는 areaCode 대신 법정동 코드(lDongRegnCd 시도 2자리·lDongSignguCd 시군구 3자리)를 쓴다(areaCode=3 은 0건).
+#      지역 설정에 sido.ldong 이 있으면 법정동 방식, 구 코드는 KOPIS 4자리(행정표준코드 앞4자리) 뒤 2자리+"0" — 대전 30110·30140·30170·30200·30230.
+TOUR_LDONG = str(_SIDO.get("ldong") or "")
+TOUR_SGG = (str(C.get("kopis") or "")[2:] + "0") if TOUR_LDONG and len(str(C.get("kopis") or "")) == 4 else ""
 
 
 def xml_items(raw, tag):
@@ -399,7 +403,9 @@ def tour_festivals(today):
     out, items = [], []
     for page in range(1, 6):
         url = (f"{TOUR_API}?serviceKey={key}&MobileOS=ETC&MobileApp=Airang&_type=json&arrange=A"
-               f"&eventStartDate={(today - timedelta(days=90)).strftime('%Y%m%d')}&areaCode={TOUR_AREA}&numOfRows=100&pageNo={page}")
+               f"&eventStartDate={(today - timedelta(days=90)).strftime('%Y%m%d')}"
+               + (f"&lDongRegnCd={TOUR_LDONG}" + (f"&lDongSignguCd={TOUR_SGG}" if TOUR_SGG else "") if TOUR_LDONG else f"&areaCode={TOUR_AREA}")
+               + f"&numOfRows=100&pageNo={page}")
         try:
             data = json.loads(get(url, tries=2, timeout=40, follow=False))   # 292: 키 붙인 호출은 옮기기 안 따라감
         except Exception as e:
@@ -415,7 +421,7 @@ def tour_festivals(today):
             break
     for it in items:
         addr = sp(it.get("addr1"))
-        if CN not in addr:
+        if (AREA not in addr) if TOUR_SGG else (CN not in addr):   # 300: 구 이름 전체로 확인('동구'의 '동' 한 글자는 거의 모든 주소에 들어감)
             continue
         s, e = str(it.get("eventstartdate") or ""), str(it.get("eventenddate") or "")
         if not s or (e or s) < t0 or s > t1:
