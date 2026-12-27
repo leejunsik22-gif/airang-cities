@@ -1,0 +1,3 @@
+# 297(2db4aa P-4): 공개해도 되는 업무 메일만 한 줄에 하나. 개인 메일은 넣지 않는다.
+# 효숲 보호책임자 연락처(개인정보처리방침에 공개된 효숲 전용 메일, app/index.html POLICY.contact)
+hyoforest.kr@gmail.com
