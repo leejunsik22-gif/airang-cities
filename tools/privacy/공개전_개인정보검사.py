@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""[클로드] 공개 저장소 올리기 전 개인정보·비밀값 검사 — 시험판 v04 (2db4aa, 운영 적용 전 3AI 검수 필요)
+"""[클로드] 공개 저장소 올리기 전 개인정보·비밀값 검사 — 효숲판 (2db4aa v04 + 297 v2: docs/ 전체 공개 금지)
+원본: 우편함 초안 2db4aa_공개전_개인정보검사_시험판_v04.py (SHA-256 앞 43550017751aa0e9) — 바꾼 곳은 FORBID 한 줄뿐
 v02 = 피트 v01 판정 '보완' P1~P4 반영:
   P1 git 명령이 하나라도 실패하면 '검사 실패'(종료 2) — 절대 통과로 끝나지 않음
   P2 마지막 결과만이 아니라 <기준>..HEAD 의 커밋 하나하나를 검사(중간에 넣었다 뺀 개인정보도 잡음)
@@ -39,7 +40,7 @@ MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 OKMAIL = re.compile(r"(^|[._+-])(noreply|no-reply)([._+-]|@)|@users\.noreply\.github\.com$|@(example\.(com|org|net)|test|invalid|localhost)$", re.I)
 SECRET = re.compile(r"AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|gh[ousr]_[A-Za-z0-9]{30,}|github_pat_\w{20,}|sk-[A-Za-z0-9_-]{30,}|AIza[0-9A-Za-z_-]{35}|xox[abp]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
 RRN = re.compile(r"\b\d{6}-[1-4]\d{6}\b")
-FORBID = re.compile(r"^(test-results/|tests/results/|tests/report/|docs/design_qa/)")
+FORBID = re.compile(r"^(test-results/|tests/results/|tests/report/|docs/)")   # 297 v2(피트 2db4aa v05 보완): 효숲 공개 저장소는 docs/ 전체가 공개 금지(내부 문서는 비공개 드라이브)
 DATA = re.compile(r"^(data|review|backup|staging|logs|ops)/")
 IMG = re.compile(r"\.(png|jpe?g|gif|webp|bmp|heic)$", re.I)
 ADMINIMG = re.compile(r"(admin|관리자|capture|캡처|screenshot|스크린샷)", re.I)
