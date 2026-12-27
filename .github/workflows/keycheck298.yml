@@ -25,7 +25,3 @@ jobs:
         env:
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
           KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
-        env:
-          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
-          TOUR_KEY: ${{ secrets.TOUR_KEY }}
-          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
