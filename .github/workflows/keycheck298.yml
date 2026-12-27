@@ -17,9 +17,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tools/neis299.py
-        env:
-          NEIS_KEY: ${{ secrets.NEIS_KEY }}
       - run: python3 -u tools/keycheck298c.py
         env:
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
@@ -29,7 +26,7 @@ jobs:
       - name: 300 행사 5개 구
         working-directory: f300
         run: |
-          for c in 유성; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 240 python3 -u events.py 2>&1 | grep -E "KOPIS|관광공사|출처 상태|저장|다시 시도" | head -16; python3 -c "import json;d=json.load(open('output/events.json'));ev=d.get('events',d) if isinstance(d,dict) else d;print('  저장',len(ev),[(e.get('src'),e.get('title')[:20],e.get('place')[:15]) for e in ev if e.get('src') in ('kopis','tour')][:6])" 2>&1 | tail -1; done
+          for c in 대전서구 유성; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 240 python3 -u events.py 2>&1 | grep -E "KOPIS|관광공사|출처 상태|저장|다시 시도" | head -16; python3 -c "import json;d=json.load(open('output/events.json'));[print('  행사 |',e.get('src'),'|',e.get('start'),'~',e.get('end'),'|',e.get('title'),'|',e.get('place')) for e in d['city']]" 2>&1 | tail -20; done
         env:
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
           KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
