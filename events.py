@@ -759,11 +759,16 @@ def main():
     if _SIDO.get("events_tour") is False:   # 303(피트 c570ec): 관광공사 축제는 따로 검증할 때까지 이 지역에서는 수집 안 함(KOPIS 공연 먼저 공개)
         srcs = [x for x in srcs if x[0] != "관광공사"]
         print("  관광공사 축제: 이 지역 설정(events_tour=false)으로 건너뜀")
+    SKEY = {"KOPIS": "kopis", "관광공사": "tour"}
     for name, fn in srcs:
         try:
             city += [e for e in fn(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
+            if name in SKEY and SKEY[name] not in SRC_STATUS:   # 303 v04(피트): 상태를 남기지 않고 끝나면 '실패'로 봄(정상 0건으로 공개 안 함)
+                SRC_STATUS[SKEY[name]] = "실패"
         except Exception as e:
             print(f"{name} 실패:", _safe_err(e))
+            if name in SKEY:   # 303 v04(피트): 예기치 않은 오류도 '실패'로 기록
+                SRC_STATUS[SKEY[name]] = "실패"
     try:
         city += [e for e in culture_events(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
     except Exception as e:

@@ -1,7 +1,8 @@
 // 303: 행사 화면 — 최근 수집 실패로 비어 있으면 '행사 없음'과 다른 안내, 정상 0건은 기존 '행사 없음', 공연 목록 표시
 const { test, expect } = require("@playwright/test");
 test.use({ serviceWorkers: "block" });   // 서비스 워커가 자료 요청을 가로채면 가상 자료(page.route)가 안 먹음(bene276 과 같은 처리)
-const ev = (city, st) => JSON.stringify({ updated_at: "2026-12-27 19:40:00", source: "공연예술통합전산망", city, lib: [], src_status: st, src_updated: {} });
+const kst = (ms) => new Date(ms + 9 * 3600000).toISOString().slice(0, 19).replace("T", " ");   // 한국 시각 문자열
+const ev = (city, st, at) => JSON.stringify({ updated_at: at || kst(Date.now() - 3600000), source: "공연예술통합전산망", city, lib: [], src_status: st, src_updated: {} });
 const one = [{ id: "KPF305907", title: "오즈의 마법사 [대전]", start: "2027-01-02", end: "2027-01-02", place: "대전 서구 관저문예회관", time: "", grade: "아동공연", price: "", free: false, kind: "뮤지컬", src: "kopis", link: "https://www.kopis.or.kr/", img: "" }];
 async function open(page, body) {
   await page.route(/goatcounter\.com|gc\.zgo\.at|raw\.githubusercontent\.com/, (r) => r.abort());
@@ -15,4 +16,5 @@ test.describe("303 행사 화면", () => {
   test("공연 1건 표시", async ({ page }) => { await open(page, ev(one, { kopis: "정상 1건" })); await expect(page.locator("#view")).toContainText("오즈의 마법사", { timeout: 15000 }); });
   test("정상 0건 → '행사가 아직 없어요'", async ({ page }) => { await open(page, ev([], { kopis: "정상 0건" })); await expect(page.locator("#view")).toContainText("가족 행사가 아직 없어요", { timeout: 15000 }); });
   test("수집 실패로 비어 있음 → '불러오지 못했어요'", async ({ page }) => { await open(page, ev([], { kopis: "실패" })); await expect(page.locator("#view")).toContainText("불러오지 못했어요", { timeout: 15000 }); await expect(page.locator("#view")).not.toContainText("가족 행사가 아직 없어요", { timeout: 15000 }); });
+  test("303 v04 정상 0건이지만 자료가 3일 전 것(지난 공개본 유지) → '불러오지 못했어요'", async ({ page }) => { await open(page, ev([], { kopis: "정상 0건" }, kst(Date.now() - 3 * 86400000))); await expect(page.locator("#view")).toContainText("불러오지 못했어요", { timeout: 15000 }); });
 });

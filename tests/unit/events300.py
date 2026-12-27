@@ -163,6 +163,15 @@ chk(res4["updated_at"] == "2026-12-20 05:00:00" and res4["src_status"] == {"kopi
 ids4 = [x["id"] for x in res4["city"]]
 chk("Told" not in ids4 and "Kold" in ids4, "303 v03 관광공사 끈 지역 → 지난 관광공사 자료 뺌 · KOPIS 실패라 지난 공연 유지")
 e.KOPIS_KEY = K0
+# 303 v04: 예기치 않은 오류 · 상태 안 남김 → '실패'
+def kboom(today): raise ValueError("뜻밖의 오류")
+e.kopis_events = kboom; e.SRC_STATUS.clear()
+os.chdir(d); json.dump(old2, open("output/events.json", "w")); e.main(); r5 = json.load(open("output/events.json")); os.chdir(cwd)
+chk(r5["src_status"].get("kopis") == "실패" and r5["updated_at"] == "2026-12-20 05:00:00", "303 v04 KOPIS 뜻밖의 오류 → '실패'·갱신 시각 유지")
+e.kopis_events = lambda today: []; e.SRC_STATUS.clear()
+os.chdir(d); json.dump(old2, open("output/events.json", "w")); e.main(); r6 = json.load(open("output/events.json")); os.chdir(cwd)
+chk(r6["src_status"].get("kopis") == "실패" and r6["updated_at"] == "2026-12-20 05:00:00", "303 v04 KOPIS 상태 안 남기고 끝남 → '실패'·갱신 시각 유지")
+e.kopis_events = KOPIS_REAL
 # 303: '술' 오탐 고침
 for w, want in (("어린이 마술쇼", False), ("미술 체험", False), ("예술의전당 가족 음악회", False), ("과학기술 체험", False), ("가족 맥주 축제", True), ("전통주 술 시음회", True)):
     chk(bool(e.NOT_KID.search(w)) == want, f"303 NOT_KID '{w}' → {'제외' if want else '남김'}")
