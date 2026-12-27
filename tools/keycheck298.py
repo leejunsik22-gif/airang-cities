@@ -29,3 +29,8 @@ call("지자체 복지", "https://apis.data.go.kr/B554287/LocalGovernmentWelfare
 call("관광공사 행사(TOUR_KEY 또는 WEATHER_KEY)", "https://apis.data.go.kr/B551011/KorService2/searchFestival2", {"MobileOS": "ETC", "MobileApp": "hyoforest", "_type": "json", "numOfRows": 1, "pageNo": 1, "eventStartDate": today, "lDongRegnCd": "30"}, T or W)
 call("관광공사 행사(WEATHER_KEY 로)", "https://apis.data.go.kr/B551011/KorService2/searchFestival2", {"MobileOS": "ETC", "MobileApp": "hyoforest", "_type": "json", "numOfRows": 1, "pageNo": 1, "eventStartDate": today, "lDongRegnCd": "30"}, W)
 call("기상청 단기예보(TOUR_KEY 로)", "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst", {"pageNo": 1, "numOfRows": 1, "dataType": "JSON", "base_date": today, "base_time": "0500", "nx": 67, "ny": 100}, T)
+call("에어코리아(TOUR_KEY 로)", "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty", {"sidoName": "대전", "returnType": "json", "numOfRows": 1, "pageNo": 1, "ver": "1.0"}, T)
+call("약국(TOUR_KEY 로)", "https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/getParmacyListInfoInqire", {"Q0": "대전광역시", "pageNo": 1, "numOfRows": 1}, T)
+import hashlib
+_n = lambda k: urllib.parse.unquote(k.strip())
+print("길이 W", len(_n(W)), "· T", len(_n(T)), "· 지문 앞 4자 같음" if hashlib.sha256(_n(W).encode()).hexdigest()[:4] == hashlib.sha256(_n(T).encode()).hexdigest()[:4] else "· 지문 다름")
