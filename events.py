@@ -366,6 +366,8 @@ def kopis_events(today):
                 root, items = xml_items(raw, "db")
             except Exception as e:
                 print("  KOPIS 실패:", _safe_err(e)); SRC_STATUS["kopis"] = "실패"; return []
+            if root.tag != "dbs":   # v05(피트 v04): HTML 오류 화면 등 KOPIS 목록 형식(<dbs>)이 아니면 '실패'
+                print("  KOPIS 응답 형식이 예상과 다름"); SRC_STATUS["kopis"] = "실패"; return []
             rc = sp(root.findtext(".//returncode") or "")
             if not items and (rc or root.findtext(".//errmsg")):
                 print("  KOPIS 응답 결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음")   # 293: 오류 문구(errmsg)는 기록 안 함
@@ -454,6 +456,12 @@ def tour_festivals(today):
         if _safe_code(data) not in ("0000", "00"):   # 300 v03(피트 ③): 결과 코드가 정상이 아니면(오류·키 문제·형식 다름) '실패'
             SRC_STATUS["tour"] = "실패"; return []
         items += got
+        try:
+            total = int(str(body.get("totalCount", len(items)) or 0))
+        except ValueError:
+            total = -1
+        if total < 0 or (len(got) < 100 and len(items) < min(total, 500)):   # v05(피트 v04): 전체 건수보다 받은 자료가 적으면(빈 자료 등) '실패'
+            print("  관광공사 전체 건수와 받은 자료 수가 다름"); SRC_STATUS["tour"] = "실패"; return []
         if len(got) < 100:
             break
     for it in items:

@@ -92,6 +92,15 @@ for bad, nm in ((json.dumps({"response": {"header": {"resultCode": "0000"}}}), "
     chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", f"v04③ 관광공사 구조 오류({nm}) → '실패'")
 e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": 0}}}); e.SRC_STATUS.clear()
 chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "정상 0건", "관광공사 정상 빈 응답(items '') → '정상 0건'")
+# v05(피트 v04): KOPIS HTML 오류 화면 · 관광공사 전체 건수와 받은 자료 수 불일치 → '실패'
+HTML = "<html><head><title>오류</title></head><body><p>서비스 점검 중</p></body></html>"
+e.get = lambda url, q=None, **k: HTML; e.SRC_STATUS.clear()
+chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "v05 KOPIS HTML 오류 화면 → '실패'")
+e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": 1}}}); e.SRC_STATUS.clear()
+chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", "v05 관광공사 전체 1건인데 자료 비어 있음 → '실패'")
+e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": "x"}}}); e.SRC_STATUS.clear()
+chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", "v05 관광공사 전체 건수가 숫자 아님 → '실패'")
+KOPIS_REAL, TOUR_REAL = e.kopis_events, e.tour_festivals
 # v03 ④: 정상 0건이면 지난 자료 비움, 실패면 지난 자료와 지난 시각 유지
 import tempfile
 d = tempfile.mkdtemp(); cwd = os.getcwd(); os.chdir(d); os.makedirs("output")
@@ -110,5 +119,14 @@ chk("Kold" not in ids, "v03④ KOPIS 정상 0건 → 지난 공연 비움")
 chk("Told" in ids and res["src_updated"]["tour"] == "2026-12-01 05:00:00", "v03④ 관광공사 실패 → 지난 축제·지난 갱신 시각 유지")
 chk(res["src_updated"]["kopis"] != "2026-12-01 05:00:00" and res["src_status"] == {"kopis": "정상 0건", "tour": "실패"}, "v03④ 정상 출처만 갱신 시각 새로")
 chk(e.TOUR_LDONG == "30" and e.TOUR_SGG == "110" and "kopis.or.kr/" in e.KOPIS_API and "www." not in e.KOPIS_API, "대전 동구 코드 30·110, KOPIS 주소")
+# v05: 위 두 경우를 실제 함수로 main 에서 돌려도 지난 자료·지난 시각 유지
+os.chdir(d); json.dump(old, open("output/events.json", "w"))
+def fake_v05(url, q=None, **k):
+    return HTML if "kopis" in url else json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": 1}}})
+e.kopis_events, e.tour_festivals = KOPIS_REAL, TOUR_REAL; e.get = fake_v05; e.SRC_STATUS.clear()
+e.main(); res = json.load(open("output/events.json")); os.chdir(cwd)
+ids = [x["id"] for x in res["city"]]
+chk("Kold" in ids and "Told" in ids, "v05 main: KOPIS HTML·관광공사 건수 불일치 → 지난 공연·축제 2건 유지")
+chk(res["src_updated"] == old["src_updated"] and res["src_status"] == {"kopis": "실패", "tour": "실패"}, "v05 main: 두 출처 '실패' · 갱신 시각 그대로")
 print("합계: 실패", len(fails))
 sys.exit(1 if fails else 0)
