@@ -150,6 +150,19 @@ def k1(today): e.SRC_STATUS["kopis"] = "정상 0건"; return []
 e.kopis_events = k1; e.SRC_STATUS.clear()
 os.chdir(d); json.dump(old2, open("output/events.json", "w")); e.main(); res3 = json.load(open("output/events.json")); os.chdir(cwd)
 chk(called == [] and "tour" not in res3["src_status"] and res3["updated_at"] != "2026-12-20 05:00:00", "303 events_tour=false → 관광공사 안 부름 · KOPIS 정상이면 시각 새로")
+# 303 v03: 키가 없으면 '실패'
+K0, T0 = e.KOPIS_KEY, e.TOUR_KEY
+e.KOPIS_KEY = ""; e.SRC_STATUS.clear(); chk(KOPIS_REAL(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "303 v03 KOPIS 키 없음 → '실패'")
+e.TOUR_KEY = ""; e.SRC_STATUS.clear(); chk(TOUR_REAL(T) == [] and e.SRC_STATUS.get("tour") == "실패", "303 v03 관광공사 키 없음 → '실패'")
+e.KOPIS_KEY, e.TOUR_KEY = K0, T0
+# 303 v03: 키 없음 → main 에서 갱신 시각 유지
+e.kopis_events = KOPIS_REAL; e.KOPIS_KEY = ""; e.SRC_STATUS.clear()
+os.chdir(d); json.dump(old2, open("output/events.json", "w")); e.main(); res4 = json.load(open("output/events.json")); os.chdir(cwd)
+chk(res4["updated_at"] == "2026-12-20 05:00:00" and res4["src_status"] == {"kopis": "실패"}, "303 v03 KOPIS 키 없음 → 갱신 시각 유지·상태 '실패'")
+# 303 v03: events_tour=false 면 지난 관광공사 자료(Told)를 다시 싣지 않음, 지난 KOPIS(Kold)는 실패라 유지
+ids4 = [x["id"] for x in res4["city"]]
+chk("Told" not in ids4 and "Kold" in ids4, "303 v03 관광공사 끈 지역 → 지난 관광공사 자료 뺌 · KOPIS 실패라 지난 공연 유지")
+e.KOPIS_KEY = K0
 # 303: '술' 오탐 고침
 for w, want in (("어린이 마술쇼", False), ("미술 체험", False), ("예술의전당 가족 음악회", False), ("과학기술 체험", False), ("가족 맥주 축제", True), ("전통주 술 시음회", True)):
     chk(bool(e.NOT_KID.search(w)) == want, f"303 NOT_KID '{w}' → {'제외' if want else '남김'}")

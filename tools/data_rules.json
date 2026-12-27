@@ -201,6 +201,8 @@
       ],
       "list": "city",
       "min_count": 0,
+      "item_required": ["id", "title", "start", "end", "place", "src", "link"],
+      "item_allowed": {"src": ["kopis"]},
       "updated_key": "updated_at",
       "max_age_days": 3,
       "valid_days": 7,

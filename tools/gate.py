@@ -176,6 +176,19 @@ def check(path, rule, prev_path, today, city_key=None, fn=None):
         rb, nb = baseline_check(obj, rule, bl, n, prev_path, path, today); reasons += rb; check.notes = nb
     elif mn is not None and (n is None or n < mn):
         reasons.append(f"건수 부족: {n} < {mn}")
+    ir, ia = rule.get("item_required"), rule.get("item_allowed")   # 303(피트 c570ec): 목록 한 건씩 형식·허용값 검사(선택 규칙)
+    if (ir or ia) and rule.get("list"):
+        items = obj.get(rule["list"]) if isinstance(obj, dict) else None
+        if not isinstance(items, list):
+            reasons.append(f"목록 형식 오류: {rule['list']}")
+        else:
+            bad = [i for i, it in enumerate(items) if not isinstance(it, dict) or any(not isinstance(it.get(k), str) or not it.get(k).strip() for k in (ir or []))]
+            if bad:
+                reasons.append(f"항목 형식 오류 {len(bad)}건(필수 {','.join(ir or [])})")
+            for k, allowed in (ia or {}).items():
+                no = [it.get(k) for it in items if isinstance(it, dict) and it.get(k) not in allowed]
+                if no:
+                    reasons.append(f"허용 안 된 {k} {len(no)}건: {sorted(set(map(str, no)))[:3]}")
     uk = rule.get("updated_key")
     if uk:
         d = parse_dt(obj.get(uk, ""))

@@ -350,6 +350,7 @@ def kopis_events(today):
     """KOPIS 공연예술통합전산망: 경기도 아동공연(kidstate=Y) 중 성남 공연장"""
     if not KOPIS_KEY:
         print("  KOPIS_KEY 없음: 공연예술통합전산망 건너뜀")
+        SRC_STATUS["kopis"] = "실패"   # 303 v03(피트): 키가 없어 못 받은 것도 '실패'(정상 0건 아님, 갱신 시각 새로 안 씀)
         return []
     t0, t1 = today.strftime("%Y%m%d"), (today + timedelta(days=HORIZON)).strftime("%Y%m%d")
     rows, out, seen, by_code = [], [], set(), False
@@ -431,6 +432,7 @@ def tour_festivals(today):
     """한국관광공사 국문 관광정보: 성남에서 열리는 축제·행사"""
     if not TOUR_KEY:
         print("  TOUR_KEY 없음: 관광공사 축제 건너뜀")
+        SRC_STATUS["tour"] = "실패"   # 303 v03
         return []
     t0, t1 = today.strftime("%Y%m%d"), (today + timedelta(days=HORIZON)).strftime("%Y%m%d")
     key = TOUR_KEY if "%" in TOUR_KEY else urllib.parse.quote(TOUR_KEY, safe="")
@@ -785,6 +787,8 @@ def main():
     got = {e.get("src") for e in city}
     for e in old.get("city") or []:
         src = e.get("src")
+        if src == "tour" and _SIDO.get("events_tour") is False:   # 303 v03(피트): 관광공사를 끈 지역은 지난 관광공사 자료도 다시 싣지 않음
+            continue
         keep = (SRC_STATUS.get(src) == "실패") if src in SRC_STATUS else (src not in got)
         if keep and e.get("end", "") >= today.isoformat() and all(norm(e["title"]) != norm(c["title"]) for c in city):
             city.append(e)
