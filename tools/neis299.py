@@ -14,4 +14,6 @@ for n in L:
     if not rows: print(n, "| 나이스에 없음", flush=True)
     for r in rows:
         print(" | ".join([r.get("SCHUL_NM",""), r.get("LCTN_SC_NM",""), "구분=" + (r.get("HS_SC_NM") or "-"), "계열=" + (r.get("SPCLY_PURPS_HS_ORD_NM") or "-"), r.get("FOND_SC_NM",""), "학교종류=" + (r.get("SCHUL_KND_SC_NM") or "")]), flush=True)
+        if n.startswith("대전"):
+            print("   표시항목 | 주소=" + " ".join(((r.get("ORG_RDNMA") or "") + " " + (r.get("ORG_RDNDA") or "")).split()) + " | 전화=" + (r.get("ORG_TELNO") or "") + " | 홈페이지=" + (r.get("HMPG_ADRES") or "").strip() + " | 남녀=" + (r.get("COEDU_SC_NM") or "") + " | 주야=" + (r.get("ENE_BFE_SEHF_SC_NM") or ""), flush=True)
     time.sleep(0.3)
