@@ -34,6 +34,20 @@ REGIONAL = {("서울", n) for n in ["경희고", "배재고", "보인고", "선�
     ("부산", "해운대고"), ("부산", "부일고"), ("부산", "부일외국어고"), ("대구", "계성고"), ("대전", "대전대성고"),
     ("대전", "대전대신고"), ("인천", "인천포스코고"), ("경기", "안산동산고"), ("충남", "충남삼성고")}
 SHORT = {"용인한국외국어대학교부설고등학교": "외대부고"}
+NAME_ONLY = []   # 이름만 비슷해 뺀 학교(실행 때 채움)
+# 299(2026-12-27, 공식 자료 대조): 이름에 '과학고·외국어고·국제고'가 들어가지만 그 유형의 특목고가 아닌 학교 — 목록에서 뺀다.
+#   근거: 과학고 20교(2026학년도 입학요강) · 외고 28교·국제고 8교·자사고 32교(교육부 2026-03-01 기준, 언론 보도 인용) 수와 대조 + 학교별 확인
+NOT_ELITE = {
+    "공군항공과학고등학교": "공군 부사관 양성 학교(과학고 아님)",
+    "울산스포츠과학고등학교": "체육 계열 학교(과학고 아님)",
+    "전남생명과학고등학교": "농업 계열 학교(과학고 아님)",
+    "강원외국어고등학교": "농촌형 자율학교 — 일반고(외고 아님)",
+    "진주외국어고등학교": "일반 인문계고가 외고 이름 사용(경남교육청, 2014)",
+    "국제고등학교": "광주 사립 일반고 이름(국제고 8교에 없음)",
+    "전남미래국제고등학교": "2026 개교 이주배경·유학생 학교(국제고 8교에 없음)",
+}
+# 공식 수(대조용) — 다르면 경고만 하고 저장은 함(새 지정·전환을 사람이 확인)
+EXPECT = {"영재학교": 8, "과학고": 20, "자사고(전국)": 10, "외고": 28, "국제고": 8, "자사고(광역)": 22}
 
 
 def page(office, idx):
@@ -66,7 +80,7 @@ def kind_of(r, sido=""):
     short = name.replace("고등학교", "고")
     hs = r.get("HS_SC_NM") or ""
     line = r.get("SPCLY_PURPS_HS_ORD_NM") or ""
-    if "학력인정" in name or hs == "특성화고":
+    if "학력인정" in name or hs == "특성화고" or name in NOT_ELITE:
         return ""
     if name in GIFTED:
         return "영재학교"
@@ -74,13 +88,24 @@ def kind_of(r, sido=""):
         return "자사고(전국)"
     if (sido, short) in REGIONAL:
         return "자사고(광역)"
-    if name.endswith("외국어고등학교") or (hs == "특목고" and "외국어" in line):
+    # 300 보완(피트 c4c0de v01): 이름만으로는 고르지 않는다 — 나이스 고등학교 구분이 '특목고'일 때만.
+    #   계열(SPCLY_PURPS_HS_ORD_NM)은 대전외고·대전동신과학고처럼 비어 있는 학교가 있어(12-27 실제 실행) 계열 또는 이름으로 종류를 정함.
+    #   예) 일반고·특성화고가 '○○외국어고/과학고등학교' 이름을 써도 넣지 않음(NAME_ONLY 로 따로 모아 출력)
+    if hs != "특목고":
+        return ""
+    if "외국어" in line or (not line and name.endswith("외국어고등학교")):
         return "외고"
-    if name.endswith("국제고등학교") or (hs == "특목고" and "국제" in line):
+    if "국제" in line or (not line and name.endswith("국제고등학교")):
         return "국제고"
-    if name.endswith("과학고등학교") or (hs == "특목고" and "과학" in line):
+    if "과학" in line or (not line and name.endswith("과학고등학교")):
         return "과학고"
     return ""
+
+
+def name_only(r):
+    """이름은 외고·국제고·과학고처럼 보이지만 나이스 구분이 맞지 않아 뺀 학교(사람 확인용)"""
+    name = r.get("SCHUL_NM") or ""
+    return bool(name.endswith(("외국어고등학교", "국제고등학교", "과학고등학교"))) and not kind_of(r) and name not in NOT_ELITE and "학력인정" not in name
 
 
 def main():
@@ -96,6 +121,8 @@ def main():
                 if r.get("HS_SC_NM"):
                     seen_kinds[(r.get("HS_SC_NM"), r.get("SPCLY_PURPS_HS_ORD_NM") or "")] = seen_kinds.get((r.get("HS_SC_NM"), r.get("SPCLY_PURPS_HS_ORD_NM") or ""), 0) + 1
                 if not k:
+                    if name_only(r):
+                        NAME_ONLY.append((sido, r.get("SCHUL_NM"), r.get("HS_SC_NM") or "", r.get("SPCLY_PURPS_HS_ORD_NM") or ""))
                     continue
                 name = r.get("SCHUL_NM") or ""
                 out.append({
@@ -124,6 +151,13 @@ def main():
     order = ["영재학교", "과학고", "자사고(전국)", "외고", "국제고", "자사고(광역)"]
     out.sort(key=lambda s: (order.index(s["kind"]), s["sido"] != HOME, s["sido"], s["n"]))
     counts = {k: sum(1 for s in out if s["kind"] == k) for k in order}
+    for x in NAME_ONLY:
+        print("  이름만 비슷해 뺀 학교(나이스 구분 확인):", " · ".join(x))
+    bad = [(k, counts.get(k, 0), n) for k, n in EXPECT.items() if counts.get(k, 0) != n]
+    for k, got_n, n in bad:
+        print(f"  ⚠ {k} {got_n}곳 — 공식 수 {n}곳과 다름(새 지정·전환인지 사람 확인 필요)")
+    if bad:   # 300 보완: 공식 수와 다르면 저장하지 않음(지난 자료 유지) — 사람이 EXPECT·NOT_ELITE 를 확인한 뒤 다시 수집
+        raise SystemExit("공식 학교 수와 달라 저장하지 않습니다")
     os.makedirs("output", exist_ok=True)
     result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
               "source": "나이스 교육정보 개방포털 학교기본정보", "counts": counts, "schools": out}

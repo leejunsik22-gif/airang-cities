@@ -74,9 +74,9 @@
       "updated_key": "updated_at",
       "max_age_days": 40,
       "valid_days": 90,
-      "official_verify": "미확인",
-      "verified_at": "",
-      "verified_by": ""
+      "official_verify": "부분 확인",
+      "verified_at": "2026-12-27",
+      "verified_by": "클로드 299 — 유형별 수를 공식 수와 대조(과학고 20·외고 28·국제고 8·자사고 32·영재 8, 교육부 2026-03-01 기준 보도·2026학년도 입학요강) 96/96 일치, 이름만 비슷한 일반교 7곳 제외(elite.py NOT_ELITE), 학교별 주소·전화는 나이스 원문 그대로 — 학교별 원문 대조는 대전 5곳만 예정(부분 확인)"
     },
     "hospitals.json": {
       "label": "의원·응급·약국",
