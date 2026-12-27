@@ -366,12 +366,11 @@ def kopis_events(today):
                 root, items = xml_items(raw, "db")
             except Exception as e:
                 print("  KOPIS 실패:", _safe_err(e)); SRC_STATUS["kopis"] = "실패"; return []
-            if page == 1 and not items:
-                rc = sp(root.findtext(".//returncode") or "")
-                if rc or root.findtext(".//errmsg"):
-                    print("  KOPIS 응답 결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음")   # 293: 오류 문구(errmsg)는 기록 안 함
-                    if rc != "00" or root.findtext(".//errmsg"):   # 300 v03(피트 ③): 오류 응답은 '정상 0건'이 아니라 '실패'
-                        SRC_STATUS["kopis"] = "실패"; return []
+            rc = sp(root.findtext(".//returncode") or "")
+            if not items and (rc or root.findtext(".//errmsg")):
+                print("  KOPIS 응답 결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음")   # 293: 오류 문구(errmsg)는 기록 안 함
+            if (rc and rc != "00") or root.findtext(".//errmsg"):   # 300 v03·v04(피트 ③): 어느 쪽(2쪽 이후 포함)이든 오류 응답이면 '실패'
+                SRC_STATUS["kopis"] = "실패"; return []
             got += items
             if len(items) < 100:
                 break
@@ -394,7 +393,7 @@ def kopis_events(today):
                 adr = kopis_place_addr(pid)
             except Exception as e:
                 print("  KOPIS 공연장 주소 확인 실패:", _safe_err(e)); SRC_STATUS["kopis"] = "실패"; return []
-            if not adr.startswith(f"{_SIDO['full']} {AREA}"):
+            if not adr.startswith(f"{_SIDO['full']} {AREA} "):   # v04(피트 ②): 구 이름 끝 경계까지(띄어쓰기) 확인
                 continue
         seen.add(pid)
         ds = [x.replace(".", "-") for x in (d.get("prfpdfrom", ""), d.get("prfpdto", "")) if x]
@@ -418,7 +417,10 @@ def kopis_place_addr(pid):
         raise RuntimeError("공연장 번호 없음")
     if fid not in _PLACE_ADDR:
         _, pl = xml_items(get(KOPIS_PLACE + urllib.parse.quote(fid), {"service": KOPIS_KEY}, tries=2, timeout=40, follow=False), "db")
-        _PLACE_ADDR[fid] = sp((pl[0].get("adres") if pl else "") or "")
+        adr = sp((pl[0].get("adres") if pl else "") or "")
+        if not adr:   # v04(피트 ①): 공연장 상세가 오류·빈 응답이면 '주소 없음'으로 버리지 않고 실패로 올림(지난 자료 유지)
+            raise RuntimeError("공연장 주소 없음")
+        _PLACE_ADDR[fid] = adr
         time.sleep(0.2)
     return _PLACE_ADDR[fid]
 
@@ -440,10 +442,13 @@ def tour_festivals(today):
             data = json.loads(get(url, tries=3, timeout=40, follow=False))   # 292: 키 붙인 호출은 옮기기 안 따라감 · 300 v03: 대덕 연결 끊김(RemoteDisconnected) 2회 관찰 → 3번까지
         except Exception as e:
             print("  관광공사 실패:", _safe_err(e)); SRC_STATUS["tour"] = "실패"; return []
-        body = (data.get("response") or {}).get("body") or {}
-        got = ((body.get("items") or {}) or {}).get("item") or []
+        body = (data.get("response") or {}).get("body") if isinstance(data, dict) and isinstance(data.get("response"), dict) else None
+        items_box = body.get("items") if isinstance(body, dict) else None
+        got = items_box.get("item") if isinstance(items_box, dict) else ([] if items_box in ("", None) and isinstance(body, dict) and "items" in body else None)
         if isinstance(got, dict):
             got = [got]
+        if not isinstance(got, list) or not all(isinstance(x, dict) for x in got):   # v04(피트 ③): 응답 구조가 다르면 '실패'
+            print("  관광공사 응답 구조가 예상과 다름"); SRC_STATUS["tour"] = "실패"; return []
         if page == 1 and not got:
             print("  관광공사 응답 결과 코드:", _safe_code(data))   # 292: 응답 본문은 기록 안 함
         if _safe_code(data) not in ("0000", "00"):   # 300 v03(피트 ③): 결과 코드가 정상이 아니면(오류·키 문제·형식 다름) '실패'
@@ -455,7 +460,7 @@ def tour_festivals(today):
         addr = sp(it.get("addr1"))
         if (AREA not in addr) if TOUR_SGG else (CN not in addr):   # 300: 구 이름 전체로 확인('동구'의 '동' 한 글자는 거의 모든 주소에 들어감)
             continue
-        if TOUR_LDONG and (not addr.startswith(f"{_SIDO['full']} {AREA}") or str(it.get("lDongRegnCd") or "") != TOUR_LDONG
+        if TOUR_LDONG and (not addr.startswith(f"{_SIDO['full']} {AREA} ") or str(it.get("lDongRegnCd") or "") != TOUR_LDONG
                            or (TOUR_SGG and str(it.get("lDongSignguCd") or "") != TOUR_SGG)):
             continue   # 300 v03(피트 ②): 주소가 "대전광역시 <구>" 로 시작하고, 응답 법정동 코드가 있고 이 지역일 때만(코드 빠지면 버림)
         s, e = str(it.get("eventstartdate") or ""), str(it.get("eventenddate") or "")

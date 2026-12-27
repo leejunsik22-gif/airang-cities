@@ -32,6 +32,21 @@ chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "KOPIS �
 # v03 ①: 동구 코드 응답에 서구 공연장 공연이 섞여도 버림(공연장 주소로 확인)
 e.get = kopis_fake([("PF1", "대전 동구 어린이 뮤지컬", "어느 공연장", "대전광역시"), ("PF3", "서구 어린이 마술", "어느 공연장", "대전광역시")]); e.SRC_STATUS.clear()
 chk([x["id"] for x in e.kopis_events(T)] == ["KPF1"], "v03① KOPIS 동구 자료에 섞인 서구 공연장 공연 버림")
+# v04 ①: 공연장 상세가 빈·오류 응답이면 '실패'(정상 0건 아님)
+ADDR["FC9"] = ""
+e.get = kopis_fake([("PF9", "주소 안 나오는 공연", "어느 공연장", "대전광역시")]); e.SRC_STATUS.clear(); e._PLACE_ADDR.clear()
+chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "v04① KOPIS 공연장 상세 빈 응답 → '실패'")
+# v04 ②: 구 이름 끝 경계('대전광역시 동구로 …'는 동구 아님)
+ADDR["FC8"] = "대전광역시 동구로 99"
+e.get = kopis_fake([("PF8", "경계 시험", "어느 공연장", "대전광역시")]); e.SRC_STATUS.clear(); e._PLACE_ADDR.clear()
+chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "정상 0건", "v04② KOPIS 주소 '대전광역시 동구로…' → 동구 아님")
+# v04 ③: 2쪽 오류 응답도 '실패'
+page_rows = [(f"PA{i:03d}1", f"공연{i}", "어느 공연장", "대전광역시") for i in range(100)]
+def two_pages(url, q=None, **k):
+    if url.startswith(e.KOPIS_DETAIL) or url.startswith(e.KOPIS_PLACE): return kopis_fake([])(url, q)
+    return kopis_xml(page_rows) if (q or {}).get("cpage") == 1 else "<dbs><x><returncode>99</returncode><errmsg>ERR</errmsg></x></dbs>"
+e.get = two_pages; e.SRC_STATUS.clear(); e._PLACE_ADDR.clear()
+chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "v04③ KOPIS 2쪽 오류 응답 → '실패'(1쪽 100건으로 기록 안 함)")
 # v03 ③: KOPIS 오류 응답은 '실패'
 e.get = kopis_fake([], err="02"); e.SRC_STATUS.clear()
 chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "v03③ KOPIS 오류 응답(returncode 02) → '실패'")
@@ -66,6 +81,17 @@ try:
 except Exception as ex:
     r = "예외"
 chk(r == [] and e.SRC_STATUS.get("tour") == "실패", "v03③ 관광공사 XML 오류 응답 → '실패'")
+# v04 ②·③: 관광공사 주소 경계 · 응답 구조
+e.get = lambda url, q=None, **k: tour_json([it(7, "경계", "대전광역시 동구로 7", "30", "110")]); e.SRC_STATUS.clear()
+chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "정상 0건", "v04② 관광공사 주소 '대전광역시 동구로…' → 버림")
+for bad, nm in ((json.dumps({"response": {"header": {"resultCode": "0000"}}}), "body 없음"),
+                (json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": {"item": "x"}}}}), "item 이 글자"),
+                (json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": ["x"]}}}), "items 가 목록"),
+                (json.dumps([1, 2]), "최상위가 목록")):
+    e.get = (lambda b: (lambda url, q=None, **k: b))(bad); e.SRC_STATUS.clear()
+    chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", f"v04③ 관광공사 구조 오류({nm}) → '실패'")
+e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": 0}}}); e.SRC_STATUS.clear()
+chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "정상 0건", "관광공사 정상 빈 응답(items '') → '정상 0건'")
 # v03 ④: 정상 0건이면 지난 자료 비움, 실패면 지난 자료와 지난 시각 유지
 import tempfile
 d = tempfile.mkdtemp(); cwd = os.getcwd(); os.chdir(d); os.makedirs("output")
