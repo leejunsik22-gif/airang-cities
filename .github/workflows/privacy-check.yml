@@ -1,0 +1,45 @@
+name: privacy-check (공개 전 개인정보·비밀값 검사 — 297, 2db4aa P-4)
+# 첫 1주(대표 승인일부터 7일)는 '경고만': 위반이 나와도 이 작업은 성공으로 끝나고, 결과는 경고(노란 표시)와 요약에 남는다.
+# 1주 동안 거짓 경고가 없으면 아래 WARN_ONLY 를 "0" 으로 바꿔 '차단'으로 전환(대표 승인 필요).
+# 검사 도구: tools/privacy/공개전_개인정보검사.py (= 우편함 초안 v04, 피트 범위 한정 통과·제미나이 통과). 비밀값 원문은 찍지 않고 가려서 보여 줌.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: privacy-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WARN_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 검사
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set +e
+          BASE="${PR_BASE:-$BEFORE}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git fetch -q origin main && BASE=$(git merge-base HEAD origin/main)
+            [ "$BASE" = "$(git rev-parse HEAD)" ] && BASE=$(git rev-parse HEAD~1)
+          fi
+          echo "기준: ${BASE:0:7} → HEAD ${GITHUB_SHA:0:7}"
+          python3 tools/privacy/공개전_개인정보검사.py "$BASE" | tee /tmp/privacy.txt
+          rc=${PIPESTATUS[0]}
+          { echo "### 공개 전 개인정보 검사 (기준 ${BASE:0:7})"; echo '```'; cat /tmp/privacy.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" != 0 ]; then
+            msg="개인정보 검사 결과 $( [ $rc = 1 ] && echo 위반 || echo '검사 실패(통과 아님)' ) — 요약 확인"
+            if [ "$WARN_ONLY" = "1" ]; then echo "::warning::$msg (첫 1주 경고만)"; exit 0; fi
+            echo "::error::$msg"; exit 1
+          fi
+          echo "통과"

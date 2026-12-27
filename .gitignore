@@ -4,3 +4,6 @@ out/
 node_modules/
 tests/report/
 tests/results/
+test-results/
+# 297(2db4aa P-3): 내부 문서·보고서·캡처는 공개 저장소에 두지 않음 — 비공개 드라이브 04_효숲_전용
+docs/
