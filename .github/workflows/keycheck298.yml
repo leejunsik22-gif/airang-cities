@@ -3,19 +3,28 @@ name: keycheck298 (새 공공데이터포털 키 확인 — 읽기 전용, 커�
 # 재시도 3(15:2x): TOUR_KEY 를 새 키로 맞춘 뒤 확인
 # 재시도 4(15:3x)
 # 재시도 5(15:49): 대표 크롬에서 두 칸 저장 확인 뒤
+# 300(16:2x): fix-300 events.py 를 5개 구로 돌려 KOPIS·관광공사 줄만 출력(결과 파일은 버림)
 on:
   push:
     branches: [keycheck-298]
-    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py", "tools/keycheck298c.py"]
+    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py", "tools/keycheck298c.py", "tools/run300.txt"]
 permissions:
   contents: read
 jobs:
   k:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tools/keycheck298c.py
+      - uses: actions/checkout@v4
+        with: { ref: fix-300, path: f300 }
+      - name: 300 행사 5개 구
+        working-directory: f300
+        run: |
+          for c in 대전동구 대전중구 대전서구 유성 대덕; do echo "== $c"; mkdir -p output; CITY=$c timeout 240 python3 -u events.py 2>&1 | grep -E "KOPIS|관광공사|전체|합계|총" | head -12; done
+        env:
+          TOUR_KEY: ${{ secrets.TOUR_KEY }}
+          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
