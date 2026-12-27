@@ -1,5 +1,6 @@
 // 303: 행사 화면 — 최근 수집 실패로 비어 있으면 '행사 없음'과 다른 안내, 정상 0건은 기존 '행사 없음', 공연 목록 표시
 const { test, expect } = require("@playwright/test");
+test.use({ serviceWorkers: "block" });   // 서비스 워커가 자료 요청을 가로채면 가상 자료(page.route)가 안 먹음(bene276 과 같은 처리)
 const ev = (city, st) => JSON.stringify({ updated_at: "2026-12-27 19:40:00", source: "공연예술통합전산망", city, lib: [], src_status: st, src_updated: {} });
 const one = [{ id: "KPF305907", title: "오즈의 마법사 [대전]", start: "2027-01-02", end: "2027-01-02", place: "대전 서구 관저문예회관", time: "", grade: "아동공연", price: "", free: false, kind: "뮤지컬", src: "kopis", link: "https://www.kopis.or.kr/", img: "" }];
 async function open(page, body) {
