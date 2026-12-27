@@ -116,6 +116,7 @@ old = {"city": [{"id": "Kold", "title": "지난 공연", "start": "2026-12-28", 
                 {"id": "Told", "title": "지난 축제", "start": "2026-12-28", "end": "2099-12-31", "src": "tour", "place": "p", "grade": "", "price": ""}],
        "lib": [], "src_updated": {"kopis": "2026-12-01 05:00:00", "tour": "2026-12-01 05:00:00"}}
 json.dump(old, open("output/events.json", "w"))
+e._SIDO["events_tour"] = True   # main 시험은 관광공사도 도는 지역으로(대전 설정 false 는 아래 303 시험에서 따로)
 for n in ("seoul_culture", "ayac_events", "culture_events", "libcms_events", "seoul_yeyak"):
     setattr(e, n, lambda today: [])
 def k0(today): e.SRC_STATUS["kopis"] = "정상 0건"; return []
@@ -136,5 +137,21 @@ e.main(); res = json.load(open("output/events.json")); os.chdir(cwd)
 ids = [x["id"] for x in res["city"]]
 chk("Kold" in ids and "Told" in ids, "v05 main: KOPIS HTML·관광공사 건수 불일치 → 지난 공연·축제 2건 유지")
 chk(res["src_updated"] == old["src_updated"] and res["src_status"] == {"kopis": "실패", "tour": "실패"}, "v05 main: 두 출처 '실패' · 갱신 시각 그대로")
+chk(res["updated_at"] == "", "303 main: 모든 출처 실패 → 갱신 시각 새로 안 씀(지난 값 없으면 빈 값 → gate 필수값에서 막힘)")
+# 303: 지난 갱신 시각이 있으면 그대로
+os.chdir(d); old2 = dict(old, updated_at="2026-12-20 05:00:00"); json.dump(old2, open("output/events.json", "w")); e.SRC_STATUS.clear()
+e.main(); res2 = json.load(open("output/events.json")); os.chdir(cwd)
+chk(res2["updated_at"] == "2026-12-20 05:00:00", "303 main: 모든 출처 실패 → 지난 갱신 시각 유지")
+# 303: 대전 설정 events_tour=false → 관광공사 안 부름, KOPIS 만
+e._SIDO["events_tour"] = False
+called = []
+e.tour_festivals = lambda today: called.append(1) or []
+def k1(today): e.SRC_STATUS["kopis"] = "정상 0건"; return []
+e.kopis_events = k1; e.SRC_STATUS.clear()
+os.chdir(d); json.dump(old2, open("output/events.json", "w")); e.main(); res3 = json.load(open("output/events.json")); os.chdir(cwd)
+chk(called == [] and "tour" not in res3["src_status"] and res3["updated_at"] != "2026-12-20 05:00:00", "303 events_tour=false → 관광공사 안 부름 · KOPIS 정상이면 시각 새로")
+# 303: '술' 오탐 고침
+for w, want in (("어린이 마술쇼", False), ("미술 체험", False), ("예술의전당 가족 음악회", False), ("과학기술 체험", False), ("가족 맥주 축제", True), ("전통주 술 시음회", True)):
+    chk(bool(e.NOT_KID.search(w)) == want, f"303 NOT_KID '{w}' → {'제외' if want else '남김'}")
 print("합계: 실패", len(fails))
 sys.exit(1 if fails else 0)

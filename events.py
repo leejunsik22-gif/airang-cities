@@ -33,7 +33,7 @@ from city import C, AREA, PLACES as SUWON, NOT_PLACES as NOT_SUWON, SIDO as _SID
 CN = AREA[:-1]   # 예: 성남
 KID_WORDS = re.compile(r"가족|어린이|아이|키즈|kids|유아|아동|동화|인형|마술|매직|체험|그림책|놀이|과학|축제|페스티벌|야시장|버블|뮤지컬|"
                        r"캐릭터|만들기|숲|생태|방학|꼬마|공주|동물|공룡|로봇|야간개장|야행|미디어아트|자전거|마켓|놀이터", re.I)
-NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인만|어르신|시니어|트로트|스탠드업|stand-up|웰니스|미식|와인|술|막걸리|맨몸|소주|"
+NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인만|어르신|시니어|트로트|스탠드업|stand-up|웰니스|미식|와인|술\s*(?:축제|파티|시음|한\s*잔|자리)|음주|주류|맥주|막걸리|양조|맨몸|소주|"
                      r"취업|창업|직장인|강사\s*양성|자격증", re.I)
 KID_TARGET = re.compile(r"유아|어린이|아동|초등|가족|부모|자녀|아이|키즈|[1-9]\s*세|\d{4}년생|1\s*학년|전\s*연령|누구나|전체")
 
@@ -753,7 +753,11 @@ def main():
     def norm(s):  # 같은 공연이 출처마다 조금 다르게 적혀도 하나로 보기
         s = re.sub(r"\[[^\]]*\]|\([^)]*\)|-\s*" + CN + "$|" + CN + "|가족|뮤지컬|어린이|연극|공연", "", s)
         return re.sub(r"\W", "", s)[:10]
-    for name, fn in (("서울시 문화행사", seoul_culture), ("KOPIS", kopis_events), ("관광공사", tour_festivals), ("시 문화재단", ayac_events)):
+    srcs = [("서울시 문화행사", seoul_culture), ("KOPIS", kopis_events), ("관광공사", tour_festivals), ("시 문화재단", ayac_events)]
+    if _SIDO.get("events_tour") is False:   # 303(피트 c570ec): 관광공사 축제는 따로 검증할 때까지 이 지역에서는 수집 안 함(KOPIS 공연 먼저 공개)
+        srcs = [x for x in srcs if x[0] != "관광공사"]
+        print("  관광공사 축제: 이 지역 설정(events_tour=false)으로 건너뜀")
+    for name, fn in srcs:
         try:
             city += [e for e in fn(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
         except Exception as e:
@@ -794,7 +798,12 @@ def main():
     city.sort(key=lambda e: (max(e["start"], today.isoformat()), e["title"]))
     lib.sort(key=lambda e: (e["status"] != "접수중", e.get("applyEnd") or "9", e["start"]))
     os.makedirs("output", exist_ok=True)
-    result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
+    # 303(피트 c570ec): 상태를 기록하는 출처가 모두 '실패'면 갱신 시각을 새로 쓰지 않음(지난 시각 그대로) — 오래된 자료가 최신처럼 공개되지 않게, gate 의 max_age_days 가 걸러냄
+    all_failed = bool(SRC_STATUS) and all(v == "실패" for v in SRC_STATUS.values())
+    upd = (old.get("updated_at") or "") if all_failed else datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
+    if all_failed:
+        print("  모든 출처 실패 — 갱신 시각 유지:", upd or "(없음)")
+    result = {"updated_at": upd,
               "source": ("서울시 문화행사·공공서비스예약·" if C.get("sido") == "서울" else "") + "공연예술통합전산망·한국관광공사·문화포털", "city": city, "lib": lib,
               "src_status": dict(SRC_STATUS), "src_updated": src_updated}   # 300 보완: 실패한 출처는 '실패'(지난 자료 유지), 정상 0건은 '정상 0건'
     for k, v in SRC_STATUS.items():

@@ -12,6 +12,7 @@
   "air": "대전",
   "tour": 3,
     "ldong": "30",
+    "events_tour": false,
   "tel": "042",
   "span": 0.35
  },
