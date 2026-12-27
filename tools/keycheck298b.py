@@ -19,5 +19,6 @@ def call(name, url, params, key):
         except urllib.error.HTTPError as e: print(f"{name}: HTTP {e.code}", flush=True); return
         except Exception as e: err = type(e).__name__
     print(f"{name}: 연결 오류({err}) 3회", flush=True)
+call("기상청 단기예보(WEATHER_KEY 로)", "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst", {"pageNo": 1, "numOfRows": 1, "dataType": "JSON", "base_date": today, "base_time": "0500", "nx": 67, "ny": 100}, W)
 call("기상청 단기예보(TOUR_KEY 로)", "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst", {"pageNo": 1, "numOfRows": 1, "dataType": "JSON", "base_date": today, "base_time": "0500", "nx": 67, "ny": 100}, T)
 call("관광공사 행사(TOUR_KEY 로)", "https://apis.data.go.kr/B551011/KorService2/searchFestival2", {"MobileOS": "ETC", "MobileApp": "hyoforest", "_type": "json", "numOfRows": 1, "pageNo": 1, "eventStartDate": today, "lDongRegnCd": "30"}, T)
