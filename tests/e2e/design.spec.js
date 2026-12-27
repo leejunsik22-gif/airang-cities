@@ -1,7 +1,7 @@
 // @디자인 — 대표 확정 디자인 일치 검수 v01후보 (2026-11-08)
-// 기준: tools/qa/design_baseline.json (원본 그림 docs/design_baseline/…_v01.png)
+// 기준: tools/qa/design_baseline.json (원본 그림 tools/qa/baseline/…_v01.png)
 // 기능 검수(airang·stats·textscale)와 따로 실행·보고: npm run qa:design
-// 화면 캡처: docs/design_qa/<날짜>/<화면>_<폭>.jpg (CSS 화소 기준, 육안 대조용)
+// 화면 캡처: test-results/design_qa/<날짜>/ (297: 공개 저장소 docs/ 정리 — 커밋하지 않는 폴더)<화면>_<폭>.jpg (CSS 화소 기준, 육안 대조용)
 const { test, expect } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
@@ -9,7 +9,7 @@ const B = require("../../tools/qa/design_baseline.json");
 const BK = require("../../tools/qa/design_baseline_kidoff_v01.json");   /* 202: B안(KID_OFF) 동안만 쓰는 덮어쓰기 기준 — 원래 기준은 그대로 */
 
 const DAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const SHOTS = path.join(__dirname, "..", "..", "docs", "design_qa", DAY);
+const SHOTS = path.join(__dirname, "..", "..", "test-results", "design_qa", DAY);
 fs.mkdirSync(SHOTS, { recursive: true });
 const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}_${test.info().project.name}.jpg`), type: "jpeg", quality: 80, scale: "css" });
 

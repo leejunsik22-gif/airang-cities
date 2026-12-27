@@ -7,7 +7,7 @@
  1) 디자인 파일 차이 목록: app/index.html·app/entry·app/assets·app/cities·app/build.py
  2) 두 판을 각각 임시 폴더에 만들어 띄우고, 입구·유성 홈을 390·1280 으로 찍어 화소 차이(%)와 차이 표시 그림 저장
  3) 대표 확정 원본 그림 ↔ 검수 가지 390 화면을 나란히 붙인 비교 그림 저장
-결과: docs/design_qa/<날짜>/diff_*.jpg, compare_*.jpg, design_diff.md
+결과: test-results/design_qa/<날짜>/diff_*.jpg, compare_*.jpg, design_diff.md
 """
 import datetime, functools, http.server, json, os, shutil, subprocess, sys, tempfile, threading
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -15,7 +15,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_REF = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
 DAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
-OUT = os.path.join(ROOT, "docs", "design_qa", DAY)
+OUT = os.path.join(ROOT, "test-results", "design_qa", DAY)
 os.makedirs(OUT, exist_ok=True)
 B = json.load(open(os.path.join(ROOT, "tools", "qa", "design_baseline.json"), encoding="utf-8"))
 DESIGN_PATHS = ["app/index.html", "app/entry", "app/assets", "app/cities", "app/build.py"]
