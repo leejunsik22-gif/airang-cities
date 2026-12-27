@@ -192,17 +192,22 @@
     },
     "events.json": {
       "label": "행사",
-      "verify_status": "미확인",
-      "source_org": "한국관광공사·KOPIS",
-      "source_url": "https://api.visitkorea.or.kr",
+      "verify_status": "확인 완료",
+      "source_org": "공연예술통합전산망(KOPIS)·한국관광공사",
+      "source_url": "https://www.kopis.or.kr",
       "required": [
-        "updated_at"
+        "updated_at",
+        "city"
       ],
-      "note": "관광공사 키 미등록·KOPIS 미신청 — 제외",
-      "official_verify": "미확인",
-      "verified_at": "",
-      "verified_by": ""
+      "updated_key": "updated_at",
+      "max_age_days": 3,
+      "valid_days": 7,
+      "note": "303: 300 수집 복구(KOPIS 공연장 주소·관광공사 법정동 코드로 구 확인, 실패·0건 구분) 뒤 원문 대조",
+      "official_verify": "확인 완료",
+      "verified_at": "2026-12-27",
+      "verified_by": "클로드 303 — 운영 코드 실제 수집(GitHub Actions 52095182703) 서구 9·유성 3건을 KOPIS 공연 상세 원문과 12/12 대조(제목·기간·공연장 일치), 관광공사 1건(2027 선양 맨몸마라톤)은 관광공사 원자료 재게시·보도와 날짜·장소 일치. 대전 시도 전체 아동공연 12건 = 서구 9 + 유성 3(빠진 것 없음), 동구·중구·대덕 0건. 피트 검수·대표 승인 대상"
     },
+
     "jobs.json": {
       "label": "일자리",
       "verify_status": "미확인",
