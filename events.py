@@ -33,7 +33,7 @@ from city import C, AREA, PLACES as SUWON, NOT_PLACES as NOT_SUWON, SIDO as _SID
 CN = AREA[:-1]   # 예: 성남
 KID_WORDS = re.compile(r"가족|어린이|아이|키즈|kids|유아|아동|동화|인형|마술|매직|체험|그림책|놀이|과학|축제|페스티벌|야시장|버블|뮤지컬|"
                        r"캐릭터|만들기|숲|생태|방학|꼬마|공주|동물|공룡|로봇|야간개장|야행|미디어아트|자전거|마켓|놀이터", re.I)
-NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인만|어르신|시니어|트로트|스탠드업|stand-up|웰니스|미식|와인|술|막걸리|"
+NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인만|어르신|시니어|트로트|스탠드업|stand-up|웰니스|미식|와인|술\s*(?:축제|파티|시음|한\s*잔|자리)|음주|주류|맥주|막걸리|양조|맨몸|소주|"
                      r"취업|창업|직장인|강사\s*양성|자격증", re.I)
 KID_TARGET = re.compile(r"유아|어린이|아동|초등|가족|부모|자녀|아이|키즈|[1-9]\s*세|\d{4}년생|1\s*학년|전\s*연령|누구나|전체")
 
@@ -350,6 +350,7 @@ def kopis_events(today):
     """KOPIS 공연예술통합전산망: 경기도 아동공연(kidstate=Y) 중 성남 공연장"""
     if not KOPIS_KEY:
         print("  KOPIS_KEY 없음: 공연예술통합전산망 건너뜀")
+        SRC_STATUS["kopis"] = "실패"   # 303 v03(피트): 키가 없어 못 받은 것도 '실패'(정상 0건 아님, 갱신 시각 새로 안 씀)
         return []
     t0, t1 = today.strftime("%Y%m%d"), (today + timedelta(days=HORIZON)).strftime("%Y%m%d")
     rows, out, seen, by_code = [], [], set(), False
@@ -431,6 +432,7 @@ def tour_festivals(today):
     """한국관광공사 국문 관광정보: 성남에서 열리는 축제·행사"""
     if not TOUR_KEY:
         print("  TOUR_KEY 없음: 관광공사 축제 건너뜀")
+        SRC_STATUS["tour"] = "실패"   # 303 v03
         return []
     t0, t1 = today.strftime("%Y%m%d"), (today + timedelta(days=HORIZON)).strftime("%Y%m%d")
     key = TOUR_KEY if "%" in TOUR_KEY else urllib.parse.quote(TOUR_KEY, safe="")
@@ -475,6 +477,8 @@ def tour_festivals(today):
         if not s or (e or s) < t0 or s > t1:
             continue
         title = sp(it.get("title"))
+        if NOT_KID.search(title):   # 303: 관광공사 축제도 아이·가족에 맞지 않는 행사(예: 맨몸마라톤)는 뺌 — KOPIS·문화포털과 같은 기준
+            continue
         out.append({"id": "T" + str(it.get("contentid")), "title": title,
                     "start": f"{s[:4]}-{s[4:6]}-{s[6:8]}", "end": f"{(e or s)[:4]}-{(e or s)[4:6]}-{(e or s)[6:8]}",
                     "place": addr.replace(_SIDO["full"] + " ", ""), "time": "", "grade": "", "price": "", "free": False,
@@ -751,11 +755,20 @@ def main():
     def norm(s):  # 같은 공연이 출처마다 조금 다르게 적혀도 하나로 보기
         s = re.sub(r"\[[^\]]*\]|\([^)]*\)|-\s*" + CN + "$|" + CN + "|가족|뮤지컬|어린이|연극|공연", "", s)
         return re.sub(r"\W", "", s)[:10]
-    for name, fn in (("서울시 문화행사", seoul_culture), ("KOPIS", kopis_events), ("관광공사", tour_festivals), ("시 문화재단", ayac_events)):
+    srcs = [("서울시 문화행사", seoul_culture), ("KOPIS", kopis_events), ("관광공사", tour_festivals), ("시 문화재단", ayac_events)]
+    if _SIDO.get("events_tour") is False:   # 303(피트 c570ec): 관광공사 축제는 따로 검증할 때까지 이 지역에서는 수집 안 함(KOPIS 공연 먼저 공개)
+        srcs = [x for x in srcs if x[0] != "관광공사"]
+        print("  관광공사 축제: 이 지역 설정(events_tour=false)으로 건너뜀")
+    SKEY = {"KOPIS": "kopis", "관광공사": "tour"}
+    for name, fn in srcs:
         try:
             city += [e for e in fn(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
+            if name in SKEY and SKEY[name] not in SRC_STATUS:   # 303 v04(피트): 상태를 남기지 않고 끝나면 '실패'로 봄(정상 0건으로 공개 안 함)
+                SRC_STATUS[SKEY[name]] = "실패"
         except Exception as e:
             print(f"{name} 실패:", _safe_err(e))
+            if name in SKEY:   # 303 v04(피트): 예기치 않은 오류도 '실패'로 기록
+                SRC_STATUS[SKEY[name]] = "실패"
     try:
         city += [e for e in culture_events(today) if all(norm(e["title"]) != norm(c["title"]) for c in city)]
     except Exception as e:
@@ -779,6 +792,8 @@ def main():
     got = {e.get("src") for e in city}
     for e in old.get("city") or []:
         src = e.get("src")
+        if src == "tour" and _SIDO.get("events_tour") is False:   # 303 v03(피트): 관광공사를 끈 지역은 지난 관광공사 자료도 다시 싣지 않음
+            continue
         keep = (SRC_STATUS.get(src) == "실패") if src in SRC_STATUS else (src not in got)
         if keep and e.get("end", "") >= today.isoformat() and all(norm(e["title"]) != norm(c["title"]) for c in city):
             city.append(e)
@@ -792,7 +807,12 @@ def main():
     city.sort(key=lambda e: (max(e["start"], today.isoformat()), e["title"]))
     lib.sort(key=lambda e: (e["status"] != "접수중", e.get("applyEnd") or "9", e["start"]))
     os.makedirs("output", exist_ok=True)
-    result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
+    # 303(피트 c570ec): 상태를 기록하는 출처가 모두 '실패'면 갱신 시각을 새로 쓰지 않음(지난 시각 그대로) — 오래된 자료가 최신처럼 공개되지 않게, gate 의 max_age_days 가 걸러냄
+    all_failed = bool(SRC_STATUS) and all(v == "실패" for v in SRC_STATUS.values())
+    upd = (old.get("updated_at") or "") if all_failed else datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
+    if all_failed:
+        print("  모든 출처 실패 — 갱신 시각 유지:", upd or "(없음)")
+    result = {"updated_at": upd,
               "source": ("서울시 문화행사·공공서비스예약·" if C.get("sido") == "서울" else "") + "공연예술통합전산망·한국관광공사·문화포털", "city": city, "lib": lib,
               "src_status": dict(SRC_STATUS), "src_updated": src_updated}   # 300 보완: 실패한 출처는 '실패'(지난 자료 유지), 정상 0건은 '정상 0건'
     for k, v in SRC_STATUS.items():
