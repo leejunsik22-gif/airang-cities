@@ -1,6 +1,6 @@
 {
  "city": "대덕",
- "updated": "2026-12-24 19:49",
+ "updated": "2026-12-28 08:42",
  "src": {
   "nat": true,
   "local": 12
@@ -53,50 +53,6 @@
    "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004482&wlfareInfoReldBztpCd=02",
    "scope": "sido",
    "start": "2020-03-01"
-  },
-  {
-   "id": "WLF00004977",
-   "n": "학교 밖 청소년 꿈 키움 수당",
-   "sum": "학교 밖 청소년과 재학 청소년 간의 시 예산 지원의 형평성 고려 은둔형 학교 밖 청소년 조기 발굴을 도모하고 건전한 성장지원",
-   "org": "대전광역시 교육정책전략국 여성가족청소년과",
-   "life": [
-    "청소년"
-   ],
-   "tgt": [],
-   "theme": [],
-   "cyc": "월",
-   "kind": "기타",
-   "tel": "042-270-3173",
-   "telTxt": "대전광역시 교육정책전략국 여성가족청소년과 042-270-3173",
-   "online": false,
-   "apply": "방문",
-   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004977&wlfareInfoReldBztpCd=02",
-   "scope": "sido",
-   "start": "2020-01-01"
-  },
-  {
-   "id": "WLF00000881",
-   "n": "장애아동수당 추가지원",
-   "sum": "중증장애아동 저소득 가구의 생활안정지원",
-   "org": "대전광역시 복지국 장애인복지과",
-   "life": [
-    "아동"
-   ],
-   "tgt": [
-    "장애인",
-    "저소득"
-   ],
-   "theme": [
-    "서민금융"
-   ],
-   "cyc": "월",
-   "kind": "현금지급",
-   "tel": "",
-   "telTxt": "",
-   "online": false,
-   "apply": "",
-   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000881&wlfareInfoReldBztpCd=02",
-   "scope": "sido"
   },
   {
    "id": "WLF00000883",

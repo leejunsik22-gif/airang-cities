@@ -1,8 +1,228 @@
 {
  "_설명": "공식 자료 변경 기록(변경 전후·원문 출처·확인일·영향 지역·검증 결과 verify_result) — change_guard 가 수집 때마다 추가. 앱은 읽지 않음",
  "city": "daedeok",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "runs": [
+  {
+   "checked_at": "2026-12-28",
+   "file": "benefits.json",
+   "label": "혜택",
+   "source_org": "복지로(보건복지부)·구청",
+   "source_url": "https://www.bokjiro.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 2,
+    "simple": 0,
+    "unchanged": 116,
+    "approved": 0,
+    "held": 2,
+    "excluded": 2,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "items",
+     "key": "WLF00004977",
+     "name": "학교 밖 청소년 꿈 키움 수당",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00004977",
+      "n": "학교 밖 청소년 꿈 키움 수당",
+      "sum": "학교 밖 청소년과 재학 청소년 간의 시 예산 지원의 형평성 고려 은둔형 학교 밖 청소년 조기 발굴을 도모하고 건전한 성장지원",
+      "tgt": [],
+      "life": [
+       "청소년"
+      ],
+      "cyc": "월",
+      "kind": "기타",
+      "apply": "방문",
+      "tel": "042-270-3173",
+      "org": "대전광역시 교육정책전략국 여성가족청소년과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004977&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00004977",
+      "n": "학교 밖 청소년 꿈 키움 수당",
+      "sum": "학교 밖 청소년과 재학 청소년 간의 시 예산 지원의 형평성 고려 은둔형 학교 밖 청소년 조기 발굴을 도모하고 건전한 성장지원",
+      "tgt": [],
+      "life": [
+       "청소년"
+      ],
+      "cyc": "월",
+      "kind": "기타",
+      "apply": "방문",
+      "tel": "",
+      "org": "대전광역시 교육정책전략국 여성가족청소년과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004977&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    },
+    {
+     "list": "items",
+     "key": "WLF00000881",
+     "name": "장애아동수당 추가지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00000881",
+      "n": "장애아동수당 추가지원",
+      "sum": "중증장애아동 저소득 가구의 생활안정지원",
+      "tgt": [
+       "장애인",
+       "저소득"
+      ],
+      "life": [
+       "아동"
+      ],
+      "cyc": "월",
+      "kind": "현금지급",
+      "apply": "",
+      "tel": "",
+      "org": "대전광역시 복지국 장애인복지과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000881&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00000881",
+      "n": "장애아동수당 추가지원",
+      "sum": "중증장애아동 저소득 가구의 생활안정지원",
+      "tgt": [
+       "장애인",
+       "저소득"
+      ],
+      "life": [
+       "아동"
+      ],
+      "cyc": "월",
+      "kind": "현금지급",
+      "apply": "",
+      "tel": "042-270-4784",
+      "org": "대전광역시 복지국 장애인복지과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000881&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-28",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 1,
+    "simple": 0,
+    "unchanged": 258,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 1,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "clinics",
+     "key": "수플란트치과의원|송촌북로36번길 24, 은상빌딩 4층",
+     "name": "수플란트치과의원",
+     "kind": "변경",
+     "fields": [
+      "h"
+     ],
+     "before": {
+      "n": "수플란트치과의원",
+      "a": "송촌북로36번길 24, 은상빌딩 4층",
+      "h": [
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001300",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-626-2877"
+     },
+     "after": {
+      "n": "수플란트치과의원",
+      "a": "송촌북로36번길 24, 은상빌딩 4층",
+      "h": [
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001300",
+       "09001800",
+       "09001800"
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-626-2877"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "daedeok",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    }
+   ]
+  },
   {
    "checked_at": "2026-12-27",
    "file": "benefits.json",
