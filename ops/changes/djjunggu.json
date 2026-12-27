@@ -1,8 +1,410 @@
 {
  "_설명": "공식 자료 변경 기록(변경 전후·원문 출처·확인일·영향 지역·검증 결과 verify_result) — change_guard 가 수집 때마다 추가. 앱은 읽지 않음",
  "city": "djjunggu",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "runs": [
+  {
+   "checked_at": "2026-12-28",
+   "file": "benefits.json",
+   "label": "혜택",
+   "source_org": "복지로(보건복지부)·구청",
+   "source_url": "https://www.bokjiro.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 3,
+    "simple": 0,
+    "unchanged": 118,
+    "approved": 0,
+    "held": 3,
+    "excluded": 3,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "items",
+     "key": "WLF00001432",
+     "name": "장애인가정 출산지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00001432",
+      "n": "장애인가정 출산지원",
+      "sum": "장애인가정 출산지원금 지급으로 생활안정 도모",
+      "tgt": [
+       "장애인"
+      ],
+      "life": [
+       "청년",
+       "중장년",
+       "임신·출산"
+      ],
+      "cyc": "수시",
+      "kind": "현금지급",
+      "apply": "방문",
+      "tel": "",
+      "org": "대전광역시 중구 복지환경국 노인장애인과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001432&wlfareInfoReldBztpCd=02",
+      "scope": "local"
+     },
+     "after": {
+      "id": "WLF00001432",
+      "n": "장애인가정 출산지원",
+      "sum": "장애인가정 출산지원금 지급으로 생활안정 도모",
+      "tgt": [
+       "장애인"
+      ],
+      "life": [
+       "청년",
+       "중장년",
+       "임신·출산"
+      ],
+      "cyc": "수시",
+      "kind": "현금지급",
+      "apply": "방문",
+      "tel": "042-606-7174",
+      "org": "대전광역시 중구 복지환경국 노인장애인과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001432&wlfareInfoReldBztpCd=02",
+      "scope": "local"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    },
+    {
+     "list": "items",
+     "key": "WLF00004482",
+     "name": "저소득층 학생 교육비(졸업앨범비) 지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00004482",
+      "n": "저소득층 학생 교육비(졸업앨범비) 지원",
+      "sum": "저소득층 학생의 졸업앨범비 지원으로 학부모의 경제적 부담 경감 및 교육복지 증진",
+      "tgt": [
+       "저소득",
+       "한부모·조손"
+      ],
+      "life": [
+       "아동",
+       "청소년"
+      ],
+      "cyc": "1회성",
+      "kind": "기타",
+      "apply": "방문, 인터넷",
+      "tel": "042-616-8900",
+      "org": "대전광역시교육청 기획국 교육복지안전과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004482&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00004482",
+      "n": "저소득층 학생 교육비(졸업앨범비) 지원",
+      "sum": "저소득층 학생의 졸업앨범비 지원으로 학부모의 경제적 부담 경감 및 교육복지 증진",
+      "tgt": [
+       "저소득",
+       "한부모·조손"
+      ],
+      "life": [
+       "아동",
+       "청소년"
+      ],
+      "cyc": "1회성",
+      "kind": "기타",
+      "apply": "방문, 인터넷",
+      "tel": "",
+      "org": "대전광역시교육청 기획국 교육복지안전과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004482&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    },
+    {
+     "list": "items",
+     "key": "WLF00005186",
+     "name": "사립유치원 유아교육비 지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00005186",
+      "n": "사립유치원 유아교육비 지원",
+      "sum": "대전광역시 유아교육비를 지원함으로써 「유아교육법」 제24조의 무상교육을 실현하여 유아교육의 공공성을 강화하고 저출생․인구감소 문제를 해결하고자 함.",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "년",
+      "kind": "기타",
+      "apply": "",
+      "tel": "",
+      "org": "대전광역시 문화관광국 교육도서관과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005186&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00005186",
+      "n": "사립유치원 유아교육비 지원",
+      "sum": "대전광역시 유아교육비를 지원함으로써 「유아교육법」 제24조의 무상교육을 실현하여 유아교육의 공공성을 강화하고 저출생․인구감소 문제를 해결하고자 함.",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "년",
+      "kind": "기타",
+      "apply": "",
+      "tel": "042-270-0851",
+      "org": "대전광역시 문화관광국 교육도서관과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005186&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-28",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 3,
+    "simple": 0,
+    "unchanged": 411,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 3,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "clinics",
+     "key": "새서울정형외과의원|계룡로 901, 1~2층",
+     "new_key": "새서울정형외과의원|계룡로 901, 1층",
+     "name": "새서울정형외과의원",
+     "kind": "변경",
+     "fields": [
+      "a"
+     ],
+     "before": {
+      "n": "새서울정형외과의원",
+      "a": "계룡로 901, 1~2층",
+      "h": [
+       "09001730",
+       "09001730",
+       "09001200",
+       "09001730",
+       "09001730",
+       "09001200",
+       "",
+       ""
+      ],
+      "d": [
+       "정형외과"
+      ],
+      "p": "정형외과",
+      "k": "의원",
+      "t": "042-252-9988"
+     },
+     "after": {
+      "n": "새서울정형외과의원",
+      "a": "계룡로 901, 1층",
+      "h": [
+       "09001730",
+       "09001730",
+       "09001200",
+       "09001730",
+       "09001730",
+       "09001200",
+       "",
+       ""
+      ],
+      "d": [
+       "정형외과"
+      ],
+      "p": "정형외과",
+      "k": "의원",
+      "t": "042-252-9988"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "a 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "clinics",
+     "key": "연세휴의원|계백로 1712-1, 3층",
+     "name": "연세휴의원",
+     "kind": "변경",
+     "fields": [
+      "h"
+     ],
+     "before": {
+      "n": "연세휴의원",
+      "a": "계백로 1712-1, 3층",
+      "h": [
+       "10302000",
+       "10302000",
+       "10302000",
+       "10302000",
+       "10301900",
+       "10001500",
+       "",
+       ""
+      ],
+      "d": [
+       "피부과",
+       "가정의학과"
+      ],
+      "p": "",
+      "k": "의원",
+      "t": "042-256-7666"
+     },
+     "after": {
+      "n": "연세휴의원",
+      "a": "계백로 1712-1, 3층",
+      "h": [
+       "10302000",
+       "10301900",
+       "10301700",
+       "10301900",
+       "10301900",
+       "10001500",
+       "",
+       ""
+      ],
+      "d": [
+       "피부과",
+       "가정의학과"
+      ],
+      "p": "",
+      "k": "의원",
+      "t": "042-256-7666"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "hospitals",
+     "key": "의료법인영훈의료재단대전선병원|목중로 29)",
+     "new_key": "의료법인영훈의료재단대전선병원|목중로 29-)",
+     "name": "의료법인영훈의료재단대전선병원",
+     "kind": "변경",
+     "fields": [
+      "a"
+     ],
+     "before": {
+      "n": "의료법인영훈의료재단대전선병원",
+      "a": "목중로 29)",
+      "h": [
+       "08301730",
+       "08301730",
+       "08301730",
+       "08301730",
+       "08301730",
+       "08301230",
+       "",
+       ""
+      ],
+      "d": [],
+      "p": "",
+      "k": "종합병원",
+      "t": "042-220-8114"
+     },
+     "after": {
+      "n": "의료법인영훈의료재단대전선병원",
+      "a": "목중로 29-)",
+      "h": [
+       "08301730",
+       "08301730",
+       "08301730",
+       "08301730",
+       "08301730",
+       "08301230",
+       "",
+       ""
+      ],
+      "d": [],
+      "p": "",
+      "k": "종합병원",
+      "t": "042-220-8114"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "a 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djjunggu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    }
+   ]
+  },
   {
    "checked_at": "2026-12-27",
    "file": "benefits.json",
