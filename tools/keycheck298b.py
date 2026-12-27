@@ -3,6 +3,8 @@ import os, re, hashlib, urllib.parse, urllib.request, datetime, sys
 W = os.environ.get("WEATHER_KEY", "").strip(); T = os.environ.get("TOUR_KEY", "").strip()
 n = lambda k: urllib.parse.unquote(k)
 same = bool(W and T and n(W) == n(T))
+h = lambda k: hashlib.sha256(n(k).encode()).hexdigest()[:4]
+print("지문 앞 4자 · W", h(W), "· T", h(T), flush=True)
 print("두 키 같음(형식 무시):", "예" if same else "아니오", "· 길이 W", len(n(W)), "T", len(n(T)), flush=True)
 class NoR(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k): return None
