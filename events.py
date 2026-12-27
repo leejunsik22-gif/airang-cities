@@ -347,7 +347,7 @@ def kopis_events(today):
         print("  KOPIS_KEY 없음: 공연예술통합전산망 건너뜀")
         return []
     t0, t1 = today.strftime("%Y%m%d"), (today + timedelta(days=HORIZON)).strftime("%Y%m%d")
-    rows, out, seen = [], [], set()
+    rows, out, seen, by_code = [], [], set(), False
     # 성남시 코드(4113)로 먼저 받고, 비어 있으면 경기도 전체에서 공연장 이름으로 거른다
     for sub in (C["kopis"], ""):
         got = []
@@ -369,8 +369,8 @@ def kopis_events(today):
             if len(items) < 100:
                 break
             time.sleep(0.3)
-        print(f"  KOPIS {CN if sub else '경기 전체'} 아동공연 {len(got)}건")
-        rows = got
+        print(f"  KOPIS {AREA if sub else '시도 전체'} 아동공연 {len(got)}건")
+        rows, by_code = got, bool(sub)   # 300: 구 코드(signgucodesub)로 받은 공연은 이미 그 구 공연장 — 이름 거르기 생략
         if got:
             break
     for d in rows:
@@ -378,7 +378,7 @@ def kopis_events(today):
         place = d.get("fcltynm", "")
         if not pid or pid in seen:
             continue
-        if not SUWON.search(place + " " + d.get("area", "")) or NOT_SUWON.search(place):
+        if not (by_code or SUWON.search(place + " " + d.get("area", ""))) or NOT_SUWON.search(place):
             continue
         seen.add(pid)
         ds = [x.replace(".", "-") for x in (d.get("prfpdfrom", ""), d.get("prfpdto", "")) if x]
