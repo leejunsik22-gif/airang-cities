@@ -25,3 +25,5 @@ common = "serviceKey=" + tk + "&MobileOS=ETC&MobileApp=hyoforest&_type=json&numO
 get("관광 areaCode=3 (지금 수집 방식)", base, common + "&eventStartDate=" + d(-90) + "&areaCode=3")
 get("관광 lDongRegnCd=30", base, common + "&eventStartDate=" + d(-90) + "&lDongRegnCd=30")
 get("관광 lDongRegnCd=30 유성 30200", base, common + "&eventStartDate=" + d(-90) + "&lDongRegnCd=30&lDongSignguCd=200")
+get("관광 lDongRegnCd=30 대덕 230", base, common + "&eventStartDate=" + d(-90) + "&lDongRegnCd=30&lDongSignguCd=230")
+get("관광 lDongRegnCd=30 대덕 230 (100줄)", base, common.replace("numOfRows=5", "numOfRows=100") + "&eventStartDate=" + d(-90) + "&lDongRegnCd=30&lDongSignguCd=230")
