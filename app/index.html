@@ -3137,7 +3137,7 @@ function pickElite(k, v) { const y = window.scrollY; eliteF[k] = v; render(); wi
 function viewElite() {
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
     <h1 style="font-size:25px;font-weight:800;margin-top:14px">특목·자사고</h1>
-    <p style="font-size:13px;color:var(--muted);margin:6px 0 0">영재학교·과학고·외고·국제고·자사고 전국 목록과 입시 시기를 모았어요.</p>`;
+    <p style="font-size:13px;color:var(--muted);margin:6px 0 0">영재학교·과학고·외고·국제고·자사고 전국 목록을 모았어요. 원서·면접 날짜는 학교별 입학요강에서 꼭 확인하세요.</p>`;
   // 우리 아이 고입 시기
   const now = new Date(), sy = schoolYear();
   const mine = kids().map(k => ({ k, sc: kidSchool(k), g: kidGrade(k) })).filter(x => x.sc && levelOf(x.sc) === "중학교" && x.g >= 1 && x.g <= 3);
@@ -3149,7 +3149,8 @@ function viewElite() {
       const soon = !on && ((c.m[0] - m + 12) % 12) <= 2;
       return `<div class="ev"><div class="ev-body"><div class="ev-name">${esc(c.k)} ${on ? '<span class="pill pill-coral" style="font-size:11px;padding:3px 8px">지금 진행</span>' : soon ? '<span class="pill pill-indigo" style="font-size:11px;padding:3px 8px">곧 시작</span>' : ""}</div><div class="ev-sub">${esc(c.steps)}</div></div></div>`; }).join("")}
       <p style="font-size:11px;color:var(--muted);margin:8px 0 0">예년 기준 대략적인 시기예요. 정확한 날짜는 학교별 입학요강을 꼭 확인하세요.</p></div></section>`;
-  if (!ELITE) { $view.innerHTML = back + mineHtml + cal + `<div class="lift empty" style="margin-top:16px">학교 목록을 불러오는 중이에요…</div>`; loadElite().then(() => { if (location.hash === "#elite") render(); }, () => { const e = [...document.querySelectorAll("#view .lift.empty")].pop(); if (location.hash === "#elite" && e) e.textContent = "학교 목록을 아직 불러오지 못했어요. 잠시 후 다시 열어 주세요."; }).catch(() => {}); return; }
+  /* 304(피트 98bfa8 v01·v02): '입시 시기 한눈에'(cal)와 아이별 고입 시기 안내(mineHtml)는 공식 입학전형 일정과 대조 전이라 숨김 — 대조 뒤 다시 붙임 */
+  if (!ELITE) { $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">학교 목록을 불러오는 중이에요…</div>`; loadElite().then(() => { if (location.hash === "#elite") render(); }, () => { const e = [...document.querySelectorAll("#view .lift.empty")].pop(); if (location.hash === "#elite" && e) e.textContent = "학교 목록을 아직 불러오지 못했어요. 잠시 후 다시 열어 주세요."; }).catch(() => {}); return; }
   const chip = (label, on, fn) => `<button class="btn ${on ? "btn-3d" : "btn-soft"}" style="height:36px;font-size:13px;padding:0 13px;flex:0 0 auto" onclick="${fn}">${esc(label)}</button>`;
   const base = ELITE.schools.filter(s => !eliteF.near || eliteNear(s));
   const list = base.filter(s => !eliteF.kind || (eliteF.kind === "자사고" ? s.kind.startsWith("자사고") : s.kind === eliteF.kind));
@@ -3164,9 +3165,9 @@ function viewElite() {
 {{#else}}
     return `<a class="ev" href="${esc(safeUrl(link))}" target="_blank" rel="noopener" onclick="trackEvent('특목-학교')"><div class="ev-body"><div class="ev-name">${esc(s.short)}${s.n.includes("{{name}}") || s.addr.includes("{{name}}") ? ' <span class="pill pill-mint" style="font-size:11px;padding:3px 8px">{{name}}</span>' : ""}</div><div class="ev-sub">${esc(sub)}</div></div></a>`; };
 {{/if}}
-  $view.innerHTML = back + mineHtml + cal
-    + `<section class="section"><div class="sec-head"><h2>학교 목록</h2><button onclick="pickElite('near', ${!eliteF.near})">${eliteF.near ? "전국 보기" : "{{name}}에서 지원 가능만"}</button></div>
-      <p style="font-size:12px;color:var(--muted);margin:-4px 0 8px">${eliteF.near ? "{{name}} 학생이 지원할 수 있는 곳: 영재학교·전국 자사고 + {{f.sidoFull}} 과학고·외고·국제고" : "전국 모든 특목고·자사고"}</p>
+  $view.innerHTML = back
+    + `<section class="section"><div class="sec-head"><h2>학교 목록</h2><button onclick="pickElite('near', ${!eliteF.near})">${eliteF.near ? "전국 보기" : "{{f.sidoFull}}·전국 모집만"}</button></div>
+      <p style="font-size:12px;color:var(--muted);margin:-4px 0 8px">${eliteF.near ? "영재학교·전국 단위 자사고 + {{f.sidoFull}} 과학고·외고·국제고·광역 자사고 — 지원 자격은 학교별 입학요강에서 확인하세요" : "전국 모든 특목고·자사고"}</p>
       <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px">${kinds.map(([k, l, n]) => chip(`${l} ${n}`, eliteF.kind === k, `pickElite('kind','${k}')`)).join("")}</div>
       ${groups.map(([k, label, t, arr]) => `<div class="lift card-pad" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span class="tile ${t}" style="width:28px;height:28px;border-radius:9px"></span><b>${esc(label)}</b><span style="color:var(--muted);font-size:13px">${arr.length}곳</span></div>${arr.map(row).join("")}</div>`).join("") || `<div class="lift empty">조건에 맞는 학교가 없어요.</div>`}</section>
     <div class="foot">학교를 누르면 학교 홈페이지로 이동해요. 모집 인원·전형은 학교 입학요강을 확인하세요.<br>데이터 · 나이스 교육정보 개방포털 학교기본정보 (매달 갱신${ELITE.updated_at ? " · " + esc(ELITE.updated_at.slice(0, 10)) + " 기준" : ""})</div>`;
