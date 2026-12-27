@@ -8,7 +8,7 @@ name: keycheck298 (새 공공데이터포털 키 확인 — 읽기 전용, 커�
 on:
   push:
     branches: [keycheck-298]
-    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py", "tools/keycheck298c.py", "tools/run300.txt", "tools/neis299.py"]
+    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py", "tools/keycheck298c.py", "tools/run300.txt", "tools/neis299.py", "tools/kinder302.py"]
 permissions:
   contents: read
 jobs:
@@ -17,16 +17,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tools/keycheck298c.py
+      - run: python3 -u tools/kinder302.py
         env:
-          TOUR_KEY: ${{ secrets.TOUR_KEY }}
-          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
-      - uses: actions/checkout@v4
-        with: { ref: fix-300, path: f300 }
-      - name: 300 행사 5개 구
-        working-directory: f300
-        run: |
-          for c in 대전서구 유성; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 240 python3 -u events.py 2>&1 | grep -E "KOPIS|관광공사|출처 상태|저장|다시 시도" | head -16; python3 -c "import json;d=json.load(open('output/events.json'));[print('  행사 |',e.get('src'),'|',e.get('start'),'~',e.get('end'),'|',e.get('title'),'|',e.get('place')) for e in d['city']]" 2>&1 | tail -20; done
-        env:
-          TOUR_KEY: ${{ secrets.TOUR_KEY }}
-          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
+          KINDER_KEY: ${{ secrets.KINDER_KEY }}
