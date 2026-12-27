@@ -17,7 +17,7 @@ def call(name, url, params, key):
     tc = re.search(r'"totalCount"\s*:\s*"?(\d+)', body) or re.search(r"<totalCount>(\d+)</totalCount>", body)
     print(f"{name}: HTTP {code} · 결과코드 {rc.group(1) if rc else '알 수 없음'} · 전체 건수 {tc.group(1) if tc else '-'}")
 W = os.environ.get("WEATHER_KEY", ""); T = os.environ.get("TOUR_KEY", "")
-print("WEATHER_KEY 있음" if W else "WEATHER_KEY 없음", "· TOUR_KEY 있음" if T else "· TOUR_KEY 없음", "· 두 키 같음" if W and T and W.strip() == T.strip() else "· 두 키 다름(또는 한쪽 없음)")
+print("WEATHER_KEY 있음" if W else "WEATHER_KEY 없음", "· TOUR_KEY 있음" if T else "· TOUR_KEY 없음", "· 두 키 같음" if W and T and W.strip() == T.strip() else "· 두 키 다름(또는 한쪽 없음)", "· 형식만 다르고 같은 키(Encoding·Decoding)" if W and T and urllib.parse.unquote(W.strip()) == urllib.parse.unquote(T.strip()) else "· 풀어도 다른 키")
 call("기상청 단기예보", "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst", {"pageNo": 1, "numOfRows": 1, "dataType": "JSON", "base_date": today, "base_time": "0500", "nx": 67, "ny": 100}, W)
 call("에어코리아 실시간", "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty", {"sidoName": "대전", "returnType": "json", "numOfRows": 1, "pageNo": 1, "ver": "1.0"}, W)
 call("심평원 병원", "https://apis.data.go.kr/B551182/hospInfoServicev2/getHospBasisList", {"pageNo": 1, "numOfRows": 1, "sidoCd": "250000", "_type": "json"}, W)
