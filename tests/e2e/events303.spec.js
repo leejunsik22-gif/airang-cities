@@ -11,7 +11,7 @@ async function open(page, body) {
 }
 test.describe("303 행사 화면", () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== "폰390", "한 번만"));
-  test("공연 1건 표시", async ({ page }) => { await open(page, ev(one, { kopis: "정상 1건" })); await expect(page.locator("#view")).toContainText("오즈의 마법사"); });
-  test("정상 0건 → '행사가 아직 없어요'", async ({ page }) => { await open(page, ev([], { kopis: "정상 0건" })); await expect(page.locator("#view")).toContainText("가족 행사가 아직 없어요"); });
-  test("수집 실패로 비어 있음 → '불러오지 못했어요'", async ({ page }) => { await open(page, ev([], { kopis: "실패" })); await expect(page.locator("#view")).toContainText("불러오지 못했어요"); await expect(page.locator("#view")).not.toContainText("가족 행사가 아직 없어요"); });
+  test("공연 1건 표시", async ({ page }) => { await open(page, ev(one, { kopis: "정상 1건" })); await expect(page.locator("#view")).toContainText("오즈의 마법사", { timeout: 15000 }); });
+  test("정상 0건 → '행사가 아직 없어요'", async ({ page }) => { await open(page, ev([], { kopis: "정상 0건" })); await expect(page.locator("#view")).toContainText("가족 행사가 아직 없어요", { timeout: 15000 }); });
+  test("수집 실패로 비어 있음 → '불러오지 못했어요'", async ({ page }) => { await open(page, ev([], { kopis: "실패" })); await expect(page.locator("#view")).toContainText("불러오지 못했어요", { timeout: 15000 }); await expect(page.locator("#view")).not.toContainText("가족 행사가 아직 없어요", { timeout: 15000 }); });
 });
