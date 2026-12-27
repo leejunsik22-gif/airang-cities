@@ -2088,9 +2088,10 @@ function viewMy() {
   const M = [["acas", "✏️", "t-indigo", "학원·<br>수강료"], ["kinders", "🧸", "t-sun", "유치원<br>찾기"], ["library", "📚", "t-mint", "도서관<br>찾기"], ["books", "📖", "t-coral", "대출<br>베스트"],
 {{/if}}
 {{#if nojobs}}
-    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
+    /* 301: 홍보용 완성판 — 동네 할인 제거·운동교실·엄마 일자리 메뉴에서 숨김(대표 12-27 15:55). 화면 주소는 남겨 두되 준비 중 틀로만 보임 */
+    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
 {{#else}}
-    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["deals", "🏷️", "t-coral", "동네<br>할인"], ["sports", "🏊", "t-mint", "운동<br>교실"], ["jobs", "💼", "t-coral", "엄마<br>일자리"], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
+    ["schools", "🏫", "t-lilac", "학교<br>일정"], ["elite", "🎓", "t-indigo", "특목·<br>자사고", 1], ["safety", "🛡️", "t-lilac", "성범죄자<br>알림e"]];
 {{/if}}
   const fv = favs();
   $view.innerHTML = `<h1 style="margin-bottom:6px">마이</h1><p class="sub" style="margin:0 0 14px">${KID_OFF ? "저장한 것·전체 메뉴·설정" : "우리 아이·저장한 것·전체 메뉴·설정"}. 모든 정보는 이 휴대폰 안에만 있어요.</p>
