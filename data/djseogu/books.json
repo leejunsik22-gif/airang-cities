@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 09:26:02",
+  "updated_at": "2026-12-27 08:57:04",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -16,7 +16,7 @@
           "isbn": "9791168418011",
           "loans": 10,
           "rank": 1,
-          "series": 14
+          "series": 12
         },
         {
           "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
@@ -52,17 +52,6 @@
           "series": 1
         },
         {
-          "title": "무적 이순신",
-          "author": "박지연,한지혜",
-          "publisher": "아울북(북이십일 아울북)",
-          "cover": "https://image.aladin.co.kr/product/34922/97/cover200/k612933356_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6958289",
-          "isbn": "9791171178100",
-          "loans": 7,
-          "rank": 5,
-          "series": 1
-        },
-        {
           "title": "흔한남매 과학 탐험대",
           "author": "원작: 흔한남매, 임혜영",
           "publisher": "김영사",
@@ -70,19 +59,8 @@
           "link": "https://data4library.kr/bookV?seq=6086449",
           "isbn": "9788934980254",
           "loans": 6,
-          "rank": 6,
+          "rank": 5,
           "series": 2
-        },
-        {
-          "title": "팥빙수 눈사람 펑펑 :나은 동화",
-          "author": "나은, 그린이: 보람",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/36629/26/cover200/893644896x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7083563",
-          "isbn": "9788936448967",
-          "loans": 6,
-          "rank": 7,
-          "series": 1
         },
         {
           "title": "만화 한국 신화 :어린이를 위한 우리 인문학",
@@ -92,7 +70,7 @@
           "link": "https://data4library.kr/bookV?seq=6769532",
           "isbn": "9791130698434",
           "loans": 6,
-          "rank": 8,
+          "rank": 6,
           "series": 1
         },
         {
@@ -103,7 +81,7 @@
           "link": "https://data4library.kr/bookV?seq=7054867",
           "isbn": "9791142316661",
           "loans": 6,
-          "rank": 9,
+          "rank": 7,
           "series": 1
         },
         {
@@ -114,7 +92,7 @@
           "link": "https://data4library.kr/bookV?seq=6076995",
           "isbn": "9791164138715",
           "loans": 6,
-          "rank": 10,
+          "rank": 8,
           "series": 1
         },
         {
@@ -125,7 +103,7 @@
           "link": "https://data4library.kr/bookV?seq=7214464",
           "isbn": "9791167391476",
           "loans": 6,
-          "rank": 11,
+          "rank": 9,
           "series": 1
         },
         {
@@ -136,7 +114,7 @@
           "link": "https://data4library.kr/bookV?seq=7218733",
           "isbn": "9791168091566",
           "loans": 6,
-          "rank": 12,
+          "rank": 10,
           "series": 1
         },
         {
@@ -147,8 +125,19 @@
           "link": "https://data4library.kr/bookV?seq=6545964",
           "isbn": "9791168440364",
           "loans": 6,
-          "rank": 13,
-          "series": 3
+          "rank": 11,
+          "series": 1
+        },
+        {
+          "title": "무적 이순신",
+          "author": "박지연,한지혜",
+          "publisher": "아울북(북이십일 아울북)",
+          "cover": "https://image.aladin.co.kr/product/34922/97/cover200/k612933356_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6958289",
+          "isbn": "9791171178100",
+          "loans": 6,
+          "rank": 12,
+          "series": 1
         },
         {
           "title": "소맥거핀의 인체 친구들",
@@ -158,18 +147,7 @@
           "link": "https://data4library.kr/bookV?seq=6970871",
           "isbn": "9791171712946",
           "loans": 6,
-          "rank": 14,
-          "series": 1
-        },
-        {
-          "title": "환생학교 요괴반 :웃소의 판타지 미션 코믹북",
-          "author": "원작: 웃소, 파키나미",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/39535/97/cover200/k602139637_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7280671",
-          "isbn": "9791175488212",
-          "loans": 6,
-          "rank": 15,
+          "rank": 13,
           "series": 1
         },
         {
@@ -180,18 +158,18 @@
           "link": "https://data4library.kr/bookV?seq=7227763",
           "isbn": "9791194616696",
           "loans": 6,
-          "rank": 16,
+          "rank": 14,
           "series": 1
         },
         {
-          "title": "김영하의 세계문학 원정대",
-          "author": "기획 및 해설: 김영하, 정보 김지혜",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/32890/44/cover/893494661x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6792637",
-          "isbn": "9788934946618",
+          "title": "팥빙수 눈사람 펑펑 :나은 동화",
+          "author": "나은, 그린이: 보람",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/36629/26/cover200/893644896x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7083563",
+          "isbn": "9788936448967",
           "loans": 5,
-          "rank": 17,
+          "rank": 15,
           "series": 1
         },
         {
@@ -202,7 +180,7 @@
           "link": "https://data4library.kr/bookV?seq=6755526",
           "isbn": "9788950917210",
           "loans": 5,
-          "rank": 18,
+          "rank": 16,
           "series": 1
         },
         {
@@ -213,7 +191,7 @@
           "link": "https://data4library.kr/bookV?seq=3692898",
           "isbn": "9788950971380",
           "loans": 5,
-          "rank": 19,
+          "rank": 17,
           "series": 2
         },
         {
@@ -224,11 +202,33 @@
           "link": "https://data4library.kr/bookV?seq=7047987",
           "isbn": "9788965796039",
           "loans": 5,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "양말도깨비 - 함박눈 마을의 봄",
+          "author": "만물상 (원작), 김은영 (글)",
+          "publisher": "다산어린이",
+          "cover": "https://image.aladin.co.kr/product/38894/67/cover200/k842137506_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7243179",
+          "isbn": "9791130675794",
+          "loans": 5,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "다판다 편의점",
+          "author": "강효미 글, 밤코 그림",
+          "publisher": "다산북스",
+          "cover": "https://image.aladin.co.kr/product/39448/53/cover200/k752139497_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7276765",
+          "isbn": "9791130677415",
+          "loans": 5,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2026-12-26 09:26:02"
+      "as_of": "2026-12-27 08:57:04"
     },
     {
       "key": "suwon",
@@ -242,7 +242,7 @@
           "cover": "https://image.aladin.co.kr/product/32459/74/cover/k622935200_1.jpg",
           "link": "https://data4library.kr/bookV?seq=6759968",
           "isbn": "9791168416369",
-          "loans": 30,
+          "loans": 28,
           "rank": 1,
           "series": 19
         },
@@ -280,17 +280,6 @@
           "series": 10
         },
         {
-          "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
-          "author": "원작: 흔한남매, 도니패밀리",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/31966/80/cover/k562834162_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6718946",
-          "isbn": "9791168415591",
-          "loans": 18,
-          "rank": 5,
-          "series": 4
-        },
-        {
           "title": "절창 :구병모 장편소설",
           "author": "구병모",
           "publisher": "문학동네",
@@ -298,7 +287,7 @@
           "link": "https://data4library.kr/bookV?seq=7149374",
           "isbn": "9791141602451",
           "loans": 17,
-          "rank": 6,
+          "rank": 5,
           "series": 1
         },
         {
@@ -309,18 +298,7 @@
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
           "loans": 16,
-          "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "홍학의 자리 :정해연 장편소설",
-          "author": "정해연",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6050062",
-          "isbn": "9788954681155",
-          "loans": 16,
-          "rank": 8,
+          "rank": 6,
           "series": 1
         },
         {
@@ -331,8 +309,19 @@
           "link": "https://data4library.kr/bookV?seq=6365433",
           "isbn": "9791168410541",
           "loans": 16,
-          "rank": 9,
+          "rank": 7,
           "series": 3
+        },
+        {
+          "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
+          "author": "원작: 흔한남매, 도니패밀리",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/31966/80/cover/k562834162_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6718946",
+          "isbn": "9791168415591",
+          "loans": 16,
+          "rank": 8,
+          "series": 4
         },
         {
           "title": "흔한남매 과학 탐험대",
@@ -342,8 +331,8 @@
           "link": "https://data4library.kr/bookV?seq=6086449",
           "isbn": "9788934980254",
           "loans": 15,
-          "rank": 10,
-          "series": 2
+          "rank": 9,
+          "series": 3
         },
         {
           "title": "코스모스 :특별판",
@@ -353,7 +342,7 @@
           "link": "https://data4library.kr/bookV?seq=2083728",
           "isbn": "9788983711892",
           "loans": 15,
-          "rank": 11,
+          "rank": 10,
           "series": 1
         },
         {
@@ -364,19 +353,8 @@
           "link": "https://data4library.kr/bookV?seq=7276765",
           "isbn": "9791130677415",
           "loans": 15,
-          "rank": 12,
+          "rank": 11,
           "series": 1
-        },
-        {
-          "title": "에그박사 :Egg&bugs",
-          "author": "원작: 에그박사, 홍종현",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/24605/89/cover/k652631174_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5708913",
-          "isbn": "9791164135738",
-          "loans": 15,
-          "rank": 13,
-          "series": 3
         },
         {
           "title": "흔한남매 이무기 :이해하면 무서운 이야기",
@@ -386,7 +364,7 @@
           "link": "https://data4library.kr/bookV?seq=6735778",
           "isbn": "9791168415577",
           "loans": 15,
-          "rank": 14,
+          "rank": 12,
           "series": 2
         },
         {
@@ -397,18 +375,7 @@
           "link": "https://data4library.kr/bookV?seq=7102995",
           "isbn": "9791171714469",
           "loans": 15,
-          "rank": 15,
-          "series": 1
-        },
-        {
-          "title": "고래밥 탐험대 :진짜 보물을 찾아서!",
-          "author": "서피랑, 홍혜련",
-          "publisher": "김영사",
-          "cover": "https://image.aladin.co.kr/product/39135/96/cover200/k602137653_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7256475",
-          "isbn": "9791173326059",
-          "loans": 15,
-          "rank": 16,
+          "rank": 13,
           "series": 1
         },
         {
@@ -419,19 +386,19 @@
           "link": "https://data4library.kr/bookV?seq=7288912",
           "isbn": "9791199489561",
           "loans": 15,
-          "rank": 17,
+          "rank": 14,
           "series": 1
         },
         {
-          "title": "천재 의사 시건방 :슈퍼 초능력 판타지",
-          "author": "강효미, 유영근",
-          "publisher": "머스트비",
-          "cover": "https://image.aladin.co.kr/product/39145/24/cover200/k162138763_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7256739",
-          "isbn": "9791160342642",
+          "title": "에그박사 :Egg&bugs",
+          "author": "원작: 에그박사, 홍종현",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/24605/89/cover/k652631174_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5708913",
+          "isbn": "9791164135738",
           "loans": 14,
-          "rank": 18,
-          "series": 1
+          "rank": 15,
+          "series": 2
         },
         {
           "title": "당연하게도 나는 너를 :이꽃님 장편소설",
@@ -441,22 +408,55 @@
           "link": "https://data4library.kr/bookV?seq=6650932",
           "isbn": "9791167550972",
           "loans": 14,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "고래밥 탐험대 :진짜 보물을 찾아서!",
+          "author": "서피랑, 홍혜련",
+          "publisher": "김영사",
+          "cover": "https://image.aladin.co.kr/product/39135/96/cover200/k602137653_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7256475",
+          "isbn": "9791173326059",
+          "loans": 14,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "홍학의 자리 :정해연 장편소설",
+          "author": "정해연",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/27587/94/cover/8954681158_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6050062",
+          "isbn": "9788954681155",
+          "loans": 13,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "시간의 감촉 :은희경 장편소설",
+          "author": "은희경",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7280669",
+          "isbn": "9791141617226",
+          "loans": 13,
           "rank": 19,
           "series": 1
         },
         {
-          "title": "설민석의 한국사 대모험",
-          "author": "설민석,정현희",
-          "publisher": "Dankkum i(단꿈아이)",
-          "cover": "https://image.aladin.co.kr/product/37835/13/cover200/k542033694_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7183467",
-          "isbn": "9791194616047",
-          "loans": 14,
+          "title": "슈뻘맨의 숨은 과학 찾기 :엉뚱 도전 속에 숨은 과학 상식",
+          "author": "슈뻘맨 원작, 류수형 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/33334/30/cover/k722938698_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6825216",
+          "isbn": "9791168417786",
+          "loans": 13,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2026-12-26 09:26:02"
+      "as_of": "2026-12-27 08:57:04"
     }
   ]
 }
