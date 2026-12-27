@@ -332,6 +332,10 @@ TOUR_API = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
 TOUR_AREA = _SIDO.get("tour", 31)   # 관광공사 지역코드: city.py SIDOS["tour"] (없으면 경기 31)
 # 300: KorService2 는 areaCode 대신 법정동 코드(lDongRegnCd 시도 2자리·lDongSignguCd 시군구 3자리)를 쓴다(areaCode=3 은 0건).
 #      지역 설정에 sido.ldong 이 있으면 법정동 방식, 구 코드는 KOPIS 4자리(행정표준코드 앞4자리) 뒤 2자리+"0" — 대전 30110·30140·30170·30200·30230.
+ADDR_CHECK = bool(_SIDO.get("ldong"))   # 300 v03: 법정동 코드를 쓰는 지역(대전)은 공연장·행사 주소가 "대전광역시 <구>" 로 시작해야 함
+KOPIS_DETAIL = "https://kopis.or.kr/openApi/restful/pblprfr/"   # 공연 상세(공연장 번호 mt10id)
+KOPIS_PLACE = "https://kopis.or.kr/openApi/restful/prfplc/"     # 공연장 상세(주소 adres)
+_PLACE_ADDR = {}
 SRC_STATUS = {}   # 300 보완: 출처별 이번 수집 결과(정상 n건 / 실패) — 실패와 정상 0건을 구분해 저장
 TOUR_LDONG = str(_SIDO.get("ldong") or "")
 TOUR_SGG = (str(C.get("kopis") or "")[2:] + "0") if TOUR_LDONG and len(str(C.get("kopis") or "")) == 4 else ""
@@ -366,6 +370,8 @@ def kopis_events(today):
                 rc = sp(root.findtext(".//returncode") or "")
                 if rc or root.findtext(".//errmsg"):
                     print("  KOPIS 응답 결과 코드:", rc if rc.isascii() and rc.isdigit() and len(rc) <= 4 else "알 수 없음")   # 293: 오류 문구(errmsg)는 기록 안 함
+                    if rc != "00" or root.findtext(".//errmsg"):   # 300 v03(피트 ③): 오류 응답은 '정상 0건'이 아니라 '실패'
+                        SRC_STATUS["kopis"] = "실패"; return []
             got += items
             if len(items) < 100:
                 break
@@ -383,6 +389,13 @@ def kopis_events(today):
             continue
         if not (by_code or SUWON.search(place + " " + d.get("area", ""))) or NOT_SUWON.search(place):
             continue
+        if ADDR_CHECK:   # 300 v03(피트 ①): 구 코드로 받았어도 공연장 주소로 구를 한 번 더 확인(동구 자료에 서구 공연이 섞이면 버림)
+            try:
+                adr = kopis_place_addr(pid)
+            except Exception as e:
+                print("  KOPIS 공연장 주소 확인 실패:", _safe_err(e)); SRC_STATUS["kopis"] = "실패"; return []
+            if not adr.startswith(f"{_SIDO['full']} {AREA}"):
+                continue
         seen.add(pid)
         ds = [x.replace(".", "-") for x in (d.get("prfpdfrom", ""), d.get("prfpdto", "")) if x]
         if not ds:
@@ -395,6 +408,19 @@ def kopis_events(today):
     print(f"  KOPIS {AREA} 아동공연 {len(out)}건")
     SRC_STATUS["kopis"] = f"정상 {len(out)}건"
     return out
+
+
+def kopis_place_addr(pid):
+    """300 v03: 공연 번호 → 공연장 주소(공연 상세 mt10id → 공연장 상세 adres). 공연장별로 한 번만 부름"""
+    _, det = xml_items(get(KOPIS_DETAIL + urllib.parse.quote(pid), {"service": KOPIS_KEY}, tries=2, timeout=40, follow=False), "db")
+    fid = (det[0].get("mt10id") if det else "") or ""
+    if not fid:
+        raise RuntimeError("공연장 번호 없음")
+    if fid not in _PLACE_ADDR:
+        _, pl = xml_items(get(KOPIS_PLACE + urllib.parse.quote(fid), {"service": KOPIS_KEY}, tries=2, timeout=40, follow=False), "db")
+        _PLACE_ADDR[fid] = sp((pl[0].get("adres") if pl else "") or "")
+        time.sleep(0.2)
+    return _PLACE_ADDR[fid]
 
 
 def tour_festivals(today):
@@ -420,6 +446,8 @@ def tour_festivals(today):
             got = [got]
         if page == 1 and not got:
             print("  관광공사 응답 결과 코드:", _safe_code(data))   # 292: 응답 본문은 기록 안 함
+        if _safe_code(data) not in ("0000", "00"):   # 300 v03(피트 ③): 결과 코드가 정상이 아니면(오류·키 문제·형식 다름) '실패'
+            SRC_STATUS["tour"] = "실패"; return []
         items += got
         if len(got) < 100:
             break
@@ -427,9 +455,9 @@ def tour_festivals(today):
         addr = sp(it.get("addr1"))
         if (AREA not in addr) if TOUR_SGG else (CN not in addr):   # 300: 구 이름 전체로 확인('동구'의 '동' 한 글자는 거의 모든 주소에 들어감)
             continue
-        if TOUR_LDONG and (not addr.startswith(_SIDO["full"]) or str(it.get("lDongRegnCd") or TOUR_LDONG) != TOUR_LDONG
-                           or (TOUR_SGG and str(it.get("lDongSignguCd") or TOUR_SGG) != TOUR_SGG)):
-            continue   # 300 보완(피트): 주소 시·도와 응답 법정동 코드가 이 지역이 아니면 버림(예: 부산광역시 동구)
+        if TOUR_LDONG and (not addr.startswith(f"{_SIDO['full']} {AREA}") or str(it.get("lDongRegnCd") or "") != TOUR_LDONG
+                           or (TOUR_SGG and str(it.get("lDongSignguCd") or "") != TOUR_SGG)):
+            continue   # 300 v03(피트 ②): 주소가 "대전광역시 <구>" 로 시작하고, 응답 법정동 코드가 있고 이 지역일 때만(코드 빠지면 버림)
         s, e = str(it.get("eventstartdate") or ""), str(it.get("eventenddate") or "")
         if not s or (e or s) < t0 or s > t1:
             continue
@@ -734,10 +762,18 @@ def main():
         except Exception:
             old = {}
     # 한 출처가 이번에 실패해서 0건이면, 그 출처의 지난 자료(아직 안 끝난 것)를 그대로 둔다
+    # 300 v03(피트 ④): 상태를 기록하는 출처(KOPIS·관광공사)는 '실패'일 때만 지난 자료 유지 — '정상 0건'이면 지난 자료도 비움
     got = {e.get("src") for e in city}
     for e in old.get("city") or []:
-        if e.get("src") not in got and e.get("end", "") >= today.isoformat() and all(norm(e["title"]) != norm(c["title"]) for c in city):
+        src = e.get("src")
+        keep = (SRC_STATUS.get(src) == "실패") if src in SRC_STATUS else (src not in got)
+        if keep and e.get("end", "") >= today.isoformat() and all(norm(e["title"]) != norm(c["title"]) for c in city):
             city.append(e)
+    now_s = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
+    src_updated = dict(old.get("src_updated") or {})   # 출처별 마지막 정상 수집 시각 — 실패한 출처는 지난 시각 그대로
+    for k, v in SRC_STATUS.items():
+        if v != "실패":
+            src_updated[k] = now_s
     if not lib and old.get("lib"):
         lib = [e for e in old["lib"] if (e.get("end") or "9") >= today.isoformat()]
     city.sort(key=lambda e: (max(e["start"], today.isoformat()), e["title"]))
@@ -745,7 +781,7 @@ def main():
     os.makedirs("output", exist_ok=True)
     result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
               "source": ("서울시 문화행사·공공서비스예약·" if C.get("sido") == "서울" else "") + "공연예술통합전산망·한국관광공사·문화포털", "city": city, "lib": lib,
-              "src_status": dict(SRC_STATUS)}   # 300 보완: 실패한 출처는 '실패'(지난 자료 유지), 정상 0건은 '정상 0건'
+              "src_status": dict(SRC_STATUS), "src_updated": src_updated}   # 300 보완: 실패한 출처는 '실패'(지난 자료 유지), 정상 0건은 '정상 0건'
     for k, v in SRC_STATUS.items():
         print(f"  출처 상태 {k}: {v}")
     if not ADULT and old.get("adult"):   # 서울 API가 이번에 안 되면 지난 자료(안 끝난 것) 유지
