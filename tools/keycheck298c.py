@@ -3,7 +3,7 @@ import os, re, urllib.parse, urllib.request, datetime
 KST = datetime.timezone(datetime.timedelta(hours=9)); now = datetime.datetime.now(KST)
 d = lambda days: (now + datetime.timedelta(days=days)).strftime("%Y%m%d")
 class NoR(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, hdrs, newurl): raise urllib.error.HTTPError(req.full_url, code, "redirect→" + urllib.parse.urlsplit(newurl).scheme, hdrs, fp)
+    def redirect_request(self, req, fp, code, msg, hdrs, newurl): u = urllib.parse.urlsplit(newurl); raise urllib.error.HTTPError(req.full_url, code, "redirect→" + u.scheme + "://" + u.netloc + u.path, hdrs, fp)
 OP = urllib.request.build_opener(NoR)
 def get(name, base, q):
     try:
