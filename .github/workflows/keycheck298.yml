@@ -17,11 +17,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, path: m }
+        with: { ref: fix-303, path: m }
       - name: 행사 목록(원문 대조용)
         working-directory: m
         run: |
-          for c in 대전서구 유성; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 300 python3 -u events.py 2>&1 | grep -E "출처 상태" ; python3 -c "import json;d=json.load(open('output/events.json'));[print('  행사 |',e.get('id'),'|',e.get('start'),'~',e.get('end'),'|',e.get('title'),'|',e.get('place'),'|',e.get('kind'),'|',e.get('link')) for e in d['city']]"; done
+          for c in 대전동구 대전중구 대전서구 유성 대덕; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 300 python3 -u events.py 2>&1 | grep -E "출처 상태|관광공사|모든 출처|KOPIS 실패" ; python3 -c "import json;d=json.load(open('output/events.json'));[print('  행사 |',e.get('id'),'|',e.get('start'),'~',e.get('end'),'|',e.get('title'),'|',e.get('place'),'|',e.get('kind'),'|',e.get('link')) for e in d['city']]"; done
         env:
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
           KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
