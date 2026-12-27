@@ -63,6 +63,9 @@ chk([x["id"] for x in out] == ["T1"], "관광공사 부산 동구·대전 중구
 chk(e.SRC_STATUS.get("tour") == "정상 1건", "관광공사 상태 '정상 1건'")
 e.get = boom; e.SRC_STATUS.clear()
 chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", "관광공사 연결 실패 → '실패'")
+# 303: 아이·가족에 맞지 않는 축제(맨몸마라톤)는 뺌
+e.get = lambda url, q=None, **k: tour_json([it(11, "2027 선양 맨몸마라톤", "대전광역시 동구 중앙로 1", "30", "110"), it(12, "대전 동구 가족 눈썰매 축제", "대전광역시 동구 중앙로 2", "30", "110")]); e.SRC_STATUS.clear()
+chk([x["id"] for x in e.tour_festivals(T)] == ["T12"], "303 관광공사 '맨몸마라톤' 제외 · 가족 축제는 남김")
 # v03 ②: 법정동 코드 빠짐·주소의 구 불일치 → 버림
 e.get = lambda url, q=None, **k: tour_json([it(4, "코드 빠진 축제", "대전광역시 동구 중앙로 2", "", ""),
                                             it(5, "주소는 서구", "대전광역시 서구 동구로 1", "30", "110"),

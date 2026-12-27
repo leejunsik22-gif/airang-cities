@@ -33,7 +33,7 @@ from city import C, AREA, PLACES as SUWON, NOT_PLACES as NOT_SUWON, SIDO as _SID
 CN = AREA[:-1]   # 예: 성남
 KID_WORDS = re.compile(r"가족|어린이|아이|키즈|kids|유아|아동|동화|인형|마술|매직|체험|그림책|놀이|과학|축제|페스티벌|야시장|버블|뮤지컬|"
                        r"캐릭터|만들기|숲|생태|방학|꼬마|공주|동물|공룡|로봇|야간개장|야행|미디어아트|자전거|마켓|놀이터", re.I)
-NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인만|어르신|시니어|트로트|스탠드업|stand-up|웰니스|미식|와인|술|막걸리|"
+NOT_KID = re.compile(r"19세|청소년\s*관람\s*불가|성인\s*대상|성인만|어르신|시니어|트로트|스탠드업|stand-up|웰니스|미식|와인|술|막걸리|맨몸|소주|"
                      r"취업|창업|직장인|강사\s*양성|자격증", re.I)
 KID_TARGET = re.compile(r"유아|어린이|아동|초등|가족|부모|자녀|아이|키즈|[1-9]\s*세|\d{4}년생|1\s*학년|전\s*연령|누구나|전체")
 
@@ -475,6 +475,8 @@ def tour_festivals(today):
         if not s or (e or s) < t0 or s > t1:
             continue
         title = sp(it.get("title"))
+        if NOT_KID.search(title):   # 303: 관광공사 축제도 아이·가족에 맞지 않는 행사(예: 맨몸마라톤)는 뺌 — KOPIS·문화포털과 같은 기준
+            continue
         out.append({"id": "T" + str(it.get("contentid")), "title": title,
                     "start": f"{s[:4]}-{s[4:6]}-{s[6:8]}", "end": f"{(e or s)[:4]}-{(e or s)[4:6]}-{(e or s)[6:8]}",
                     "place": addr.replace(_SIDO["full"] + " ", ""), "time": "", "grade": "", "price": "", "free": False,
