@@ -456,9 +456,9 @@ def tour_festivals(today):
         if _safe_code(data) not in ("0000", "00"):   # 300 v03(피트 ③): 결과 코드가 정상이 아니면(오류·키 문제·형식 다름) '실패'
             SRC_STATUS["tour"] = "실패"; return []
         items += got
-        try:
-            total = int(str(body.get("totalCount", len(items)) or 0))
-        except ValueError:
+        try:   # v05 뒤 피트 권고: 전체 건수 값이 없거나 비어 있으면 '실패'(정상 응답은 0건이어도 totalCount 0 을 줌)
+            total = int(str(body.get("totalCount")).strip())
+        except (ValueError, TypeError):
             total = -1
         if total < 0 or (len(got) < 100 and len(items) < min(total, 500)):   # v05(피트 v04): 전체 건수보다 받은 자료가 적으면(빈 자료 등) '실패'
             print("  관광공사 전체 건수와 받은 자료 수가 다름"); SRC_STATUS["tour"] = "실패"; return []

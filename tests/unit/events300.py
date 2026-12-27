@@ -53,7 +53,7 @@ chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "실패", "v03③ K
 e.get = lambda url, q=None, **k: kopis_xml([]); e.SRC_STATUS.clear()
 chk(e.kopis_events(T) == [] and e.SRC_STATUS.get("kopis") == "정상 0건", "KOPIS 빈 응답 → '정상 0건'")
 # 관광공사: 부산 동구 축제 차단
-def tour_json(items): return json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": {"item": items}}}})
+def tour_json(items): return json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": {"item": items}, "totalCount": len(items)}}})
 it = lambda cid, t, addr, r, g: {"contentid": cid, "title": t, "addr1": addr, "eventstartdate": "20261228", "eventenddate": "20261231", "lDongRegnCd": r, "lDongSignguCd": g}
 e.get = lambda url, q=None, **k: tour_json([it(1, "대전 동구 겨울 축제", "대전광역시 동구 중앙로 1", "30", "110"),
                                             it(2, "부산 동구 겨울 축제", "부산광역시 동구 중앙대로 1", "26", "110"),
@@ -100,6 +100,11 @@ e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode
 chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", "v05 관광공사 전체 1건인데 자료 비어 있음 → '실패'")
 e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": "x"}}}); e.SRC_STATUS.clear()
 chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", "v05 관광공사 전체 건수가 숫자 아님 → '실패'")
+for tc, nm in (("", "빈 값"), (None, "null")):
+    e.get = (lambda v: (lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": "", "totalCount": v}}})))(tc); e.SRC_STATUS.clear()
+    chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", f"피트 권고: 관광공사 전체 건수 {nm} → '실패'")
+e.get = lambda url, q=None, **k: json.dumps({"response": {"header": {"resultCode": "0000"}, "body": {"items": ""}}}); e.SRC_STATUS.clear()
+chk(e.tour_festivals(T) == [] and e.SRC_STATUS.get("tour") == "실패", "피트 권고: 관광공사 전체 건수 없음 → '실패'")
 KOPIS_REAL, TOUR_REAL = e.kopis_events, e.tour_festivals
 # v03 ④: 정상 0건이면 지난 자료 비움, 실패면 지난 자료와 지난 시각 유지
 import tempfile
