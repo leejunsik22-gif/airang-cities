@@ -1,8 +1,161 @@
 {
  "_설명": "공식 자료 변경 기록(변경 전후·원문 출처·확인일·영향 지역·검증 결과 verify_result) — change_guard 가 수집 때마다 추가. 앱은 읽지 않음",
  "city": "djdonggu",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "runs": [
+  {
+   "checked_at": "2026-12-28",
+   "file": "benefits.json",
+   "label": "혜택",
+   "source_org": "복지로(보건복지부)·구청",
+   "source_url": "https://www.bokjiro.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 2,
+    "simple": 0,
+    "unchanged": 119,
+    "approved": 0,
+    "held": 2,
+    "excluded": 2,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "items",
+     "key": "WLF00004977",
+     "name": "학교 밖 청소년 꿈 키움 수당",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00004977",
+      "n": "학교 밖 청소년 꿈 키움 수당",
+      "sum": "학교 밖 청소년과 재학 청소년 간의 시 예산 지원의 형평성 고려 은둔형 학교 밖 청소년 조기 발굴을 도모하고 건전한 성장지원",
+      "tgt": [],
+      "life": [
+       "청소년"
+      ],
+      "cyc": "월",
+      "kind": "기타",
+      "apply": "방문",
+      "tel": "042-270-3173",
+      "org": "대전광역시 교육정책전략국 여성가족청소년과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004977&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00004977",
+      "n": "학교 밖 청소년 꿈 키움 수당",
+      "sum": "학교 밖 청소년과 재학 청소년 간의 시 예산 지원의 형평성 고려 은둔형 학교 밖 청소년 조기 발굴을 도모하고 건전한 성장지원",
+      "tgt": [],
+      "life": [
+       "청소년"
+      ],
+      "cyc": "월",
+      "kind": "기타",
+      "apply": "방문",
+      "tel": "",
+      "org": "대전광역시 교육정책전략국 여성가족청소년과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004977&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djdonggu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    },
+    {
+     "list": "items",
+     "key": "WLF00000883",
+     "name": "저소득층아동 입소료 및 현장학습비 지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00000883",
+      "n": "저소득층아동 입소료 및 현장학습비 지원",
+      "sum": "관내 어린이집 재원 법정 저소득층 아동에게 입소료 및 현장학습비 지원으로 균등한 보육의 기회 제공",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "월",
+      "kind": "기타",
+      "apply": "",
+      "tel": "",
+      "org": "대전광역시 복지국 아동보육과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000883&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00000883",
+      "n": "저소득층아동 입소료 및 현장학습비 지원",
+      "sum": "관내 어린이집 재원 법정 저소득층 아동에게 입소료 및 현장학습비 지원으로 균등한 보육의 기회 제공",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "월",
+      "kind": "기타",
+      "apply": "",
+      "tel": "042-270-0682",
+      "org": "대전광역시 복지국 아동보육과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000883&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djdonggu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-28",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 0,
+    "simple": 0,
+    "unchanged": 364,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": []
+  },
   {
    "checked_at": "2026-12-27",
    "file": "benefits.json",
