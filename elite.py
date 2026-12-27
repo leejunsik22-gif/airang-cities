@@ -88,13 +88,16 @@ def kind_of(r, sido=""):
         return "자사고(전국)"
     if (sido, short) in REGIONAL:
         return "자사고(광역)"
-    # 300 보완(피트 c4c0de v01): 이름만으로는 고르지 않는다 — 나이스 고등학교 구분이 '특목고'이고 계열이 맞을 때만.
-    #   예) 일반고가 '○○외국어고등학교' 이름을 써도 외고로 넣지 않음(NAME_ONLY 로 따로 모아 출력)
-    if hs == "특목고" and "외국어" in line:
+    # 300 보완(피트 c4c0de v01): 이름만으로는 고르지 않는다 — 나이스 고등학교 구분이 '특목고'일 때만.
+    #   계열(SPCLY_PURPS_HS_ORD_NM)은 대전외고·대전동신과학고처럼 비어 있는 학교가 있어(12-27 실제 실행) 계열 또는 이름으로 종류를 정함.
+    #   예) 일반고·특성화고가 '○○외국어고/과학고등학교' 이름을 써도 넣지 않음(NAME_ONLY 로 따로 모아 출력)
+    if hs != "특목고":
+        return ""
+    if "외국어" in line or (not line and name.endswith("외국어고등학교")):
         return "외고"
-    if hs == "특목고" and "국제" in line:
+    if "국제" in line or (not line and name.endswith("국제고등학교")):
         return "국제고"
-    if hs == "특목고" and "과학" in line:
+    if "과학" in line or (not line and name.endswith("과학고등학교")):
         return "과학고"
     return ""
 
