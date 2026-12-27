@@ -332,6 +332,7 @@ TOUR_API = "https://apis.data.go.kr/B551011/KorService2/searchFestival2"
 TOUR_AREA = _SIDO.get("tour", 31)   # 관광공사 지역코드: city.py SIDOS["tour"] (없으면 경기 31)
 # 300: KorService2 는 areaCode 대신 법정동 코드(lDongRegnCd 시도 2자리·lDongSignguCd 시군구 3자리)를 쓴다(areaCode=3 은 0건).
 #      지역 설정에 sido.ldong 이 있으면 법정동 방식, 구 코드는 KOPIS 4자리(행정표준코드 앞4자리) 뒤 2자리+"0" — 대전 30110·30140·30170·30200·30230.
+SRC_STATUS = {}   # 300 보완: 출처별 이번 수집 결과(정상 n건 / 실패) — 실패와 정상 0건을 구분해 저장
 TOUR_LDONG = str(_SIDO.get("ldong") or "")
 TOUR_SGG = (str(C.get("kopis") or "")[2:] + "0") if TOUR_LDONG and len(str(C.get("kopis") or "")) == 4 else ""
 
@@ -360,7 +361,7 @@ def kopis_events(today):
                 raw = get(KOPIS_API, q, tries=2, timeout=40, follow=False)   # 293: https 만(실패해도 http 로 다시 시도하지 않음 — 키 평문 전송 방지), 옮기기 안 따라감
                 root, items = xml_items(raw, "db")
             except Exception as e:
-                print("  KOPIS 실패:", _safe_err(e)); return []
+                print("  KOPIS 실패:", _safe_err(e)); SRC_STATUS["kopis"] = "실패"; return []
             if page == 1 and not items:
                 rc = sp(root.findtext(".//returncode") or "")
                 if rc or root.findtext(".//errmsg"):
@@ -378,6 +379,8 @@ def kopis_events(today):
         place = d.get("fcltynm", "")
         if not pid or pid in seen:
             continue
+        if _SIDO["full"] not in d.get("area", ""):   # 300 보완(피트): 다른 시·도 공연(예: 부산 동구) 차단 — 응답의 지역 이름이 이 시·도가 아니면 버림
+            continue
         if not (by_code or SUWON.search(place + " " + d.get("area", ""))) or NOT_SUWON.search(place):
             continue
         seen.add(pid)
@@ -389,7 +392,8 @@ def kopis_events(today):
                     "time": "", "grade": "아동공연", "price": "", "free": False, "kind": d.get("genrenm", ""),
                     "src": "kopis", "link": KOPIS_VIEW + pid,
                     "img": poster.replace("http://", "https://") if poster else ""})
-    print(f"  KOPIS {CN} 아동공연 {len(out)}건")
+    print(f"  KOPIS {AREA} 아동공연 {len(out)}건")
+    SRC_STATUS["kopis"] = f"정상 {len(out)}건"
     return out
 
 
@@ -409,7 +413,7 @@ def tour_festivals(today):
         try:
             data = json.loads(get(url, tries=2, timeout=40, follow=False))   # 292: 키 붙인 호출은 옮기기 안 따라감
         except Exception as e:
-            print("  관광공사 실패:", _safe_err(e)); break
+            print("  관광공사 실패:", _safe_err(e)); SRC_STATUS["tour"] = "실패"; return []
         body = (data.get("response") or {}).get("body") or {}
         got = ((body.get("items") or {}) or {}).get("item") or []
         if isinstance(got, dict):
@@ -423,6 +427,9 @@ def tour_festivals(today):
         addr = sp(it.get("addr1"))
         if (AREA not in addr) if TOUR_SGG else (CN not in addr):   # 300: 구 이름 전체로 확인('동구'의 '동' 한 글자는 거의 모든 주소에 들어감)
             continue
+        if TOUR_LDONG and (not addr.startswith(_SIDO["full"]) or str(it.get("lDongRegnCd") or TOUR_LDONG) != TOUR_LDONG
+                           or (TOUR_SGG and str(it.get("lDongSignguCd") or TOUR_SGG) != TOUR_SGG)):
+            continue   # 300 보완(피트): 주소 시·도와 응답 법정동 코드가 이 지역이 아니면 버림(예: 부산광역시 동구)
         s, e = str(it.get("eventstartdate") or ""), str(it.get("eventenddate") or "")
         if not s or (e or s) < t0 or s > t1:
             continue
@@ -432,7 +439,8 @@ def tour_festivals(today):
                     "place": addr.replace(_SIDO["full"] + " ", ""), "time": "", "grade": "", "price": "", "free": False,
                     "kind": "축제", "src": "tour", "img": (it.get("firstimage") or "").replace("http://", "https://"),
                     "link": "https://search.naver.com/search.naver?query=" + urllib.parse.quote(title)})
-    print(f"  관광공사 {CN} 축제·행사 {len(out)}건")
+    print(f"  관광공사 {AREA} 축제·행사 {len(out)}건")
+    SRC_STATUS["tour"] = f"정상 {len(out)}건"
     return out
 
 
@@ -736,7 +744,10 @@ def main():
     lib.sort(key=lambda e: (e["status"] != "접수중", e.get("applyEnd") or "9", e["start"]))
     os.makedirs("output", exist_ok=True)
     result = {"updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
-              "source": ("서울시 문화행사·공공서비스예약·" if C.get("sido") == "서울" else "") + "공연예술통합전산망·한국관광공사·문화포털", "city": city, "lib": lib}
+              "source": ("서울시 문화행사·공공서비스예약·" if C.get("sido") == "서울" else "") + "공연예술통합전산망·한국관광공사·문화포털", "city": city, "lib": lib,
+              "src_status": dict(SRC_STATUS)}   # 300 보완: 실패한 출처는 '실패'(지난 자료 유지), 정상 0건은 '정상 0건'
+    for k, v in SRC_STATUS.items():
+        print(f"  출처 상태 {k}: {v}")
     if not ADULT and old.get("adult"):   # 서울 API가 이번에 안 되면 지난 자료(안 끝난 것) 유지
         ADULT.extend(e for e in old["adult"] if (e.get("end") or "9") >= today.isoformat())
     if ADULT:   # 서울: 엄마·아빠 탭 (접수 중·가까운 날 먼저, 40개까지)
