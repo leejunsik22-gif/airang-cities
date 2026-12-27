@@ -26,7 +26,7 @@ jobs:
       - name: 300 행사 5개 구
         working-directory: f300
         run: |
-          for c in 대전서구 유성; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 240 python3 -u events.py 2>&1 | grep -E "KOPIS|관광공사|출처 상태|저장|다시 시도" | head -16; python3 -c "import json;d=json.load(open('output/events.json'));ev=d.get('events',d) if isinstance(d,dict) else d;print('  저장',len(ev),[(e.get('src'),e.get('title')[:20],e.get('place')[:15]) for e in ev if e.get('src') in ('kopis','tour')][:6])" 2>&1 | tail -1; done
+          for c in 대전동구 대전중구 대전서구 유성 대덕; do echo "== $c"; rm -rf output; mkdir -p output; CITY=$c timeout 240 python3 -u events.py 2>&1 | grep -E "KOPIS|관광공사|출처 상태|저장|다시 시도" | head -16; python3 -c "import json;d=json.load(open('output/events.json'));ev=d.get('events',d) if isinstance(d,dict) else d;print('  저장',len(ev),[(e.get('src'),e.get('title')[:20],e.get('place')[:15]) for e in ev if e.get('src') in ('kopis','tour')][:6])" 2>&1 | tail -1; done
         env:
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
           KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
