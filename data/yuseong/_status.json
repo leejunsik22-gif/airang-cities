@@ -80,7 +80,7 @@
    "verify_status": "확인 완료",
    "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
    "source_url": "https://www.data.go.kr",
-   "checked_at": "2026-12-27",
+   "checked_at": "2026-12-28",
    "published": true,
    "count": 356,
    "reason": "검사 통과",
@@ -99,7 +99,7 @@
    "verify_status": "확인 완료",
    "source_org": "복지로(보건복지부)·구청",
    "source_url": "https://www.bokjiro.go.kr",
-   "checked_at": "2026-12-27",
+   "checked_at": "2026-12-28",
    "published": true,
    "count": 106,
    "reason": "검사 통과",
@@ -110,7 +110,7 @@
    "valid_days": 30,
    "change_check": "적용: 추가 0·단순 0·의미 변경 0(확인중 0·비공개 0·만료 0)·삭제 0·승인 0·원복 0·미해결 0",
    "reverify_pending": 0,
-   "updated": "2026-12-24",
+   "updated": "2026-12-28",
    "region_check": "통과"
   },
   "weather.json": {

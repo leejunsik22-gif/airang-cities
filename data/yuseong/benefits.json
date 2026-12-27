@@ -1,8 +1,8 @@
 {
  "city": "유성",
- "updated": "2026-12-24 19:33",
+ "updated": "2026-12-28 08:26",
  "src": {
-  "nat": "borrow",
+  "nat": "prev",
   "local": false
  },
  "items": [
