@@ -437,7 +437,7 @@ def tour_festivals(today):
                + (f"&lDongRegnCd={TOUR_LDONG}" + (f"&lDongSignguCd={TOUR_SGG}" if TOUR_SGG else "") if TOUR_LDONG else f"&areaCode={TOUR_AREA}")
                + f"&numOfRows=100&pageNo={page}")
         try:
-            data = json.loads(get(url, tries=2, timeout=40, follow=False))   # 292: 키 붙인 호출은 옮기기 안 따라감
+            data = json.loads(get(url, tries=3, timeout=40, follow=False))   # 292: 키 붙인 호출은 옮기기 안 따라감 · 300 v03: 대덕 연결 끊김(RemoteDisconnected) 2회 관찰 → 3번까지
         except Exception as e:
             print("  관광공사 실패:", _safe_err(e)); SRC_STATUS["tour"] = "실패"; return []
         body = (data.get("response") or {}).get("body") or {}
