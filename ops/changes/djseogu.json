@@ -1,8 +1,610 @@
 {
  "_설명": "공식 자료 변경 기록(변경 전후·원문 출처·확인일·영향 지역·검증 결과 verify_result) — change_guard 가 수집 때마다 추가. 앱은 읽지 않음",
  "city": "djseogu",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "runs": [
+  {
+   "checked_at": "2026-12-28",
+   "file": "benefits.json",
+   "label": "혜택",
+   "source_org": "복지로(보건복지부)·구청",
+   "source_url": "https://www.bokjiro.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 0,
+    "removed": 0,
+    "meaning": 3,
+    "simple": 0,
+    "unchanged": 120,
+    "approved": 0,
+    "held": 3,
+    "excluded": 3,
+    "flagged": 0,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "items",
+     "key": "WLF00004788",
+     "name": "모든 출산가정 출산지원금 지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00004788",
+      "n": "모든 출산가정 출산지원금 지원",
+      "sum": "출산에 따른 양육비부담 경감",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "1회성",
+      "kind": "현금지급",
+      "apply": "방문",
+      "tel": "",
+      "org": "대전광역시 서구 주민복지국 여성가족복지과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004788&wlfareInfoReldBztpCd=02",
+      "scope": "local"
+     },
+     "after": {
+      "id": "WLF00004788",
+      "n": "모든 출산가정 출산지원금 지원",
+      "sum": "출산에 따른 양육비부담 경감",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "1회성",
+      "kind": "현금지급",
+      "apply": "방문",
+      "tel": "042-288-3215",
+      "org": "대전광역시 서구 주민복지국 여성가족복지과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004788&wlfareInfoReldBztpCd=02",
+      "scope": "local"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    },
+    {
+     "list": "items",
+     "key": "WLF00004241",
+     "name": "최중증장애인 24시간 활동지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00004241",
+      "n": "최중증장애인 24시간 활동지원",
+      "sum": "상시돌봄이 필요한 최중중 독거 장애인의 안전 및 생명보호 등 사회안전망 마련",
+      "tgt": [
+       "장애인"
+      ],
+      "life": [
+       "영유아",
+       "아동",
+       "청소년",
+       "청년",
+       "중장년"
+      ],
+      "cyc": "수시",
+      "kind": "전자바우처(바우처)",
+      "apply": "방문",
+      "tel": "",
+      "org": "대전광역시 복지국 장애인복지과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004241&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00004241",
+      "n": "최중증장애인 24시간 활동지원",
+      "sum": "상시돌봄이 필요한 최중중 독거 장애인의 안전 및 생명보호 등 사회안전망 마련",
+      "tgt": [
+       "장애인"
+      ],
+      "life": [
+       "영유아",
+       "아동",
+       "청소년",
+       "청년",
+       "중장년"
+      ],
+      "cyc": "수시",
+      "kind": "전자바우처(바우처)",
+      "apply": "방문",
+      "tel": "042-270-4782",
+      "org": "대전광역시 복지국 장애인복지과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004241&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    },
+    {
+     "list": "items",
+     "key": "WLF00005186",
+     "name": "사립유치원 유아교육비 지원",
+     "kind": "변경",
+     "fields": [
+      "tel",
+      "telTxt"
+     ],
+     "before": {
+      "id": "WLF00005186",
+      "n": "사립유치원 유아교육비 지원",
+      "sum": "대전광역시 유아교육비를 지원함으로써 「유아교육법」 제24조의 무상교육을 실현하여 유아교육의 공공성을 강화하고 저출생․인구감소 문제를 해결하고자 함.",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "년",
+      "kind": "기타",
+      "apply": "",
+      "tel": "042-270-0851",
+      "org": "대전광역시 문화관광국 교육도서관과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005186&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "after": {
+      "id": "WLF00005186",
+      "n": "사립유치원 유아교육비 지원",
+      "sum": "대전광역시 유아교육비를 지원함으로써 「유아교육법」 제24조의 무상교육을 실현하여 유아교육의 공공성을 강화하고 저출생․인구감소 문제를 해결하고자 함.",
+      "tgt": [],
+      "life": [
+       "영유아"
+      ],
+      "cyc": "년",
+      "kind": "기타",
+      "apply": "",
+      "tel": "",
+      "org": "대전광역시 문화관광국 교육도서관과",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005186&wlfareInfoReldBztpCd=02",
+      "scope": "sido"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-11",
+     "status": "비공개(의미 변경 — 공식 확인 전)",
+     "why": "tel, telTxt 변경 감지 — 공식 확인 전 비공개(기한 2027-01-11)",
+     "file": "benefits.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "복지로(보건복지부)·구청",
+     "source_url": "https://www.bokjiro.go.kr"
+    }
+   ]
+  },
+  {
+   "checked_at": "2026-12-28",
+   "file": "hospitals.json",
+   "label": "의원·응급·약국",
+   "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+   "source_url": "https://www.data.go.kr",
+   "guard": "적용",
+   "counts": {
+    "added": 4,
+    "removed": 0,
+    "meaning": 4,
+    "simple": 0,
+    "unchanged": 972,
+    "approved": 0,
+    "held": 0,
+    "excluded": 0,
+    "flagged": 4,
+    "expired": 0,
+    "reverted": 0,
+    "outage_kept": 0
+   },
+   "file_hold_reason": "",
+   "items": [
+    {
+     "list": "clinics",
+     "key": "둔산싱싱튼튼의원|문정로 134, 2층, 6층",
+     "name": "둔산싱싱튼튼의원",
+     "kind": "변경",
+     "fields": [
+      "h"
+     ],
+     "before": {
+      "n": "둔산싱싱튼튼의원",
+      "a": "문정로 134, 2층, 6층",
+      "h": [
+       "10001900",
+       "10001900",
+       "10001900",
+       "10001900",
+       "10001900",
+       "10001800",
+       "10001800",
+       "10001800"
+      ],
+      "d": [
+       "내과",
+       "피부과",
+       "정형외과"
+      ],
+      "p": "",
+      "k": "의원",
+      "t": "042-716-5656"
+     },
+     "after": {
+      "n": "둔산싱싱튼튼의원",
+      "a": "문정로 134, 2층, 6층",
+      "h": [
+       "10001900",
+       "10001900",
+       "10002400",
+       "10002400",
+       "10002400",
+       "10001800",
+       "10001800",
+       "10001800"
+      ],
+      "d": [
+       "내과",
+       "피부과",
+       "정형외과"
+      ],
+      "p": "",
+      "k": "의원",
+      "t": "042-716-5656"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "clinics",
+     "key": "바른길치과의원|계룡로 595, 4층 일부호",
+     "name": "바른길치과의원",
+     "kind": "변경",
+     "fields": [
+      "h"
+     ],
+     "before": {
+      "n": "바른길치과의원",
+      "a": "계룡로 595, 4층 일부호",
+      "h": [
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001800",
+       "09001600",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-710-0114"
+     },
+     "after": {
+      "n": "바른길치과의원",
+      "a": "계룡로 595, 4층 일부호",
+      "h": [
+       "09001800",
+       "09001800",
+       "09001800",
+       "",
+       "09001800",
+       "09001600",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-710-0114"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "clinics",
+     "key": "복수이안치과의원|복수동로 52, 202호",
+     "name": "복수이안치과의원",
+     "kind": "변경",
+     "fields": [
+      "h"
+     ],
+     "before": {
+      "n": "복수이안치과의원",
+      "a": "복수동로 52, 202호",
+      "h": [
+       "09301830",
+       "09301830",
+       "09301830",
+       "09301830",
+       "09301830",
+       "09301400",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-584-2754"
+     },
+     "after": {
+      "n": "복수이안치과의원",
+      "a": "복수동로 52, 202호",
+      "h": [
+       "09001700",
+       "09001700",
+       "",
+       "",
+       "09001700",
+       "09001500",
+       "09001500",
+       "09001500"
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-584-2754"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "hospitals",
+     "key": "미즈여성병원|문정로2번길 95",
+     "name": "미즈여성병원",
+     "kind": "변경",
+     "fields": [
+      "h"
+     ],
+     "before": {
+      "n": "미즈여성병원",
+      "a": "문정로2번길 95",
+      "h": [
+       "09002000",
+       "09002000",
+       "09002000",
+       "09002000",
+       "09002000",
+       "09001700",
+       "09001300",
+       "09001300"
+      ],
+      "d": [
+       "산부인과"
+      ],
+      "p": "산부인과",
+      "k": "병원",
+      "t": "042-483-3575"
+     },
+     "after": {
+      "n": "미즈여성병원",
+      "a": "문정로2번길 95",
+      "h": [
+       "09001900",
+       "09001900",
+       "09001900",
+       "09001900",
+       "09001900",
+       "09001700",
+       "",
+       ""
+      ],
+      "d": [
+       "산부인과"
+      ],
+      "p": "산부인과",
+      "k": "병원",
+      "t": "042-483-3575"
+     },
+     "meaning": true,
+     "first_seen": "2026-12-28",
+     "due": "2027-01-04",
+     "status": "적용(새 값 공개 · 정보 바뀜 표시)",
+     "why": "h 변경 — 원자료 새 값 공개, 바뀐 날짜 표시",
+     "verify_result": "새 값 공개",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "clinics",
+     "key": "더바른정형외과의원|문예로 39, 남전빌딩 6층",
+     "name": "더바른정형외과의원",
+     "kind": "추가",
+     "fields": [],
+     "before": null,
+     "after": {
+      "n": "더바른정형외과의원",
+      "a": "문예로 39, 남전빌딩 6층",
+      "h": [
+       "08001900",
+       "08001900",
+       "08001200",
+       "08001900",
+       "08001900",
+       "09001700",
+       "",
+       "09001700"
+      ],
+      "d": [
+       "정형외과",
+       "내과",
+       "소아청소년과",
+       "피부과",
+       "가정의학과"
+      ],
+      "p": "정형외과",
+      "k": "의원",
+      "t": "042-710-7552"
+     },
+     "meaning": false,
+     "status": "적용(추가)",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "clinics",
+     "key": "서울방치과의원|계룡로 616, 대전오렌지타운 505,506호",
+     "name": "서울방치과의원",
+     "kind": "추가",
+     "fields": [],
+     "before": null,
+     "after": {
+      "n": "서울방치과의원",
+      "a": "계룡로 616, 대전오렌지타운 505,506호",
+      "h": [
+       "09301830",
+       "09301830",
+       "09301830",
+       "09301830",
+       "09301830",
+       "",
+       "",
+       ""
+      ],
+      "d": [
+       "치과"
+      ],
+      "p": "치과",
+      "k": "치과의원",
+      "t": "042-528-7522"
+     },
+     "meaning": false,
+     "status": "적용(추가)",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "clinics",
+     "key": "후정신건강의학과의원|계룡로 599, MG한밭빌딩 4층 403호",
+     "name": "후정신건강의학과의원",
+     "kind": "추가",
+     "fields": [],
+     "before": null,
+     "after": {
+      "n": "후정신건강의학과의원",
+      "a": "계룡로 599, MG한밭빌딩 4층 403호",
+      "h": [
+       "09301800",
+       "09301800",
+       "09301800",
+       "",
+       "09301800",
+       "09301300",
+       "",
+       ""
+      ],
+      "d": [
+       "정신건강의학과"
+      ],
+      "p": "정신건강의학과",
+      "k": "의원",
+      "t": "042-532-7009"
+     },
+     "meaning": false,
+     "status": "적용(추가)",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    },
+    {
+     "list": "pharm",
+     "key": "메가타운약국|문정로 85, 세이탄방점 1층",
+     "name": "메가타운약국",
+     "kind": "추가",
+     "fields": [],
+     "before": null,
+     "after": {
+      "n": "메가타운약국",
+      "a": "문정로 85, 세이탄방점 1층",
+      "h": [
+       "10002100",
+       "10002100",
+       "10002100",
+       "10002100",
+       "10002100",
+       "10002100",
+       "10002100",
+       "10002100"
+      ],
+      "k": "약국",
+      "t": "042-488-7449"
+     },
+     "meaning": false,
+     "status": "적용(추가)",
+     "file": "hospitals.json",
+     "city": "djseogu",
+     "checked_at": "2026-12-28",
+     "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
+     "source_url": "https://www.data.go.kr"
+    }
+   ]
+  },
   {
    "checked_at": "2026-12-27",
    "file": "benefits.json",
