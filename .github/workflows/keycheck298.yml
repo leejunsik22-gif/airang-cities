@@ -4,16 +4,16 @@ name: keycheck298 (새 공공데이터포털 키 확인 — 읽기 전용, 커�
 on:
   push:
     branches: [keycheck-298]
-    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py"]
+    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py"]
 permissions:
   contents: read
 jobs:
   k:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/keycheck298.py
+      - run: python3 -u tools/keycheck298b.py
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
           TOUR_KEY: ${{ secrets.TOUR_KEY }}
