@@ -27,3 +27,5 @@ call("응급의료기관", "https://apis.data.go.kr/B552657/ErmctInfoInqireServi
 call("중앙부처 복지", "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfarelistV001", {"callTp": "L", "pageNo": 1, "numOfRows": 1, "srchKeyCode": "001"}, W)
 call("지자체 복지", "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist", {"pageNo": 1, "numOfRows": 1, "ctpvNm": "대전광역시"}, W)
 call("관광공사 행사(TOUR_KEY 또는 WEATHER_KEY)", "https://apis.data.go.kr/B551011/KorService2/searchFestival2", {"MobileOS": "ETC", "MobileApp": "hyoforest", "_type": "json", "numOfRows": 1, "pageNo": 1, "eventStartDate": today, "lDongRegnCd": "30"}, T or W)
+call("관광공사 행사(WEATHER_KEY 로)", "https://apis.data.go.kr/B551011/KorService2/searchFestival2", {"MobileOS": "ETC", "MobileApp": "hyoforest", "_type": "json", "numOfRows": 1, "pageNo": 1, "eventStartDate": today, "lDongRegnCd": "30"}, W)
+call("기상청 단기예보(TOUR_KEY 로)", "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst", {"pageNo": 1, "numOfRows": 1, "dataType": "JSON", "base_date": today, "base_time": "0500", "nx": 67, "ny": 100}, T)
