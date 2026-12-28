@@ -11,8 +11,8 @@ def get(path, p):
     except urllib.error.HTTPError as e: return e.code, e.read(600).decode("utf-8", "ignore")
     except Exception as e: return 0, type(e).__name__
 print("키", "있음" if K else "없음")
-for path in ["/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO", "/SRVC_SFMS_FACIL_INFO/TODZ_API_SFMS_FACIL_INFO", "/SRVC_API_SFMS_FACI/TODZ_API_SFMS_FACI", "/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO_I"]:
-    c, b = get(path, {"pageNo": 1, "numOfRows": 5, "resultType": "json", "fmng_cp_nm": "대전광역시"})
+for path in ["/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO", "/SRVC_API_SFMS_FACI/TODZ_API_SFMS_FACI"]:
+    c, b = get(path, {"pageNo": 1, "numOfRows": 5, "resultType": "json", "fmng_cp_nm": "대전광역시"} if "FACIL" in path else {"pageNo": 1, "numOfRows": 5, "resultType": "json", "cp_nm": "대전광역시"})
     rc = re.search(r'"resultCode"\s*:\s*"?(\w+)', b); tc = re.search(r'"totalCount"\s*:\s*"?(\d+)', b)
     print(f"경로[{path or '기본'}]: HTTP {c} · 결과코드 {rc.group(1) if rc else '-'} · 전체 {tc.group(1) if tc else '-'} · 앞부분 {re.sub(r'serviceKey=[^&\"]+', 'serviceKey=***', b[:300])!r}")
     if c == 200 and tc:
@@ -23,4 +23,3 @@ for path in ["/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO", "/SRVC_SFMS_FACIL_INF
             if items: print("항목 이름:", sorted(items[0].keys()))
             for it in items[:5]: print("  표본:", {k: it.get(k) for k in it if re.search(r"nm|addr|fcob|ftype|cpb", k)})
         except Exception as e: print("풀기 실패", type(e).__name__)
-        break
