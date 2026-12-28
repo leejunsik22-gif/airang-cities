@@ -1,0 +1,118 @@
+{
+ "updated_at": "2026-12-28 09:13:07",
+ "source": "공연예술통합전산망·한국관광공사·문화포털",
+ "city": [
+  {
+   "id": "KPF305907",
+   "title": "오즈의 마법사 [대전]",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "place": "대전 서구 관저문예회관",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305907",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305907_261110_100421.jpg"
+  },
+  {
+   "id": "KPF305945",
+   "title": "콧구멍을 후비면 [대전]",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305945",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305945_261110_114200.jpg"
+  },
+  {
+   "id": "KPF306843",
+   "title": "어린이 서커스 쇼 [대전]",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서커스/마술",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306843",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306843_261118_145311.jpg"
+  },
+  {
+   "id": "KPF307479",
+   "title": "빨간모자 [대전 서구]",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307479",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307479_261126_095744.jpg"
+  },
+  {
+   "id": "KPF308650",
+   "title": "인어공주 [대전 서구]",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308650",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308650_261210_110738.jpg"
+  },
+  {
+   "id": "KPF307647",
+   "title": "신데렐라 [대전]",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307647",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307647_261127_113614.jpg"
+  },
+  {
+   "id": "KPF308306",
+   "title": "사과가 쿵!",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308306",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308306_261207_124439.jpg"
+  }
+ ],
+ "lib": [],
+ "src_status": {
+  "kopis": "정상 7건"
+ },
+ "src_updated": {
+  "kopis": "2026-12-28 09:13:07"
+ }
+}

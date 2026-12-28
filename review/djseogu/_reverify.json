@@ -31,7 +31,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000021071",
     "n": "기탄사고력교실이루다학원",
@@ -74,7 +74,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000011670",
     "n": "궁극의사고학원",
@@ -99,9 +99,7 @@
    "kind": "변경",
    "fields": [
     "n",
-    "r",
-    "c",
-    "f"
+    "r"
    ],
    "before": {
     "id": "3000021054",
@@ -117,12 +115,12 @@
    },
    "first_seen": "2026-12-27",
    "due": "2027-01-10",
-   "why": "n, r, c, f 변경 감지 — 공식 확인 전 비공개(기한 2027-01-10)",
+   "why": "n, r 변경 감지 — 공식 확인 전 비공개(기한 2027-01-10)",
    "status": "비공개(의미 변경 — 공식 확인 전)",
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000021054",
     "n": "참바른글씨국어교습소",
@@ -160,9 +158,7 @@
    "kind": "변경",
    "fields": [
     "n",
-    "r",
-    "c",
-    "f"
+    "r"
    ],
    "before": {
     "id": "1000003215",
@@ -178,12 +174,12 @@
    },
    "first_seen": "2026-12-27",
    "due": "2027-01-10",
-   "why": "n, r, c, f 변경 감지 — 공식 확인 전 비공개(기한 2027-01-10)",
+   "why": "n, r 변경 감지 — 공식 확인 전 비공개(기한 2027-01-10)",
    "status": "비공개(의미 변경 — 공식 확인 전)",
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "1000003215",
     "n": "필즈더클래식제일학원",
@@ -228,7 +224,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000022855",
     "n": "하이영어교습소",
