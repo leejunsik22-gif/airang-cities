@@ -3,7 +3,7 @@
 import os, json, re, urllib.parse, urllib.request
 K = os.environ.get("WEATHER_KEY", "").strip()
 def enc(k): return k if "%" in k else urllib.parse.quote(k, safe="")
-BASE = "https://apis.data.go.kr/B551014/SRVC_SFMS_FACIL_INFO"
+BASE = "https://apis.data.go.kr/B551014"
 def get(path, p):
     u = BASE + path + "?serviceKey=" + enc(K) + "&" + urllib.parse.urlencode(p)
     try:
@@ -11,7 +11,7 @@ def get(path, p):
     except urllib.error.HTTPError as e: return e.code, e.read(600).decode("utf-8", "ignore")
     except Exception as e: return 0, type(e).__name__
 print("키", "있음" if K else "없음")
-for path in ["", "/TODZ_API_SFMS_FACIL_INFO_I", "/getFacilInfo"]:
+for path in ["/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO", "/SRVC_SFMS_FACIL_INFO/TODZ_API_SFMS_FACIL_INFO", "/SRVC_API_SFMS_FACI/TODZ_API_SFMS_FACI", "/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO_I"]:
     c, b = get(path, {"pageNo": 1, "numOfRows": 5, "resultType": "json", "fmng_cp_nm": "대전광역시"})
     rc = re.search(r'"resultCode"\s*:\s*"?(\w+)', b); tc = re.search(r'"totalCount"\s*:\s*"?(\d+)', b)
     print(f"경로[{path or '기본'}]: HTTP {c} · 결과코드 {rc.group(1) if rc else '-'} · 전체 {tc.group(1) if tc else '-'} · 앞부분 {re.sub(r'serviceKey=[^&\"]+', 'serviceKey=***', b[:300])!r}")
