@@ -35,4 +35,6 @@ print("전국체육시설 대전", tn, "받음", len(N), "구분", collections.C
 print("공공 중 전화있음", sum(1 for x in P if x.get("faci_tel_no")), "/", len(P), "상태", collections.Counter(x.get("faci_stat_nm") for x in P).most_common())
 PC = [x for x in P if any(k in (x.get("ftype_nm","") + x.get("faci_nm","")) for k in KEY)]
 print("공공 센터 후보", len(PC), "전화있음", sum(1 for x in PC if x.get("faci_tel_no")), "기준일 범위", min((x.get("base_ymd") or "9") for x in PC) if PC else "-", max((x.get("base_ymd") or "0") for x in PC) if PC else "-")
-for x in PC: print("  ", x.get("cpb_nm"), "|", x.get("ftype_nm"), "|", x.get("faci_nm"), "|", "전화있음" if x.get("faci_tel_no") else "전화없음", "|", x.get("faci_stat_nm"), "|", x.get("base_ymd"))
+KEEP=("faci_nm","ftype_nm","fcob_nm","addr_cpb_nm","cpb_nm","faci_road_addr","faci_addr","faci_tel_no","faci_stat_nm","faci_stat_cd","base_ymd","updt_dt","reg_dt","faci_cd","fmng_type_gb_nm","del_yn")
+for x in C: print("RECA", json.dumps({k:x.get(k) for k in KEEP if x.get(k) not in (None,"")}, ensure_ascii=False))
+for x in PC: print("RECB", json.dumps({k:x.get(k) for k in KEEP if x.get(k) not in (None,"")}, ensure_ascii=False))
