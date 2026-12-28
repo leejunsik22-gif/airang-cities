@@ -13,6 +13,8 @@ async function open(page, body) {
 }
 test.describe("303 행사 화면", () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== "폰390", "한 번만"));
+  test("307 출처 줄 — KOPIS만 받았으면 관광공사·문화포털을 적지 않음", async ({ page }) => { await open(page, ev(one, { kopis: "정상 1건" })); const f = page.locator(".foot").last(); await expect(f).toContainText("공연예술통합전산망(KOPIS)", { timeout: 15000 }); await expect(f).not.toContainText("한국관광공사"); await expect(f).not.toContainText("문화포털"); });
+  test("307 출처 줄 — 관광공사 자료가 있으면 함께 적음", async ({ page }) => { await open(page, ev([Object.assign({}, one[0], { id: "T1", src: "tour" })], { kopis: "정상 0건", tour: "정상 1건" })); const f = page.locator(".foot").last(); await expect(f).toContainText("한국관광공사", { timeout: 15000 }); await expect(f).toContainText("공연예술통합전산망(KOPIS)"); });
   test("공연 1건 표시", async ({ page }) => { await open(page, ev(one, { kopis: "정상 1건" })); await expect(page.locator("#view")).toContainText("오즈의 마법사", { timeout: 15000 }); });
   test("정상 0건 → '행사가 아직 없어요'", async ({ page }) => { await open(page, ev([], { kopis: "정상 0건" })); await expect(page.locator("#view")).toContainText("가족 행사가 아직 없어요", { timeout: 15000 }); });
   test("수집 실패로 비어 있음 → '불러오지 못했어요'", async ({ page }) => { await open(page, ev([], { kopis: "실패" })); await expect(page.locator("#view")).toContainText("불러오지 못했어요", { timeout: 15000 }); await expect(page.locator("#view")).not.toContainText("가족 행사가 아직 없어요", { timeout: 15000 }); });

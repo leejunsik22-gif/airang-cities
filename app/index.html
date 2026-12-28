@@ -1764,6 +1764,11 @@ function homeToday(ks) {
 // ---------- 급식 ----------
 const ALLERGY = ["", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
 function todayYmd() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function evSrcNames() {   /* 307: 출처 줄 = 이번 자료의 수집 상태(src_status) 키 + 목록에 실제 있는 출처 — 알 수 없으면 KOPIS */
+  const NM = { kopis: "공연예술통합전산망(KOPIS)", tour: "한국관광공사", culture: "문화포털" }, ks = new Set(Object.keys((EVENTS && EVENTS.src_status) || {}));
+  ((EVENTS && EVENTS.city) || []).forEach(e => e && e.src && ks.add(e.src));
+  const out = [...ks].filter(k => NM[k]).map(k => NM[k]); return esc((out.length ? out : [NM.kopis]).join(" · "));
+}
 function mealsHas(code) { /* 272 v3(피트 재검수): 학교 자료값이 비었거나(빈 목록·null) 없으면 '확인 불가' — '급식이 없어요'로 보이지 않게 */ const v = MEALS && MEALS.schools ? MEALS.schools[code] : null; return Array.isArray(v) && v.length > 0; }
 function schoolMeals(code) { const t = todayYmd(); return ((MEALS && MEALS.schools && MEALS.schools[code]) || []).filter(m => m[0] >= t); }
 function nextLunch(code) { const ms = schoolMeals(code); if (!ms.length) return null; const day = ms[0][0]; const same = ms.filter(m => m[0] === day); return { day, meal: same.find(m => m[1] === "중식") || same[0], all: same }; }
@@ -2606,7 +2611,7 @@ function viewEvents() {
 {{#elif seoul}}
   $view.innerHTML = back + seg + body + `<div class="foot">누르면 서울시 문화행사·공공서비스예약 페이지에서 자세한 내용과 신청 방법을 볼 수 있어요.<br>데이터 · 서울 열린데이터광장(문화행사 정보 · 공공서비스예약) · 공연예술통합전산망(KOPIS) · 문화포털</div>`;
 {{#else}}
-  $view.innerHTML = back + seg + body + `<div class="foot">누르면 공연·행사 페이지에서 자세한 내용과 예매 방법을 볼 수 있어요.<br>데이터 · 공연예술통합전산망(KOPIS) · 한국관광공사 · 문화포털</div>`;
+  $view.innerHTML = back + seg + body + `<div class="foot">누르면 공연·행사 페이지에서 자세한 내용과 예매 방법을 볼 수 있어요.<br>데이터 · ${evSrcNames()}</div>`;   /* 307: 실제로 받은 출처만 적음(대전은 관광공사 수집을 꺼 둠) */
 {{/if}}
 }
 
