@@ -1,0 +1,58 @@
+{
+ "updated_at": "2026-12-28 09:14:47",
+ "source": "공연예술통합전산망·한국관광공사·문화포털",
+ "city": [
+  {
+   "id": "KPF307958",
+   "title": "미녀와 야수 [대전]",
+   "start": "2026-12-31",
+   "end": "2027-01-31",
+   "place": "조이마루아트홀",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307958",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307958_261202_104511.jpg"
+  },
+  {
+   "id": "KPF309390",
+   "title": "영유아를 위한 아장아장 콘서트: 내 아이의 첫 클래식 [대전] (1월)",
+   "start": "2027-01-16",
+   "end": "2027-01-23",
+   "place": "음악정원홀",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서양음악(클래식)",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309390",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309390_261221_164428.png"
+  },
+  {
+   "id": "KPF308917",
+   "title": "라푼젤 [대전]",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "place": "한밭대학교",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308917",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308917_261214_152625.jpg"
+  }
+ ],
+ "lib": [],
+ "src_status": {
+  "kopis": "정상 3건"
+ },
+ "src_updated": {
+  "kopis": "2026-12-28 09:14:47"
+ }
+}

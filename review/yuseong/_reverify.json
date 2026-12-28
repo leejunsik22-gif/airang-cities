@@ -31,7 +31,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "yuseong",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000014066",
     "n": "에릭칼아트잉글리시영어교습소",
@@ -55,8 +55,7 @@
    "name": "새솔음악학원",
    "kind": "변경",
    "fields": [
-    "a",
-    "cap"
+    "a"
    ],
    "before": {
     "id": "3000011408",
@@ -72,12 +71,12 @@
    },
    "first_seen": "2026-12-27",
    "due": "2027-01-10",
-   "why": "a, cap 변경 감지 — 공식 확인 전 비공개(기한 2027-01-10)",
+   "why": "a 변경 감지 — 공식 확인 전 비공개(기한 2027-01-10)",
    "status": "비공개(의미 변경 — 공식 확인 전)",
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "yuseong",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000011408",
     "n": "새솔음악학원",
@@ -122,7 +121,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "yuseong",
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-28",
    "orig": {
     "id": "3000012409",
     "n": "영은음악학원",
