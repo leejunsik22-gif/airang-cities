@@ -1,25 +1,32 @@
-"""[클로드] 308 국민체육진흥공단 공공체육시설 상세정보 API 확인(읽기 전용 · 커밋 없음).
-키 원문·요청 주소는 찍지 않는다. HTTP 코드·결과코드·건수·항목 이름·대전 표본(시설 이름·업종·구)만."""
-import os, json, re, urllib.parse, urllib.request
-K = os.environ.get("WEATHER_KEY", "").strip()
-def enc(k): return k if "%" in k else urllib.parse.quote(k, safe="")
-BASE = "https://apis.data.go.kr/B551014"
-def get(path, p):
-    u = BASE + path + "?serviceKey=" + enc(K) + "&" + urllib.parse.urlencode(p)
-    try:
-        with urllib.request.urlopen(u, timeout=40) as r: return r.status, r.read().decode("utf-8", "ignore")
-    except urllib.error.HTTPError as e: return e.code, e.read(600).decode("utf-8", "ignore")
-    except Exception as e: return 0, type(e).__name__
-print("키", "있음" if K else "없음")
-for path in ["/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO", "/SRVC_API_SFMS_FACI/TODZ_API_SFMS_FACI"]:
-    c, b = get(path, {"pageNo": 1, "numOfRows": 5, "resultType": "json", "fmng_cp_nm": "대전광역시"} if "FACIL" in path else {"pageNo": 1, "numOfRows": 5, "resultType": "json", "cp_nm": "대전광역시"})
-    rc = re.search(r'"resultCode"\s*:\s*"?(\w+)', b); tc = re.search(r'"totalCount"\s*:\s*"?(\d+)', b)
-    print(f"경로[{path or '기본'}]: HTTP {c} · 결과코드 {rc.group(1) if rc else '-'} · 전체 {tc.group(1) if tc else '-'} · 앞부분 {re.sub(r'serviceKey=[^&\"]+', 'serviceKey=***', b[:300])!r}")
-    if c == 200 and tc:
-        try:
-            j = json.loads(b); items = j.get("response", j).get("body", {}).get("items", {})
-            items = items.get("item", items) if isinstance(items, dict) else items
-            if isinstance(items, dict): items = [items]
-            if items: print("항목 이름:", sorted(items[0].keys()))
-            for it in items[:5]: print("  표본:", {k: it.get(k) for k in it if re.search(r"nm|addr|fcob|ftype|cpb", k)})
-        except Exception as e: print("풀기 실패", type(e).__name__)
+# 308 읽기 전용 집계 — 키·주소는 출력하지 않는다
+import os, json, urllib.request, urllib.parse, collections
+K = os.environ.get("WEATHER_KEY", "")
+B = "https://apis.data.go.kr/B551014"
+def get(path, extra, page):
+    q = {"serviceKey": K, "pageNo": page, "numOfRows": 500, "resultType": "json"}; q.update(extra)
+    with urllib.request.urlopen(B + path + "?" + urllib.parse.urlencode(q), timeout=40) as r:
+        b = json.loads(r.read().decode("utf-8"))["response"]["body"]
+    it = (b.get("items") or {}).get("item") or []
+    return (it if isinstance(it, list) else [it]), int(b.get("totalCount") or 0)
+def all_items(path, extra):
+    out, p = [], 1
+    while True:
+        it, tot = get(path, extra, p); out += it
+        if not it or len(out) >= tot or p > 20: return out, tot
+        p += 1
+A, ta = all_items("/SRVC_SFMS_FACIL_INFO/TODZ_SFMS_FACIL_INFO", {"fmng_cp_nm": "대전광역시"})
+print("상세정보 전체", ta, "받음", len(A))
+print("구별", collections.Counter(x.get("addr_cpb_nm") for x in A).most_common())
+print("종류 상위", collections.Counter(x.get("ftype_nm") for x in A).most_common(40))
+print("운영주체", collections.Counter(x.get("fmng_type_gb_nm") for x in A).most_common())
+print("상태코드", collections.Counter(x.get("faci_stat_cd") for x in A).most_common())
+KEY = ("수영", "체육관", "체육센터", "국민체육")
+C = [x for x in A if any(k in (x.get("ftype_nm","") + x.get("faci_nm","")) for k in KEY)]
+print("센터 후보", len(C), collections.Counter(x.get("addr_cpb_nm") for x in C).most_common())
+for x in C[:60]: print("  ", x.get("addr_cpb_nm"), "|", x.get("ftype_nm"), "|", x.get("faci_nm"), "|", x.get("fmng_type_gb_nm"), "|", "주소있음" if x.get("faci_road_addr") else "주소없음")
+N, tn = all_items("/SRVC_API_SFMS_FACI/TODZ_API_SFMS_FACI", {"cp_nm": "대전광역시"})
+P = [x for x in N if x.get("faci_gb_nm") == "공공"]
+print("전국체육시설 대전", tn, "받음", len(N), "구분", collections.Counter(x.get("faci_gb_nm") for x in N).most_common())
+print("공공 중 전화있음", sum(1 for x in P if x.get("faci_tel_no")), "/", len(P), "상태", collections.Counter(x.get("faci_stat_nm") for x in P).most_common())
+PC = [x for x in P if any(k in (x.get("ftype_nm","") + x.get("faci_nm","")) for k in KEY)]
+print("공공 센터 후보", len(PC), "전화있음", sum(1 for x in PC if x.get("faci_tel_no")), "기준일 범위", min((x.get("base_ymd") or "9") for x in PC) if PC else "-", max((x.get("base_ymd") or "0") for x in PC) if PC else "-")
