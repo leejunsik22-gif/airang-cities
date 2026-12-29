@@ -17,19 +17,31 @@ SGG = {o["dir"]: o["hira_sgg"] for o in _walk(_R)}   # 심평원 시군구 코�
 DIRS = [(c, d, SGG.get(d, "")) for c, d in [("대구중구", "dgjunggu"), ("대구동구", "dgdonggu"), ("대구서구", "dgseogu"), ("대구남구", "dgnamgu"),
         ("대구북구", "dgbukgu"), ("수성", "suseong"), ("달서", "dalseo"), ("달성", "dalseong"), ("군위", "gunwi")]]
 HIRA = hospitals.HIRA
+print("시작", time.strftime("%H:%M:%S"), flush=True)
 
 
 def neis(api, params):
     p = {"Type": "json", "pIndex": 1, "pSize": 5, "ATPT_OFCDC_SC_CODE": "D10", **params}
     if NEIS_KEY: p["KEY"] = NEIS_KEY
     url = f"https://open.neis.go.kr/hub/{api}?" + urllib.parse.urlencode(p)
-    for i in range(3):
+    for i in range(2):
         try:
-            with urllib.request.urlopen(url, timeout=40) as r: d = json.loads(r.read().decode("utf-8"))
+            with urllib.request.urlopen(url, timeout=20) as r: d = json.loads(r.read().decode("utf-8"))
             return d[api][1]["row"] if api in d else []
-        except Exception:
-            time.sleep(3)
+        except Exception as e:
+            print("  나이스 응답 없음", api, type(e).__name__, flush=True); time.sleep(2)
     return None
+
+
+def hira_get(params):   # 심평원: 키 보호 opener(hospitals._NO_REDIRECT)·키 인코딩(hospitals.kq) 그대로, 시간 제한만 짧게(25초·2번)
+    q = "ServiceKey=" + hospitals.kq() + "&" + urllib.parse.urlencode(params)
+    for i in range(2):
+        try:
+            with hospitals._NO_REDIRECT.open(urllib.request.Request(HIRA + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=25) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            last = type(e).__name__; time.sleep(3)
+    raise RuntimeError(last)
 
 
 def nz(s): return re.sub(r"[\s\(\)·,\-]", "", str(s or ""))
@@ -64,13 +76,14 @@ for city, d, sgg in DIRS:
     off = [re.sub(r"\s*\([\d\.]+\)", "", x).strip() for r in (rows or []) if r.get("MMEAL_SC_NM") == day[1] for x in r.get("DDISH_NM", "").split("<br/>")]
     ours = [m[0] for m in day[2]]
     res["meals"].append({"gu": city, "code": code, "date": day[0], "ours_n": len(ours), "official_n": len(off), "match": [nz(x) for x in ours] == [nz(x) for x in off] if rows else None, "diff": [x for x in ours if nz(x) not in map(nz, off)][:5]})
+    print(city, "학교·학원·급식 끝", time.strftime("%H:%M:%S"), flush=True)
     pool = H.get("hospitals", [])[:1] + [c for c in H.get("clinics", []) if "소아청소년과" in (c.get("d") or [])][:1]
     pool += [c for c in H.get("clinics", []) if c not in pool][: max(0, 2 - len(pool))]
     for h in pool[:2]:
         params = {"yadmNm": h["n"], "sidoCd": "230000"}
         if sgg: params["sgguCd"] = sgg
         try:
-            txt = hospitals.get(HIRA, dict(params, pageNo=1, numOfRows=20, _type="json"))
+            txt = hira_get(dict(params, pageNo=1, numOfRows=20, _type="json"))
             items = ((json.loads(txt).get("response", {}).get("body", {}) or {}).get("items") or {}).get("item") or []
             items = [items] if isinstance(items, dict) else items
             err = ""
@@ -80,6 +93,7 @@ for city, d, sgg in DIRS:
         o = (hit or [{}])[0]
         ra, rt = road(o.get("addr")) == road(h["a"]), tel(o.get("telno")) == tel(h["t"])
         res["hospitals"].append({"gu": city, "id": h["id"], "ours": [h["n"], h["a"], h["t"]], "official": [o.get("yadmNm"), o.get("addr"), o.get("telno")], "addr_match": ra if hit else None, "tel_match": rt if hit else None, "found": bool(hit), "err": err})
+        print("  병원", h["n"], "찾음" if hit else ("오류 " + err if err else "못 찾음"), flush=True)
         time.sleep(0.5)
 for k, v in res.items():
     for x in v: print(k.upper(), json.dumps(x, ensure_ascii=False))
