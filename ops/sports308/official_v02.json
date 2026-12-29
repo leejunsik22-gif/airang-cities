@@ -1,0 +1,739 @@
+{
+ "_설명": "308 대전 체육센터 공식 보정표 — 공식 출처(시·구 누리집, 구 제공 공공데이터)로 확인한 공공 체육시설만. 공개 후보=공식 주소 확인. 전화는 공식 번호가 있을 때만. 사람이 고칠 때는 새 판으로(보정표308_vNN) 남긴다.",
+ "made": "2026-12-29 클로드 (v02: 동구·유성구 구청·운영기관 공식 자료 대조 추가, v01 행은 그대로)",
+ "source_file": "보정표308_v02.json (Drive 04_효숲_전용)",
+ "rows": [
+  {
+   "gu": "중구",
+   "api_name": "한밭수영장",
+   "official_name": "한밭수영장",
+   "official_addr": "대전광역시 중구 대종로 373",
+   "official_tel": "042-724-3300",
+   "addr_check": "일치",
+   "tel_check": "다름→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2495"
+    },
+    {
+     "name": "대전광역시 중구_체육시설(수영장) 현황_20260114 (중구, data.go.kr 15139421)",
+     "url": "https://www.data.go.kr/data/15139421/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "중구",
+   "api_name": "충무체육관",
+   "official_name": "충무체육관",
+   "official_addr": "대전광역시 중구 대종로 373",
+   "official_tel": "042-724-3212",
+   "addr_check": "일치",
+   "tel_check": "다름→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2493"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "중구",
+   "api_name": "한밭체육관",
+   "official_name": "한밭체육관",
+   "official_addr": "대전광역시 중구 대종로 373",
+   "official_tel": "042-724-3212",
+   "addr_check": "일치",
+   "tel_check": "다름→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2494"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "동구",
+   "api_name": "용운국제수영장",
+   "official_name": "용운국제수영장",
+   "official_addr": "대전광역시 동구 동부로 138",
+   "official_tel": "042-280-1000",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2508"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "올림픽기념국민생활관",
+   "official_name": "올림픽기념국민생활관",
+   "official_addr": "대전광역시 서구 신갈마로230번길 77",
+   "official_tel": "042-724-3514",
+   "addr_check": "일치",
+   "tel_check": "다름→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=4796"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "올림픽기념국민생활관수영장(갈마동 820-1)은 같은 시설로 합침",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "중구",
+   "api_name": "한마음생활체육관",
+   "official_name": "한마음생활체육관",
+   "official_addr": "대전광역시 중구 유등천로 420",
+   "official_tel": "042-536-5507",
+   "addr_check": "부분(도로명 한 글자 다름 — 공식 누리집 표기 그대로 쓰되 확인 필요)",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=4801"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "한마음체육관(태평2동, 02-606-7633)은 같은 시설로 보고 합침(추정)",
+   "publish_candidate": false,
+   "show_tel": true
+  },
+  {
+   "gu": "유성구",
+   "api_name": "대전광역시장애인체육센터",
+   "official_name": "장애인체육센터",
+   "official_addr": "대전광역시 유성구 덕명로56번길 85",
+   "official_tel": "042-724-3572",
+   "addr_check": "일치",
+   "tel_check": "다름→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=6424"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "중구",
+   "api_name": "한밭문화체육센터",
+   "official_name": "한밭문화체육센터",
+   "official_addr": null,
+   "official_tel": "042-724-3800",
+   "addr_check": "미확인(공식 누리집에 주소 없음)",
+   "tel_check": "다름→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=7971"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": false,
+   "show_tel": true
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "(공단 자료 없음)",
+   "official_name": "길치문화체육센터",
+   "official_addr": null,
+   "official_tel": "042-724-3830",
+   "addr_check": "미확인(공식 누리집에 주소 없음)",
+   "tel_check": "공식만 있음",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 체육시설 안내",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=7972"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "공단 자료에 빠진 새 시설",
+   "publish_candidate": false,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "남선공원종합체육관",
+   "official_name": "남선공원종합체육관",
+   "official_addr": "대전광역시 서구 남선로 66",
+   "official_tel": "042-488-5605",
+   "addr_check": "일치",
+   "tel_check": "공단 없음→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    },
+    {
+     "name": "대전 서구청 영문 체육시설 안내",
+     "url": "https://www.seogu.go.kr/eng/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "남선공원수영장(탄방동 1084)은 같은 시설로 합침",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "도솔다목적체육관",
+   "official_name": "도솔다목적체육관",
+   "official_addr": "대전광역시 서구 배재로197번길 41",
+   "official_tel": "042-522-3820",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    },
+    {
+     "name": "대전 서구청 영문 체육시설 안내",
+     "url": "https://www.seogu.go.kr/eng/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "서구국민체육센터",
+   "official_name": "서구국민체육센터",
+   "official_addr": "대전광역시 서구 정림서로 181",
+   "official_tel": "042-583-8486",
+   "addr_check": "일치",
+   "tel_check": "다름(자릿수 오류)→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    },
+    {
+     "name": "대전 서구청 영문 체육시설 안내",
+     "url": "https://www.seogu.go.kr/eng/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "도마실국민체육센터",
+   "official_name": "도마실국민체육센터",
+   "official_addr": "대전광역시 서구 유등로 235",
+   "official_tel": "042-533-5556",
+   "addr_check": "일치",
+   "tel_check": "공단 없음→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    },
+    {
+     "name": "대전 서구청 영문 체육시설 안내",
+     "url": "https://www.seogu.go.kr/eng/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "관저다목적체육관",
+   "official_name": "관저다목적체육관",
+   "official_addr": "대전광역시 서구 관저중로 10",
+   "official_tel": "042-545-6000",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    },
+    {
+     "name": "대전 서구청 영문 체육시설 안내",
+     "url": "https://www.seogu.go.kr/eng/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "갈마체육관",
+   "official_name": "갈마체육관",
+   "official_addr": "대전광역시 서구 갈마중로 21",
+   "official_tel": "042-537-1197",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "서구",
+   "api_name": "백운체육관",
+   "official_name": "백운체육관",
+   "official_addr": "대전광역시 서구 갈마로 160 (서구 파일) / 둔산대로 201 (서구 영문 누리집)",
+   "official_tel": "042-522-7742",
+   "addr_check": "미확인(서구 공식 출처 두 곳이 서로 다름)",
+   "tel_check": "공단 없음→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+     "url": "https://www.data.go.kr/data/15037511/fileData.do"
+    },
+    {
+     "name": "대전 서구청 영문 체육시설 안내",
+     "url": "https://www.seogu.go.kr/eng/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "공개 보류 — 서구에 확인 필요",
+   "publish_candidate": false,
+   "show_tel": true
+  },
+  {
+   "gu": "중구",
+   "api_name": "중구국민체육센터",
+   "official_name": "중구 국민체육센터",
+   "official_addr": "대전광역시 중구 선화서로 70",
+   "official_tel": null,
+   "addr_check": "일치",
+   "tel_check": "미확인(공식 전화 없음 — 공단 두 번호가 서로 다름)",
+   "sources": [
+    {
+     "name": "대전 중구청 영문 체육시설 안내",
+     "url": "https://www.djjunggu.go.kr/en/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "중구",
+   "api_name": "산성생활체육관",
+   "official_name": "중구 산성생활체육관",
+   "official_addr": "대전광역시 중구 문화로46번길 54",
+   "official_tel": null,
+   "addr_check": "일치",
+   "tel_check": "미확인(공식 전화 없음)",
+   "sources": [
+    {
+     "name": "대전 중구청 영문 체육시설 안내",
+     "url": "https://www.djjunggu.go.kr/en/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "중구",
+   "api_name": "대전시립산성종합복지관수영장",
+   "official_name": "대전시립산성종합복지관 수영장",
+   "official_addr": "대전광역시 중구 유등천동로 232",
+   "official_tel": "042-586-8033",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 중구_체육시설(수영장) 현황_20260114 (중구, data.go.kr 15139421)",
+     "url": "https://www.data.go.kr/data/15139421/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "중구",
+   "api_name": "(공단 자료 없음)",
+   "official_name": "중구 스포츠복지센터",
+   "official_addr": "대전광역시 중구 산서로 346",
+   "official_tel": null,
+   "addr_check": "공식만 있음",
+   "tel_check": "미확인",
+   "sources": [
+    {
+     "name": "대전 중구청 영문 체육시설 안내",
+     "url": "https://www.djjunggu.go.kr/en/sub02_03.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "공단 자료에 빠진 시설",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "대덕문화체육관",
+   "official_name": "대덕문화체육관",
+   "official_addr": "대전광역시 대덕구 대덕대로1486번길 85",
+   "official_tel": null,
+   "addr_check": "일치",
+   "tel_check": "미확인(공식 파일에 전화 칸 없음)",
+   "sources": [
+    {
+     "name": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+     "url": "https://www.data.go.kr/data/15159904/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "중리근린공원국민체육센터",
+   "official_name": "중리근린공원 국민체육센터",
+   "official_addr": "대전광역시 대덕구 중리동로41번길 28, 2층",
+   "official_tel": null,
+   "addr_check": "일치",
+   "tel_check": "미확인(공식 파일에 전화 칸 없음)",
+   "sources": [
+    {
+     "name": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+     "url": "https://www.data.go.kr/data/15159904/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "석봉국민체육센터",
+   "official_name": "석봉국민체육센터",
+   "official_addr": "대전광역시 대덕구 대덕대로 1579, 3층",
+   "official_tel": null,
+   "addr_check": "일치",
+   "tel_check": "미확인(공식 파일에 전화 칸 없음)",
+   "sources": [
+    {
+     "name": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+     "url": "https://www.data.go.kr/data/15159904/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "대덕국민체육센터수영장",
+   "official_name": "대덕국민체육센터",
+   "official_addr": "대전광역시 대덕구 대덕대로1486번길 101",
+   "official_tel": null,
+   "addr_check": "일치",
+   "tel_check": "미확인(공식 파일에 전화 칸 없음)",
+   "sources": [
+    {
+     "name": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+     "url": "https://www.data.go.kr/data/15159904/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "대덕구청소년수련관 수영장·체육관",
+   "official_name": "대덕구청소년어울림센터",
+   "official_addr": "대전광역시 대덕구 쌍청당로 25",
+   "official_tel": null,
+   "addr_check": "일치(이름은 공식 새 이름으로)",
+   "tel_check": "미확인",
+   "sources": [
+    {
+     "name": "대전광역시 누리집 [대덕구] 대덕구청소년어울림센터",
+     "url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2539"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "청소년수련관 → 청소년어울림센터로 이름 바뀜",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "(공단 자료 없음)",
+   "official_name": "회덕다목적체육센터",
+   "official_addr": "대전광역시 대덕구 계족로740번길 64",
+   "official_tel": null,
+   "addr_check": "공식만 있음",
+   "tel_check": "미확인",
+   "sources": [
+    {
+     "name": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+     "url": "https://www.data.go.kr/data/15159904/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "공단 자료에 빠진 시설",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "대덕구",
+   "api_name": "(공단 자료 없음)",
+   "official_name": "오정국민체육센터",
+   "official_addr": "대전광역시 대덕구 대전로 1066번길 47-10, 3층",
+   "official_tel": null,
+   "addr_check": "공식만 있음",
+   "tel_check": "미확인",
+   "sources": [
+    {
+     "name": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+     "url": "https://www.data.go.kr/data/15159904/fileData.do"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "공단 자료에 빠진 시설",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "동구",
+   "api_name": "동구국민체육센터",
+   "official_name": "동구국민체육센터",
+   "official_addr": "대전광역시 동구 가양로 9",
+   "official_tel": "042-624-6400",
+   "addr_check": "일치",
+   "tel_check": "다름(공단 번호 자릿수 오류)→공식 사용",
+   "sources": [
+    {
+     "name": "대전 동구청 누리집 동구국민체육센터 소개(관광문화체육과)",
+     "url": "https://www.donggu.go.kr/dg/kor/contents/991"
+    },
+    {
+     "name": "대전광역시 OK예약서비스 시설 목록",
+     "url": "https://daejeon.go.kr/okr2019/OkrMbleList.do?menuSeq=8800"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "동구청·시 예약 목록 전화 같음",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "동구",
+   "api_name": "성남다목적체육관",
+   "official_name": "성남다목적체육관",
+   "official_addr": "대전광역시 동구 성남로 33",
+   "official_tel": "042-673-6722",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전 동구청 누리집 성남다목적체육관 소개(관광문화체육과)",
+     "url": "https://www.donggu.go.kr/dg/kor/contents/992"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "동구",
+   "api_name": "인동국민체육센터",
+   "official_name": "인동국민체육센터",
+   "official_addr": "대전광역시 동구 대전로 669-13",
+   "official_tel": "",
+   "addr_check": "일치",
+   "tel_check": "미확인(출처끼리 다름: 센터 누리집 042-285-2311 · 시 예약 목록 '인동생활체육관' 042-221-5038)",
+   "sources": [
+    {
+     "name": "인동국민체육센터 누리집(운영기관)",
+     "url": "https://www.indongswctr.com/"
+    },
+    {
+     "name": "대전광역시 OK예약서비스 시설 목록",
+     "url": "https://daejeon.go.kr/okr2019/OkrMbleList.do?menuSeq=8800"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "시 예약 목록 이름은 '인동생활체육관'(같은 주소) — 전화는 동구청 확인 뒤",
+   "publish_candidate": true,
+   "show_tel": false
+  },
+  {
+   "gu": "동구",
+   "api_name": "동구생활체육관",
+   "official_name": "",
+   "official_addr": "",
+   "official_tel": "",
+   "addr_check": "미확인(공단 주소 칸에 이름만, 공식 자료 못 찾음)",
+   "tel_check": "미확인",
+   "sources": [],
+   "checked": "2026-12-29",
+   "note": "공개 보류 — 동구청 확인 필요",
+   "publish_candidate": false,
+   "show_tel": false
+  },
+  {
+   "gu": "유성구",
+   "api_name": "구즉국민체육센터",
+   "official_name": "구즉국민체육센터",
+   "official_addr": "대전광역시 유성구 송강로42번길 34",
+   "official_tel": "042-933-5570",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전광역시 OK예약서비스 시설 목록",
+     "url": "https://daejeon.go.kr/okr2019/OkrMbleList.do?menuSeq=8800"
+    },
+    {
+     "name": "대전유성스포츠클럽(대한체육회 스포츠클럽 통합포털, 유성 체육시설 운영기관)",
+     "url": "https://sportsclub.sports.or.kr/club/yssc/fpod0033m"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "유성구",
+   "api_name": "진잠다목적체육관수영장",
+   "official_name": "진잠다목적체육관",
+   "official_addr": "대전광역시 유성구 계백로 835",
+   "official_tel": "042-542-5570",
+   "addr_check": "일치",
+   "tel_check": "공단 없음→공식 사용",
+   "sources": [
+    {
+     "name": "대전광역시 OK예약서비스 시설 목록",
+     "url": "https://daejeon.go.kr/okr2019/OkrMbleList.do?menuSeq=8800"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "수영장 포함 다목적체육관",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "유성구",
+   "api_name": "유성종합스포츠센터",
+   "official_name": "유성종합스포츠센터",
+   "official_addr": "대전광역시 유성구 유성대로 978",
+   "official_tel": "042-862-7330",
+   "addr_check": "일치",
+   "tel_check": "일치",
+   "sources": [
+    {
+     "name": "대전유성스포츠클럽(대한체육회 스포츠클럽 통합포털, 유성 체육시설 운영기관)",
+     "url": "https://sportsclub.sports.or.kr/club/yssc/fpod0033m"
+    },
+    {
+     "name": "유성구 공식 블로그 「유성반다비체육센터와 유성종합스포츠센터」",
+     "url": "https://blog.naver.com/yuseonggu/224306946607"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "운영기관 안내표에는 042-862-7333 도 있음(안내 데스크로 보임) — 대표 번호 7330 사용",
+   "publish_candidate": true,
+   "show_tel": true
+  },
+  {
+   "gu": "유성구",
+   "api_name": "유성반다비체육센터",
+   "official_name": "유성반다비체육센터",
+   "official_addr": "대전광역시 유성구 유성대로 976",
+   "official_tel": "",
+   "addr_check": "다름(유성구 공식 블로그 976 ↔ 공단 978)",
+   "tel_check": "미확인(공식 전화 없음)",
+   "sources": [
+    {
+     "name": "유성구 공식 블로그 「유성반다비체육센터와 유성종합스포츠센터」",
+     "url": "https://blog.naver.com/yuseonggu/224306946607"
+    }
+   ],
+   "checked": "2026-12-29",
+   "note": "공개 보류 — 유성구 확인 필요(유성종합스포츠센터 옆 건물로 보임)",
+   "publish_candidate": false,
+   "show_tel": false
+  },
+  {
+   "gu": "유성구",
+   "api_name": "월드컵경기장수영장",
+   "official_name": "",
+   "official_addr": "",
+   "official_tel": "",
+   "addr_check": "미확인(공식 자료 못 찾음)",
+   "tel_check": "미확인",
+   "sources": [],
+   "checked": "2026-12-29",
+   "note": "공개 보류",
+   "publish_candidate": false,
+   "show_tel": false
+  },
+  {
+   "gu": "유성구",
+   "api_name": "유성구종합복지센터수영장",
+   "official_name": "",
+   "official_addr": "",
+   "official_tel": "",
+   "addr_check": "미확인(공단 주소·전화 없음, 공식 자료 못 찾음)",
+   "tel_check": "미확인",
+   "sources": [],
+   "checked": "2026-12-29",
+   "note": "공개 보류",
+   "publish_candidate": false,
+   "show_tel": false
+  }
+ ]
+}

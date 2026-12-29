@@ -1,6 +1,6 @@
 """효숲 대전 체육센터 수집기 (308, 시험판)
 
-공식 보정표(ops/sports308/official_v01.json — 대전시·구 누리집과 구가 낸 공공데이터로 확인한 공공 체육시설)에서
+공식 보정표(ops/sports308/official_v02.json — 대전시·구 누리집과 구가 낸 공공데이터로 확인한 공공 체육시설)에서
 이 구의 '공개 후보'만 골라 output/sports.json 으로 쓴다.
 - 국민체육진흥공단 공공체육시설 API 는 전화·주소 오류가 많아(308 대조: 전화 13곳 중 6곳만 일치) 화면 값으로 쓰지 않는다.
   공단 자료는 새 시설이 생겼는지 알아보는 용도로만 따로 쓴다(이 파일에서는 호출하지 않음 — 바깥 요청 0).
@@ -16,7 +16,7 @@ import city
 
 KST = timezone(timedelta(hours=9))
 HERE = os.path.dirname(os.path.abspath(__file__))
-TABLE = os.path.join(HERE, "ops", "sports308", "official_v01.json")
+TABLE = os.path.join(HERE, "ops", "sports308", "official_v02.json")
 OUT = os.environ.get("OUT_DIR", "output")
 
 

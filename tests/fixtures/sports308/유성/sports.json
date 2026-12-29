@@ -1,0 +1,77 @@
+{
+ "updated": "2026-12-29 21:00",
+ "centers": [
+  {
+   "id": "c31",
+   "name": "구즉국민체육센터",
+   "area": "유성구",
+   "addr": "대전광역시 유성구 송강로42번길 34",
+   "tel": "042-933-5570",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 OK예약서비스 시설 목록",
+   "src_url": "https://daejeon.go.kr/okr2019/OkrMbleList.do?menuSeq=8800",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c33",
+   "name": "유성종합스포츠센터",
+   "area": "유성구",
+   "addr": "대전광역시 유성구 유성대로 978",
+   "tel": "042-862-7330",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전유성스포츠클럽(대한체육회 스포츠클럽 통합포털, 유성 체육시설 운영기관)",
+   "src_url": "https://sportsclub.sports.or.kr/club/yssc/fpod0033m",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c6",
+   "name": "장애인체육센터",
+   "area": "유성구",
+   "addr": "대전광역시 유성구 덕명로56번길 85",
+   "tel": "042-724-3572",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 체육시설 안내",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=6424",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c32",
+   "name": "진잠다목적체육관",
+   "area": "유성구",
+   "addr": "대전광역시 유성구 계백로 835",
+   "tel": "042-542-5570",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 OK예약서비스 시설 목록",
+   "src_url": "https://daejeon.go.kr/okr2019/OkrMbleList.do?menuSeq=8800",
+   "checked": "2026-12-29"
+  }
+ ],
+ "programs": [],
+ "centers_only": true,
+ "source": "대전광역시·구 누리집, 구 제공 공공데이터(공식 보정표 308)",
+ "table": "official_v02.json"
+}

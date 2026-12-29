@@ -33,6 +33,24 @@ test.describe("308 체육센터", () => {
     await expect(page.locator('a[href="tel:042-724-3300"]')).toHaveCount(1, { timeout: 15000 });
     expect(await page.locator('a[href="tel:042-610-4941"]').count()).toBe(0);
   });
+  /* 308 v02: 동구·유성구 구청·운영기관 공식 자료 대조 추가 */
+  test("동구: 공식 확인 4곳, 동구국민체육센터는 공식 전화(042-624-6400), 인동은 전화 숨김, 동구생활체육관 보류", async ({ page }) => {
+    await open(page, "djdonggu", "대전동구");
+    await expect(page.locator("#view")).toContainText("공공 체육센터 4곳", { timeout: 15000 });
+    await expect(page.locator('a[href="tel:042-624-6400"]')).toHaveCount(1);
+    expect(await page.locator('a[href="tel:04287973913"]').count()).toBe(0);
+    expect(await page.locator('a[href="tel:042-285-2311"]').count()).toBe(0);
+    await expect(page.locator("#view")).toContainText("인동국민체육센터");
+    await expect(page.locator("#view")).not.toContainText("동구생활체육관");
+  });
+  test("유성구: 공식 확인 4곳, 진잠 공식 전화(042-542-5570), 반다비(주소 출처 다름) 보류", async ({ page }) => {
+    await open(page, "yuseong", "유성");
+    await expect(page.locator("#view")).toContainText("공공 체육센터 4곳", { timeout: 15000 });
+    await expect(page.locator('a[href="tel:042-542-5570"]')).toHaveCount(1);
+    await expect(page.locator("#view")).toContainText("구즉국민체육센터");
+    await expect(page.locator("#view")).not.toContainText("반다비");
+    await expect(page.locator("#view")).not.toContainText("월드컵경기장수영장");
+  });
 });
 for (const z of [2, 3]) test(`308 체육센터 글자 ${z * 100}% 넘침 없음`, async ({ browser }, info) => {
   test.skip(info.project.name !== "폰390", "폭을 직접 정하는 시험 — 폰390에서 한 번만");

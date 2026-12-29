@@ -1,0 +1,77 @@
+{
+ "updated": "2026-12-29 21:00",
+ "centers": [
+  {
+   "id": "c27",
+   "name": "동구국민체육센터",
+   "area": "동구",
+   "addr": "대전광역시 동구 가양로 9",
+   "tel": "042-624-6400",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전 동구청 누리집 동구국민체육센터 소개(관광문화체육과)",
+   "src_url": "https://www.donggu.go.kr/dg/kor/contents/991",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c28",
+   "name": "성남다목적체육관",
+   "area": "동구",
+   "addr": "대전광역시 동구 성남로 33",
+   "tel": "042-673-6722",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전 동구청 누리집 성남다목적체육관 소개(관광문화체육과)",
+   "src_url": "https://www.donggu.go.kr/dg/kor/contents/992",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c3",
+   "name": "용운국제수영장",
+   "area": "동구",
+   "addr": "대전광역시 동구 동부로 138",
+   "tel": "042-280-1000",
+   "tags": [
+    "수영"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 체육시설 안내",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2508",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c29",
+   "name": "인동국민체육센터",
+   "area": "동구",
+   "addr": "대전광역시 동구 대전로 669-13",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "인동국민체육센터 누리집(운영기관)",
+   "src_url": "https://www.indongswctr.com/",
+   "checked": "2026-12-29"
+  }
+ ],
+ "programs": [],
+ "centers_only": true,
+ "source": "대전광역시·구 누리집, 구 제공 공공데이터(공식 보정표 308)",
+ "table": "official_v02.json"
+}
