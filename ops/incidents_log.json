@@ -2,6 +2,16 @@
  "_설명": "장애·검증 필요가 사라진 시각을 감시가 자동 기록(복구 완료). 사람이 적는 복구 이력은 ops/recovery_log.json",
  "items": [
   {
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
+   "city": "",
+   "title": "'hospitals' 마지막 실행 실패(failure)",
+   "since": "2026-12-28 08:45",
+   "resolved_at": "2026-12-30 01:39",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
    "id": "run_missing:-",
    "kind": "run_missing",
    "state": "장애",
