@@ -1,0 +1,19 @@
+name: probe-311 (읽기 전용 — 병원 조회 지역 이름·코드 점검, 자료 저장 없음)
+# 2026-12-29 311: 인천 신설 구·광주·세종 병원 조회 확인. 키·요청 주소는 출력하지 않음. data/·staging/ 변경 없음.
+on:
+  push:
+    branches: [regions-staging-311]
+    paths: [".github/workflows/probe-311.yml", "tools/qa/probe311.py"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/regions-staging-311'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/qa/probe311.py, sparse-checkout-cone-mode: false }
+      - run: python3 tools/qa/probe311.py
+        env:
+          WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
