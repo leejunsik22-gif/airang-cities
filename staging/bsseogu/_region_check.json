@@ -1,0 +1,33 @@
+{
+ "city": "부산서구",
+ "sido": "부산광역시",
+ "sgg": "서구",
+ "files": {
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 222,
+    "other": 0,
+    "warn": 0,
+    "gu": 0,
+    "unknown": 0
+   },
+   "total": 222,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 204,
+    "other": 0,
+    "warn": 0,
+    "gu": 0,
+    "unknown": 0
+   },
+   "total": 204,
+   "samples": []
+  }
+ }
+}

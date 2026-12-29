@@ -1,0 +1,47 @@
+{
+ "city": "대구북구",
+ "sido": "대구광역시",
+ "sgg": "북구",
+ "files": {
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1157,
+    "other": 0,
+    "warn": 0,
+    "gu": 1,
+    "unknown": 0
+   },
+   "total": 1158,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "gu",
+     "name": "일등수학교습소",
+     "where": "대구광역시 서구 당산로 446 361동 203호 (평리동,서대구영무예다음)"
+    }
+   ]
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 649,
+    "other": 0,
+    "warn": 1,
+    "gu": 0,
+    "unknown": 0
+   },
+   "total": 650,
+   "samples": [
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "연세연합의원",
+     "where": "연암로 182 1층"
+    }
+   ]
+  }
+ }
+}

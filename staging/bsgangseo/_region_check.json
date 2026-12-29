@@ -1,0 +1,33 @@
+{
+ "city": "부산강서",
+ "sido": "부산광역시",
+ "sgg": "강서구",
+ "files": {
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 667,
+    "other": 0,
+    "warn": 0,
+    "gu": 0,
+    "unknown": 0
+   },
+   "total": 667,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 149,
+    "other": 0,
+    "warn": 0,
+    "gu": 0,
+    "unknown": 0
+   },
+   "total": 149,
+   "samples": []
+  }
+ }
+}

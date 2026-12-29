@@ -1,0 +1,27 @@
+== hospitals 시도 1
+  (병·의원) 시군구 정확 일치 거름: 362 → 362곳, 뺀 다른 구 0
+  병·의원 362곳 받음. 종류: {'의원': 154, '치과의원': 94, '한의원': 83, '요양병원': 15, '병원': 11, '조산원': 3, '보건소': 1, '한방병원': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'dutyTime7c', 'dutyTime7s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 104곳 (이름에 과가 있는 33곳 중 100% 포함)
+  진료과 소아청소년과 D002: 70곳 (이름에 과가 있는 5곳 중 100% 포함)
+  진료과 피부과 D005: 76곳 (이름에 과가 있는 8곳 중 100% 포함)
+  진료과 정형외과 D008: 50곳 (이름에 과가 있는 16곳 중 100% 포함)
+  진료과 산부인과 D011: 17곳 (이름에 과가 있는 7곳 중 100% 포함)
+  진료과 안과 D012: 15곳 (이름에 과가 있는 7곳 중 100% 포함)
+  진료과 이비인후과 D013: 60곳 (이름에 과가 있는 15곳 중 100% 포함)
+  진료과 가정의학과 D022: 27곳 (이름에 과가 있는 6곳 중 100% 포함)
+  의원 249곳, 병원 11곳
+  (응급실) 시군구 정확 일치 거름: 1 → 1곳, 뺀 다른 구 0
+  응급실 1곳
+  (약국) 시군구 정확 일치 거름: 108 → 108곳, 뺀 다른 구 0
+  약국 108곳 (전화 있는 곳 106)
+  저장: 92 KB
+== academies 시도 1
+1쪽: 585건 (전체 585)
+개원 학원·교습소 585곳 저장: {'구 미상': 585}
+동 모름: 7 곳
+수강료 공개: 154 곳
+== 지역 섞임 검사
+  ✅ academies.json   통과  {'ok': 583, 'other': 0, 'warn': 0, 'gu': 2, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 369, 'other': 0, 'warn': 0, 'gu': 0, 'unknown': 0}
+금정(부산광역시 금정구): 지역 검사 2파일, 실패 0 

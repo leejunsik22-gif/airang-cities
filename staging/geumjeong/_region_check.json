@@ -1,0 +1,46 @@
+{
+ "city": "금정",
+ "sido": "부산광역시",
+ "sgg": "금정구",
+ "files": {
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 583,
+    "other": 0,
+    "warn": 0,
+    "gu": 2,
+    "unknown": 0
+   },
+   "total": 585,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "gu",
+     "name": "만나음악학원",
+     "where": "부산광역시 연제구 금용로11번길 11 1층(거제동)"
+    },
+    {
+     "list": "academies",
+     "judge": "gu",
+     "name": "제이아카데미학원",
+     "where": "부산광역시 연제구 신금로 25 3층316호 (연산동)"
+    }
+   ]
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 369,
+    "other": 0,
+    "warn": 0,
+    "gu": 0,
+    "unknown": 0
+   },
+   "total": 369,
+   "samples": []
+  }
+ }
+}

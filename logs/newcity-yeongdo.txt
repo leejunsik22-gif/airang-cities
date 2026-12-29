@@ -1,0 +1,27 @@
+== hospitals 시도 1
+  (병·의원) 시군구 정확 일치 거름: 130 → 130곳, 뺀 다른 구 0
+  병·의원 130곳 받음. 종류: {'의원': 68, '한의원': 28, '치과의원': 25, '요양병원': 4, '종합병원': 2, '보건소': 1, '병원': 1, '기타': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyMapimg', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 35곳 (이름에 과가 있는 11곳 중 91% 포함)
+  진료과 소아청소년과 D002: 20곳 (이름에 과가 있는 2곳 중 100% 포함)
+  진료과 피부과 D005: 25곳 (이름에 과가 있는 2곳 중 100% 포함)
+  진료과 정형외과 D008: 22곳 (이름에 과가 있는 6곳 중 100% 포함)
+  진료과 산부인과 D011: 9곳 (이름에 과가 있는 4곳 중 100% 포함)
+  진료과 안과 D012: 6곳 (이름에 과가 있는 4곳 중 100% 포함)
+  진료과 이비인후과 D013: 22곳 (이름에 과가 있는 6곳 중 100% 포함)
+  진료과 가정의학과 D022: 14곳 (이름에 과가 있는 0곳 중 100% 포함)
+  의원 94곳, 병원 3곳
+  (응급실) 시군구 정확 일치 거름: 2 → 2곳, 뺀 다른 구 0
+  응급실 2곳
+  (약국) 시군구 정확 일치 거름: 54 → 54곳, 뺀 다른 구 0
+  약국 54곳 (전화 있는 곳 54)
+  저장: 37 KB
+== academies 시도 1
+1쪽: 126건 (전체 126)
+개원 학원·교습소 126곳 저장: {'구 미상': 126}
+동 모름: 0 곳
+수강료 공개: 61 곳
+== 지역 섞임 검사
+  ✅ academies.json   통과  {'ok': 126, 'other': 0, 'warn': 0, 'gu': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 153, 'other': 0, 'warn': 0, 'gu': 0, 'unknown': 0}
+영도(부산광역시 영도구): 지역 검사 2파일, 실패 0 
