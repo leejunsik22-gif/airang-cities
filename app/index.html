@@ -4049,8 +4049,9 @@ function shareApp() {
   const url = siteUrl();
   const data = { title: "효숲 {{name}}", text: "{{name}} 학교 일정과 학원 정보를 한곳에서 보는 무료 서비스예요. 가입 없이 바로 써요.", url };
   trackEvent("지인-공유");
-  if (navigator.share) { navigator.share(data).catch(() => {}); return; }
-  (navigator.clipboard ? navigator.clipboard.writeText(data.text + "\n" + url) : Promise.reject()).then(() => toast("소개 글과 주소를 복사했어요. 카톡에 붙여 넣어 알려 주세요")).catch(() => toast(url));
+  const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(data.text + "\n" + url) : Promise.reject()).then(() => toast("소개 글과 주소를 복사했어요. 카톡에 붙여 넣어 알려 주세요")).catch(() => toast(url));
+  if (navigator.share) { navigator.share(data).catch(e => { if (!e || e.name !== "AbortError") copy(); }); return; }   /* 309: 취소는 조용히, 오류면 복사 안내로 */
+  copy();
 }
 function copyLink() {
   const url = siteUrl();

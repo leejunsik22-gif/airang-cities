@@ -79,3 +79,29 @@ for (const [w, z] of [[360, 1], [412, 1], [412, 2], [412, 3]]) test(`309 넘침 
   }
   await ctx.close();
 });
+
+test.describe("309 v02 피트 보완", () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "폰390", "한 번만"));
+  test("구 홈: 보내기 창 오류(취소 아님)면 복사 안내로 이어짐", async ({ page }) => {
+    await page.route(/goatcounter|gc\.zgo\.at|raw\.githubusercontent|fonts\.(googleapis|gstatic)/, (r) => r.abort());
+    await page.addInitScript(() => { window.__copied = []; Object.defineProperty(navigator, "share", { configurable: true, value: () => { const e = new Error("x"); e.name = "NotAllowedError"; return Promise.reject(e); } }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (t) => { window.__copied.push(t); return Promise.resolve(); } } }); });
+    await page.goto("/yuseong/#home");
+    await page.locator("#view button.kidadd", { hasText: "가족에게 보내기" }).click({ timeout: 15000 });
+    await expect.poll(() => page.evaluate(() => window.__copied.length)).toBe(1);
+    expect(await page.evaluate(() => window.__copied[0])).not.toMatch(/[?#]/);
+  });
+  test("구 홈: 취소하면 복사·안내 없음", async ({ page }) => {
+    await page.route(/goatcounter|gc\.zgo\.at|raw\.githubusercontent|fonts\.(googleapis|gstatic)/, (r) => r.abort());
+    await page.addInitScript(() => { window.__copied = []; Object.defineProperty(navigator, "share", { configurable: true, value: () => { const e = new Error("x"); e.name = "AbortError"; return Promise.reject(e); } }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (t) => { window.__copied.push(t); return Promise.resolve(); } } }); });
+    await page.goto("/yuseong/#home");
+    await page.locator("#view button.kidadd", { hasText: "가족에게 보내기" }).click({ timeout: 15000 });
+    await page.waitForTimeout(400); expect(await page.evaluate(() => window.__copied.length)).toBe(0);
+  });
+  test("입구: 복사 안내 뒤 다시 눌러 취소하면 지난 안내가 사라짐", async ({ page }) => {
+    await page.route(/goatcounter|gc\.zgo\.at|raw\.githubusercontent|fonts\.(googleapis|gstatic)/, (r) => r.abort());
+    await page.addInitScript(() => { window.__n = 0; Object.defineProperty(navigator, "share", { configurable: true, value: () => { window.__n++; const e = new Error("x"); e.name = window.__n === 1 ? "NotAllowedError" : "AbortError"; return Promise.reject(e); } }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.resolve() } }); });
+    await page.goto("/entry/"); const b = page.locator("#btn-share");
+    await b.click(); await expect(page.locator("#share-msg")).toHaveText("주소를 복사했어요. 카카오톡에 붙여 넣어 보내 주세요.");
+    await b.click(); await expect(page.locator("#share-msg")).toBeHidden();
+  });
+});

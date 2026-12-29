@@ -403,6 +403,7 @@ function render(near) {
 function shareFam() {
   const url = "https://hyoforest.com/", text = "대전 5개 구 학교 일정·급식·학원·병원을 한곳에서 보는 무료 서비스예요. 가입 없이 바로 써요.";
   const say = t => { document.getElementById("share-msg").textContent = t; };
+  say("");   /* 309: 지난 안내가 남지 않게 누를 때마다 비움 */
   const copy = () => navigator.clipboard ? navigator.clipboard.writeText(text + "\n" + url).then(() => say("주소를 복사했어요. 카카오톡에 붙여 넣어 보내 주세요."), () => say("주소는 hyoforest.com 이에요.")) : say("주소는 hyoforest.com 이에요.");
   if (navigator.share) navigator.share({ title: "효숲 대전", text, url }).catch(e => { if (e && e.name !== "AbortError") copy(); }); else copy();
 }
