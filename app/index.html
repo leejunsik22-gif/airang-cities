@@ -1452,6 +1452,9 @@ function home282Today(ks, locked) {   /* '오늘 한눈에' — 학교 일정·�
     rows.push(row("meal", "오늘 급식", v, "act282('meal')", w)); }
   return `<section class="section t282" id="today282"><div class="sec-head"><h2>오늘 한눈에</h2><span class="d282">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}</span></div><div class="lift">${rows.join("")}</div></section>`;
 }
+function famShareCard() { /* 309 가족에게 보내기: 이미 있는 shareApp()을 글씨가 있는 큰 단추로도 연결 */
+  return `<div class="lift k282"><button class="kidadd" onclick="shareApp()"><span class="kid-ic" style="color:var(--navy)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span style="min-width:0"><b>가족에게 보내기</b><small>효숲 주소만 가요. 우리 아이 정보는 함께 가지 않아요</small></span><span class="plus" aria-hidden="true">›</span></button></div>`;
+}
 function home282Install() {   /* '내 휴대폰에 효숲 설치하기' — 기존 설치 안내 창(openInstall) 그대로. 아이콘은 새 로고 04(icon-192.png) */
   const d = devInfo();
   if (d.standalone) return moveCard();
@@ -1474,7 +1477,7 @@ function viewHome282() {
   $view.innerHTML = `<div class="scape h282"><div class="top282">${topBarV3()}</div>${homeUpdated()}
     ${today ? `<div class="al282">${today}</div>` : ""}
     <div class="g282">${head}<div class="g282-pic">${pic}</div><div class="g282-side">${home282More()}${homeSearch()}${home282Quick()}</div></div>
-    ${home282Today(ks, locked)}${kidCard}${ks.length ? homeMine(ks, evs) : ""}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${homeSaved()}${home282Install()}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}</div>`;
+    ${home282Today(ks, locked)}${kidCard}${ks.length ? homeMine(ks, evs) : ""}${ks.length ? homeMeals(homeKid === "all" ? ks : ks.filter(k => k.id === homeKid)) : ""}${famShareCard()}${homeSaved()}${home282Install()}${homeEvents()}${homeLibrary()}${homeBooks()}${homeAd()}${footer()}</div>`;
   fit282(); if (document.fonts) document.fonts.ready.then(fit282);
 }
 function home282Quick() {   /* 메뉴·표지와 겹치지 않는 바로가기만(소아과 진료시간·약국) */
