@@ -1,0 +1,121 @@
+name: regions-staging-314 (구끼리 섞임 수정 후 대구9·부산16·울산5 병원·학원 임시 수집 — 비공개 staging/, 인천·충남·충북 제외)
+# 2026-12-29 314: 시군구 이름 부분 일치('서구'⊂'달서구'·'강서구') 수정 확인용. data/·main 변경 없음.
+# 대전 5개 구는 병원 수집기만 임시 폴더에서 돌려 '뺀 다른 구 0' 을 로그로 남기고 결과는 버린다(staging·data 어디에도 저장하지 않음).
+on:
+  push:
+    branches: [fix-314-gu-mix]
+    paths: [".github/workflows/regions-staging-314.yml"]
+permissions:
+  contents: write
+concurrency: { group: "regions-staging-314", cancel-in-progress: false }
+env:
+  CSV: "대구중구,대구동구,대구서구,대구남구,대구북구,수성,달서,달성,군위,부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,울산중구,울산남구,울산동구,울산북구,울주"
+  DSV: "dgjunggu,dgdonggu,dgseogu,dgnamgu,dgbukgu,suseong,dalseo,dalseong,gunwi,bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,usjunggu,usnamgu,usdonggu,usbukgu,ulju"
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/fix-314-gu-mix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      NEIS_KEY: ${{ secrets.NEIS_KEY }}
+      WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 입력 확인 (인천·충남·충북·운영 도시 거부)
+        run: |
+          IFS=, read -ra CS <<< "$CSV"; IFS=, read -ra DS <<< "$DSV"
+          [ "${#CS[@]}" = "${#DS[@]}" ] || { echo "::error::도시 수와 폴더 수가 다릅니다"; exit 1; }
+          for i in "${!CS[@]}"; do
+            python3 - "${CS[$i]}" "${DS[$i]}" <<'PY'
+          import sys, re, city
+          k, d = sys.argv[1], sys.argv[2]
+          assert k in city.CITIES, f"없는 도시 키: {k}"
+          assert city.CITIES[k]["sido"] in ("대구", "부산", "울산"), f"314 범위 밖 시·도: {k} {city.CITIES[k]['sido']}"
+          assert city.STAGE.get(k) != "운영", f"{k} 는 운영 도시"
+          assert re.fullmatch(r"[a-z][a-z0-9]{1,24}", d)
+          print("확인:", k, d, city.STAGE.get(k))
+          PY
+          done
+      - name: 대전 5개 구 병원 거름 확인 (결과는 버림 — 로그만)
+        run: |
+          mkdir -p logs; work=$(mktemp -d); cp -r *.py tools regions "$work"/
+          for k in 대전동구 대전중구 대전서구 유성 대덕; do
+            (cd "$work" && rm -rf output && mkdir -p output && CITY=$k timeout 1500 python -u hospitals.py 2>&1 | grep -E "정확 일치 거름|의원 [0-9]+곳, 병원|응급실 [0-9]+곳|약국 [0-9]+곳" | sed "s/^/$k /") | tee -a logs/314-daejeon-hosp.txt || echo "::warning::대전 $k 병원 확인 실패"
+          done
+          rm -rf "$work"
+          git status --porcelain data | grep . && { echo "::error::data/ 가 바뀜 — 중단"; exit 1; } || true
+      - name: 임시 수집 (staging/ 에만 저장)
+        run: |
+          IFS=, read -ra CS <<< "$CSV"; IFS=, read -ra DS <<< "$DSV"
+          mkdir -p logs
+          for i in "${!CS[@]}"; do
+            export CITY="${CS[$i]}"; d="${DS[$i]}"; log=logs/newcity-$d.txt; : > $log
+            rm -rf output; mkdir -p output staging/$d
+            for s in $(python3 tools/allowed_scripts.py hospitals academies); do
+              f=$(python3 -c "import city;print(city.SCRIPTS.get('$s','$s'))")
+              for try in 1 2 3; do   # 같은 실패는 3번까지(영도 재시도 포함)
+                echo "::group::$CITY $s ($try)"; echo "== $s 시도 $try" >> $log
+                timeout 1500 python -u $f.py 2>&1 | tee -a $log | tail -5
+                echo "::endgroup::"
+                python3 - "$s" <<'PY' && break
+          import json, sys
+          s = sys.argv[1]; fn = {"hospitals": "output/hospitals.json", "academies": "output/academies.json"}.get(s)
+          try:
+              o = json.load(open(fn, encoding="utf-8"))
+              n = len(o.get("clinics", []) or []) + len(o.get("hospitals", []) or []) if s == "hospitals" else len(o.get("academies", []) or [])
+          except Exception:
+              n = 0
+          print(f"  {s} 건수 {n}"); sys.exit(0 if n else 1)
+          PY
+                echo "::warning::$CITY $s 결과 0건 — 다시 시도"; sleep 20
+              done
+            done
+            echo "== 지역 섞임 검사" | tee -a $log
+            python3 tools/check_region.py --dir output --quarantine --report output/_region_check.json 2>&1 | tee -a $log
+            rm -rf staging/$d; mkdir -p staging/$d
+            cp output/*.json staging/$d/ 2>/dev/null || true
+            [ -d output/_rejected ] && cp -r output/_rejected staging/$d/ || true
+          done
+      - name: 구별 건수·섞임 요약 (staging/_314_summary.json)
+        run: |
+          python3 - <<'PY' | tee logs/314-summary.txt
+          import json, os
+          CS = os.environ["CSV"].split(","); DS = os.environ["DSV"].split(",")
+          out = {}
+          for k, d in zip(CS, DS):
+              r = {"city": k}
+              for fn in ("hospitals.json", "academies.json"):
+                  p = f"staging/{d}/{fn}"
+                  if not os.path.exists(p):
+                      p = f"staging/{d}/_rejected/{fn}"
+                  try:
+                      o = json.load(open(p, encoding="utf-8"))
+                  except Exception:
+                      r[fn] = "없음"; continue
+                  if fn == "hospitals.json":
+                      r["의원"] = len(o.get("clinics", [])); r["병원"] = len(o.get("hospitals", [])); r["응급실"] = len(o.get("er", [])); r["약국"] = len(o.get("pharm", []))
+                  else:
+                      r["학원"] = len(o.get("academies", []))
+              try:
+                  rc = json.load(open(f"staging/{d}/_region_check.json", encoding="utf-8"))["files"]
+                  r["검사"] = {f: (v["result"], v.get("counts", {}).get("gu", 0), v.get("reason", "")) for f, v in rc.items()}
+              except Exception as e:
+                  r["검사"] = f"없음 {e}"
+              out[d] = r
+              print(d, json.dumps(r, ensure_ascii=False))
+          json.dump(out, open("staging/_314_summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+      - name: 저장 (staging/ 와 로그만)
+        run: |
+          git status --porcelain data | grep . && { echo "::error::data/ 가 바뀜 — 저장 중단"; exit 1; } || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add staging logs; git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "임시 수집(비공개) 314 대구9·부산16·울산5 병원·학원 → staging/"
+          ok=0; for k in 1 2 3; do git pull --rebase --autostash && git push && ok=1 && break; sleep $((k*7)); done
+          [ "$ok" = 1 ] || { echo "::error::올리기(push) 실패"; exit 1; }
+      - name: 요약
+        if: always()
+        run: |
+          { echo "## 314 임시 수집(비공개)"; echo '```'; cat logs/314-daejeon-hosp.txt 2>/dev/null; cat logs/314-summary.txt 2>/dev/null; echo '```'; } >> $GITHUB_STEP_SUMMARY

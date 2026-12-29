@@ -43,6 +43,22 @@ def in_area(text, name=None):
     return re.search(r"(?<![가-힣])" + re.escape(name or AREA), text or "") is not None
 
 
+def sgg_token(addr):
+    """(314) 주소에서 '우리 시·도 이름 바로 다음 낱말'(시·군·구)을 꺼낸다. 우리 시·도 이름이 앞에 없으면 None.
+    예: '대구광역시 달서구 월배로 1' → '달서구'. 부분 문자열('서구' ⊂ '달서구')로 판정하지 않기 위한 함수."""
+    full = re.escape(SIDO.get("full", "")); short = re.escape(SIDO_NAME)
+    m = re.search(r"(?:^|[\s(])(?:" + full + "|" + short + r"(?:광역시|특별시|특별자치시|특별자치도|시|도)?)\s+([가-힣]+(?:시|군|구))(?=[\s,(]|$)", addr or "")
+    return m.group(1) if m else None
+
+
+def same_sgg(addr):
+    """(314) True=우리 시군구(낱말 정확 일치) / False=같은 시·도의 다른 시군구 / None=판정 불가(시·도 이름 없음 등)"""
+    t = sgg_token(addr)
+    if t is None:
+        return None
+    return t in (AREA, SGG)
+
+
 def gu_of(addr, detail=""):
     """주소에서 구 이름 찾기: 주소에 'OO구'가 있으면 그것, 없으면 읍·면·동 규칙(gu_rules), 그래도 없으면 '기타'.
     구가 없는 시(평택·오산)는 언제나 '' """

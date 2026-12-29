@@ -151,6 +151,22 @@ def gu_of(addr):
     return ""
 
 
+def keep_my_sgg(items, label):
+    """(314) 국립중앙의료원 API 의 Q1(시군구)은 이름 일부만 같아도 돌려준다('서구'로 부르면 달서구·강서구까지).
+    주소의 시·도 다음 낱말이 우리 시군구와 정확히 같은 것만 남긴다. 시·도 이름이 없어 판정 못 하는 곳은 남긴다(지역 검사가 다시 본다)."""
+    if not (_city_gu and hasattr(_city, "same_sgg")):
+        return items
+    keep, drop = [], Counter()
+    for it in items:
+        addr = it.get("dutyAddr", "") or ""
+        if _city.same_sgg(addr) is False:
+            drop[_city.sgg_token(addr)] += 1
+            continue
+        keep.append(it)
+    print(f"  ({label}) 시군구 정확 일치 거름: {len(items)} → {len(keep)}곳, 뺀 다른 구 {dict(drop) if drop else '0'}")
+    return keep
+
+
 def short_addr(addr):
     a = re.sub(r"^\s*" + SIDO + r"\s*", "", addr or "")
     a = re.sub(r"^" + SGG + r"\s*", "", a)
@@ -248,7 +264,7 @@ def main():
     # 1) 국립중앙의료원 병·의원 찾기 — 종류·주소·전화·위치·진료시간·응급실 운영 여부
     nmc_all = []
     try:
-        nmc_all = nmc(HOURS, {"Q0": SIDO, "Q1": SGG})
+        nmc_all = keep_my_sgg(nmc(HOURS, {"Q0": SIDO, "Q1": SGG}), "병·의원")
         print(f"  병·의원 {len(nmc_all)}곳 받음. 종류:", dict(Counter(it.get("dutyDivNam", "") for it in nmc_all).most_common(15)))
         if nmc_all:
             print("  칸:", sorted(nmc_all[0].keys()))
@@ -281,7 +297,7 @@ def main():
     # 2) 응급실 — 응급의료기관 서비스(응급실 전화 포함)가 되면 그것, 아니면 병·의원 목록의 '응급실 운영' 표시
     rank = {"권역응급의료센터": 0, "지역응급의료센터": 1, "지역응급의료기관": 2}
     try:
-        for it in nmc(ER_LIST, {"Q0": SIDO, "Q1": SGG}):
+        for it in keep_my_sgg(nmc(ER_LIST, {"Q0": SIDO, "Q1": SGG}), "응급실"):
             r = nmc_row(it, it.get("dutyEmclsName", "") or "응급실")
             r["t"] = it.get("dutyTel3") or r["t"]
             r.pop("h", None)
@@ -302,7 +318,7 @@ def main():
     # 3) 약국 — 가짜 번호(031-000-0000 등)는 빼고, 같은 이름·주소는 하나로. 실패하면 지난번 약국 목록을 그대로 둔다
     try:
         seen = {}
-        for it in nmc(PHARM, {"Q0": SIDO, "Q1": SGG}):
+        for it in keep_my_sgg(nmc(PHARM, {"Q0": SIDO, "Q1": SGG}), "약국"):
             r = nmc_row(it, "약국")
             if not r["n"]:
                 continue

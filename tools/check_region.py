@@ -44,8 +44,12 @@ def text_judge(txt, M, need_sgg=True):
         if o in txt or (SHORT.get(o) and re.search(rf"(^|\s){SHORT[o]}(시|도)?\s", txt)):
             return "other"
     if M["full"] in txt or M["sido"] in txt:
-        if need_sgg and M["sgg"] and M["sgg"] not in txt:
-            return "warn"
+        if need_sgg and M["sgg"]:
+            t = city.sgg_token(txt)   # (314) 시·도 다음 낱말을 정확히 비교 — '서구' ⊂ '달서구' 같은 부분 일치로 통과시키지 않는다
+            if t is not None:
+                return "ok" if t == M["sgg"] else "gu"
+            if not re.search(r"(?<![가-힣])" + re.escape(M["sgg"]) + r"(?![가-힣])", txt):
+                return "warn"
         return "ok"
     if need_sgg and M["sgg"] and M["sgg"] in txt:
         return "ok"
@@ -72,6 +76,18 @@ def geo_judge(rec, M):
     return "ok"
 
 
+def hosp_judge(rec, M):
+    """(314) 병원: 좌표·전화 판정(geo_judge) 뒤, 짧은 주소(a)의 첫 낱말이 같은 시·도 다른 구·군 이름과 정확히 같으면 'gu'.
+    병원 a 는 수집 때 '시·도 + 우리 시군구'를 떼고 남기므로, 우리 구 기관은 첫 낱말이 도로 이름이고 다른 구 기관은 '달서구 …'처럼 남는다."""
+    j = geo_judge(rec, M)
+    if j == "other":
+        return j
+    first = (str(rec.get("a", "") or "").split() or [""])[0]
+    if first in M["siblings"] and first != M["sgg"]:
+        return "gu"
+    return j
+
+
 def first_gu_judge(txt, M):
     """주소에서 가장 먼저 나오는 같은 시·도 구·군 이름(앞뒤가 한글이 아닌 낱말)으로 판정: ok / other / warn(다른 구) / unknown"""
     if not txt:
@@ -95,7 +111,7 @@ CHECKS = {
     "latest.json": [("schools", lambda r, M: text_judge(r.get("address", ""), M))],
     "academies.json": [("academies", lambda r, M: text_judge(r.get("a", ""), M))],
     "benefits.json": [("items", lambda r, M: "ok" if r.get("scope") == "nat" else text_judge(r.get("org", ""), M, need_sgg=False) if r.get("scope") == "sido" else text_judge(r.get("org", ""), M))],
-    "hospitals.json": [(k, geo_judge) for k in ("clinics", "hospitals", "er", "pharm")],
+    "hospitals.json": [(k, hosp_judge) for k in ("clinics", "hospitals", "er", "pharm")],
     "kinder.json": [("kinders", lambda r, M: text_judge(r.get("addr", ""), M))],   # 275(피트 필수 ③): 유치원 주소 지역 검사
     "libs.json": [("libraries", lambda r, M: first_gu_judge(str(r.get("addr", "") or ""), M))],
     "meals.json": [("schools", lambda r, M: text_judge(r.get("address", r.get("a", "")), M) if (r.get("address") or r.get("a")) else "ok")],
@@ -107,7 +123,7 @@ def check_file(path, M):
         obj = json.load(open(path, encoding="utf-8"))
     except Exception as e:
         return {"result": "실패", "reason": f"JSON 못 읽음: {e}"}
-    tot = {"ok": 0, "other": 0, "warn": 0, "unknown": 0}; samples = []
+    tot = {"ok": 0, "other": 0, "warn": 0, "gu": 0, "unknown": 0}; samples = []
     for key, fn in CHECKS[os.path.basename(path)]:
         for r in obj.get(key, []) or []:
             if not isinstance(r, dict):
@@ -119,13 +135,19 @@ def check_file(path, M):
     reasons = []
     if tot["other"]:
         reasons.append(f"다른 시·도/범위 밖 {tot['other']}건")
-    if tot["warn"] and os.path.basename(path) in STRICT_WARN:
-        reasons.append(f"다른 구·군 주소 {tot['warn']}건(구 단위 목록이라 1건도 허용 안 함)")
-    elif tot["warn"] and tot["warn"] > max(2, n * 0.02):
+    notes = []
+    if (tot["warn"] or tot["gu"]) and os.path.basename(path) in STRICT_WARN:
+        reasons.append(f"다른 구·군 주소 {tot['warn'] + tot['gu']}건(구 단위 목록이라 1건도 허용 안 함)")
+    elif tot["gu"] and n and tot["gu"] > n * 0.05:
+        # (314) 같은 시·도 안 다른 구 섞임: 5% 넘으면 실패(→ --quarantine 이면 격리)
+        reasons.append(f"같은 시·도 다른 구·군 섞임 {tot['gu']}건({tot['gu']*100/n:.1f}%) > 5%")
+    elif tot["gu"] and n and tot["gu"] > n * 0.02:
+        notes.append(f"경고: 같은 시·도 다른 구·군 {tot['gu']}건({tot['gu']*100/n:.1f}%, 2~5%)")
+    if os.path.basename(path) not in STRICT_WARN and tot["warn"] and tot["warn"] > max(2, n * 0.02):
         reasons.append(f"경고(다른 구·군 주소 또는 전화 지역번호 불일치) {tot['warn']}건 > 허용 2%")
     if n and tot["unknown"] > n * 0.2:
         reasons.append(f"판정 불가 {tot['unknown']}건({tot['unknown']*100//n}%)")
-    return {"result": "실패" if reasons else "통과", "reason": "; ".join(reasons), "counts": tot, "total": n, "samples": samples}
+    return {"result": "실패" if reasons else "통과", "reason": "; ".join(reasons + notes), "counts": tot, "total": n, "samples": samples}
 
 
 def main():
