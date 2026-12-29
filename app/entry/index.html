@@ -249,6 +249,9 @@ a.help-btn{display:inline-flex;align-items:center;justify-content:center;text-de
 }
 @media (max-width:300px){.help-row{flex-wrap:wrap}.help-btn,#btn-install{flex:1 1 100%}}   /* 153: 글자 약 140% 이상에서 '홈 화면에 추가'·'문의하기' 두 버튼을 위아래로 */
 @media (max-width:200px){.wrap{padding:12px 8px 40px}.fam-body{padding:6px 10px 12px}.again{padding:10px}.soon,.other{padding:12px 10px}}
+.fam-share{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:-10px 0 24px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--navy);font:inherit;text-align:left;cursor:pointer}
+.fam-share b{display:block;font-size:16px}.fam-share small{display:block;font-size:13px;color:var(--muted)}.fam-share:focus-visible{outline:3px solid var(--gold,#E8B547);outline-offset:2px}
+.fam-msg{margin:0 0 14px;font-size:14px}.fam-msg:empty{display:none}  /* 309: 가족에게 보내기 */
 </style></head><body>
 <div class="wrap">
   <div class="top"><picture><source media="(min-width:900px)" srcset="img/logo-full.webp" width="640" height="306"><img class="brandlogo" src="img/logo-top.webp" width="111" height="40" alt="효숲 로고"></picture><div><b>대전</b><small>아이 키우는 집을 위한 동네 정보</small></div></div>
@@ -267,6 +270,8 @@ a.help-btn{display:inline-flex;align-items:center;justify-content:center;text-de
 
   <button class="locate" onclick="locate()"><span id="loc-ic"></span> 내 위치로 우리 구 찾기</button>
   <div class="note">위치는 이 휴대폰 안에서만 써요. 어디에도 보내지 않아요.</div>
+  <button class="fam-share" id="btn-share" type="button" onclick="shareFam()"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span><b>가족에게 보내기</b><small>카카오톡이나 문자 등으로 효숲 주소를 보내요</small></span></button>
+  <p class="fam-msg" id="share-msg" role="status"></p>
   <div class="help-row">
     <button class="help-btn" id="btn-install" type="button" onclick="openHelp('install')">📲 홈 화면에 추가해 보세요</button>
     <a class="help-btn" id="btn-contact" href="../inquiry/">✉️ 문의하기</a>
@@ -393,6 +398,14 @@ function render(near) {
   document.getElementById("again").innerHTML = last ? `
     <a class="lift again" style="--c:${last[2]}" href="${url(last[0])}"><img src="img/tile-${last[0]}.png" alt="">
       <div class="t"><small>지난번에 본 도시</small><b>효숲 ${last[1]}</b></div><span class="go">바로 가기 ›</span></a>` : "";
+}
+/* 309 가족에게 보내기: 휴대폰 기본 보내기 창 → 없으면 주소 복사. 바깥 도구 없음. 아이·학교 정보는 붙이지 않음 */
+function shareFam() {
+  const url = "https://hyoforest.com/", text = "대전 5개 구 학교 일정·급식·학원·병원을 한곳에서 보는 무료 서비스예요. 가입 없이 바로 써요.";
+  const say = t => { document.getElementById("share-msg").textContent = t; };
+  say("");   /* 309: 지난 안내가 남지 않게 누를 때마다 비움 */
+  const copy = () => navigator.clipboard ? navigator.clipboard.writeText(text + "\n" + url).then(() => say("주소를 복사했어요. 카카오톡에 붙여 넣어 보내 주세요."), () => say("주소는 hyoforest.com 이에요.")) : say("주소는 hyoforest.com 이에요.");
+  if (navigator.share) navigator.share({ title: "효숲 대전", text, url }).catch(e => { if (e && e.name !== "AbortError") copy(); }); else copy();
 }
 function locate() {
   if (!navigator.geolocation) return;
