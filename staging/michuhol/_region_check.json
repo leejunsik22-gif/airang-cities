@@ -1,0 +1,68 @@
+{
+ "city": "미추홀",
+ "sido": "인천광역시",
+ "sgg": "미추홀구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 50,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 50,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 637,
+    "other": 0,
+    "warn": 4,
+    "unknown": 0
+   },
+   "total": 641,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "삼성영어셀레나오션하임캠퍼스영어교습소",
+     "where": "인천광역시 중구 두미포로 112 상가동 204호 전부 (중산동, e편한세상 영종국제도시 오션하임)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "정진영어수학전문학원",
+     "where": "인천광역시 중구 서해대로 439 105호 및 110~111호 (신흥동1가,경남아너스빌아파트)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "책나무송림혜윰학원",
+     "where": "인천광역시 동구 송림로110번길 5-9 2층 (송림동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "휘가로음악교습소",
+     "where": "인천광역시 남구 장천로112번길 4 3층 (숭의동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

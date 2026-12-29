@@ -25,14 +25,15 @@ ALL_SIDO_NAMES = ["서울특별시", "부산광역시", "대구광역시", "인�
                   "경기도", "강원특별자치도", "강원도", "충청북도", "충청남도", "전북특별자치도", "전라북도", "전라남도", "경상북도", "경상남도",
                   "제주특별자치도", "제주도"]
 SHORT = {"서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천", "광주광역시": "광주", "대전광역시": "대전",
-         "울산광역시": "울산", "세종특별자치시": "세종", "경기도": "경기", "충청북도": "충북", "충청남도": "충남", "제주특별자치도": "제주"}
+         "울산광역시": "울산", "세종특별자치시": "세종", "경기도": "경기", "충청북도": "충북", "충청남도": "충남", "제주특별자치도": "제주",
+         "경상남도": "경남", "전북특별자치도": "전북", "전라북도": "전북"}   # 258d: 전북 옛 이름(전라북도)도 같은 시·도로
 NONGEO_TEL = re.compile(r"^(0?50|010|070|1[5-9]\d\d|080)")
 
 
 def me():
     c = city.CITIES[city.CITY]; s = city.SIDOS[c["sido"]]
     return {"key": city.CITY, "sido": c["sido"], "full": s["full"], "sgg": c["area"], "lat": c["lat"], "lon": c["lon"],
-            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]],
+            "tel": s.get("tel", ""), "span": s.get("span", 0.35), "tel_extra": c.get("tel_extra", {}), "old_sgg": c.get("addr_old_sgg", []), "addr_in": c.get("aca_addr_in"), "addr_out": c.get("aca_addr_out"), "others": [n for n in ALL_SIDO_NAMES if n != s["full"] and SHORT.get(n, n) != c["sido"]],
             "siblings": sorted({v["area"] for v in city.CITIES.values() if v.get("sido") == c["sido"] and v.get("area")}, key=len, reverse=True)}
 
 
@@ -45,6 +46,11 @@ def text_judge(txt, M, need_sgg=True):
             return "other"
     if M["full"] in txt or M["sido"] in txt:
         if need_sgg and M["sgg"] and M["sgg"] not in txt:
+            # 258c: 2026-07 구 개편 뒤 원자료 주소에 옛 구 이름이 남은 경우(인천 중구·동구 → 제물포·영종). 그 구·군 설정의
+            # 주소 나누기 규칙(aca_addr_in/out)에 맞을 때만 정상으로 본다. 다른 시·도 판정은 위에서 이미 끝남.
+            if any(re.search(rf"{re.escape(M['full'])}\s+{re.escape(o)}\s", txt + " ") for o in M.get("old_sgg") or []) \
+                    and (not M.get("addr_in") or re.search(M["addr_in"], txt)) and not (M.get("addr_out") and re.search(M["addr_out"], txt)):
+                return "ok"
             return "warn"
         return "ok"
     if need_sgg and M["sgg"] and M["sgg"] in txt:

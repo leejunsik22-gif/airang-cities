@@ -16,7 +16,7 @@ import city  # noqa: E402
 
 # 수집기 → (시·도 코드 필요 항목, 구·군 코드 필요 항목)
 NEED = {
-    "collect": (["neis"], ["code"]), "academies": (["neis"], ["code"]), "meals": (["neis"], ["code"]), "elite": (["neis"], []),
+    "collect": (["neis"], []), "academies": (["neis"], []), "meals": (["neis"], []),   # 258d: 세 수집기는 구·군 법정동 코드를 쓰지 않음(교육청 코드+지역 이름만) — 코드 grep 확인 "elite": (["neis"], []),
     "kinder": (["kinder"], ["kinder_sgg"]), "libs": (["lib"], ["lib"]), "books": (["lib"], ["lib"]),
     "events": (["tour", "kopis"], ["tour", "kopis"]), "weather": ([], ["grid", "air_station"]),
     "benefits": ([], ["code"]), "hospitals": (["hira"], ["egen_q1"]),

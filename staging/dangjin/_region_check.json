@@ -1,0 +1,43 @@
+{
+ "city": "당진",
+ "sido": "충청남도",
+ "sgg": "당진시",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 56,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 56,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 321,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 321,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

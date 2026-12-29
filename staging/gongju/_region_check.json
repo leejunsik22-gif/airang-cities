@@ -1,0 +1,43 @@
+{
+ "city": "공주",
+ "sido": "충청남도",
+ "sgg": "공주시",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 51,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 51,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 132,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 132,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

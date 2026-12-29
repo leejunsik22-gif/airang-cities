@@ -1,0 +1,43 @@
+{
+ "city": "완산",
+ "sido": "전북특별자치도",
+ "sgg": "전주시 완산구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 78,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 78,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1228,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 1228,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

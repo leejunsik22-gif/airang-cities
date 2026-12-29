@@ -1,0 +1,64 @@
+실행 허용 수집기: collect academies meals
+== collect
+수영구 초등학교 10곳
+수영구 중학교 6곳
+수영구 고등학교 4곳
+  광남초등학교: 학교 일정 35건
+  광안초등학교: 학교 일정 32건
+  남천초등학교: 학교 일정 4건
+  망미초등학교: 학교 일정 39건
+  민락초등학교: 학교 일정 35건
+  민안초등학교: 학교 일정 31건
+  배산초등학교: 학교 일정 35건
+  수미초등학교: 학교 일정 35건
+  수영초등학교: 학교 일정 35건
+  호암초등학교: 학교 일정 43건
+  광안중학교: 학교 일정 5건
+  동수영중학교: 학교 일정 36건
+  동아중학교: 학교 일정 49건
+  망미중학교: 학교 일정 61건
+  부산수영중학교: 학교 일정 47건
+  한바다중학교: 학교 일정 48건
+  덕문여자고등학교: 학교 일정 64건
+  부산남일고등학교: 학교 일정 40건
+  부산동여자고등학교: 학교 일정 45건
+  해연여자고등학교: 학교 일정 49건
+저장 완료: 주요 일정 709건, 공휴일 60건
+== academies
+1쪽: 503건 (전체 503)
+개원 학원·교습소 503곳 저장: {'구 미상': 503}
+동 모름: 3 곳
+수강료 공개: 80 곳
+== meals
+학교 20곳 중 20곳 확인 (실패 0), 식단 있는 학교 20곳
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 20, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 500, 'other': 0, 'warn': 3, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+수영(부산광역시 수영구): 지역 검사 3파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (20건)
+  ✅ meals.json       공개 (20건)
+  ✅ academies.json   공개 (503건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ◻ hospitals.json   없음
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+suyeong: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
+임시 수집 완료: 수영 suyeong ['academies.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 396
+drwxr-xr-x  2 runner runner   4096 Dec 20 00:58 .
+drwxr-xr-x 16 runner runner   4096 Dec 20 00:58 ..
+-rw-r--r--  1 runner runner    499 Dec 20 00:58 _precheck.json
+-rw-r--r--  1 runner runner   1233 Dec 20 00:58 _region_check.json
+-rw-r--r--  1 runner runner 137854 Dec 20 00:58 academies.json
+-rw-r--r--  1 runner runner 224463 Dec 20 00:58 latest.json
+-rw-r--r--  1 runner runner  23302 Dec 20 00:58 meals.json

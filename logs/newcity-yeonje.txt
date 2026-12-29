@@ -1,0 +1,72 @@
+실행 허용 수집기: collect academies meals
+== collect
+연제구 초등학교 16곳
+연제구 중학교 8곳
+연제구 고등학교 4곳
+  거제초등학교: 학교 일정 35건
+  거학초등학교: 학교 일정 35건
+  과정초등학교: 학교 일정 35건
+  남문초등학교: 학교 일정 64건
+  동명초등학교: 학교 일정 36건
+  부산교육대학교부설초등학교: 학교 일정 28건
+  연동초등학교: 학교 일정 35건
+  연미초등학교: 학교 일정 37건
+  연산초등학교: 학교 일정 35건
+  연서초등학교: 학교 일정 43건
+  연신초등학교: 학교 일정 56건
+  연일초등학교: 학교 일정 5건
+  연제초등학교: 학교 일정 39건
+  연천초등학교: 학교 일정 29건
+  창신초등학교: 학교 일정 37건
+  토현초등학교: 학교 일정 34건
+  거성중학교: 학교 일정 50건
+  거제여자중학교: 학교 일정 50건
+  연산중학교: 학교 일정 50건
+  연일중학교: 학교 일정 37건
+  연제중학교: 학교 일정 47건
+  연천중학교: 학교 일정 46건
+  이사벨중학교: 학교 일정 48건
+  토현중학교: 학교 일정 50건
+  계성여자고등학교: 학교 일정 41건
+  부산외국어고등학교: 학교 일정 56건
+  연제고등학교: 학교 일정 29건
+  이사벨고등학교: 학교 일정 43건
+저장 완료: 주요 일정 1069건, 공휴일 44건
+== academies
+1쪽: 559건 (전체 559)
+개원 학원·교습소 559곳 저장: {'구 미상': 559}
+동 모름: 2 곳
+수강료 공개: 151 곳
+== meals
+학교 28곳 중 28곳 확인 (실패 0), 식단 있는 학교 26곳
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 28, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 554, 'other': 0, 'warn': 5, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+연제(부산광역시 연제구): 지역 검사 3파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (28건)
+  ✅ meals.json       공개 (26건)
+  ✅ academies.json   공개 (559건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ◻ hospitals.json   없음
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+yeonje: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
+임시 수집 완료: 연제 yeonje ['academies.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 532
+drwxr-xr-x  2 runner runner   4096 Dec 20 00:58 .
+drwxr-xr-x 15 runner runner   4096 Dec 20 00:57 ..
+-rw-r--r--  1 runner runner    498 Dec 20 00:58 _precheck.json
+-rw-r--r--  1 runner runner   1615 Dec 20 00:58 _region_check.json
+-rw-r--r--  1 runner runner 167320 Dec 20 00:58 academies.json
+-rw-r--r--  1 runner runner 331366 Dec 20 00:58 latest.json
+-rw-r--r--  1 runner runner  28506 Dec 20 00:58 meals.json

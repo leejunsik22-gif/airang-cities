@@ -1,0 +1,50 @@
+{
+ "city": "계양",
+ "sido": "인천광역시",
+ "sgg": "계양구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 53,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 53,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 476,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 477,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "쏠연기뮤지컬학원",
+     "where": "인천광역시 부평구 부평문화로 43 5층(부평동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

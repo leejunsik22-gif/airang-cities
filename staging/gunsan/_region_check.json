@@ -1,0 +1,43 @@
+{
+ "city": "군산",
+ "sido": "전북특별자치도",
+ "sgg": "군산시",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 81,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 81,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 642,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 642,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

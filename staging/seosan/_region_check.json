@@ -1,0 +1,43 @@
+{
+ "city": "서산",
+ "sido": "충청남도",
+ "sgg": "서산시",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 54,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 54,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 359,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 359,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

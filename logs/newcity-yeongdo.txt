@@ -1,0 +1,70 @@
+실행 허용 수집기: collect academies meals
+== collect
+영도구 초등학교 12곳
+영도구 중학교 8곳
+영도구 고등학교 6곳
+  남항초등학교: 학교 일정 32건
+  대교초등학교: 학교 일정 34건
+  대평초등학교: 학교 일정 59건
+  동삼초등학교: 학교 일정 40건
+  봉학초등학교: 학교 일정 35건
+  상리초등학교: 학교 일정 35건
+  영도초등학교: 학교 일정 28건
+  절영초등학교: 학교 일정 35건
+  중리초등학교: 학교 일정 35건
+  청동초등학교: 학교 일정 40건
+  청학초등학교: 학교 일정 33건
+  태종대초등학교: 학교 일정 50건
+  남도여자중학교: 학교 일정 55건
+  부산남중학교: 학교 일정 49건
+  부산영선중학교: 학교 일정 49건
+  부산체육중학교: 학교 일정 46건
+  신선중학교: 학교 일정 49건
+  영도제일중학교: 학교 일정 5건
+  태종대중학교: 학교 일정 51건
+  해동중학교: 학교 일정 9건
+  광명고등학교: 학교 일정 9건
+  부산보건고등학교: 학교 일정 50건
+  부산영상예술고등학교: 학교 일정 47건
+  부산체육고등학교: 학교 일정 49건
+  부산해사고등학교: 학교 일정 84건
+  영도여자고등학교: 학교 일정 39건
+저장 완료: 주요 일정 990건, 공휴일 10건
+== academies
+1쪽: 126건 (전체 126)
+개원 학원·교습소 126곳 저장: {'구 미상': 126}
+동 모름: 0 곳
+수강료 공개: 59 곳
+== meals
+학교 26곳 중 26곳 확인 (실패 0), 식단 있는 학교 25곳
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 26, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 126, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+영도(부산광역시 영도구): 지역 검사 3파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (26건)
+  ✅ meals.json       공개 (25건)
+  ✅ academies.json   공개 (126건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ◻ hospitals.json   없음
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+yeongdo: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
+임시 수집 완료: 영도 yeongdo ['academies.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 392
+drwxr-xr-x 2 runner runner   4096 Dec 20 00:45 .
+drwxr-xr-x 6 runner runner   4096 Dec 20 00:45 ..
+-rw-r--r-- 1 runner runner    499 Dec 20 00:45 _precheck.json
+-rw-r--r-- 1 runner runner    627 Dec 20 00:45 _region_check.json
+-rw-r--r-- 1 runner runner  39447 Dec 20 00:45 academies.json
+-rw-r--r-- 1 runner runner 306350 Dec 20 00:45 latest.json
+-rw-r--r-- 1 runner runner  33116 Dec 20 00:45 meals.json

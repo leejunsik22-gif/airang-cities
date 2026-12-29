@@ -1,0 +1,50 @@
+{
+ "city": "제물포",
+ "sido": "인천광역시",
+ "sgg": "제물포구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 33,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 33,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 96,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 97,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "수만휘스파르타인천용현점학원",
+     "where": "인천광역시 미추홀구 독배로 311 702호 (용현동)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "city": "부산진",
+ "sido": "부산광역시",
+ "sgg": "부산진구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 67,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 67,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 892,
+    "other": 0,
+    "warn": 4,
+    "unknown": 0
+   },
+   "total": 896,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "내공영어학원",
+     "where": "부산광역시 남구 수영로 323 703호 (대연동, 태강프라자)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "박예정라채움꽃예술학원",
+     "where": "부산광역시 남구 전포대로 108 2층, 3층 (문현동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "베스트전기학원",
+     "where": "부산광역시 동구 중앙대로226번길 7-8 3층 일부~7층 일부 (초량동, 예일빌딩)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "아트공간미술교습소",
+     "where": "부산광역시 남구 수영로 345 115동 212-1호 일부(대연동,대연힐스테이트푸르지오)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}
