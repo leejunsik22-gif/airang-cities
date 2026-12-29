@@ -40,7 +40,8 @@
    "not_places": "대전 중구|대전 서구|유성|대덕구|세종|청주",
    "domain": "djdonggu",
    "lib_home": "",
-   "dir": "djdonggu"
+   "dir": "djdonggu",
+   "scripts": {"sports": "sports_dj"}
   },
   "대전중구": {
    "sido": "대전",
@@ -65,7 +66,8 @@
    "not_places": "대전 동구|대전 서구|유성|대덕구|서울|인천|부산",
    "domain": "djjunggu",
    "lib_home": "",
-   "dir": "djjunggu"
+   "dir": "djjunggu",
+   "scripts": {"sports": "sports_dj"}
   },
   "대전서구": {
    "sido": "대전",
@@ -91,7 +93,8 @@
    "not_places": "대전 동구|대전 중구|유성|대덕구|인천|부산|광주",
    "domain": "djseogu",
    "lib_home": "",
-   "dir": "djseogu"
+   "dir": "djseogu",
+   "scripts": {"sports": "sports_dj"}
   },
   "유성": {
    "sido": "대전",
@@ -117,7 +120,8 @@
    "not_places": "대전 동구|대전 중구|대전 서구|대덕구|세종",
    "domain": "yuseong",
    "lib_home": "",
-   "dir": "yuseong"
+   "dir": "yuseong",
+   "scripts": {"sports": "sports_dj"}
   },
   "대덕": {
    "sido": "대전",
@@ -142,7 +146,8 @@
    "not_places": "대전 동구|대전 중구|대전 서구|유성|대덕연구단지|세종|청주",
    "domain": "daedeok",
    "lib_home": "",
-   "dir": "daedeok"
+   "dir": "daedeok",
+   "scripts": {"sports": "sports_dj"}
   }
  }
 }

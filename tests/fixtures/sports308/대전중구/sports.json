@@ -1,0 +1,128 @@
+{
+ "updated": "2026-12-29 14:15",
+ "centers": [
+  {
+   "id": "c18",
+   "name": "대전시립산성종합복지관 수영장",
+   "area": "중구",
+   "addr": "대전광역시 중구 유등천동로 232",
+   "tel": "042-586-8033",
+   "tags": [
+    "수영"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 중구_체육시설(수영장) 현황_20260114 (중구, data.go.kr 15139421)",
+   "src_url": "https://www.data.go.kr/data/15139421/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c16",
+   "name": "중구 국민체육센터",
+   "area": "중구",
+   "addr": "대전광역시 중구 선화서로 70",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전 중구청 영문 체육시설 안내",
+   "src_url": "https://www.djjunggu.go.kr/en/sub02_03.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c17",
+   "name": "중구 산성생활체육관",
+   "area": "중구",
+   "addr": "대전광역시 중구 문화로46번길 54",
+   "tel": "",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전 중구청 영문 체육시설 안내",
+   "src_url": "https://www.djjunggu.go.kr/en/sub02_03.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c19",
+   "name": "중구 스포츠복지센터",
+   "area": "중구",
+   "addr": "대전광역시 중구 산서로 346",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전 중구청 영문 체육시설 안내",
+   "src_url": "https://www.djjunggu.go.kr/en/sub02_03.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c1",
+   "name": "충무체육관",
+   "area": "중구",
+   "addr": "대전광역시 중구 대종로 373",
+   "tel": "042-724-3212",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 체육시설 안내",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2493",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c0",
+   "name": "한밭수영장",
+   "area": "중구",
+   "addr": "대전광역시 중구 대종로 373",
+   "tel": "042-724-3300",
+   "tags": [
+    "수영"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 체육시설 안내",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2495",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c2",
+   "name": "한밭체육관",
+   "area": "중구",
+   "addr": "대전광역시 중구 대종로 373",
+   "tel": "042-724-3212",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 체육시설 안내",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2494",
+   "checked": "2026-12-29"
+  }
+ ],
+ "programs": [],
+ "centers_only": true,
+ "source": "대전광역시·구 누리집, 구 제공 공공데이터(공식 보정표 308)",
+ "table": "official_v01.json"
+}

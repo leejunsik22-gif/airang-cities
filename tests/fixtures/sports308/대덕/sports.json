@@ -1,0 +1,128 @@
+{
+ "updated": "2026-12-29 14:15",
+ "centers": [
+  {
+   "id": "c24",
+   "name": "대덕구청소년어울림센터",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 쌍청당로 25",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 [대덕구] 대덕구청소년어울림센터",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2539",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c23",
+   "name": "대덕국민체육센터",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 대덕대로1486번길 101",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+   "src_url": "https://www.data.go.kr/data/15159904/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c20",
+   "name": "대덕문화체육관",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 대덕대로1486번길 85",
+   "tel": "",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+   "src_url": "https://www.data.go.kr/data/15159904/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c22",
+   "name": "석봉국민체육센터",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 대덕대로 1579, 3층",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+   "src_url": "https://www.data.go.kr/data/15159904/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c26",
+   "name": "오정국민체육센터",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 대전로 1066번길 47-10, 3층",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+   "src_url": "https://www.data.go.kr/data/15159904/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c21",
+   "name": "중리근린공원 국민체육센터",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 중리동로41번길 28, 2층",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+   "src_url": "https://www.data.go.kr/data/15159904/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c25",
+   "name": "회덕다목적체육센터",
+   "area": "대덕구",
+   "addr": "대전광역시 대덕구 계족로740번길 64",
+   "tel": "",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 대덕구_체육시설현황_20260616 (대덕구, data.go.kr 15159904)",
+   "src_url": "https://www.data.go.kr/data/15159904/fileData.do",
+   "checked": "2026-12-29"
+  }
+ ],
+ "programs": [],
+ "centers_only": true,
+ "source": "대전광역시·구 누리집, 구 제공 공공데이터(공식 보정표 308)",
+ "table": "official_v01.json"
+}

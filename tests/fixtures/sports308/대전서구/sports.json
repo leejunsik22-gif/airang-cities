@@ -1,0 +1,128 @@
+{
+ "updated": "2026-12-29 14:15",
+ "centers": [
+  {
+   "id": "c14",
+   "name": "갈마체육관",
+   "area": "서구",
+   "addr": "대전광역시 서구 갈마중로 21",
+   "tel": "042-537-1197",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+   "src_url": "https://www.data.go.kr/data/15037511/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c13",
+   "name": "관저다목적체육관",
+   "area": "서구",
+   "addr": "대전광역시 서구 관저중로 10",
+   "tel": "042-545-6000",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+   "src_url": "https://www.data.go.kr/data/15037511/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c9",
+   "name": "남선공원종합체육관",
+   "area": "서구",
+   "addr": "대전광역시 서구 남선로 66",
+   "tel": "042-488-5605",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+   "src_url": "https://www.data.go.kr/data/15037511/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c12",
+   "name": "도마실국민체육센터",
+   "area": "서구",
+   "addr": "대전광역시 서구 유등로 235",
+   "tel": "042-533-5556",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+   "src_url": "https://www.data.go.kr/data/15037511/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c10",
+   "name": "도솔다목적체육관",
+   "area": "서구",
+   "addr": "대전광역시 서구 배재로197번길 41",
+   "tel": "042-522-3820",
+   "tags": [
+    "체육관"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+   "src_url": "https://www.data.go.kr/data/15037511/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c11",
+   "name": "서구국민체육센터",
+   "area": "서구",
+   "addr": "대전광역시 서구 정림서로 181",
+   "tel": "042-583-8486",
+   "tags": [
+    "체육센터"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 서구_체육시설 현황_20260205 (서구, data.go.kr 15037511)",
+   "src_url": "https://www.data.go.kr/data/15037511/fileData.do",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "c4",
+   "name": "올림픽기념국민생활관",
+   "area": "서구",
+   "addr": "대전광역시 서구 신갈마로230번길 77",
+   "tel": "042-724-3514",
+   "tags": [
+    "체육시설"
+   ],
+   "hours": "",
+   "closed": "",
+   "web": "",
+   "apply": "",
+   "src": "대전광역시 누리집 체육시설 안내",
+   "src_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=4796",
+   "checked": "2026-12-29"
+  }
+ ],
+ "programs": [],
+ "centers_only": true,
+ "source": "대전광역시·구 누리집, 구 제공 공공데이터(공식 보정표 308)",
+ "table": "official_v01.json"
+}
