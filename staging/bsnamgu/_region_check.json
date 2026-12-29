@@ -40,6 +40,25 @@
     }
    ]
   },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 427,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 428,
+   "samples": [
+    {
+     "list": "pharm",
+     "judge": "warn",
+     "name": "메디팜한신약국",
+     "where": "유엔평화로 152-2"
+    }
+   ]
+  },
   "meals.json": {
    "result": "통과",
    "reason": "",

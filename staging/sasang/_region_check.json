@@ -27,6 +27,18 @@
    "total": 268,
    "samples": []
   },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 260,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 260,
+   "samples": []
+  },
   "meals.json": {
    "result": "통과",
    "reason": "",

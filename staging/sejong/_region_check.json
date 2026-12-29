@@ -31,13 +31,26 @@
    "result": "통과",
    "reason": "",
    "counts": {
-    "ok": 1,
+    "ok": 514,
     "other": 0,
-    "warn": 0,
+    "warn": 2,
     "unknown": 0
    },
-   "total": 1,
-   "samples": []
+   "total": 516,
+   "samples": [
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "백룡의원",
+     "where": "금남면 채나무길 71"
+    },
+    {
+     "list": "clinics",
+     "judge": "warn",
+     "name": "백룡치과의원",
+     "where": "금남면 채나무길 71"
+    }
+   ]
   },
   "meals.json": {
    "result": "통과",

@@ -1,100 +1,50 @@
-실행 허용 수집기: collect academies meals
-== collect
-사하구 초등학교 26곳
-사하구 중학교 16곳
-사하구 고등학교 14곳
-  감천초등학교: 학교 일정 46건
-  괴정초등학교: 학교 일정 47건
-  구평초등학교: 학교 일정 39건
-  낙동초등학교: 학교 일정 31건
-  다대초등학교: 학교 일정 35건
-  다선초등학교: 학교 일정 31건
-  다송초등학교: 학교 일정 1건
-  당리초등학교: 학교 일정 35건
-  몰운대초등학교: 학교 일정 35건
-  보림초등학교: 학교 일정 41건
-  사남초등학교: 학교 일정 35건
-  사동초등학교: 학교 일정 31건
-  사하초등학교: 학교 일정 9건
-  서천초등학교: 학교 일정 35건
-  승학초등학교: 학교 일정 37건
-  신남초등학교: 학교 일정 35건
-  신촌초등학교: 학교 일정 18건
-  신평초등학교: 학교 일정 34건
-  옥천초등학교: 학교 일정 10건
-  을숙도초등학교: 학교 일정 36건
-  응봉초등학교: 학교 일정 40건
-  장림초등학교: 학교 일정 25건
-  중현초등학교: 학교 일정 35건
-  하남초등학교: 학교 일정 35건
-  하단초등학교: 학교 일정 35건
-  효림초등학교: 학교 일정 4건
-  감천중학교: 학교 일정 50건
-  건국중학교: 학교 일정 35건
-  다대중학교: 학교 일정 49건
-  다선중학교: 학교 일정 50건
-  다송중학교: 학교 일정 43건
-  당리중학교: 학교 일정 48건
-  대동중학교: 학교 일정 47건
-  동주여자중학교: 학교 일정 49건
-  두송중학교: 학교 일정 51건
-  사하중학교: 학교 일정 48건
-  삼성중학교: 학교 일정 0건
-  영남중학교: 학교 일정 3건
-  장림여자중학교: 학교 일정 46건
-  장평중학교: 학교 일정 49건
-  하남중학교: 학교 일정 50건
-  하단중학교: 학교 일정 52건
-  건국고등학교: 학교 일정 10건
-  다대고등학교: 학교 일정 50건
-  대광고등학교: 학교 일정 62건
-  대동고등학교: 학교 일정 59건
-  동아고등학교: 학교 일정 43건
-  동아공업고등학교: 학교 일정 47건
-  부산여자고등학교: 학교 일정 47건
-  부산일과학고등학교: 학교 일정 43건
-  부산자동차마이스터고등학교: 학교 일정 42건
-  부일고등학교: 학교 일정 43건
-  부일전자디자인고등학교: 학교 일정 33건
-  삼성여자고등학교: 학교 일정 49건
-  성일여자고등학교: 학교 일정 47건
-  해동고등학교: 학교 일정 49건
-저장 완료: 주요 일정 1963건, 공휴일 100건
-== academies
-1쪽: 658건 (전체 658)
-개원 학원·교습소 658곳 저장: {'구 미상': 658}
-동 모름: 3 곳
-수강료 공개: 234 곳
-== meals
-학교 56곳 중 56곳 확인 (실패 0), 식단 있는 학교 51곳
+실행 허용 수집기: hospitals
+== hospitals
+  병·의원 436곳 받음. 종류: {'의원': 206, '치과의원': 105, '한의원': 79, '병원': 19, '요양병원': 19, '한방병원': 3, '조산원': 2, '치과병원': 1, '보건소': 1, '기타(구급차)': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyMapimg', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 116곳 (이름에 과가 있는 44곳 중 100% 포함)
+  진료과 소아청소년과 D002: 90곳 (이름에 과가 있는 12곳 중 100% 포함)
+  진료과 피부과 D005: 92곳 (이름에 과가 있는 9곳 중 100% 포함)
+  진료과 정형외과 D008: 54곳 (이름에 과가 있는 18곳 중 100% 포함)
+  진료과 산부인과 D011: 11곳 (이름에 과가 있는 8곳 중 100% 포함)
+  진료과 안과 D012: 17곳 (이름에 과가 있는 12곳 중 100% 포함)
+  진료과 이비인후과 D013: 66곳 (이름에 과가 있는 17곳 중 100% 포함)
+  진료과 가정의학과 D022: 34곳 (이름에 과가 있는 4곳 중 75% 포함)
+  의원 312곳, 병원 20곳
+  응급실 1곳
+  약국 131곳 (전화 있는 곳 131)
+  저장: 116 KB
 == 지역 섞임 검사
   ✅ latest.json      통과  {'ok': 56, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ academies.json   통과  {'ok': 658, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 464, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
-사하(부산광역시 사하구): 지역 검사 3파일, 실패 0 
+사하(부산광역시 사하구): 지역 검사 4파일, 실패 0 
 == 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
-  ✅ latest.json      공개 (56건)
-  ✅ meals.json       공개 (51건)
-  ✅ academies.json   공개 (658건)
-  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
-  ◻ hospitals.json   없음
-  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
-  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
-  ⛔ kinder.json      제외 — 키 승인 전 — 제외
-  ⛔ libs.json        제외 — 승인 대기 — 제외
-  ⛔ books.json       제외 — 승인 대기 — 제외
-  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ❌ latest.json      실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ❌ meals.json       실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ❌ academies.json   실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ◻ elite.json       없음
+  ✅ hospitals.json   공개 (312건)
+  ◻ benefits.json    없음
+  ⏸ weather.json     보류 — 원문 부분 확인 / 자동 수집 없음
+  ◻ kinder.json      없음
+  ◻ libs.json        없음
+  ◻ books.json       없음
+  ◻ events.json      없음
   ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
   ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
   ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
-saha: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
-임시 수집 완료: 사하 saha ['academies.json', 'latest.json', 'meals.json']
+saha: 공개 1개 / 제외·미공개 13개 / 검사 실패 3개 ['latest.json', 'meals.json', 'academies.json']
+::warning::saha 검사 실패 ['latest.json', 'meals.json', 'academies.json'] — 직전 공개본 유지
+임시 수집 완료: 사하 saha ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
 == 결과 파일
-total 868
-drwxr-xr-x  2 runner runner   4096 Dec 20 00:55 .
-drwxr-xr-x 12 runner runner   4096 Dec 20 00:53 ..
--rw-r--r--  1 runner runner    496 Dec 20 00:55 _precheck.json
--rw-r--r--  1 runner runner    627 Dec 20 00:55 _region_check.json
--rw-r--r--  1 runner runner 199944 Dec 20 00:55 academies.json
--rw-r--r--  1 runner runner 609324 Dec 20 00:55 latest.json
--rw-r--r--  1 runner runner  61108 Dec 20 00:55 meals.json
+total 988
+drwxr-xr-x  2 runner runner   4096 Dec 29 08:15 .
+drwxr-xr-x 64 runner runner   4096 Dec 29 08:01 ..
+-rw-r--r--  1 runner runner    546 Dec 29 08:15 _precheck.json
+-rw-r--r--  1 runner runner    812 Dec 29 08:15 _region_check.json
+-rw-r--r--  1 runner runner 199944 Dec 29 08:15 academies.json
+-rw-r--r--  1 runner runner 118899 Dec 29 08:15 hospitals.json
+-rw-r--r--  1 runner runner 609324 Dec 29 08:15 latest.json
+-rw-r--r--  1 runner runner  61108 Dec 29 08:15 meals.json

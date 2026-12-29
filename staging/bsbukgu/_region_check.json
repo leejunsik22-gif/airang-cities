@@ -46,6 +46,18 @@
     }
    ]
   },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 403,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 403,
+   "samples": []
+  },
   "meals.json": {
    "result": "통과",
    "reason": "",

@@ -1,97 +1,50 @@
-실행 허용 수집기: collect academies meals
-== collect
-서구 초등학교 30곳
-서구 중학교 15곳
-서구 고등학교 8곳
-  계수초등학교: 학교 일정 44건
-  광림초등학교: 학교 일정 43건
-  광주광천초등학교: 학교 일정 46건
-  광주극락초등학교: 학교 일정 44건
-  광주상무초등학교: 학교 일정 44건
-  광주서초등학교: 학교 일정 46건
-  광주양동초등학교: 학교 일정 40건
-  광주화정초등학교: 학교 일정 43건
-  금당초등학교: 학교 일정 45건
-  금부초등학교: 학교 일정 45건
-  금호초등학교: 학교 일정 45건
-  마재초등학교: 학교 일정 2건
-  만호초등학교: 학교 일정 33건
-  빛고을초등학교: 학교 일정 44건
-  살레시오초등학교: 학교 일정 55건
-  서광초등학교: 학교 일정 34건
-  성진초등학교: 학교 일정 45건
-  송학초등학교: 학교 일정 37건
-  신암초등학교: 학교 일정 43건
-  염주초등학교: 학교 일정 44건
-  운리초등학교: 학교 일정 41건
-  운천초등학교: 학교 일정 45건
-  유덕초등학교: 학교 일정 1건
-  유촌초등학교: 학교 일정 41건
-  주월초등학교: 학교 일정 44건
-  치평초등학교: 학교 일정 44건
-  풍암초등학교: 학교 일정 43건
-  화개초등학교: 학교 일정 44건
-  화정남초등학교: 학교 일정 59건
-  효광초등학교: 학교 일정 0건
-  광덕중학교: 학교 일정 47건
-  광주동명중학교: 학교 일정 48건
-  광주서석중학교: 학교 일정 62건
-  광주중학교: 학교 일정 44건
-  광주화정중학교: 학교 일정 41건
-  광주효광중학교: 학교 일정 43건
-  금호중학교: 학교 일정 49건
-  대자중학교: 학교 일정 44건
-  상무중학교: 학교 일정 42건
-  상일중학교: 학교 일정 48건
-  운리중학교: 학교 일정 45건
-  유덕중학교: 학교 일정 45건
-  전남중학교: 학교 일정 46건
-  치평중학교: 학교 일정 61건
-  풍암중학교: 학교 일정 32건
-  광덕고등학교: 학교 일정 36건
-  광주대동고등학교: 학교 일정 54건
-  광주서석고등학교: 학교 일정 107건
-  광주여자고등학교: 학교 일정 62건
-  상무고등학교: 학교 일정 52건
-  상일여자고등학교: 학교 일정 42건
-  전남고등학교: 학교 일정 50건
-  풍암고등학교: 학교 일정 28건
-저장 완료: 주요 일정 2133건, 공휴일 43건
-== academies
-1쪽: 902건 (전체 902)
-개원 학원·교습소 902곳 저장: {'구 미상': 902}
-동 모름: 1 곳
-수강료 공개: 146 곳
-== meals
-학교 53곳 중 53곳 확인 (실패 0), 식단 있는 학교 52곳
+실행 허용 수집기: hospitals
+== hospitals
+  병·의원 577곳 받음. 종류: {'의원': 276, '치과의원': 150, '한의원': 89, '병원': 24, '한방병원': 15, '요양병원': 7, '치과병원': 6, '종합병원': 4, '보건소': 3, '기타': 3}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyInf', 'dutyMapimg', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 110곳 (이름에 과가 있는 41곳 중 98% 포함)
+  진료과 소아청소년과 D002: 66곳 (이름에 과가 있는 6곳 중 100% 포함)
+  진료과 피부과 D005: 126곳 (이름에 과가 있는 19곳 중 100% 포함)
+  진료과 정형외과 D008: 52곳 (이름에 과가 있는 13곳 중 100% 포함)
+  진료과 산부인과 D011: 23곳 (이름에 과가 있는 12곳 중 100% 포함)
+  진료과 안과 D012: 24곳 (이름에 과가 있는 13곳 중 100% 포함)
+  진료과 이비인후과 D013: 52곳 (이름에 과가 있는 17곳 중 100% 포함)
+  진료과 가정의학과 D022: 46곳 (이름에 과가 있는 5곳 중 100% 포함)
+  의원 429곳, 병원 34곳
+  응급실 4곳
+  약국 28곳 (전화 있는 곳 28)
+  저장: 127 KB
 == 지역 섞임 검사
   ✅ latest.json      통과  {'ok': 53, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ academies.json   통과  {'ok': 900, 'other': 0, 'warn': 2, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 495, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
-광주서구(전남광주통합특별시 서구): 지역 검사 3파일, 실패 0 
+광주서구(전남광주통합특별시 서구): 지역 검사 4파일, 실패 0 
 == 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
-  ✅ latest.json      공개 (53건)
-  ✅ meals.json       공개 (52건)
-  ✅ academies.json   공개 (902건)
-  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
-  ◻ hospitals.json   없음
-  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
-  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
-  ⛔ kinder.json      제외 — 키 승인 전 — 제외
-  ⛔ libs.json        제외 — 승인 대기 — 제외
-  ⛔ books.json       제외 — 승인 대기 — 제외
-  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ❌ latest.json      실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ❌ meals.json       실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ❌ academies.json   실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ◻ elite.json       없음
+  ✅ hospitals.json   공개 (429건)
+  ◻ benefits.json    없음
+  ⏸ weather.json     보류 — 원문 부분 확인 / 자동 수집 없음
+  ◻ kinder.json      없음
+  ◻ libs.json        없음
+  ◻ books.json       없음
+  ◻ events.json      없음
   ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
   ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
   ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
-gjseogu: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
-임시 수집 완료: 광주서구 gjseogu ['academies.json', 'latest.json', 'meals.json']
+gjseogu: 공개 1개 / 제외·미공개 13개 / 검사 실패 3개 ['latest.json', 'meals.json', 'academies.json']
+::warning::gjseogu 검사 실패 ['latest.json', 'meals.json', 'academies.json'] — 직전 공개본 유지
+임시 수집 완료: 광주서구 gjseogu ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
 == 결과 파일
-total 976
-drwxr-xr-x 2 runner runner   4096 Dec 20 00:07 .
-drwxr-xr-x 4 runner runner   4096 Dec 20 00:05 ..
--rw-r--r-- 1 runner runner    505 Dec 20 00:07 _precheck.json
--rw-r--r-- 1 runner runner   1035 Dec 20 00:07 _region_check.json
--rw-r--r-- 1 runner runner 258712 Dec 20 00:07 academies.json
--rw-r--r-- 1 runner runner 660887 Dec 20 00:07 latest.json
--rw-r--r-- 1 runner runner  54922 Dec 20 00:07 meals.json
+total 1104
+drwxr-xr-x  2 runner runner   4096 Dec 29 08:31 .
+drwxr-xr-x 64 runner runner   4096 Dec 29 08:01 ..
+-rw-r--r--  1 runner runner    555 Dec 29 08:31 _precheck.json
+-rw-r--r--  1 runner runner   1220 Dec 29 08:31 _region_check.json
+-rw-r--r--  1 runner runner 258712 Dec 29 08:31 academies.json
+-rw-r--r--  1 runner runner 130584 Dec 29 08:31 hospitals.json
+-rw-r--r--  1 runner runner 660887 Dec 29 08:31 latest.json
+-rw-r--r--  1 runner runner  54922 Dec 29 08:31 meals.json

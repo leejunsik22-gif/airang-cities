@@ -1,79 +1,50 @@
-실행 허용 수집기: collect academies meals
-== collect
-사상구 초등학교 20곳
-사상구 중학교 10곳
-사상구 고등학교 5곳
-  감전초등학교: 학교 일정 41건
-  구학초등학교: 학교 일정 24건
-  덕상초등학교: 학교 일정 31건
-  덕포초등학교: 학교 일정 35건
-  동궁초등학교: 학교 일정 20건
-  동주초등학교: 학교 일정 35건
-  모덕초등학교: 학교 일정 34건
-  모동초등학교: 학교 일정 32건
-  모라초등학교: 학교 일정 35건
-  모산초등학교: 학교 일정 21건
-  사상초등학교: 학교 일정 67건
-  삼덕초등학교: 학교 일정 36건
-  서감초등학교: 학교 일정 36건
-  엄궁초등학교: 학교 일정 3건
-  주감초등학교: 학교 일정 37건
-  주양초등학교: 학교 일정 40건
-  주학초등학교: 학교 일정 41건
-  창진초등학교: 학교 일정 36건
-  학장초등학교: 학교 일정 24건
-  학진초등학교: 학교 일정 35건
-  덕포여자중학교: 학교 일정 33건
-  동주중학교: 학교 일정 0건
-  모동중학교: 학교 일정 53건
-  모라중학교: 학교 일정 45건
-  신라중학교: 학교 일정 50건
-  엄궁중학교: 학교 일정 46건
-  주감중학교: 학교 일정 5건
-  주례여자중학교: 학교 일정 47건
-  주례중학교: 학교 일정 46건
-  학장중학교: 학교 일정 49건
-  구덕고등학교: 학교 일정 0건
-  대덕여자고등학교: 학교 일정 56건
-  부산항공고등학교: 학교 일정 49건
-  사상고등학교: 학교 일정 40건
-  주례여자고등학교: 학교 일정 39건
-저장 완료: 주요 일정 1143건, 공휴일 44건
-== academies
-1쪽: 268건 (전체 268)
-개원 학원·교습소 268곳 저장: {'구 미상': 268}
-동 모름: 3 곳
-수강료 공개: 76 곳
-== meals
-학교 35곳 중 35곳 확인 (실패 0), 식단 있는 학교 35곳
+실행 허용 수집기: hospitals
+== hospitals
+  병·의원 240곳 받음. 종류: {'의원': 111, '치과의원': 56, '한의원': 43, '요양병원': 12, '병원': 7, '조산원': 5, '치과병원': 2, '종합병원': 2, '보건소': 1, '한방병원': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyEtc', 'dutyMapimg', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 60곳 (이름에 과가 있는 21곳 중 100% 포함)
+  진료과 소아청소년과 D002: 39곳 (이름에 과가 있는 6곳 중 100% 포함)
+  진료과 피부과 D005: 39곳 (이름에 과가 있는 3곳 중 100% 포함)
+  진료과 정형외과 D008: 30곳 (이름에 과가 있는 8곳 중 100% 포함)
+  진료과 산부인과 D011: 8곳 (이름에 과가 있는 5곳 중 100% 포함)
+  진료과 안과 D012: 10곳 (이름에 과가 있는 6곳 중 100% 포함)
+  진료과 이비인후과 D013: 31곳 (이름에 과가 있는 10곳 중 100% 포함)
+  진료과 가정의학과 D022: 25곳 (이름에 과가 있는 3곳 중 100% 포함)
+  의원 168곳, 병원 11곳
+  응급실 3곳
+  약국 78곳 (전화 있는 곳 77)
+  저장: 64 KB
 == 지역 섞임 검사
   ✅ latest.json      통과  {'ok': 35, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ academies.json   통과  {'ok': 268, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 260, 'other': 0, 'warn': 0, 'unknown': 0}
   ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
-사상(부산광역시 사상구): 지역 검사 3파일, 실패 0 
+사상(부산광역시 사상구): 지역 검사 4파일, 실패 0 
 == 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
-  ✅ latest.json      공개 (35건)
-  ✅ meals.json       공개 (35건)
-  ✅ academies.json   공개 (268건)
-  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
-  ◻ hospitals.json   없음
-  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
-  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
-  ⛔ kinder.json      제외 — 키 승인 전 — 제외
-  ⛔ libs.json        제외 — 승인 대기 — 제외
-  ⛔ books.json       제외 — 승인 대기 — 제외
-  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ❌ latest.json      실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ❌ meals.json       실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ❌ academies.json   실패 — 갱신일 오래됨: 2026-12-20 (9일 > 3일) → 미공개
+  ◻ elite.json       없음
+  ✅ hospitals.json   공개 (168건)
+  ◻ benefits.json    없음
+  ⏸ weather.json     보류 — 원문 부분 확인 / 자동 수집 없음
+  ◻ kinder.json      없음
+  ◻ libs.json        없음
+  ◻ books.json       없음
+  ◻ events.json      없음
   ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
   ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
   ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
-sasang: 공개 3개 / 제외·미공개 11개 / 검사 실패 0개 
-임시 수집 완료: 사상 sasang ['academies.json', 'latest.json', 'meals.json']
+sasang: 공개 1개 / 제외·미공개 13개 / 검사 실패 3개 ['latest.json', 'meals.json', 'academies.json']
+::warning::sasang 검사 실패 ['latest.json', 'meals.json', 'academies.json'] — 직전 공개본 유지
+임시 수집 완료: 사상 sasang ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
 == 결과 파일
-total 484
-drwxr-xr-x  2 runner runner   4096 Dec 20 00:59 .
-drwxr-xr-x 17 runner runner   4096 Dec 20 00:58 ..
--rw-r--r--  1 runner runner    498 Dec 20 00:59 _precheck.json
--rw-r--r--  1 runner runner    627 Dec 20 00:59 _region_check.json
--rw-r--r--  1 runner runner  79174 Dec 20 00:59 academies.json
--rw-r--r--  1 runner runner 355138 Dec 20 00:59 latest.json
--rw-r--r--  1 runner runner  38661 Dec 20 00:59 meals.json
+total 552
+drwxr-xr-x  2 runner runner   4096 Dec 29 08:24 .
+drwxr-xr-x 64 runner runner   4096 Dec 29 08:01 ..
+-rw-r--r--  1 runner runner    548 Dec 29 08:24 _precheck.json
+-rw-r--r--  1 runner runner    812 Dec 29 08:24 _region_check.json
+-rw-r--r--  1 runner runner  79174 Dec 29 08:24 academies.json
+-rw-r--r--  1 runner runner  66340 Dec 29 08:24 hospitals.json
+-rw-r--r--  1 runner runner 355138 Dec 29 08:24 latest.json
+-rw-r--r--  1 runner runner  38661 Dec 29 08:24 meals.json
