@@ -27,6 +27,7 @@ KEY = os.environ.get("WEATHER_KEY", "").strip()
 try:
     import city as _cc
     SIDO, SIDO_CD, SGG = _cc.SIDO["full"], _cc.SIDO["hira"], _cc.SGG   # 경기도/310000/용인시, 서울특별시/110000/강남구
+    SGG = _cc.C.get("egen_q1", SGG) if "egen_q1" in _cc.C else SGG   # 311: 국립중앙의료원 Q1 이름(세종은 비움). 없으면 기존 sgg — 대전 5구는 egen_q1 이 없어 그대로
 except (ImportError, SystemExit):
     SIDO, SIDO_CD, SGG = "경기도", "310000", CITY + "시"
 GU_BY_CITY = {"용인": ["수지구", "기흥구", "처인구"], "수원": ["장안구", "권선구", "팔달구", "영통구"]}
