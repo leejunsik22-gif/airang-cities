@@ -1,0 +1,86 @@
+{
+ "city": "울산남구",
+ "sido": "울산광역시",
+ "sgg": "남구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 62,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 62,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 1363,
+    "other": 0,
+    "warn": 6,
+    "unknown": 0
+   },
+   "total": 1369,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "구영제이에스영수단과학원",
+     "where": "울산광역시 울주군 범서읍 구영로 78 603호"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "루다미술학원",
+     "where": "울산광역시 울주군 청량읍 상남길 44 2층"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "수만휘스파르타구영점학원",
+     "where": "울산광역시 울주군 범서읍 구영로 104 602호"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "아뜰리에멜로디음악교습소",
+     "where": "울산광역시 울주군 범서읍 점촌1길 14-11 2층 201호"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "아소비큐미르무거장검학원",
+     "where": "울산광역시 울주군 범서읍 장검1길 55 2층"
+    }
+   ]
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 650,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 650,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

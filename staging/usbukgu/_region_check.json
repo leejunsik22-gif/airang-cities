@@ -1,0 +1,62 @@
+{
+ "city": "울산북구",
+ "sido": "울산광역시",
+ "sgg": "북구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 49,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 49,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 745,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 746,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "유니랭스영어교습소",
+     "where": "울산광역시 동구 진성6가길 1 1층(전하동)"
+    }
+   ]
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 210,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 210,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "city": "서귀포",
+ "sido": "제주특별자치도",
+ "sgg": "서귀포시",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 71,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 71,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 451,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 451,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 291,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 291,
+   "samples": []
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

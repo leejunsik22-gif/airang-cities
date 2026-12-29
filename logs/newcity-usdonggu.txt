@@ -1,0 +1,95 @@
+실행 허용 수집기: collect academies meals hospitals
+== collect
+동구 초등학교 16곳
+동구 중학교 9곳
+동구 고등학교 9곳
+  남목초등학교: 학교 일정 50건
+  녹수초등학교: 학교 일정 52건
+  동부초등학교: 학교 일정 39건
+  명덕초등학교: 학교 일정 45건
+  문현초등학교: 학교 일정 39건
+  미포초등학교: 학교 일정 32건
+  방어진초등학교: 학교 일정 45건
+  상진초등학교: 학교 일정 43건
+  서부초등학교: 학교 일정 18건
+  양지초등학교: 학교 일정 46건
+  일산초등학교: 학교 일정 43건
+  전하초등학교: 학교 일정 33건
+  주전초등학교: 학교 일정 31건
+  화암초등학교: 학교 일정 42건
+  화정초등학교: 학교 일정 42건
+  화진초등학교: 학교 일정 45건
+  남목중학교: 학교 일정 43건
+  대송중학교: 학교 일정 50건
+  명덕중학교: 학교 일정 37건
+  방어진중학교: 학교 일정 58건
+  일산중학교: 학교 일정 44건
+  현대중학교: 학교 일정 53건
+  현대청운중학교: 학교 일정 57건
+  화암중학교: 학교 일정 43건
+  화진중학교: 학교 일정 31건
+  남목고등학교: 학교 일정 38건
+  대송고등학교: 학교 일정 61건
+  문현고등학교: 학교 일정 47건
+  방어진고등학교: 학교 일정 35건
+  울산생활과학고등학교: 학교 일정 61건
+  현대고등학교: 학교 일정 58건
+  현대공업고등학교: 학교 일정 60건
+  현대청운고등학교: 학교 일정 40건
+  화암고등학교: 학교 일정 49건
+저장 완료: 주요 일정 1441건, 공휴일 49건
+== academies
+1쪽: 384건 (전체 384)
+개원 학원·교습소 384곳 저장: {'구 미상': 384}
+동 모름: 28 곳
+수강료 공개: 85 곳
+== meals
+학교 34곳 중 34곳 확인 (실패 0), 식단 있는 학교 32곳
+== hospitals
+  병·의원 169곳 받음. 종류: {'의원': 86, '치과의원': 44, '한의원': 33, '요양병원': 2, '치과병원': 1, '한방병원': 1, '보건소': 1, '종합병원': 1}
+  칸: ['dutyAddr', 'dutyDiv', 'dutyDivNam', 'dutyEmcls', 'dutyEmclsName', 'dutyEryn', 'dutyName', 'dutyTel1', 'dutyTel3', 'dutyTime1c', 'dutyTime1s', 'dutyTime2c', 'dutyTime2s', 'dutyTime3c', 'dutyTime3s', 'dutyTime4c', 'dutyTime4s', 'dutyTime5c', 'dutyTime5s', 'dutyTime6c', 'dutyTime6s', 'dutyTime8c', 'dutyTime8s', 'hpid', 'postCdn1', 'postCdn2', 'rnum', 'wgs84Lat', 'wgs84Lon']
+  진료과 내과 D001: 49곳 (이름에 과가 있는 15곳 중 100% 포함)
+  진료과 소아청소년과 D002: 38곳 (이름에 과가 있는 5곳 중 80% 포함)
+  진료과 피부과 D005: 40곳 (이름에 과가 있는 3곳 중 100% 포함)
+  진료과 정형외과 D008: 28곳 (이름에 과가 있는 10곳 중 100% 포함)
+  진료과 산부인과 D011: 7곳 (이름에 과가 있는 4곳 중 100% 포함)
+  진료과 안과 D012: 11곳 (이름에 과가 있는 3곳 중 100% 포함)
+  진료과 이비인후과 D013: 29곳 (이름에 과가 있는 6곳 중 100% 포함)
+  진료과 가정의학과 D022: 13곳 (이름에 과가 있는 0곳 중 100% 포함)
+  의원 131곳, 병원 2곳
+  응급실 1곳
+  약국 73곳 (전화 있는 곳 73)
+  저장: 51 KB
+== 지역 섞임 검사
+  ✅ latest.json      통과  {'ok': 34, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ academies.json   통과  {'ok': 384, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ hospitals.json   통과  {'ok': 207, 'other': 0, 'warn': 0, 'unknown': 0}
+  ✅ meals.json       통과  {'ok': 0, 'other': 0, 'warn': 0, 'unknown': 0}
+울산동구(울산광역시 동구): 지역 검사 4파일, 실패 0 
+== 형식 검사(검문 모의 실행 — 공개 폴더에 쓰지 않음)
+  ✅ latest.json      공개 (34건)
+  ✅ meals.json       공개 (32건)
+  ✅ academies.json   공개 (384건)
+  ⏸ elite.json       보류 — 원문 미확인 / 자동 수집 없음
+  ✅ hospitals.json   공개 (131건)
+  ⏸ benefits.json    보류 — 원문 부분 확인 / 자동 수집 없음
+  ⏸ weather.json     보류 — 원문 미확인 / 자동 수집 없음
+  ⛔ kinder.json      제외 — 키 승인 전 — 제외
+  ⛔ libs.json        제외 — 승인 대기 — 제외
+  ⛔ books.json       제외 — 승인 대기 — 제외
+  ⛔ events.json      제외 — 관광공사 키 미등록·KOPIS 미신청 — 제외
+  ⛔ jobs.json        제외 — 대전 수집기 미검증(출처 빈칸) — 제외
+  ⛔ sports.json      제외 — 대전 체육센터 수집기 미연결 — 제외
+  ⛔ deals.json       제외 — 검색 결과(비공식). 타 지역·홈쇼핑 글 섞임 확인(2026-11-02) — 공개 금지
+usdonggu: 공개 4개 / 제외·미공개 10개 / 검사 실패 0개 
+임시 수집 완료: 울산동구 usdonggu ['academies.json', 'hospitals.json', 'latest.json', 'meals.json']
+== 결과 파일
+total 648
+drwxr-xr-x  2 runner runner   4096 Dec 20 00:21 .
+drwxr-xr-x 10 runner runner   4096 Dec 20 00:19 ..
+-rw-r--r--  1 runner runner    556 Dec 20 00:21 _precheck.json
+-rw-r--r--  1 runner runner    815 Dec 20 00:21 _region_check.json
+-rw-r--r--  1 runner runner 109374 Dec 20 00:21 academies.json
+-rw-r--r--  1 runner runner  52545 Dec 20 00:21 hospitals.json
+-rw-r--r--  1 runner runner 438387 Dec 20 00:21 latest.json
+-rw-r--r--  1 runner runner  39097 Dec 20 00:21 meals.json

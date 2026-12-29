@@ -1,0 +1,68 @@
+{
+ "city": "광주동구",
+ "sido": "전남광주통합특별시",
+ "sgg": "동구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 22,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 22,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 402,
+    "other": 0,
+    "warn": 4,
+    "unknown": 0
+   },
+   "total": 406,
+   "samples": [
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "리나발레교습소",
+     "where": "전남광주통합특별시 북구 첨단연신로 219 120동 205호(첨단2지구중흥에스클래스)(신용동)"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "송선생수학교습소",
+     "where": "전남광주통합특별시 북구 서하로 332 (오치동), 2층"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "실전외국어원격학원",
+     "where": "전남광주통합특별시 북구 우치로274번길 59 (오치동) 1층"
+    },
+    {
+     "list": "academies",
+     "judge": "warn",
+     "name": "오로라발레교습소",
+     "where": "전남광주통합특별시 북구 서양로 157 상가 413호 (우산동, 무등산자이앤어울림아파트1단지)"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}

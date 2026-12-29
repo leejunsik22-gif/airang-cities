@@ -1,0 +1,62 @@
+{
+ "city": "울산중구",
+ "sido": "울산광역시",
+ "sgg": "중구",
+ "files": {
+  "latest.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 41,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 41,
+   "samples": []
+  },
+  "academies.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 589,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 589,
+   "samples": []
+  },
+  "hospitals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 267,
+    "other": 0,
+    "warn": 1,
+    "unknown": 0
+   },
+   "total": 268,
+   "samples": [
+    {
+     "list": "pharm",
+     "judge": "warn",
+     "name": "효성약국",
+     "where": "남외2길 50, 105호"
+    }
+   ]
+  },
+  "meals.json": {
+   "result": "통과",
+   "reason": "",
+   "counts": {
+    "ok": 0,
+    "other": 0,
+    "warn": 0,
+    "unknown": 0
+   },
+   "total": 0,
+   "samples": []
+  }
+ }
+}
