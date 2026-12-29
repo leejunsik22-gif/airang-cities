@@ -1,4 +1,4 @@
-name: regions-staging-311 (부산16·인천11·광주5·세종 병원만 임시 수집 — 비공개 staging/)
+name: regions-staging-311 (부산16·광주5·세종 병원만(인천 제외 — 대표 지시 12-29 16:58) 임시 수집 — 비공개 staging/)
 # 2026-12-29 311 대표 지시 "다른 지역도 빨리 준비": 인천 신설 구·광주 국립중앙의료원 이름 확인(probe-311), 세종은 Q1 비움. data/·main 변경 없음. 대전 정기 수집(월 04:50·매일 05:30 등)과 겹치지 않는 시간에 1회.
 on:
   push:
@@ -27,8 +27,8 @@ jobs:
         with: { python-version: "3.12" }
       - name: 입력 확인 (도시 키가 regions 에 있는지, 운영 도시는 거부)
         run: |
-          [ -n "부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,제물포,영종,미추홀,연수,남동,부평,계양,서해,검단,강화,옹진,광주동구,광주서구,광주남구,광주북구,광산,세종" ] && [ -n "bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,jemulpo,yeongjong,michuhol,yeonsu,namdong,bupyeong,gyeyang,seohae,geomdan,ganghwa,ongjin,gjdonggu,gjseogu,gjnamgu,gjbukgu,gwangsan,sejong" ] || { echo "::error::도시 키와 폴더 이름을 넣어 주세요"; exit 1; }
-          IFS=, read -ra CS <<< "부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,제물포,영종,미추홀,연수,남동,부평,계양,서해,검단,강화,옹진,광주동구,광주서구,광주남구,광주북구,광산,세종"; IFS=, read -ra DS <<< "bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,jemulpo,yeongjong,michuhol,yeonsu,namdong,bupyeong,gyeyang,seohae,geomdan,ganghwa,ongjin,gjdonggu,gjseogu,gjnamgu,gjbukgu,gwangsan,sejong"
+          [ -n "부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,광주동구,광주서구,광주남구,광주북구,광산,세종" ] && [ -n "bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,gjdonggu,gjseogu,gjnamgu,gjbukgu,gwangsan,sejong" ] || { echo "::error::도시 키와 폴더 이름을 넣어 주세요"; exit 1; }
+          IFS=, read -ra CS <<< "부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,광주동구,광주서구,광주남구,광주북구,광산,세종"; IFS=, read -ra DS <<< "bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,gjdonggu,gjseogu,gjnamgu,gjbukgu,gwangsan,sejong"
           [ "${#CS[@]}" = "${#DS[@]}" ] || { echo "::error::도시 수(${#CS[@]})와 폴더 수(${#DS[@]})가 다릅니다"; exit 1; }
           for i in "${!CS[@]}"; do
             python3 - "${CS[$i]}" "${DS[$i]}" <<'PY'
@@ -43,7 +43,7 @@ jobs:
       - name: 임시 수집 (staging/ 에만 저장)
         run: |
           set -o pipefail
-          IFS=, read -ra CS <<< "부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,제물포,영종,미추홀,연수,남동,부평,계양,서해,검단,강화,옹진,광주동구,광주서구,광주남구,광주북구,광산,세종"; IFS=, read -ra DS <<< "bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,jemulpo,yeongjong,michuhol,yeonsu,namdong,bupyeong,gyeyang,seohae,geomdan,ganghwa,ongjin,gjdonggu,gjseogu,gjnamgu,gjbukgu,gwangsan,sejong"
+          IFS=, read -ra CS <<< "부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,광주동구,광주서구,광주남구,광주북구,광산,세종"; IFS=, read -ra DS <<< "bsjunggu,bsseogu,bsdonggu,yeongdo,busanjin,dongnae,bsnamgu,bsbukgu,haeundae,saha,geumjeong,bsgangseo,yeonje,suyeong,sasang,gijang,gjdonggu,gjseogu,gjnamgu,gjbukgu,gwangsan,sejong"
           mkdir -p logs
           for i in "${!CS[@]}"; do
             export CITY="${CS[$i]}"; d="${DS[$i]}"; log=logs/newcity-$d.txt; : > $log
@@ -84,10 +84,10 @@ jobs:
           git status --porcelain data | grep . && { echo "::error::공개 폴더(data/)가 바뀌었습니다 — newcity 는 data/ 를 건드리면 안 됩니다. 저장 중단"; exit 1; } || true
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add staging logs; git diff --cached --quiet && { echo "변경 없음"; exit 0; }
-          git commit -m "임시 수집(비공개) 부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,제물포,영종,미추홀,연수,남동,부평,계양,서해,검단,강화,옹진,광주동구,광주서구,광주남구,광주북구,광산,세종 → staging/"
+          git commit -m "임시 수집(비공개) 부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,광주동구,광주서구,광주남구,광주북구,광산,세종 → staging/"
           ok=0; for k in 1 2 3 4 5; do git pull --rebase --autostash && git push && ok=1 && break; sleep $((k*7)); done
           [ "$ok" = 1 ] || { echo "::error::올리기(push) 실패"; exit 1; }
       - name: 요약
         if: always()
         run: |
-          { echo "## 새 도시 임시 수집(비공개) — 부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,제물포,영종,미추홀,연수,남동,부평,계양,서해,검단,강화,옹진,광주동구,광주서구,광주남구,광주북구,광산,세종"; echo; echo "- 저장 위치: \`staging/<폴더>/\` (공개 폴더 data/ 에는 쓰지 않음)"; echo "- 다음 단계: 공식 원문 표본 대조 → data_rules 상태 갱신 → 대표 승인 → \`publish-city\` 실행(대표 계정만)"; echo; for f in logs/newcity-*.txt; do echo "<details><summary>$f</summary>"; echo; echo '```'; tail -60 $f; echo '```'; echo "</details>"; done; } >> $GITHUB_STEP_SUMMARY
+          { echo "## 새 도시 임시 수집(비공개) — 부산중구,부산서구,부산동구,영도,부산진,동래,부산남구,부산북구,해운대,사하,금정,부산강서,연제,수영,사상,기장,광주동구,광주서구,광주남구,광주북구,광산,세종"; echo; echo "- 저장 위치: \`staging/<폴더>/\` (공개 폴더 data/ 에는 쓰지 않음)"; echo "- 다음 단계: 공식 원문 표본 대조 → data_rules 상태 갱신 → 대표 승인 → \`publish-city\` 실행(대표 계정만)"; echo; for f in logs/newcity-*.txt; do echo "<details><summary>$f</summary>"; echo; echo '```'; tail -60 $f; echo '```'; echo "</details>"; done; } >> $GITHUB_STEP_SUMMARY
