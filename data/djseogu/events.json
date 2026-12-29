@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28 09:13:07",
+ "updated_at": "2026-12-29 12:11:17",
  "source": "공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -106,13 +106,28 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308306",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308306_261207_124439.jpg"
+  },
+  {
+   "id": "KPF308549",
+   "title": "돼지책 [대전]",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "place": "대전평송청소년문화센터",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "뮤지컬",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308549",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308549_261209_112525.jpg"
   }
  ],
  "lib": [],
  "src_status": {
-  "kopis": "정상 7건"
+  "kopis": "정상 8건"
  },
  "src_updated": {
-  "kopis": "2026-12-28 09:13:07"
+  "kopis": "2026-12-29 12:11:17"
  }
 }
