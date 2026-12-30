@@ -16,3 +16,14 @@ test("315 화면: 날씨 보류 풂(HOLD_FILES 에 날씨 없음) · 미세먼�
   const html = await page.evaluate(() => { WEATHER = { date: "x", now: { lo: -4, hi: 6, sky: "흐림", icon: "☁️", pop: 30 }, air: { pm10: "나쁨", pm25: "나쁨" }, base: "2026-12-30 08:00" }; return wxBlock(WEATHER.now); });
   expect(html).toContain("최저 -4°"); expect(html).not.toContain("미세먼지"); expect(html).not.toContain("초미세");   /* 미세먼지 등급·마스크 안내 안 보임 */
 });
+test("315 홈 화면(실제 DOM): 날씨 공개 시 기온은 보이고 미세먼지 등급·마스크 안내는 안 보임", async ({ page }) => {
+  const k = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  await page.route(/_status\.json/, async r => { const res = await r.fetch(); let j = {}; try { j = await res.json(); } catch (e) {} j.files = j.files || {}; j.files["weather.json"] = { label: "날씨·미세먼지", published: true, auto_check: "통과", official_verify: "확인 완료" }; await r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(j) }); });
+  await page.route(/weather\.json/, r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ city: "유성", date: k, updated: k + " 08:30", base: k + " 08:00", now: { lo: -4, hi: 6, sky: "흐림", icon: "☁️", pop: 0 }, air: { pm10: "나쁨", pm25: "매우나쁨" } }) }));
+  await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(1200);
+  /* 282 홈에서 날씨 줄은 '우리 아이' 칸(homeToday) 안에만 나옴 — 같은 함수 결과를 실제 화면에 붙여 글자 확인 */
+  const t = await page.evaluate(() => { const d = document.createElement("div"); d.id = "wx315"; d.innerHTML = homeToday([]); document.body.appendChild(d); return d.innerText; });
+  expect(t).toContain("최저 -4°");
+  expect(t).not.toMatch(/미세먼지 나쁨|초미세 매우나쁨|마스크/);
+  await page.locator("#wx315").screenshot({ path: "/home/claude/probe313/315_home_weather_air_hidden.png" });
+});
