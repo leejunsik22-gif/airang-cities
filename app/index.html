@@ -526,6 +526,7 @@ body:has(.aca-head) .topscape .img-tag{top:12px;bottom:auto;max-width:calc(100% 
 .m282-b .bi{color:var(--orange-ink)}.m282-b small{font-size:11.5px;font-weight:700;color:var(--orange-ink)}.m282-b.soon{background:var(--ivory-2);color:var(--muted)}.m282-b.soon .bi{color:#B9AFA5}
 .h282 .search-v2{margin-top:10px!important}.h282 .q-chips{margin-top:8px}
 .t282 .lift,.tour282v .lift{padding:2px 14px}
+.wx315>div{border-top:0!important}
 .d282{font-size:13px;color:var(--muted);font-weight:700}
 .r282{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr) 1em;gap:8px;align-items:center;width:100%;min-height:48px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;text-align:left;color:var(--ink);cursor:pointer}
 .lift .r282:first-child{border-top:0}.r282 b{color:var(--orange-ink);font-weight:800}.r282 span{word-break:keep-all;overflow-wrap:anywhere}.r282 .w{color:#B54708;font-weight:700}.r282 i{font-style:normal;color:var(--muted);text-align:right}
@@ -1451,6 +1452,8 @@ function home282Today(ks, locked) {   /* '오늘 한눈에' — 학교 일정·�
     if (!sc) v = "학교 고르면 오늘 메뉴"; else if (!MEALS || !mealsHas(sc.code)) { v = "급식 정보 확인 불가"; w = 1; }
     else { const day = schoolMeals(sc.code).filter(m => m[0] === todayYmd()), m = day.find(x => x[1] === "중식") || day[0]; v = m ? esc(m[2].slice(0, 2).map(d => d[0].replace(/\(.*?\)/g, "")).join(", ")) + (m[2].length > 2 ? " 외" : "") : "오늘은 급식이 없어요"; }
     rows.push(row("meal", "오늘 급식", v, "act282('meal')", w)); }
+  /* 315(대표 12-30 14:53 "날씨는 모두에 보이게"): 아이를 등록하지 않았거나 잠겨 있어도 '오늘 한눈에' 맨 위에 날씨 — 아이가 있으면 위 '오늘 아침 체크'(homeToday)에 이미 나오므로 겹치지 않게 뺌 */
+  if (!ks.length && !gated("weather") && typeof WEATHER !== "undefined" && WEATHER && WEATHER.now && wxIsToday(WEATHER)) rows.unshift(`<div class="wx315">${wxBlock(WEATHER.now)}</div>`);
   return `<section class="section t282" id="today282"><div class="sec-head"><h2>오늘 한눈에</h2><span class="d282">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}</span></div><div class="lift">${rows.join("")}</div></section>`;
 }
 function famShareCard() { /* 309 가족에게 보내기: 이미 있는 shareApp()을 글씨가 있는 큰 단추로도 연결 */
