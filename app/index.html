@@ -731,7 +731,8 @@ function loadGate() {
 }
 function allowed(file) { if (HOLD_FILES[file]) return false; if (file === "latest.json" && OFFLINE_AT && navigator.onLine === false && Date.now() - OFFLINE_AT <= OFFLINE_MAX_MS) return true;   /* 287 v5: 쓸 때마다 72시간·끊김 다시 확인 */   /* 287 v3: 학교 일정만 오프라인 예외 */ if (!GATED.has(file)) return true; const st = GATE && GATE[file]; return !!(st && st.published === true); }   /* 287 v2: 확인된 공개만 true */
 function savedIf(file, key) { if (!allowed(file)) return null; try { return JSON.parse(store(key) || "null"); } catch (e) { return null; } }   /* 287 v2(P1-03): 휴대폰 저장본도 공개 확인된 자료만 */
-const HOLD_FILES = { "weather.json": { published: false, reason: "운영 대조 중", official_verify: "부분 확인" } };   /* 277 되돌림(12-25 08:40): 반영 직후 기상청 대조에서 오늘 최저 기온이 실제와 크게 달라(효숲 -5~-6°, 기상청 1°·08시 현재 3.6°) 날씨만 다시 닫음 — 피트 조건 '오류 시 해당 기능만 원복' */
+const HOLD_FILES = {};   /* 315(12-30): 날씨 3일 기상청 대조 일치로 보류 풂 — 미세먼지는 AIR_ON=false 로 계속 숨김. 되돌리기: 아래 옛 줄 복원 */
+/* 옛 줄: const HOLD_FILES = { "weather.json": { published: false, reason: "운영 대조 중", official_verify: "부분 확인" } }; */   /* 277 되돌림(12-25 08:40): 반영 직후 기상청 대조에서 오늘 최저 기온이 실제와 크게 달라(효숲 -5~-6°, 기상청 1°·08시 현재 3.6°) 날씨만 다시 닫음 — 피트 조건 '오류 시 해당 기능만 원복' */
 function gated(route) { const f = GATE_FILE[(route || "").split("/")[0]]; if (!f) return null; if (HOLD_FILES[f]) return HOLD_FILES[f]; if (allowed(f)) return null; return (GATE && GATE[f]) || { published: false, reason: "검문 상태 확인 중", failsafe: true }; }   /* 287 v2: 허용 목록 — 확인 안 되면 닫힘 */
 function gateNote(route) { const st = gated(route); return st ? ` <span class="pill pill-gray" style="margin-left:4px">준비 중</span>` : ""; }
 async function dataFetch(name) {

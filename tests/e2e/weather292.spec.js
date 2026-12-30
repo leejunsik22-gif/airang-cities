@@ -10,7 +10,9 @@ test("292 wxIsToday: 오늘(한국 날짜)만 참, 어제·날짜 없음·형식
   });
   expect(r).toEqual([true, false, false, false, false]);
 });
-test("292 화면: 날씨는 계속 보류(HOLD_FILES) — 홈에 날씨 블록 없음", async ({ page }) => {
+test("315 화면: 날씨 보류 풂(HOLD_FILES 에 날씨 없음) · 미세먼지는 계속 숨김(AIR_ON=false)", async ({ page }) => {
   await page.goto("/yuseong/#home"); await page.waitForLoadState("networkidle"); await page.waitForTimeout(800);
-  expect(await page.evaluate(() => typeof HOLD_FILES === "object" && !!HOLD_FILES["weather.json"])).toBe(true);
+  expect(await page.evaluate(() => typeof HOLD_FILES === "object" && !HOLD_FILES["weather.json"] && AIR_ON === false)).toBe(true);
+  const html = await page.evaluate(() => { WEATHER = { date: "x", now: { lo: -4, hi: 6, sky: "흐림", icon: "☁️", pop: 30 }, air: { pm10: "나쁨", pm25: "나쁨" }, base: "2026-12-30 08:00" }; return wxBlock(WEATHER.now); });
+  expect(html).toContain("최저 -4°"); expect(html).not.toContain("미세먼지"); expect(html).not.toContain("초미세");   /* 미세먼지 등급·마스크 안내 안 보임 */
 });
