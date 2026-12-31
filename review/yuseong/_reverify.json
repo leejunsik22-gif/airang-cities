@@ -1,7 +1,7 @@
 {
  "_설명": "재검증 대기 — 의미가 바뀌거나 사라진 기록(변경 전후·출처·감지일·기한·사유). 앱은 읽지 않음. 원문 대조 뒤 approvals/reverify.json 에 승인(result 승인/기각)을 넣으면 다음 수집부터 반영",
  "city": "yuseong",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "pending": [
   {
    "file": "academies.json",
@@ -31,7 +31,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "yuseong",
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "orig": {
     "id": "3000014066",
     "n": "에릭칼아트잉글리시영어교습소",
@@ -76,7 +76,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "yuseong",
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "orig": {
     "id": "3000011408",
     "n": "새솔음악학원",
@@ -121,7 +121,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "yuseong",
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "orig": {
     "id": "3000012409",
     "n": "영은음악학원",

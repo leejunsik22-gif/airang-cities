@@ -1,9 +1,9 @@
 {
  "region": "유성구",
- "updated_at": "2026-12-30 10:29:52",
+ "updated_at": "2026-12-31 10:15:47",
  "period": {
-  "from": "20261230",
-  "to": "20270228"
+  "from": "20261231",
+  "to": "20270301"
  },
  "school_count": 82,
  "public_holidays": [
@@ -29,182 +29,6 @@
   }
  ],
  "highlights": [
-  {
-   "school": "금성초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "남선초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전계산초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전관평초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전교촌초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전노은고등학교",
-   "level": "고등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전노은초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "학년말방학",
-   "holiday": true
-  },
-  {
-   "school": "대전동화중학교",
-   "level": "중학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "축제",
-   "holiday": false
-  },
-  {
-   "school": "대전두리중학교",
-   "level": "중학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전두리초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전반석고등학교",
-   "level": "고등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학식-3학년",
-   "holiday": false
-  },
-  {
-   "school": "대전반석고등학교",
-   "level": "고등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학-1,2학년",
-   "holiday": true
-  },
-  {
-   "school": "대전반석초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전봉명초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전상원초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전상지초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전새미래중학교",
-   "level": "중학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "새미래한마음축제",
-   "holiday": false
-  },
-  {
-   "school": "대전새미래초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학식",
-   "holiday": false
-  },
-  {
-   "school": "대전장대초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전전민고등학교",
-   "level": "고등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "대전전민초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
-  {
-   "school": "덕송초등학교",
-   "level": "초등학교",
-   "gu": "",
-   "date": "2026-12-30",
-   "name": "겨울방학",
-   "holiday": true
-  },
   {
    "school": "금성초등학교",
    "level": "초등학교",
@@ -5770,7 +5594,7 @@
    "level": "초등학교",
    "gu": "",
    "date": "2027-01-14",
-   "name": "겨울방학식",
+   "name": "졸업식",
    "holiday": false
   },
   {
@@ -5778,7 +5602,7 @@
    "level": "초등학교",
    "gu": "",
    "date": "2027-01-14",
-   "name": "졸업식",
+   "name": "겨울방학식",
    "holiday": false
   },
   {
@@ -14746,7 +14570,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-30",
-   "name": "1,2학년 겨울방학",
+   "name": "겨울방학",
    "holiday": true
   },
   {
@@ -14754,7 +14578,7 @@
    "level": "고등학교",
    "gu": "",
    "date": "2027-01-30",
-   "name": "겨울방학",
+   "name": "1,2학년 겨울방학",
    "holiday": true
   },
   {
@@ -32120,11 +31944,6 @@
    "dong": "신성동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -32394,11 +32213,6 @@
    "gu": "",
    "dong": "송정동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -33225,11 +33039,6 @@
    "dong": "계산동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -33500,11 +33309,6 @@
    "dong": "관평동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -33749,11 +33553,6 @@
    "gu": "",
    "dong": "교촌동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -34054,11 +33853,6 @@
    "gu": "",
    "dong": "노은동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "학년말방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "학년말방학",
@@ -34635,11 +34429,6 @@
    "dong": "관평동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "전교임원선거",
-     "holiday": false
-    },
-    {
      "date": "2027-01-08",
      "name": "졸업식 및 종업식",
      "holiday": false
@@ -34900,11 +34689,6 @@
    "dong": "송강동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -35149,11 +34933,6 @@
    "gu": "",
    "dong": "둔곡동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "교육과정 탄력운영 기간",
-     "holiday": false
-    },
     {
      "date": "2026-12-31",
      "name": "교육과정 탄력운영 기간",
@@ -35479,11 +35258,6 @@
    "gu": "",
    "dong": "반석동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -36335,11 +36109,6 @@
    "dong": "봉명동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -36835,11 +36604,6 @@
    "dong": "상대동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -37119,11 +36883,6 @@
    "gu": "",
    "dong": "지족동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -37434,11 +37193,6 @@
    "gu": "",
    "dong": "지족동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학식",
-     "holiday": false
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -38646,12 +38400,12 @@
    "events": [
     {
      "date": "2027-01-14",
-     "name": "겨울방학식",
+     "name": "졸업식",
      "holiday": false
     },
     {
      "date": "2027-01-14",
-     "name": "졸업식",
+     "name": "겨울방학식",
      "holiday": false
     },
     {
@@ -38889,11 +38643,6 @@
    "gu": "",
    "dong": "원신흥동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "2학기 교육과정 탄력운영 주간",
-     "holiday": false
-    },
     {
      "date": "2026-12-31",
      "name": "2학기 교육과정 탄력운영 주간",
@@ -39680,11 +39429,6 @@
    "dong": "장대동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -39904,11 +39648,6 @@
    "gu": "",
    "dong": "전민동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -40689,11 +40428,6 @@
    "gu": "",
    "dong": "덕명동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -42585,11 +42319,6 @@
    "dong": "관평동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "학생회장선거",
-     "holiday": false
-    },
-    {
      "date": "2026-12-31",
      "name": "관평한마당",
      "holiday": false
@@ -43285,11 +43014,6 @@
    "dong": "관평동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "축제",
-     "holiday": false
-    },
-    {
      "date": "2027-01-08",
      "name": "종업식",
      "holiday": false
@@ -43474,11 +43198,6 @@
    "gu": "",
    "dong": "송강동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -44370,11 +44089,6 @@
    "dong": "봉명동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "봉황제",
-     "holiday": false
-    },
-    {
      "date": "2027-01-08",
      "name": "종업식",
      "holiday": false
@@ -44659,11 +44373,6 @@
    "gu": "",
    "dong": "지족동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "새미래한마음축제",
-     "holiday": false
-    },
     {
      "date": "2027-01-04",
      "name": "학생회장선거",
@@ -48246,17 +47955,17 @@
     },
     {
      "date": "2027-01-08",
+     "name": "의무귀가",
+     "holiday": false
+    },
+    {
+     "date": "2027-01-08",
      "name": "졸업식",
      "holiday": false
     },
     {
      "date": "2027-01-08",
      "name": "종업식",
-     "holiday": false
-    },
-    {
-     "date": "2027-01-08",
-     "name": "의무귀가",
      "holiday": false
     },
     {
@@ -48549,11 +48258,6 @@
    "gu": "",
    "dong": "구성동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "SW·AI 몰입교육 주간",
-     "holiday": false
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학식",
@@ -48875,11 +48579,6 @@
    "dong": "노은동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -49106,13 +48805,13 @@
     },
     {
      "date": "2027-02-12",
-     "name": "등교일",
-     "holiday": false
+     "name": "겨울방학",
+     "holiday": true
     },
     {
      "date": "2027-02-12",
-     "name": "겨울방학",
-     "holiday": true
+     "name": "등교일",
+     "holiday": false
     },
     {
      "date": "2027-02-15",
@@ -49731,12 +49430,12 @@
     },
     {
      "date": "2027-01-30",
-     "name": "1,2학년 겨울방학",
+     "name": "겨울방학",
      "holiday": true
     },
     {
      "date": "2027-01-30",
-     "name": "겨울방학",
+     "name": "1,2학년 겨울방학",
      "holiday": true
     },
     {
@@ -50024,16 +49723,6 @@
    "gu": "",
    "dong": "지족동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학식-3학년",
-     "holiday": false
-    },
-    {
-     "date": "2026-12-30",
-     "name": "겨울방학-1,2학년",
-     "holiday": true
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학",
@@ -50820,11 +50509,6 @@
    "dong": "전민동",
    "events": [
     {
-     "date": "2026-12-30",
-     "name": "겨울방학",
-     "holiday": true
-    },
-    {
      "date": "2026-12-31",
      "name": "겨울방학",
      "holiday": true
@@ -51429,11 +51113,6 @@
    "gu": "",
    "dong": "지족동",
    "events": [
-    {
-     "date": "2026-12-30",
-     "name": "학교자율교육과정(수업량 유연화) 기간",
-     "holiday": false
-    },
     {
      "date": "2026-12-31",
      "name": "겨울방학식",
