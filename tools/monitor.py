@@ -192,8 +192,8 @@ def main():
                 _st, _wr = F.json(f"{RAW}/{CITIES_REPO}/{app_branch}/logs/weather_run.json")
                 if _st == 200 and isinstance(_wr, dict) and isinstance(_wr.get("results"), dict):
                     _bad = [f"{v.get('area', k)} {v.get('result', '')}({v.get('reason', '')})" for k, v in _wr["results"].items() if v.get("result") != "성공"]
-                    _wx = f" · 구별 결과 {_wr.get('run_at', '')}: 성공 {(_wr.get('summary') or {}).get('성공', 0)}곳" + (" · " + ", ".join(_bad)[:300] if _bad else "") + " — 실패·미시도 구는 직전 공개본 유지"
-            add("run_failed", "장애", "P1", f"'{name}' 마지막 실행 실패({r['last_conclusion']})", f"{r['last_at']} — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함){_wx}", url=r["last_url"])
+                    _wx = f"구별 결과 {_wr.get('run_at', '')}: 성공 {(_wr.get('summary') or {}).get('성공', 0)}곳" + (" · " + ", ".join(_bad)[:300] if _bad else "") + " — 실패·미시도 구는 직전 공개본 유지 · "   # 관리자 표가 설명 앞 120자만 보여 줘서 맨 앞에 둠
+            add("run_failed", "장애", "P1", f"'{name}' 마지막 실행 실패({r['last_conclusion']})", f"{_wx}{r['last_at']} — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)", url=r["last_url"])
     checks.append(f"자동 작업 {len(runs)}종")
 
     # 3) 배포 기록(airang-stats cf-apps.txt)

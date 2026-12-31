@@ -181,7 +181,7 @@ def monitor(conc, run_json):
 inc, m = monitor("failure", b1)
 det = inc[0]["detail"] if inc else ""
 chk(len(inc) == 1 and inc[0]["state"] == "장애" and inc[0]["severity"] == "P1", f"C① 날씨 마지막 실행 실패 → 감시 '장애 P1' 1건: {inc[0]['title'] if inc else '없음'}")
-chk("성공 0곳" in det and "미시도" in det and "대전중구 수집 실패" in det and "직전 공개본 유지" in det, f"C① 장애 설명에 구별 결과(관리자 '현재 장애' 칸에 그대로 보임): {det[:220]}")
+chk(det.startswith("구별 결과") and "성공 0곳" in det[:120] and "미시도" in det and "대전중구 수집 실패" in det and "직전 공개본 유지" in det, f"C① 장애 설명 맨 앞에 구별 결과(관리자 장애 표는 설명 앞 120자를 보여 줌): {det[:220]}")
 inc2, m2 = monitor("success", b1)
 chk(not inc2, "C③ 다음 실행이 성공하면 날씨 장애 없음(직전 집계에 있던 장애는 감시가 '복구 완료'로 자동 기록)")
 inc3, _ = monitor("cancelled", {"bad": 1})
