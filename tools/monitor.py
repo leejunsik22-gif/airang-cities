@@ -187,7 +187,13 @@ def main():
             _why = f" · 마지막 배포 뒤 화면 코드 변경 {r['pending_change_at']} — 운영에 아직 안 올라갔을 수 있음" if r.get("pending_change_at") else ""
             add("run_missing", "장애", "P2", f"'{name}' 자동 작업이 {hs:.0f}시간째 돌지 않음", f"예상 간격 {cad}시간 — 마지막 실행 {r['last_at']} ({r['last_conclusion']}){_why}", url=r["last_url"])
         if r["last_conclusion"] in ("failure", "timed_out", "cancelled") and (not r["last_success_at"] or r["last_success_at"] < r["last_at"]):
-            add("run_failed", "장애", "P1", f"'{name}' 마지막 실행 실패({r['last_conclusion']})", f"{r['last_at']} — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)", url=r["last_url"])
+            _wx = ""
+            if name == "weather":   # 318: 날씨는 구별 결과(성공·수집 실패·미시도)를 함께 적는다 — logs/weather_run.json(수집 작업이 실패해도 기록·커밋)
+                _st, _wr = F.json(f"{RAW}/{CITIES_REPO}/{app_branch}/logs/weather_run.json")
+                if _st == 200 and isinstance(_wr, dict) and isinstance(_wr.get("results"), dict):
+                    _bad = [f"{v.get('area', k)} {v.get('result', '')}({v.get('reason', '')})" for k, v in _wr["results"].items() if v.get("result") != "성공"]
+                    _wx = f" · 구별 결과 {_wr.get('run_at', '')}: 성공 {(_wr.get('summary') or {}).get('성공', 0)}곳" + (" · " + ", ".join(_bad)[:300] if _bad else "") + " — 실패·미시도 구는 직전 공개본 유지"
+            add("run_failed", "장애", "P1", f"'{name}' 마지막 실행 실패({r['last_conclusion']})", f"{r['last_at']} — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함){_wx}", url=r["last_url"])
     checks.append(f"자동 작업 {len(runs)}종")
 
     # 3) 배포 기록(airang-stats cf-apps.txt)

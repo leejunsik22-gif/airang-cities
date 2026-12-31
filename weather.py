@@ -47,6 +47,24 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url, code, "redirect blocked", headers, fp)
 _OPENER = urllib.request.build_opener(_NoRedirect)
 CALLS = {"n": 0}   # 292 v5: 재시도를 포함한 실제 호출 수(기록용)
+# 318(2026-12-31 대표 승인·피트 보완 조건): 기상청 서버 연결 장애로 작업이 20분 제한에 걸려 '취소'되던 문제(12-31 10:16·12:08) 대응
+#  - 요청 하나 12초·재시도 3번(이전 20초·4번)  - WX_DEADLINE(전체 시간 예산, 초 단위 시각)을 넘길 요청은 시작하지 않음
+#  - WX_QUICK=1: 앞 구가 연결 장애였을 때 첫 요청을 1번·10초로만 시도해 '이 구도 같은 연결 장애인지' 빨리 확인
+#  - 종료 코드: 0 성공 · 2 수집 실패(자료 부족) · 3 수집 실패(서버 연결 장애) · 4 미시도/중단(시간 예산) — 실패면 출력 파일을 만들지 않아 직전 공개본 유지
+REQ_TIMEOUT, QUICK_TIMEOUT = 12, 10
+try:
+    DEADLINE = float(os.environ.get("WX_DEADLINE", "0") or 0)
+except ValueError:
+    DEADLINE = 0.0
+QUICK = os.environ.get("WX_QUICK", "") == "1"
+STATE = {"ok": 0, "conn_fail": 0, "other_fail": 0, "deadline": False, "first_done": False}
+
+
+def _is_conn(e):
+    """연결 장애(응답 자체가 없음): 시간 초과·연결 거부·이름 못 찾음. HTTP 오류 코드(서버가 답은 함)는 아님."""
+    if isinstance(e, urllib.error.HTTPError):
+        return False
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
 
 
 def _safe_err(e):
@@ -59,27 +77,41 @@ def _safe_err(e):
     return type(e).__name__
 
 
-def get_json(url, params, tries=4):   # 2026-11-03: 기상청 응답 지연(11/03 12:07 5구 전부 timed out) → 짧게 여러 번, 간격은 늘려서
+def get_json(url, params, tries=3):   # 2026-11-03: 기상청 응답 지연 → 짧게 여러 번 / 318: 12초·3번·시간 예산·빠른 확인
     if not url.startswith("https://apis.data.go.kr/"):   # 292 v6: 공공데이터포털 공식 https 주소만
         print("  응답 오류: 공식 https 주소가 아니어서 호출하지 않음"); return None
     full = url + "?serviceKey=" + key_param() + "&" + urllib.parse.urlencode(params)
-    last = ""
-    for i in range(tries):
+    last, conn_only = "", True
+    quick = QUICK and not STATE["first_done"]   # 318: 빠른 확인은 이 구의 첫 요청에만
+    STATE["first_done"] = True
+    n, timeout = (1, QUICK_TIMEOUT) if quick else (tries, REQ_TIMEOUT)
+    for i in range(n):
+        if DEADLINE and time.time() + timeout + 1 > DEADLINE:   # 318: 시간 예산을 넘길 요청은 시작하지 않음
+            STATE["deadline"] = True; last = last or "시간 예산 초과(요청 시작 안 함)"; conn_only = False
+            break
         CALLS["n"] += 1
         try:
             req = urllib.request.Request(full, headers={"User-Agent": "Mozilla/5.0 (edu-collector weather)"})
-            with _OPENER.open(req, timeout=20) as res:
+            with _OPENER.open(req, timeout=timeout) as res:
                 if not res.geturl().startswith("https://"):
                     raise urllib.error.URLError("non-https")
                 raw = res.read().decode("utf-8", errors="replace")
             try:
-                return json.loads(raw)
+                js = json.loads(raw); STATE["ok"] += 1
+                return js
             except ValueError:
-                last = "JSON 아님(응답 형식 오류)"   # 292 v5: 응답 본문은 기록하지 않음(키가 되돌아올 수 있음)
+                last = "JSON 아님(응답 형식 오류)"; conn_only = False   # 292 v5: 응답 본문은 기록하지 않음(키가 되돌아올 수 있음)
         except Exception as e:
             last = _safe_err(e)
-        time.sleep(5 * (i + 1))   # 5·10·15초
-    print("  응답 오류:", last)
+            if not _is_conn(e): conn_only = False
+        if i < n - 1:
+            time.sleep(3 * (i + 1))   # 318: 3·6초(이전 5·10·15초)
+    if last:
+        print("  응답 오류:", last)
+    if conn_only and last:
+        STATE["conn_fail"] += 1
+    else:
+        STATE["other_fail"] += 1
     return None
 
 
@@ -257,6 +289,10 @@ def main():
     latest = forecast(nx, ny, bd, bt)
     print(f"  단기예보 {bd} {bt}: {len(latest)}건")
     used_base, fallback = (bd, bt), False
+    if not latest and STATE["deadline"]:
+        print("미시도: 시간 예산이 다 되어 이 구는 요청하지 않았어요. 이전 파일을 그대로 둡니다."); return 4
+    if not latest and STATE["ok"] == 0 and STATE["conn_fail"] > 0 and STATE["other_fail"] == 0:   # 318: 서버가 아예 응답하지 않음 → 한 발표 전·02시 자료도 같은 서버라 더 기다리지 않음
+        print("수집 실패: 기상청 서버 연결 장애(응답 없음). 이전 파일을 그대로 둡니다."); return 3
     if not latest:   # 최신 발표가 안 오면(발표 직후 서버 혼잡) 한 발표 전 것으로 — 3시간 전 자료라도 '없음'보다 낫고, 그래도 없으면 이전 파일 유지
         bd2, bt2 = latest_base(now - timedelta(hours=3))
         if (bd2, bt2) != (bd, bt):
@@ -268,6 +304,10 @@ def main():
         if (now - base_dt).total_seconds() > 7 * 3600:
             print(f"  발표 {base_dt:%m-%d %H:%M} 자료는 7시간 넘게 지나 사용하지 않음 → 이전 파일 유지")
             latest = []
+    if not latest and STATE["deadline"]:
+        print("미시도: 시간 예산이 다 되어 이 구는 끝까지 받지 못했어요. 이전 파일을 그대로 둡니다."); return 4
+    if not latest and STATE["ok"] == 0 and STATE["conn_fail"] > 0:   # 318: 한 발표 전 자료까지 연결 장애
+        print("수집 실패: 기상청 서버 연결 장애(응답 없음). 이전 파일을 그대로 둡니다."); return 3
     early = []
     # 292: 오늘 최저(TMN)는 02시 발표에만 들어 있다(05시 발표엔 없음 — 277 의 '05시가 더 새것' 가정이 틀렸음). 그래서 늘 02시 발표를 함께 받는다.
     #      최고(TMX, 15시)도 02시 발표에 있으므로 오후·저녁 수집에서도 '남은 시간만의 최고'로 잘못 나오지 않는다.
@@ -277,6 +317,8 @@ def main():
     if not latest:   # 최신·대체 발표가 모두 없으면 새벽 자료만으로 만들지 않는다(오래된 하늘 상태를 '지금'처럼 보일 수 있음)
         print("날씨를 만들지 못했어요(단기예보 없음). 이전 파일을 그대로 둡니다.")
         return 2
+    if STATE["deadline"]:   # 318: 02시 자료를 받다가 시간 예산이 끝나면 오늘 최저를 못 믿으므로 만들지 않음
+        print("중단: 시간 예산이 다 되어 이 구는 끝까지 받지 못했어요. 이전 파일을 그대로 둡니다."); return 4
     w = summarize(today, latest, early, now.strftime("%H%M"))
     if not w:
         print("날씨를 만들지 못했어요. 이전 파일을 그대로 둡니다.")

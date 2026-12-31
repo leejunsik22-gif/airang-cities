@@ -28,15 +28,8 @@ jobs:
           b=$(git rev-parse --abbrev-ref HEAD); [ "$b" = main ] || { echo "::error::수집은 운영 가지 main 에서만 ($b)"; exit 1; }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: |
-          set -o pipefail
-          mkdir -p logs; : > logs/weather.txt; FAILED=""
-          for pair in 대전동구:djdonggu 대전중구:djjunggu 대전서구:djseogu 유성:yuseong 대덕:daedeok; do
-            c=${pair%%:*}; d=${pair##*:}; rm -rf output; mkdir -p output
-            CITY=$c python -u weather.py 2>&1 | tee -a logs/weather.txt || { echo "::warning::$c 날씨 수집 실패(기상청 응답 없음) — 직전 공개본 유지"; FAILED="$FAILED $c"; }
-            python3 tools/gate.py --city $d --in output --out data/$d --only weather.json --review review/$d || echo "::warning::$c 날씨 검문 실패"   # 날씨 항목만 갱신(다른 자료 상태는 보존, 2026-11-03)
-          done
-          echo "FAILED=$FAILED" >> $GITHUB_ENV
+      - name: 날씨 수집(318 — 시간 예산 14분·연결 장애 빠른 확인·구별 결과 logs/weather_run.json)
+        run: bash tools/weather_run.sh
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
       - run: |
@@ -47,4 +40,4 @@ jobs:
           [ "$ok" = 1 ] || { echo "::error::날씨 올리기(push) 실패"; exit 1; }
       - if: always()
         run: |
-          [ -z "$FAILED" ] || { echo "::error::날씨 수집 실패 구:$FAILED — 운영 오류로 기록(공개 자료는 직전본 유지)"; exit 1; }
+          [ -z "$FAILED" ] || { echo "::error::날씨 수집 실패·미시도 구:$FAILED — 운영 오류로 기록(공개 자료는 직전본 유지, 구별 결과 logs/weather_run.json)"; exit 1; }
