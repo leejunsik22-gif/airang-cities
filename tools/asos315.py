@@ -14,6 +14,6 @@ def get(url, p):
             err = str(e).replace(KEY, "***") if KEY else str(e); time.sleep(3 * (i + 1))
     return {"_err": err}
 AS = "https://apis.data.go.kr/1360000/AsosDalyInfoService/getWthrDataList"
-js = get(AS, {"pageNo": 1, "numOfRows": 10, "dataType": "JSON", "dataCd": "ASOS", "dateCd": "DAY", "startDt": "20261228", "endDt": "20261229", "stnIds": "133"})
+js = get(AS, {"pageNo": 1, "numOfRows": 10, "dataType": "JSON", "dataCd": "ASOS", "dateCd": "DAY", "startDt": "20261228", "endDt": "20261230", "stnIds": "133"})
 items = (((js.get("response") or {}).get("body") or {}).get("items") or {}).get("item") or []
 print("ASOS", json.dumps({"code": ((js.get("response") or {}).get("header") or {}), "rows": [{"tm": i.get("tm"), "stn": i.get("stnNm"), "minTa": i.get("minTa"), "minTaHrmt": i.get("minTaHrmt"), "maxTa": i.get("maxTa"), "maxTaHrmt": i.get("maxTaHrmt")} for i in items], "err": js.get("_err") or js.get("_raw")}, ensure_ascii=False))
