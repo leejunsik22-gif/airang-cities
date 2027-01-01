@@ -1,15 +1,27 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2027-01-02 01:49",
- "checked_at_utc": "2027-01-01T16:49:38Z",
- "ok": true,
+ "checked_at": "2027-01-02 02:29",
+ "checked_at_utc": "2027-01-01T17:29:18Z",
+ "ok": false,
  "summary": {
-  "장애": 0,
-  "검증 필요": 11,
+  "장애": 1,
+  "검증 필요": 10,
   "공개 보류": 5,
-  "복구 완료(7일)": 10
+  "복구 완료(7일)": 11
  },
  "incidents": [
+  {
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
+   "severity": "P1",
+   "city": "",
+   "title": "'hospitals' 마지막 실행 실패(failure)",
+   "detail": "2027-01-01T17:12:01Z — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)",
+   "url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53171298030",
+   "since": "2027-01-02 02:29",
+   "last_seen": "2027-01-02 02:29"
+  },
   {
    "id": "gate_failed:daedeok",
    "kind": "gate_failed",
@@ -20,7 +32,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "gate_failed:djdonggu",
@@ -32,7 +44,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "gate_failed:djjunggu",
@@ -44,7 +56,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "gate_failed:djseogu",
@@ -56,7 +68,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "gate_failed:yuseong",
@@ -64,23 +76,11 @@
    "state": "검증 필요",
    "severity": "P2",
    "city": "yuseong",
-   "title": "유성구 자동 검사 실패·만료·보류: 의원·응급·약국(실패), 혜택(실패)",
+   "title": "유성구 자동 검사 실패·만료·보류: 의원·응급·약국(실패)",
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 01:49"
-  },
-  {
-   "id": "run_pending:-",
-   "kind": "run_pending",
-   "state": "검증 필요",
-   "severity": "P3",
-   "city": "",
-   "title": "'hospitals' 첫 예약 실행 대기",
-   "detail": "워크플로는 등록·활성 상태이나 아직 실행 이력이 없음 — 예정 간격 192시간 안에 첫 실행 확인(병원은 매주 월 04:50 KST)",
-   "url": "",
-   "since": "2026-12-30 01:39",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "reverify_pending:daedeok",
@@ -92,7 +92,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/daedeok/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "reverify_pending:djdonggu",
@@ -104,7 +104,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djdonggu/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "reverify_pending:djjunggu",
@@ -116,7 +116,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djjunggu/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "reverify_pending:djseogu",
@@ -128,7 +128,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djseogu/_reverify.json",
    "since": "2026-12-25 18:10",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "reverify_pending:yuseong",
@@ -140,7 +140,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/yuseong/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "hold:daedeok",
@@ -152,7 +152,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "hold:djdonggu",
@@ -164,7 +164,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-12-25 18:10",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "hold:djjunggu",
@@ -176,7 +176,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-12-25 18:10",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "hold:djseogu",
@@ -188,7 +188,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   },
   {
    "id": "hold:yuseong",
@@ -200,10 +200,20 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2027-01-02 01:49"
+   "last_seen": "2027-01-02 02:29"
   }
  ],
  "recovered": [
+  {
+   "id": "run_pending:-",
+   "kind": "run_pending",
+   "state": "검증 필요",
+   "city": "",
+   "title": "'hospitals' 첫 예약 실행 대기",
+   "since": "2026-12-30 01:39",
+   "resolved_at": "2027-01-02 02:29",
+   "how": "자동(감시에서 사라짐)"
+  },
   {
    "id": "run_failed:-",
    "kind": "run_failed",
@@ -307,13 +317,13 @@
  ],
  "resolved_now": [
   {
-   "id": "run_failed:-",
-   "kind": "run_failed",
-   "state": "장애",
+   "id": "run_pending:-",
+   "kind": "run_pending",
+   "state": "검증 필요",
    "city": "",
-   "title": "'weather' 마지막 실행 실패(failure)",
-   "since": "2027-01-01 17:03",
-   "resolved_at": "2027-01-02 01:49",
+   "title": "'hospitals' 첫 예약 실행 대기",
+   "since": "2026-12-30 01:39",
+   "resolved_at": "2027-01-02 02:29",
    "how": "자동(감시에서 사라짐)"
   }
  ],
@@ -391,15 +401,14 @@
     "날씨·미세먼지"
    ],
    "fail": [
-    "의원·응급·약국(실패)",
-    "혜택(실패)"
+    "의원·응급·약국(실패)"
    ],
    "expired": [],
    "region": [],
    "unverified": [],
    "reverify": 3,
    "file_hold": {},
-   "auto_pass": 8,
+   "auto_pass": 9,
    "official_done": 10,
    "official_partial": 0
   },
@@ -426,6 +435,13 @@
   }
  },
  "runs": {
+  "hospitals": {
+   "last_at": "2027-01-01T17:12:01Z",
+   "last_conclusion": "failure",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53171298030",
+   "last_success_at": "",
+   "overdue": false
+  },
   "weather": {
    "last_at": "2027-01-01T16:48:23Z",
    "last_conclusion": "success",
@@ -453,8 +469,8 @@
   "default": "main",
   "app_branch": "main",
   "lag": false,
-  "default_head_at": "2027-01-01T16:49:24Z",
-  "app_head_at": "2027-01-01T16:49:24Z"
+  "default_head_at": "2027-01-01T17:28:57Z",
+  "app_head_at": "2027-01-01T17:28:57Z"
  },
  "customer_view": {
   "app_branch": "main",
@@ -465,7 +481,7 @@
  },
  "checks_done": [
   "가지 비교",
-  "자동 작업 3종",
+  "자동 작업 4종",
   "배포 기록",
   "구 5곳 사이트·검문·재검증"
  ],
