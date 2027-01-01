@@ -1,7 +1,7 @@
 {
  "_설명": "재검증 대기 — 의미가 바뀌거나 사라진 기록(변경 전후·출처·감지일·기한·사유). 앱은 읽지 않음. 원문 대조 뒤 approvals/reverify.json 에 승인(result 승인/기각)을 넣으면 다음 수집부터 반영",
  "city": "djseogu",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "pending": [
   {
    "file": "academies.json",
@@ -31,7 +31,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "3000021071",
     "n": "기탄사고력교실이루다학원",
@@ -74,7 +74,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "3000011670",
     "n": "궁극의사고학원",
@@ -120,7 +120,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "3000021054",
     "n": "참바른글씨국어교습소",
@@ -179,7 +179,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "1000003215",
     "n": "필즈더클래식제일학원",
@@ -224,7 +224,7 @@
    "source_org": "나이스 교육정보 개방포털",
    "source_url": "https://open.neis.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "3000022855",
     "n": "하이영어교습소",
@@ -276,7 +276,7 @@
    "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
    "source_url": "https://www.data.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "n": "서울아산이비인후과의원",
     "k": "의원",
@@ -335,7 +335,7 @@
    "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
    "source_url": "https://www.data.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "n": "둔산솔약국",
     "k": "약국",
@@ -388,7 +388,7 @@
    "source_org": "국립중앙의료원 병·의원·약국 정보(공공데이터포털)",
    "source_url": "https://www.data.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "n": "상명약국",
     "k": "약국",
@@ -459,7 +459,7 @@
    "source_org": "복지로(보건복지부)·구청",
    "source_url": "https://www.bokjiro.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "WLF00004788",
     "n": "모든 출산가정 출산지원금 지원",
@@ -544,7 +544,7 @@
    "source_org": "복지로(보건복지부)·구청",
    "source_url": "https://www.bokjiro.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "WLF00004241",
     "n": "최중증장애인 24시간 활동지원",
@@ -620,7 +620,7 @@
    "source_org": "복지로(보건복지부)·구청",
    "source_url": "https://www.bokjiro.go.kr",
    "city": "djseogu",
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "orig": {
     "id": "WLF00005186",
     "n": "사립유치원 유아교육비 지원",
