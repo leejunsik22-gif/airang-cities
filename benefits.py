@@ -23,8 +23,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import netguard   # 319: 연결 지킴이(요청 제한 시간·전체 시간 예산·연속 연결 장애 시 미시도·결과 기록)
+
 KST = timezone(timedelta(hours=9))
 CITY = os.environ.get("CITY", "용인").strip()
+GUARD = netguard.Guard(budget_s=240, req_timeout=20, streak=6)   # 319: 연속 6번 = 목록 2개(3번씩) 또는 상세 3건(2번씩) — 276 v4 "3건 연속 실패면 멈춤"과 같은 크기. 워크플로가 COLLECT_BUDGET_S 등으로 바꿀 수 있음
+FOLDER = os.environ.get("COLLECT_FOLDER", "").strip()
 KEY = os.environ.get("WEATHER_KEY", "").strip()
 NAT = "https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfarelistV001"
 LOC = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist"
@@ -70,7 +74,7 @@ def _safe_err(e):
     """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
     if isinstance(e, urllib.error.HTTPError):
         return f"HTTP {e.code}"
-    if isinstance(e, (_SafeErr, _Fixed)):   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
+    if isinstance(e, (_SafeErr, _Fixed, netguard.Skip)):   # 319: 미시도(고정 문구)   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
         return str(e)
     if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
         return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
@@ -84,7 +88,7 @@ class _Fixed(RuntimeError):
 class _SafeErr(RuntimeError):
     """292(피트 v07): 밖으로 올리는 오류는 종류·상태 번호만 담음. 다시 시도 판단용 표시(retry)만 함께 들고 감"""
     def __init__(self, e, retry=False):
-        super().__init__("[안전] " + _safe_err(e)); self.retry = retry
+        super().__init__("[안전] " + _safe_err(e)); self.retry = retry; self.conn = netguard.conn_error(e)
 
 
 def get(url, params, tries=LIST_TRIES):
@@ -92,10 +96,14 @@ def get(url, params, tries=LIST_TRIES):
     일시 오류(transient)일 때만 LIST_WAIT 만큼 쉬고 다시 하고, 끝까지 안 되면 마지막 오류를 그대로 올린다(→ 그 목록은 실패, 운영은 직전본 유지)."""
     q = "serviceKey=" + kq() + "&" + urllib.parse.urlencode(params)
     for i in range(tries):
+        t = GUARD.begin()   # 319: 시간 예산·연속 연결 장애면 netguard.Skip('미시도') — 요청 제한 시간은 60초 → 20초(COLLECT_REQ_TIMEOUT)
         try:
-            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:   # 292: 옮기기 안 따라감
-                return r.read().decode("utf-8", "replace")
+            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=t) as r:   # 292: 옮기기 안 따라감
+                body = r.read().decode("utf-8", "replace")
+            GUARD.done()
+            return body
         except Exception as e:
+            GUARD.done(e)
             if not transient(e) or i + 1 >= tries:
                 raise _SafeErr(e, transient(e)) from None   # 401·403 등은 바로, 일시 오류도 tries 번째면 그만 — 292(피트 v07): 예외 문구는 종류·상태 번호만
             wait = LIST_WAIT[min(i, len(LIST_WAIT) - 1)]
@@ -274,6 +282,8 @@ def for_kids(r):
 
 
 def main():
+    global GUARD
+    GUARD = netguard.Guard(budget_s=240, req_timeout=20, streak=6, clock=GUARD.clock)   # 319: 실행마다 새 지킴이(시간 예산·연속 장애 수를 0부터)
     if not KEY:
         raise SystemExit("WEATHER_KEY 없음")
     res = {"city": CITY, "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": {"nat": False, "local": False}, "items": []}
@@ -340,6 +350,15 @@ def main():
             res["items"] += [x for x in best["items"] if x.get("scope") == "nat"]
             res["src"]["nat"] = "borrow"
             print("  나라 혜택: 다른 도시 것을 빌려 씀", best.get("city"), best.get("updated"))
+    # 319: 이번 실행에서 이 구 자료를 하나도 새로 못 받았으면(구 혜택 '지난번 유지'·나라 혜택 '지난번 유지/빌림') 저장하지 않는다.
+    # 예전에는 옛 목록에 오늘 날짜(updated)를 찍어 저장해, 실제로는 못 받았는데 '오늘 갱신'으로 검문을 통과했다(유성 01-01·01-02).
+    fresh = res["src"]["nat"] is True or (type(res["src"]["local"]) is int and res["src"]["local"] > 0)
+    if not fresh:
+        r_, why, code = GUARD.verdict(False)
+        netguard.record("benefits", FOLDER, CITY, r_, why, GUARD.stats())
+        print(f"  결과: {r_}({why}) — 호출 {GUARD.calls}번 · 연결 장애 {GUARD.conn_fail} · 미시도 {GUARD.skipped}")
+        print("혜택 정보를 못 받음 — 저장하지 않음 (직전 공개본 유지)")
+        raise SystemExit(code if code else 2)
     if not res["src"]["nat"] and not res["src"]["local"]:
         raise SystemExit("혜택 정보를 못 받음 — 저장하지 않음")
     # 276 v2: 시행 종료일이 지난 사업은 저장하지 않는다(앱도 한 번 더 거른다). 종료일을 모르는 사업은 그대로 둔다.
@@ -351,6 +370,10 @@ def main():
     with open("output/benefits.json", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
     print("  저장:", os.path.getsize("output/benefits.json") // 1024, "KB,", len(res["items"]), "건")
+    part = ", ".join(f"{k}={v}" for k, v in res["src"].items() if not (v is True or (type(v) is int and v > 0)))
+    r_, why, code = GUARD.verdict(True, f"일부 지난번 것 유지: {part}" if part else "")
+    netguard.record("benefits", FOLDER, CITY, r_, why, GUARD.stats())
+    print(f"  결과: {r_}{'(' + why + ')' if why else ''} — 호출 {GUARD.calls}번 · 연결 장애 {GUARD.conn_fail} · 미시도 {GUARD.skipped}")
 
 
 if __name__ == "__main__":

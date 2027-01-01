@@ -11,6 +11,7 @@ concurrency: { group: hospitals, cancel-in-progress: false }
 jobs:
   hospitals:
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # 319: 혜택 240초 + 병원 420초 + (연결 장애면) 60초 쉬고 병원 240초 한 번 더 = 최대 약 16분 — 그 안에 스스로 끝냄
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -44,12 +45,22 @@ jobs:
           cp data/${{ matrix.d }}/hospitals.json output/ 2>/dev/null || true   # 실패하면 지난번 것을 그대로 쓰게
           cp data/${{ matrix.d }}/benefits.json output/ 2>/dev/null || true
           set -o pipefail
-          python -u benefits.py 2>&1 | tee logs/benefits-${{ matrix.d }}.txt || true
-          python -u hospitals.py 2>&1 | tee logs/hospitals-${{ matrix.d }}.txt
+          export COLLECT_FOLDER=${{ matrix.d }}   # 319: 결과 기록 logs/collect_<폴더>.json (성공·수집 실패·미시도)
+          rm -f logs/collect_${{ matrix.d }}.json
+          bc=0; COLLECT_BUDGET_S=240 python -u benefits.py 2>&1 | tee logs/benefits-${{ matrix.d }}.txt || bc=$?
+          # 319: 혜택에서 서버 연결 장애(3)를 봤으면 병원은 '빠른 확인'으로 시작(첫 요청도 연결 장애면 바로 멈춤, 되면 평소대로)
+          q=0; [ "$bc" = 3 ] && q=1
+          hc=0; COLLECT_QUICK=$q COLLECT_BUDGET_S=420 python -u hospitals.py 2>&1 | tee logs/hospitals-${{ matrix.d }}.txt || hc=$?
+          if [ "$hc" = 3 ]; then   # 319: 서버 연결 장애면 60초 쉬고 한 번만 더(짧은 예산) — 무한 반복 없음
+            echo "::warning::${{ matrix.d }} 병원 수집 서버 연결 장애 — 60초 뒤 한 번 더"; sleep 60
+            hc=0; COLLECT_QUICK=0 COLLECT_BUDGET_S=240 python -u hospitals.py 2>&1 | tee -a logs/hospitals-${{ matrix.d }}.txt || hc=$?
+          fi
+          python3 -c "import json;d=json.load(open('logs/collect_${{ matrix.d }}.json'));print('구별 결과:', {k:(v.get('result'),v.get('reason')) for k,v in d.items() if isinstance(v,dict)})" 2>/dev/null || true
+          [ "$hc" = 0 ] || { echo "::error::${{ matrix.d }} 병원 수집 실패(코드 $hc: 3=서버 연결 장애, 4=시간 예산, 2=자료 부족) — 직전 공개본 유지"; exit $hc; }
       - if: always() && steps.pick.outputs.skip == '0'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add logs/hospitals-${{ matrix.d }}.txt logs/benefits-${{ matrix.d }}.txt
+          git add logs/hospitals-${{ matrix.d }}.txt logs/benefits-${{ matrix.d }}.txt; [ -f logs/collect_${{ matrix.d }}.json ] && git add logs/collect_${{ matrix.d }}.json   # 319: 구별 결과도 함께
           python3 tools/check_region.py --dir output --quarantine --report output/_region_check.json   # 지역 섞임 검사(2026-11-03)
           python3 tools/gate.py --city ${{ matrix.d }} --in output --out data/${{ matrix.d }} --only hospitals.json benefits.json --review review/${{ matrix.d }} && git add -A data/${{ matrix.d }} && { [ -d review/${{ matrix.d }} ] && git add review/${{ matrix.d }} || true; } && { [ -f ops/changes/${{ matrix.d }}.json ] && git add ops/changes/${{ matrix.d }}.json || true; }   # 변경 감지 기록(024)   # 검문 통과분만 공개(병원·혜택 항목만 갱신)
           git diff --cached --quiet && exit 0

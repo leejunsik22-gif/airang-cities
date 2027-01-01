@@ -147,7 +147,7 @@ finally:
 check(len(http) == 6 and done == 0 and all(r["tel"] == "" and r["telTxt"] == "" for r in fails), f"v4: 연결 끊김은 1건당 1번 더 → 3건 연속 실패에서 멈춤(요청 6회), 전화칸 빈칸 (요청 {len(http)}회)")
 
 # 276 v4: 연결 끊김 1번 뒤 성공하면 채움, 다시 시도도 상한 60 안에서 셈
-http.clear(); _flip = {"n": 0}
+http.clear(); _flip = {"n": 0}; B2.GUARD = B2.netguard.Guard(budget_s=240, streak=6)   # 319: 시나리오마다 새 실행처럼(연결 지킴이의 연속 장애 수를 0부터)
 def flaky_open(req, timeout=None):
     http.append(req.full_url); _flip["n"] += 1
     if _flip["n"] % 2 == 1:
@@ -161,7 +161,7 @@ finally:
     _ur.urlopen = _orig_open
 check(len(http) <= 60 and n == len(http) and done == 30 and fl[29]["tel"] == "042-000-0002" and fl[30]["tel"] == "" and fl[0]["tel"] == "042-000-0002", f"v4: 끊김 뒤 다시 시도로 채움, 다시 시도 포함 실제 호출 {len(http)}회 ≤ 60 (채움 {done})")
 
-http.clear()
+http.clear(); B2.GUARD = B2.netguard.Guard(budget_s=240, streak=6)   # 319: 위와 같음
 def deny_open(req, timeout=None):
     http.append(req.full_url); raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
 import urllib.error  # noqa: E402
@@ -212,7 +212,7 @@ def seq_open(errs, body=b"<r><totalCount>0</totalCount></r>"):
         return _R(body)
     return f
 def run_get(errs, url=None, tries=None, body=b"<r><totalCount>0</totalCount></r>"):
-    http.clear(); waits.clear(); _ur.urlopen = seq_open(errs, body)
+    http.clear(); waits.clear(); _ur.urlopen = seq_open(errs, body); B3.GUARD = B3.netguard.Guard(budget_s=240, streak=6)   # 319: 시나리오마다 새 실행처럼
     try:
         return ("ok", B3.get(url or B3.NAT, {"pageNo": 1}) if tries is None else B3.get(url or B3.NAT, {"pageNo": 1}, tries=tries))
     except Exception as e:
@@ -254,7 +254,8 @@ try:
     saved = os.path.exists("output/benefits.json")
 finally:
     os.chdir(cwd); _ur.urlopen = _orig_open
-check("못 받음" in res3 and not saved and len(http) == 6, f"main(): 끝까지 시간 초과면 실패·저장 안 함, 요청 {len(http)}회(무한 반복 없음)")
+# 319: 이제 종료 코드 3(서버 연결 장애)으로 끝남 — '못 받음' 문구는 기록(print)에 남음
+check(("못 받음" in res3 or res3 == "3") and not saved and len(http) == 6, f"main(): 끝까지 시간 초과면 실패·저장 안 함, 요청 {len(http)}회(무한 반복 없음)")
 
 # main(): 중앙부처 목록이 처음 1번 시간 초과, 다시 시도에서 성공하면 수집이 이어짐
 http.clear(); _ur.urlopen = seq_open([TO], NAT_XML.encode("utf-8"))

@@ -21,8 +21,12 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
+import netguard   # 319: 연결 지킴이(요청 제한 시간·전체 시간 예산·연속 연결 장애 시 미시도·결과 기록)
+
 KST = timezone(timedelta(hours=9))
 CITY = os.environ.get("CITY", "용인").strip()
+GUARD = netguard.Guard(budget_s=420, req_timeout=20, streak=3)   # 319: 워크플로가 COLLECT_BUDGET_S 등으로 바꿀 수 있음
+FOLDER = os.environ.get("COLLECT_FOLDER", "").strip()             # 319: 결과 기록 파일 이름(logs/collect_<폴더>.json)
 KEY = os.environ.get("WEATHER_KEY", "").strip()
 try:
     import city as _cc
@@ -68,7 +72,7 @@ def _safe_err(e):
     """292(피트 지적): 오류 기록에는 오류 종류·상태 번호만 — 주소·키·응답 본문이 섞이지 않게"""
     if isinstance(e, urllib.error.HTTPError):
         return f"HTTP {e.code}"
-    if isinstance(e, (_SafeErr, _Fixed)):   # 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
+    if isinstance(e, (_SafeErr, _Fixed, netguard.Skip)):   # 319: 미시도(고정 문구) · 292 v12(피트 v08): 이 파일이 직접 만든 안전 오류만 글을 그대로 씀('[안전]' 글자만으로 믿지 않음)
         return str(e)
     if "timed out" in str(getattr(e, "reason", e)).lower() or isinstance(e, TimeoutError):
         return f"{type(e).__name__} 연결 시간 초과(timed out)"   # 고정 문구만 — 원래 오류 글은 옮기지 않음
@@ -82,18 +86,31 @@ class _Fixed(RuntimeError):
 class _SafeErr(RuntimeError):
     """292(피트 v07): 밖으로 올리는 오류는 종류·상태 번호만 담음. 다시 시도 판단용 표시(retry)만 함께 들고 감"""
     def __init__(self, e, retry=False):
-        super().__init__("[안전] " + _safe_err(e)); self.retry = retry
+        super().__init__("[안전] " + _safe_err(e)); self.retry = retry; self.conn = netguard.conn_error(e)
 
 
-def get(url, params, tries=3):
+GET_TRIES = int(os.environ.get("COLLECT_TRIES", "") or 2)   # 319: 전체 시도 수(예전 3번 × 60초 → 2번 × 20초)
+
+
+def get(url, params, tries=None):
+    """319: 요청마다 연결 지킴이에게 먼저 묻는다(시간 예산·연속 연결 장애). 다시 시도는 연결 장애·서버 일시 오류(5xx)에만.
+    끝내 안 되면 _SafeErr(종류·상태 번호만), 지킴이가 막으면 netguard.Skip('미시도')."""
     q = "ServiceKey=" + kq() + "&" + urllib.parse.urlencode(params)
+    tries = tries or GET_TRIES
     last = None
     for i in range(tries):
+        t = GUARD.begin()
         try:
-            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=60) as r:   # 292: 옮기기 안 따라감
-                return r.read().decode("utf-8", "replace")
+            with _NO_REDIRECT.open(urllib.request.Request(url + "?" + q, headers={"User-Agent": "airang/1.0"}), timeout=t) as r:   # 292: 옮기기 안 따라감
+                body = r.read().decode("utf-8", "replace")
+            GUARD.done()
+            return body
         except Exception as e:
+            GUARD.done(e)
             last = e
+            again = netguard.conn_error(e) or (isinstance(e, urllib.error.HTTPError) and 500 <= e.code < 600)
+            if not again or i + 1 >= tries:
+                break
             time.sleep(2 + i * 3)
     raise _SafeErr(last) from None   # 292(피트 v07): 예외 문구에 응답 본문·키가 실려 나가지 않게(종류·상태 번호만)
 
@@ -239,6 +256,8 @@ def nmc_depts(items_by_id):
 
 
 def main():
+    global GUARD
+    GUARD = netguard.Guard(budget_s=420, req_timeout=20, streak=3, clock=GUARD.clock)   # 319: 실행마다 새 지킴이(시간 예산·연속 장애 수를 0부터)
     if not KEY:
         raise SystemExit("WEATHER_KEY 없음")
     today = datetime.now(KST)
@@ -328,11 +347,19 @@ def main():
     # 2026-11-09 피트 038 검수: 재검수 표에 원자료 기관 ID(국립중앙의료원 hpid / 심평원 ykiho)가 필요 → 지우지 않고 남김(공개 기관 코드, 개인정보 아님)
     result["fetched_at"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     if not result["src"]["nmc"] and not result["src"]["er"]:
-        raise SystemExit("병원 정보를 못 받음 — 저장하지 않음 (활용신청 확인)")
+        res, why, code = GUARD.verdict(False)
+        netguard.record("hospitals", FOLDER, CITY, res, why, GUARD.stats())
+        print(f"  결과: {res}({why}) — 호출 {GUARD.calls}번 · 연결 장애 {GUARD.conn_fail} · 미시도 {GUARD.skipped} · {GUARD.budget - GUARD.left():.0f}초")
+        print("병원 정보를 못 받음 — 저장하지 않음 (직전 공개본 유지)")
+        raise SystemExit(code)   # 319: 종료 코드 3 = 서버 연결 장애, 4 = 시간 예산, 2 = 자료 부족 — 워크플로가 연결 장애면 한 번 더 해 봄
     os.makedirs("output", exist_ok=True)
     with open("output/hospitals.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
     print("  저장:", os.path.getsize("output/hospitals.json") // 1024, "KB")
+    part = ", ".join(k for k, v in result["src"].items() if not v or v == "prev")   # er 은 "er"·"list" 모두 이번에 받은 것
+    res, why, code = GUARD.verdict(True, f"일부 지난번 것 유지: {part}" if part else "")
+    netguard.record("hospitals", FOLDER, CITY, res, why, GUARD.stats())
+    print(f"  결과: {res}{'(' + why + ')' if why else ''} — 호출 {GUARD.calls}번 · 연결 장애 {GUARD.conn_fail} · 미시도 {GUARD.skipped}")
 
 
 if __name__ == "__main__":

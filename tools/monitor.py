@@ -210,6 +210,15 @@ def main():
         row["site"] = st
         if st != 200:
             add("site_down", "장애", "P1", f"{c['name']} 앱 주소 응답 오류(HTTP {st})", f"{site}/{d}/", city=d, url=f"{site}/{d}/")
+        # 319: 병원·혜택 수집 구별 결과(logs/collect_<폴더>.json, 수집 작업이 실패해도 기록·커밋). 성공이 아니면 장애 P2 —
+        # 다음 수집이 성공하면 항목이 사라져 아래 5)에서 '복구 완료'로 자동 기록된다. 설명 맨 앞에 결과(관리자 표는 앞 120자만 보여 줌).
+        _cs, _cj = F.json(f"{RAW}/{CITIES_REPO}/{app_branch}/logs/collect_{d}.json")
+        if _cs == 200 and isinstance(_cj, dict):
+            _nm = {"hospitals": "병원", "benefits": "혜택"}
+            _bad = [f"{_nm[k]} {_cj[k].get('result', '')}({_cj[k].get('reason', '')})" for k in _nm if isinstance(_cj.get(k), dict) and _cj[k].get("result") != "성공"]
+            if _bad:
+                add("collect_result", "장애", "P2", f"{c['name']} 수집 결과: " + ", ".join(_bad)[:120],
+                    f"{', '.join(_bad)} · {_cj.get('run_at', '')} — 실패·미시도 자료는 직전 공개본 유지", city=d)
         st, sj = F.json(f"{RAW}/{CITIES_REPO}/{app_branch}/data/{d}/_status.json")
         if st != 200 or not sj:
             add("status_unreadable", "장애", "P1", f"{c['name']} 검문 결과(_status.json)를 앱 가지에서 읽지 못함(HTTP {st})", "앱이 검문 상태 없이 동작 → 보류 메뉴가 열릴 수 있음", city=d)
