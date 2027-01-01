@@ -6,6 +6,16 @@
    "kind": "run_failed",
    "state": "장애",
    "city": "",
+   "title": "'weather' 마지막 실행 실패(failure)",
+   "since": "2027-01-01 17:03",
+   "resolved_at": "2027-01-02 01:49",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
+   "city": "",
    "title": "'weather' 마지막 실행 실패(cancelled)",
    "since": "2027-01-01 01:51",
    "resolved_at": "2027-01-01 03:53",
