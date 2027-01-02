@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 11:24:39",
+  "updated_at": "2027-01-02 11:19:11",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -30,17 +30,6 @@
           "series": 2
         },
         {
-          "title": "흔한남매 방방곡곡 한국사",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/38882/24/cover200/k102137303_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7241814",
-          "isbn": "9791175487468",
-          "loans": 9,
-          "rank": 3,
-          "series": 1
-        },
-        {
           "title": "흔한남매 과학 탐험대",
           "author": "원작: 흔한남매, 임혜영",
           "publisher": "김영사",
@@ -48,8 +37,19 @@
           "link": "https://data4library.kr/bookV?seq=7254664",
           "isbn": "9791173325953",
           "loans": 8,
-          "rank": 4,
+          "rank": 3,
           "series": 2
+        },
+        {
+          "title": "흔한남매 방방곡곡 한국사",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/38882/24/cover200/k102137303_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7241814",
+          "isbn": "9791175487468",
+          "loans": 8,
+          "rank": 4,
+          "series": 1
         },
         {
           "title": "남달리 멍멍타로",
@@ -63,17 +63,6 @@
           "series": 1
         },
         {
-          "title": "내일은 발명왕 :본격 대결 과학발명 만화",
-          "author": "곰돌이 co., 홍종현",
-          "publisher": "Mirae N 아이세움",
-          "cover": "https://image.aladin.co.kr/product/31098/10/cover/k602831532_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6641125",
-          "isbn": "9791168414976",
-          "loans": 7,
-          "rank": 6,
-          "series": 4
-        },
-        {
           "title": "흔한남매 이상한 나라의 고전 읽기",
           "author": "최재훈 글, 정주연 그림",
           "publisher": "미래엔",
@@ -81,8 +70,8 @@
           "link": "https://data4library.kr/bookV?seq=6840920",
           "isbn": "9791168415331",
           "loans": 7,
-          "rank": 7,
-          "series": 1
+          "rank": 6,
+          "series": 2
         },
         {
           "title": "웃소 =Wootso",
@@ -92,8 +81,19 @@
           "link": "https://data4library.kr/bookV?seq=6812573",
           "isbn": "9791168416703",
           "loans": 7,
-          "rank": 8,
+          "rank": 7,
           "series": 1
+        },
+        {
+          "title": "내일은 발명왕 :본격 대결 과학발명 만화",
+          "author": "곰돌이 co., 홍종현",
+          "publisher": "Mirae N 아이세움",
+          "cover": "https://image.aladin.co.kr/product/33948/64/cover200/k702930235_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6875976",
+          "isbn": "9791168418172",
+          "loans": 7,
+          "rank": 8,
+          "series": 4
         },
         {
           "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
@@ -195,17 +195,6 @@
           "series": 1
         },
         {
-          "title": "신기한 맛 도깨비 식당",
-          "author": "김용세,센개 그림",
-          "publisher": "꿈터",
-          "cover": "https://image.aladin.co.kr/product/29413/63/cover/k252837329_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6456415",
-          "isbn": "9791167390615",
-          "loans": 6,
-          "rank": 18,
-          "series": 1
-        },
-        {
           "title": "의사 어벤저스 :어린이 의학 동화",
           "author": "고희정, 조승연",
           "publisher": "가나문화콘텐츠",
@@ -213,7 +202,7 @@
           "link": "https://data4library.kr/bookV?seq=7317312",
           "isbn": "9791168091597",
           "loans": 6,
-          "rank": 19,
+          "rank": 18,
           "series": 1
         },
         {
@@ -224,11 +213,22 @@
           "link": "https://data4library.kr/bookV?seq=6890521",
           "isbn": "9791168418462",
           "loans": 6,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "민쩌미의 쩜그레",
+          "author": "원작: 민쩌미, 라임스튜디오",
+          "publisher": "겜툰",
+          "cover": "https://image.aladin.co.kr/product/31496/10/cover/k822832337_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6676074",
+          "isbn": "9791168440647",
+          "loans": 6,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2027-01-01 11:24:39"
+      "as_of": "2027-01-02 11:19:11"
     },
     {
       "key": "suwon",
@@ -242,7 +242,7 @@
           "cover": "https://image.aladin.co.kr/product/4086/97/cover/8936434128_2.jpg",
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
-          "loans": 23,
+          "loans": 21,
           "rank": 1,
           "series": 1
         },
@@ -324,17 +324,6 @@
           "series": 3
         },
         {
-          "title": "호랑이 빵집",
-          "author": "서지원, 홍그림",
-          "publisher": "지학사",
-          "cover": "https://image.aladin.co.kr/product/39128/2/cover200/k502137453_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7255138",
-          "isbn": "9791162042168",
-          "loans": 16,
-          "rank": 9,
-          "series": 1
-        },
-        {
           "title": "(처음 읽는) 삼국지",
           "author": "원작: 나관중, 한현동",
           "publisher": "미래엔",
@@ -342,7 +331,7 @@
           "link": "https://data4library.kr/bookV?seq=7051191",
           "isbn": "9791173113581",
           "loans": 16,
-          "rank": 10,
+          "rank": 9,
           "series": 1
         },
         {
@@ -353,19 +342,8 @@
           "link": "https://data4library.kr/bookV?seq=6990294",
           "isbn": "9791173119262",
           "loans": 16,
-          "rank": 11,
+          "rank": 10,
           "series": 6
-        },
-        {
-          "title": "(흔한남매) 수수께끼 어드벤처 :수수께끼로 배우는 교과 지식",
-          "author": "원작: 흔한남매, 도니패밀리",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/30112/78/cover/k402839980_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6558774",
-          "isbn": "9791168413078",
-          "loans": 15,
-          "rank": 12,
-          "series": 3
         },
         {
           "title": "테오 :앨런 레비 장편소설",
@@ -375,29 +353,7 @@
           "link": "https://data4library.kr/bookV?seq=7288796",
           "isbn": "9791175772892",
           "loans": 15,
-          "rank": 13,
-          "series": 1
-        },
-        {
-          "title": "자몽살구클럽",
-          "author": "한로로 (HANRORO) (지은이)",
-          "publisher": "어센틱",
-          "cover": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7095794",
-          "isbn": "9791199305304",
-          "loans": 15,
-          "rank": 14,
-          "series": 1
-        },
-        {
-          "title": "백앤아×고고프렌즈 국어별동대 1 : 시작",
-          "author": "백앤아, 고고프렌즈 (원작), 한바리 (글), 정수영 (그림), 김선 (감수)",
-          "publisher": "백앤아월드",
-          "cover": "https://image.aladin.co.kr/product/39725/42/cover200/k092130703_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7293336",
-          "isbn": "9791199748118",
-          "loans": 15,
-          "rank": 15,
+          "rank": 11,
           "series": 1
         },
         {
@@ -408,18 +364,7 @@
           "link": "https://data4library.kr/bookV?seq=6780194",
           "isbn": "9788936448523",
           "loans": 14,
-          "rank": 16,
-          "series": 1
-        },
-        {
-          "title": "안녕이라 그랬어 :김애란 소설",
-          "author": "김애란",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/36566/52/cover200/k462039240_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7073819",
-          "isbn": "9791141602376",
-          "loans": 14,
-          "rank": 17,
+          "rank": 12,
           "series": 1
         },
         {
@@ -430,18 +375,7 @@
           "link": "https://data4library.kr/bookV?seq=7149374",
           "isbn": "9791141602451",
           "loans": 14,
-          "rank": 18,
-          "series": 1
-        },
-        {
-          "title": "소맥거핀의 인체 친구들",
-          "author": "소맥거핀 원작, 김기수 그림",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/35891/20/cover200/k122037885_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=7019884",
-          "isbn": "9791171713684",
-          "loans": 14,
-          "rank": 19,
+          "rank": 13,
           "series": 1
         },
         {
@@ -452,11 +386,77 @@
           "link": "https://data4library.kr/bookV?seq=6975090",
           "isbn": "9791173114168",
           "loans": 14,
+          "rank": 14,
+          "series": 1
+        },
+        {
+          "title": "놓지 마 맞춤법",
+          "author": "신태훈,나승훈 글·그림",
+          "publisher": "김영사",
+          "cover": "https://image.aladin.co.kr/product/35415/95/cover200/k322035528_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6990314",
+          "isbn": "9791173320385",
+          "loans": 14,
+          "rank": 15,
+          "series": 2
+        },
+        {
+          "title": "흔한남매 이무기 :이해하면 무서운 이야기",
+          "author": "원작: 흔한남매, 도니패밀리",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/36709/19/cover200/k892030791_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7089795",
+          "isbn": "9791173477263",
+          "loans": 14,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "똥볶이 할멈 :K-히어로 판타지",
+          "author": "강효미, 김무연",
+          "publisher": "따끈따끈책방",
+          "cover": "https://image.aladin.co.kr/product/30519/98/cover/k282830494_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6595124",
+          "isbn": "9791190409261",
+          "loans": 14,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "백앤아 :교양이 층층 쌓이는 점프 맵",
+          "author": "원작: 백앤아, 돌만",
+          "publisher": "샌드박스네트워크",
+          "cover": "https://image.aladin.co.kr/product/36335/36/cover200/k782038657_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7055376",
+          "isbn": "9791192504568",
+          "loans": 14,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "자몽살구클럽",
+          "author": "한로로 (HANRORO) (지은이)",
+          "publisher": "어센틱",
+          "cover": "https://image.aladin.co.kr/product/36808/37/cover200/k082030009_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7095794",
+          "isbn": "9791199305304",
+          "loans": 14,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "놓지 마 맞춤법 2 - 불꽃 튀는 본선 속으로",
+          "author": "신태훈 (지은이), 나승훈 (그림), 정상은 (감수)",
+          "publisher": "주니어김영사",
+          "cover": "https://image.aladin.co.kr/product/32890/45/cover/8934946601_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6792636",
+          "isbn": "9788934946601",
+          "loans": 13,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2027-01-01 11:24:39"
+      "as_of": "2027-01-02 11:19:11"
     }
   ]
 }
