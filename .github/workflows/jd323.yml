@@ -1,0 +1,24 @@
+# 323 시험: 일자리·동네 할인 공식 파일 데이터 내려받기 — 키 없음, staging/323 에만 저장(비공개), main·data/ 무관
+name: jd323 (323 시험 수집 — 비공개)
+on:
+  push:
+    branches: [fix-323-jobs-deals]
+    paths: ["tools/jd323/**", ".github/workflows/jd323.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: fix-323-jobs-deals }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q openpyxl
+      - run: python -u tools/jd323/fetch.py
+      - run: python -u tools/jd323/build.py || true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add staging/323 || true
+          git diff --cached --quiet || { git commit -m "323 시험 수집 결과(staging, 비공개)"; git push origin HEAD:fix-323-jobs-deals; }
