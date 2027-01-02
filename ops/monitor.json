@@ -1,27 +1,15 @@
 {
  "_설명": "운영 감시 집계(tools/monitor.py, 매시간). 상태: 장애=지금 고쳐야 함 / 검증 필요=공개 중이거나 보류 중이지만 사람 확인 필요 / 공개 보류=원문 미확인으로 숨김 / 복구 완료=직전 집계에 있던 문제가 사라짐. 앱은 읽지 않음(관리자만)",
- "checked_at": "2027-01-02 02:29",
- "checked_at_utc": "2027-01-01T17:29:18Z",
- "ok": false,
+ "checked_at": "2027-01-02 10:09",
+ "checked_at_utc": "2027-01-02T01:09:33Z",
+ "ok": true,
  "summary": {
-  "장애": 1,
-  "검증 필요": 10,
+  "장애": 0,
+  "검증 필요": 9,
   "공개 보류": 5,
-  "복구 완료(7일)": 11
+  "복구 완료(7일)": 13
  },
  "incidents": [
-  {
-   "id": "run_failed:-",
-   "kind": "run_failed",
-   "state": "장애",
-   "severity": "P1",
-   "city": "",
-   "title": "'hospitals' 마지막 실행 실패(failure)",
-   "detail": "2027-01-01T17:12:01Z — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)",
-   "url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53171298030",
-   "since": "2027-01-02 02:29",
-   "last_seen": "2027-01-02 02:29"
-  },
   {
    "id": "gate_failed:daedeok",
    "kind": "gate_failed",
@@ -32,7 +20,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "gate_failed:djdonggu",
@@ -44,7 +32,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "gate_failed:djjunggu",
@@ -56,7 +44,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "gate_failed:djseogu",
@@ -68,19 +56,7 @@
    "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
    "url": "",
    "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 02:29"
-  },
-  {
-   "id": "gate_failed:yuseong",
-   "kind": "gate_failed",
-   "state": "검증 필요",
-   "severity": "P2",
-   "city": "yuseong",
-   "title": "유성구 자동 검사 실패·만료·보류: 의원·응급·약국(실패)",
-   "detail": "직전 공개본 유지 중 — 수집기·원천 자료 확인",
-   "url": "",
-   "since": "2027-01-01 11:27",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "reverify_pending:daedeok",
@@ -92,7 +68,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/daedeok/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "reverify_pending:djdonggu",
@@ -104,7 +80,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djdonggu/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "reverify_pending:djjunggu",
@@ -116,7 +92,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djjunggu/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "reverify_pending:djseogu",
@@ -128,7 +104,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/djseogu/_reverify.json",
    "since": "2026-12-25 18:10",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "reverify_pending:yuseong",
@@ -140,7 +116,7 @@
    "detail": "직전 공개본 값으로 공개 중 — 원문 대조 뒤 approvals/reverify.json 승인",
    "url": "https://github.com/leejunsik22-gif/airang-cities/blob/main/review/yuseong/_reverify.json",
    "since": "2026-12-27 09:00",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "hold:daedeok",
@@ -152,7 +128,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "hold:djdonggu",
@@ -164,7 +140,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-12-25 18:10",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "hold:djjunggu",
@@ -176,7 +152,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-12-25 18:10",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "hold:djseogu",
@@ -188,7 +164,7 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   },
   {
    "id": "hold:yuseong",
@@ -200,10 +176,30 @@
    "detail": "표본 대조 뒤 data_rules.json official_verify 갱신 필요",
    "url": "",
    "since": "2026-11-05 02:41",
-   "last_seen": "2027-01-02 02:29"
+   "last_seen": "2027-01-02 10:09"
   }
  ],
  "recovered": [
+  {
+   "id": "gate_failed:yuseong",
+   "kind": "gate_failed",
+   "state": "검증 필요",
+   "city": "yuseong",
+   "title": "유성구 자동 검사 실패·만료·보류: 의원·응급·약국(실패)",
+   "since": "2027-01-01 11:27",
+   "resolved_at": "2027-01-02 10:09",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
+   "city": "",
+   "title": "'hospitals' 마지막 실행 실패(failure)",
+   "since": "2027-01-02 02:29",
+   "resolved_at": "2027-01-02 10:09",
+   "how": "자동(감시에서 사라짐)"
+  },
   {
    "id": "run_pending:-",
    "kind": "run_pending",
@@ -317,13 +313,23 @@
  ],
  "resolved_now": [
   {
-   "id": "run_pending:-",
-   "kind": "run_pending",
-   "state": "검증 필요",
+   "id": "run_failed:-",
+   "kind": "run_failed",
+   "state": "장애",
    "city": "",
-   "title": "'hospitals' 첫 예약 실행 대기",
-   "since": "2026-12-30 01:39",
-   "resolved_at": "2027-01-02 02:29",
+   "title": "'hospitals' 마지막 실행 실패(failure)",
+   "since": "2027-01-02 02:29",
+   "resolved_at": "2027-01-02 10:09",
+   "how": "자동(감시에서 사라짐)"
+  },
+  {
+   "id": "gate_failed:yuseong",
+   "kind": "gate_failed",
+   "state": "검증 필요",
+   "city": "yuseong",
+   "title": "유성구 자동 검사 실패·만료·보류: 의원·응급·약국(실패)",
+   "since": "2027-01-01 11:27",
+   "resolved_at": "2027-01-02 10:09",
    "how": "자동(감시에서 사라짐)"
   }
  ],
@@ -400,15 +406,13 @@
    "hold": [
     "날씨·미세먼지"
    ],
-   "fail": [
-    "의원·응급·약국(실패)"
-   ],
+   "fail": [],
    "expired": [],
    "region": [],
    "unverified": [],
    "reverify": 3,
    "file_hold": {},
-   "auto_pass": 9,
+   "auto_pass": 10,
    "official_done": 10,
    "official_partial": 0
   },
@@ -436,17 +440,17 @@
  },
  "runs": {
   "hospitals": {
-   "last_at": "2027-01-01T17:12:01Z",
-   "last_conclusion": "failure",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53171298030",
-   "last_success_at": "",
+   "last_at": "2027-01-02T01:05:38Z",
+   "last_conclusion": "success",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53227085365",
+   "last_success_at": "2027-01-02T01:05:38Z",
    "overdue": false
   },
   "weather": {
-   "last_at": "2027-01-01T16:48:23Z",
+   "last_at": "2027-01-01T21:27:19Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53168425498",
-   "last_success_at": "2027-01-01T16:48:23Z",
+   "last_url": "https://github.com/leejunsik22-gif/airang-cities/actions/runs/53202215534",
+   "last_success_at": "2027-01-01T21:27:19Z",
    "overdue": false
   },
   "daily": {
@@ -457,20 +461,19 @@
    "overdue": false
   },
   "cf-apps": {
-   "last_at": "2027-01-01T06:32:50Z",
+   "last_at": "2027-01-01T19:43:47Z",
    "last_conclusion": "success",
-   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/53101147178",
-   "last_success_at": "2027-01-01T06:32:50Z",
-   "overdue": false,
-   "up_to_date": true
+   "last_url": "https://github.com/leejunsik22-gif/airang-stats/actions/runs/53189779306",
+   "last_success_at": "2027-01-01T19:43:47Z",
+   "overdue": false
   }
  },
  "branches": {
   "default": "main",
   "app_branch": "main",
   "lag": false,
-  "default_head_at": "2027-01-01T17:28:57Z",
-  "app_head_at": "2027-01-01T17:28:57Z"
+  "default_head_at": "2027-01-02T01:09:14Z",
+  "app_head_at": "2027-01-02T01:09:14Z"
  },
  "customer_view": {
   "app_branch": "main",
@@ -486,7 +489,7 @@
   "구 5곳 사이트·검문·재검증"
  ],
  "fetch_errors": [],
- "http_calls": 24,
+ "http_calls": 21,
  "external_api_calls": 0,
  "preapproval_rules": {
   "approved": false,
