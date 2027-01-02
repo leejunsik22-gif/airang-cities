@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29 12:11:17",
+ "updated_at": "2027-01-01 11:00:01",
  "source": "공연예술통합전산망·한국관광공사·문화포털",
  "city": [
   {
@@ -46,6 +46,21 @@
    "src": "kopis",
    "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306843",
    "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306843_261118_145311.jpg"
+  },
+  {
+   "id": "KPF309898",
+   "title": "대전시립합창단 기획연주회 Ⅰ. 어린이 음악회: 아기돼지 삼형제 [대전]",
+   "start": "2027-01-21",
+   "end": "2027-01-23",
+   "place": "대전예술의전당",
+   "time": "",
+   "grade": "아동공연",
+   "price": "",
+   "free": false,
+   "kind": "서양음악(클래식)",
+   "src": "kopis",
+   "link": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309898",
+   "img": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309898_261231_135731.gif"
   },
   {
    "id": "KPF307479",
@@ -125,9 +140,9 @@
  ],
  "lib": [],
  "src_status": {
-  "kopis": "정상 8건"
+  "kopis": "정상 9건"
  },
  "src_updated": {
-  "kopis": "2026-12-29 12:11:17"
+  "kopis": "2027-01-01 11:00:01"
  }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 12:13:37",
+  "updated_at": "2027-01-01 11:24:26",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -8,17 +8,6 @@
       "desc": "대덕구 공공도서관 · 초등(8~13세) 대출 · 최근 1달",
       "books": [
         {
-          "title": "웃소 =Wootso",
-          "author": "원작: 웃소, 박강호",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/29658/85/cover/k592838986_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6484677",
-          "isbn": "9791168412132",
-          "loans": 5,
-          "rank": 1,
-          "series": 3
-        },
-        {
           "title": "흔한남매 과학 탐험대",
           "author": "원작: 흔한남매, 임혜영",
           "publisher": "김영사",
@@ -26,19 +15,8 @@
           "link": "https://data4library.kr/bookV?seq=7319008",
           "isbn": "9791173327636",
           "loans": 5,
-          "rank": 2,
-          "series": 1
-        },
-        {
-          "title": "슈뻘맨의 숨은 생물 찾기 :관찰하며 배우는 생물 지식",
-          "author": "원작: 슈뻘맨, 류수형",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/38717/7/cover200/k212136748_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7226535",
-          "isbn": "9791175487079",
-          "loans": 5,
-          "rank": 3,
-          "series": 1
+          "rank": 1,
+          "series": 2
         },
         {
           "title": "쿵푸 아니고 똥푸",
@@ -48,73 +26,51 @@
           "link": "https://data4library.kr/bookV?seq=3412779",
           "isbn": "9788954644310",
           "loans": 4,
+          "rank": 2,
+          "series": 1
+        },
+        {
+          "title": "웃소 =Wootso",
+          "author": "원작: 웃소, 박강호",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/29658/85/cover/k592838986_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6484677",
+          "isbn": "9791168412132",
+          "loans": 4,
+          "rank": 3,
+          "series": 2
+        },
+        {
+          "title": "슈뻘맨의 숨은 생물 찾기 :관찰하며 배우는 생물 지식",
+          "author": "원작: 슈뻘맨, 류수형",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/38717/7/cover200/k212136748_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7226535",
+          "isbn": "9791175487079",
+          "loans": 4,
           "rank": 4,
           "series": 1
         },
         {
-          "title": "물빛 푸를 린 :자근오 장편소설",
-          "author": "자근오",
-          "publisher": "팩토리나인",
-          "cover": "https://image.aladin.co.kr/product/32654/63/cover/k662936764_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6775746",
-          "isbn": "9791165348328",
+          "title": "마법천자문 :손오공의 한자 대탐험",
+          "author": "스튜디오시리얼,정수영",
+          "publisher": "아울북",
+          "cover": "https://image.aladin.co.kr/product/40221/12/cover200/k092131573_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7348745",
+          "isbn": "9791176613149",
           "loans": 4,
           "rank": 5,
           "series": 1
         },
         {
-          "title": "셰이커 :이희영 장편소설",
-          "author": "이희영",
-          "publisher": "인플루엔셜",
-          "cover": "https://image.aladin.co.kr/product/33899/16/cover200/k052930826_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6873520",
-          "isbn": "9791168341906",
-          "loans": 4,
+          "title": "사씨남정기",
+          "author": "원작: 김만중, 조성경",
+          "publisher": "은하수미디어",
+          "cover": "https://image.aladin.co.kr/product/38473/67/cover200/896579627x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7210808",
+          "isbn": "9788965796275",
+          "loans": 3,
           "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "빨간내복야코 안 읽으면 완전 위험한 과학책",
-          "author": "빨간내복야코 원작, 이영아 그림",
-          "publisher": "위즈덤하우스",
-          "cover": "https://image.aladin.co.kr/product/36885/77/cover200/k712030607_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7102995",
-          "isbn": "9791171714469",
-          "loans": 4,
-          "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "흔한남매 이무기 :이해하면 무서운 이야기",
-          "author": "원작: 흔한남매, 도니패밀리",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/39875/33/cover200/k292130411_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=7302047",
-          "isbn": "9791175488496",
-          "loans": 4,
-          "rank": 8,
-          "series": 1
-        },
-        {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화, 김재희 그림",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/39375/36/cover200/8936450530_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7271608",
-          "isbn": "9788936450533",
-          "loans": 3,
-          "rank": 9,
-          "series": 1
-        },
-        {
-          "title": "루어 - 제33회 눈높이아동문학상 동화 대상 수상작",
-          "author": "김민선 (지은이), 해랑 (그림)",
-          "publisher": "오늘책",
-          "cover": "https://image.aladin.co.kr/product/40497/73/cover200/8939573056_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7364738",
-          "isbn": "9788939573055",
-          "loans": 3,
-          "rank": 10,
           "series": 1
         },
         {
@@ -125,18 +81,7 @@
           "link": "https://data4library.kr/bookV?seq=7276765",
           "isbn": "9791130677415",
           "loans": 3,
-          "rank": 11,
-          "series": 1
-        },
-        {
-          "title": "독후감 숙제가 끝나지 않아",
-          "author": "누카가 미오 (지은이), 토티 (그림), 김지영 (옮긴이)",
-          "publisher": "다산어린이",
-          "cover": "https://image.aladin.co.kr/product/39738/21/cover200/k652130909_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7295122",
-          "isbn": "9791130681887",
-          "loans": 3,
-          "rank": 12,
+          "rank": 7,
           "series": 1
         },
         {
@@ -147,18 +92,7 @@
           "link": "https://data4library.kr/bookV?seq=5474525",
           "isbn": "9791134835330",
           "loans": 3,
-          "rank": 13,
-          "series": 1
-        },
-        {
-          "title": "타키포오 언어 탐구 생활 :일상에 숨어 있는 초등 국어 지식",
-          "author": "원작: 캐릭온TV, 정수영",
-          "publisher": "대원씨아이",
-          "cover": "https://shopping-phinf.pstatic.net/main_6055206/60552068507.20260623084453.jpg",
-          "link": "https://data4library.kr/bookV?seq=7288825",
-          "isbn": "9791142354922",
-          "loans": 3,
-          "rank": 14,
+          "rank": 8,
           "series": 1
         },
         {
@@ -169,18 +103,18 @@
           "link": "https://data4library.kr/bookV?seq=7092967",
           "isbn": "9791155818367",
           "loans": 3,
-          "rank": 15,
+          "rank": 9,
           "series": 1
         },
         {
-          "title": "(읽으면서 바로 써먹는) 어린이 속담",
-          "author": "글·한날",
-          "publisher": "파란정원",
-          "cover": "https://image.aladin.co.kr/product/12004/94/cover/k622531848_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=3650027",
-          "isbn": "9791158681258",
+          "title": "다있소 과학",
+          "author": "윤자영 글, 노이신 그림",
+          "publisher": "다른",
+          "cover": "https://image.aladin.co.kr/product/40182/16/cover200/k382131876_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7343401",
+          "isbn": "9791156337997",
           "loans": 3,
-          "rank": 16,
+          "rank": 10,
           "series": 1
         },
         {
@@ -191,7 +125,7 @@
           "link": "https://data4library.kr/bookV?seq=5748423",
           "isbn": "9791164136032",
           "loans": 3,
-          "rank": 17,
+          "rank": 11,
           "series": 1
         },
         {
@@ -202,7 +136,7 @@
           "link": "https://data4library.kr/bookV?seq=5793071",
           "isbn": "9791164136438",
           "loans": 3,
-          "rank": 18,
+          "rank": 12,
           "series": 1
         },
         {
@@ -213,7 +147,18 @@
           "link": "https://data4library.kr/bookV?seq=6350914",
           "isbn": "9791164139897",
           "loans": 3,
-          "rank": 19,
+          "rank": 13,
+          "series": 2
+        },
+        {
+          "title": "물빛 푸를 린 :자근오 장편소설",
+          "author": "자근오",
+          "publisher": "팩토리나인",
+          "cover": "https://image.aladin.co.kr/product/32654/63/cover/k662936764_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6775746",
+          "isbn": "9791165348328",
+          "loans": 3,
+          "rank": 14,
           "series": 1
         },
         {
@@ -224,11 +169,66 @@
           "link": "https://data4library.kr/bookV?seq=6392085",
           "isbn": "9791167790309",
           "loans": 3,
+          "rank": 15,
+          "series": 5
+        },
+        {
+          "title": "셰이커 :이희영 장편소설",
+          "author": "이희영",
+          "publisher": "인플루엔셜",
+          "cover": "https://image.aladin.co.kr/product/33899/16/cover200/k052930826_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6873520",
+          "isbn": "9791168341906",
+          "loans": 3,
+          "rank": 16,
+          "series": 1
+        },
+        {
+          "title": "파뿌리24 18",
+          "author": "파뿌리 (원작), 백승하 (글), 이정태 (그림), 샌드박스네트워크 (감수)",
+          "publisher": "겜툰",
+          "cover": "https://image.aladin.co.kr/product/34366/40/cover200/k182932003_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6922279",
+          "isbn": "9791168441118",
+          "loans": 3,
+          "rank": 17,
+          "series": 1
+        },
+        {
+          "title": "빨간내복야코 안 읽으면 완전 위험한 과학책",
+          "author": "빨간내복야코 원작, 이영아 그림",
+          "publisher": "위즈덤하우스",
+          "cover": "https://image.aladin.co.kr/product/36885/77/cover200/k712030607_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7102995",
+          "isbn": "9791171714469",
+          "loans": 3,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "슈뻘맨의 숨은 국어 찾기 :슈뻘맨과 함께 국어 완전 정복!",
+          "author": "슈뻘맨 원작, 류수형 그림",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/35227/77/cover200/k672934634_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6975090",
+          "isbn": "9791173114168",
+          "loans": 3,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "(비마이펫) 멍냥연구소 :온 세상 반려가족 필수 반려동물 교양만화",
+          "author": "원작: 비마이펫, 박지영",
+          "publisher": "서울문화사",
+          "cover": "https://image.aladin.co.kr/product/38836/23/cover200/k562137386_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7237523",
+          "isbn": "9791173716256",
+          "loans": 3,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2026-12-29 12:13:37"
+      "as_of": "2027-01-01 11:24:26"
     },
     {
       "key": "suwon",
@@ -244,29 +244,18 @@
           "isbn": "9791173327636",
           "loans": 11,
           "rank": 1,
-          "series": 2
+          "series": 1
         },
         {
-          "title": "흔한남매",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/29286/99/cover/k082837005_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6447451",
-          "isbn": "9791168411685",
+          "title": "다판다 편의점",
+          "author": "강효미 글, 밤코 그림",
+          "publisher": "다산북스",
+          "cover": "https://image.aladin.co.kr/product/39448/53/cover200/k752139497_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7276765",
+          "isbn": "9791130677415",
           "loans": 9,
           "rank": 2,
-          "series": 4
-        },
-        {
-          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/29541/3/cover/k292837956_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6469920",
-          "isbn": "9791168411852",
-          "loans": 9,
-          "rank": 3,
-          "series": 3
+          "series": 1
         },
         {
           "title": "웃소 =Wootso",
@@ -276,18 +265,40 @@
           "link": "https://data4library.kr/bookV?seq=7316632",
           "isbn": "9791175488786",
           "loans": 9,
-          "rank": 4,
+          "rank": 3,
           "series": 2
         },
         {
-          "title": "다판다 편의점",
-          "author": "강효미 글, 밤코 그림",
-          "publisher": "다산북스",
-          "cover": "https://image.aladin.co.kr/product/39448/53/cover200/k752139497_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7276765",
-          "isbn": "9791130677415",
+          "title": "혼모노 :성해나 소설집",
+          "author": "성해나",
+          "publisher": "창비",
+          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7035395",
+          "isbn": "9788936439743",
+          "loans": 8,
+          "rank": 4,
+          "series": 1
+        },
+        {
+          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/29541/3/cover/k292837956_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6469920",
+          "isbn": "9791168411852",
           "loans": 8,
           "rank": 5,
+          "series": 3
+        },
+        {
+          "title": "투명한 나선",
+          "author": "히가시노 게이고, 김선영",
+          "publisher": "교보문고",
+          "cover": "https://image.aladin.co.kr/product/39802/11/cover200/k082130602_3.jpg",
+          "link": "https://data4library.kr/bookV?seq=7297704",
+          "isbn": "9791170614043",
+          "loans": 8,
+          "rank": 6,
           "series": 1
         },
         {
@@ -298,17 +309,6 @@
           "link": "https://data4library.kr/bookV?seq=7068137",
           "isbn": "9791171714247",
           "loans": 8,
-          "rank": 6,
-          "series": 1
-        },
-        {
-          "title": "고양이 해결사 깜냥",
-          "author": "홍민정 동화, 김재희 그림",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/39375/36/cover200/8936450530_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7271608",
-          "isbn": "9788936450533",
-          "loans": 7,
           "rank": 7,
           "series": 1
         },
@@ -335,14 +335,36 @@
           "series": 1
         },
         {
-          "title": "흔한남매 이무기 :이해하면 무서운 이야기",
-          "author": "원작: 흔한남매, 도니패밀리",
+          "title": "흔한남매",
+          "author": "원작: 흔한남매, 유난희",
           "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/39875/33/cover200/k292130411_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=7302047",
-          "isbn": "9791175488496",
+          "cover": "https://image.aladin.co.kr/product/29286/99/cover/k082837005_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6447451",
+          "isbn": "9791168411685",
           "loans": 7,
           "rank": 10,
+          "series": 1
+        },
+        {
+          "title": "녹색 절벽의 신자들 :조예은 장편소설",
+          "author": "조예은",
+          "publisher": "KT 밀리의서재",
+          "cover": "https://image.aladin.co.kr/product/40129/15/cover200/k242131861_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7342026",
+          "isbn": "9791169087520",
+          "loans": 7,
+          "rank": 11,
+          "series": 1
+        },
+        {
+          "title": "(비마이펫) 멍냥연구소 :온 세상 반려가족 필수 반려동물 교양만화",
+          "author": "원작: 비마이펫, 박지영",
+          "publisher": "서울문화사",
+          "cover": "https://image.aladin.co.kr/product/37881/83/cover200/k572033008_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7186392",
+          "isbn": "9791173715631",
+          "loans": 7,
+          "rank": 12,
           "series": 1
         },
         {
@@ -353,7 +375,7 @@
           "link": "https://data4library.kr/bookV?seq=6036502",
           "isbn": "9791191043297",
           "loans": 7,
-          "rank": 11,
+          "rank": 13,
           "series": 1
         },
         {
@@ -364,28 +386,6 @@
           "link": "https://data4library.kr/bookV?seq=6628531",
           "isbn": "9791192504216",
           "loans": 7,
-          "rank": 12,
-          "series": 1
-        },
-        {
-          "title": "프로젝트 헤일메리",
-          "author": "앤디 위어 지음, 강동혁 옮김",
-          "publisher": "RHK(알에이치코리아)",
-          "cover": "https://image.aladin.co.kr/product/27045/43/cover/8925588730_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=5969086",
-          "isbn": "9788925588735",
-          "loans": 6,
-          "rank": 13,
-          "series": 1
-        },
-        {
-          "title": "따끈따끈 붕어빵 대결 :김원훈 그림책",
-          "author": "김원훈",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/37625/7/cover200/8936429515_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7174871",
-          "isbn": "9788936429515",
-          "loans": 6,
           "rank": 14,
           "series": 1
         },
@@ -401,12 +401,12 @@
           "series": 1
         },
         {
-          "title": "혼모노 :성해나 소설집",
-          "author": "성해나",
-          "publisher": "창비",
-          "cover": "https://image.aladin.co.kr/product/36101/66/cover200/893643974x_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7035395",
-          "isbn": "9788936439743",
+          "title": "아주 희미한 빛으로도 :최은영 소설",
+          "author": "최은영",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/32129/40/cover/8954695051_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6738257",
+          "isbn": "9788954695053",
           "loans": 6,
           "rank": 16,
           "series": 1
@@ -445,18 +445,18 @@
           "series": 1
         },
         {
-          "title": "에그박사 :Egg&bugs",
-          "author": "원작: 에그박사, 홍종현",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/27643/74/cover/k052733229_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6063450",
-          "isbn": "9791164138425",
+          "title": "멈추지 못하는 아이들 :스마트폰, 게임, 숏폼, SNS 중독 시대, 아이의 자기 조절력을 키우는 부모의 기술",
+          "author": "선자연 지음",
+          "publisher": "북하우스(북하우스 퍼블리셔스)",
+          "cover": "https://image.aladin.co.kr/product/40092/84/cover200/k552130445_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7317910",
+          "isbn": "9791164053704",
           "loans": 6,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2026-12-29 12:13:37"
+      "as_of": "2027-01-01 11:24:26"
     }
   ]
 }

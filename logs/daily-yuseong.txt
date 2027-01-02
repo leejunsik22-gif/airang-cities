@@ -8480,3 +8480,539 @@
   [백화점] 2026-12-28 가격 총정리! 신년 쿠폰 무료·어플 실시간 웨이팅 꿀팁 (대전신세계점 퀸즈랜드 립아이 38
   [백화점] 2026-12-28 대전 신세계백화점 아쿠아리움 | 대전 아이랑 갈만한 곳
   [백화점] 2026-12-28 다산 현대아울렛 아이랑 가볼만한 곳｜모카가든·모카플레이·푸쉬카 대여 총정리
+유성구 초등학교 42곳
+유성구 중학교 23곳
+유성구 고등학교 17곳
+  구즉초등학교: 학교 일정 54건
+  금성초등학교: 학교 일정 53건
+  남선초등학교: 학교 일정 52건
+  대덕초등학교: 학교 일정 54건
+  대덕초등학교도룡분교장: 학교 일정 54건
+  대전계산초등학교: 학교 일정 53건
+  대전관평초등학교: 학교 일정 48건
+  대전교촌초등학교: 학교 일정 59건
+  대전노은초등학교: 학교 일정 61건
+  대전대정초등학교: 학교 일정 51건
+  대전동화초등학교: 학교 일정 51건
+  대전두리초등학교: 학교 일정 48건
+  대전둔곡초등학교: 학교 일정 64건
+  대전반석초등학교: 학교 일정 57건
+  대전배울초등학교: 학교 일정 54건
+  대전복용초등학교: 학교 일정 54건
+  대전봉명초등학교: 학교 일정 59건
+  대전상대초등학교: 학교 일정 37건
+  대전상원초등학교: 학교 일정 55건
+  대전상지초등학교: 학교 일정 61건
+  대전새미래초등학교: 학교 일정 37건
+  대전송강초등학교: 학교 일정 51건
+  대전송림초등학교: 학교 일정 54건
+  대전수정초등학교: 학교 일정 53건
+  대전어은초등학교: 학교 일정 37건
+  대전용산초등학교: 학교 일정 47건
+  대전원신흥초등학교: 학교 일정 59건
+  대전원신흥초등학교복용분교장: 학교 일정 54건
+  대전자운초등학교: 학교 일정 39건
+  대전장대초등학교: 학교 일정 43건
+  대전전민초등학교: 학교 일정 46건
+  대전죽동초등학교: 학교 일정 38건
+  대전지족초등학교: 학교 일정 53건
+  대전하기초등학교: 학교 일정 12건
+  덕송초등학교: 학교 일정 61건
+  문지초등학교: 학교 일정 41건
+  봉암초등학교: 학교 일정 11건
+  외삼초등학교: 학교 일정 14건
+  유성초등학교: 학교 일정 36건
+  진잠초등학교: 학교 일정 54건
+  학하초등학교: 학교 일정 51건
+  흥도초등학교: 학교 일정 37건
+  대덕중학교: 학교 일정 56건
+  대전관평중학교: 학교 일정 56건
+  대전노은중학교: 학교 일정 36건
+  대전덕명중학교: 학교 일정 42건
+  대전동화중학교: 학교 일정 36건
+  대전두리중학교: 학교 일정 61건
+  대전둔곡중학교: 학교 일정 56건
+  대전문지중학교: 학교 일정 56건
+  대전봉명중학교: 학교 일정 56건
+  대전새미래중학교: 학교 일정 57건
+  대전송강중학교: 학교 일정 57건
+  대전어은중학교: 학교 일정 55건
+  대전외삼중학교: 학교 일정 45건
+  대전원신흥중학교: 학교 일정 49건
+  대전자운중학교: 학교 일정 54건
+  대전장대중학교: 학교 일정 37건
+  대전전민중학교: 학교 일정 51건
+  대전지족중학교: 학교 일정 51건
+  대전체육중학교: 학교 일정 53건
+  대전하기중학교: 학교 일정 56건
+  성덕중학교: 학교 일정 17건
+  유성중학교: 학교 일정 50건
+  진잠중학교: 학교 일정 1건
+  대덕고등학교: 학교 일정 53건
+  대덕소프트웨어마이스터고등학교: 학교 일정 60건
+  대전과학고등학교: 학교 일정 63건
+  대전노은고등학교: 학교 일정 62건
+  대전도시과학고등학교: 학교 일정 53건
+  대전도안고등학교: 학교 일정 109건
+  대전반석고등학교: 학교 일정 55건
+  대전예술고등학교: 학교 일정 55건
+  대전용산고등학교: 학교 일정 43건
+  대전전민고등학교: 학교 일정 62건
+  대전전자디자인고등학교: 학교 일정 56건
+  대전지족고등학교: 학교 일정 69건
+  대전체육고등학교: 학교 일정 51건
+  유성고등학교: 학교 일정 62건
+  유성생명과학고등학교: 학교 일정 49건
+  유성여자고등학교: 학교 일정 43건
+  중일고등학교: 학교 일정 51건
+저장 완료: 주요 일정 3975건, 공휴일 5건
+1쪽: 1000건 (전체 1199)
+2쪽: 199건 (전체 1199)
+개원 학원·교습소 1199곳 저장: {'구 미상': 1199}
+동 모름: 7 곳
+수강료 공개: 285 곳
+  필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
+(30200): 유치원 75곳, 통학차량 75, 방과후 75
+유치원 75곳 저장 · 설립유형 {'사립(사인)': 37, '공립(병설)': 32, '공립(단설)': 3, '사립(법인)': 3}
+  예: BK꿈사랑유치원 사립(사인)  전민동 정원 126 현원 18 차량 {'yn': 'Y', 'cnt': 1}
+  예: 구즉초등학교병설유치원 공립(병설)  봉산동 정원 42 현원 9 차량 {'yn': 'N', 'cnt': 0}
+  예: 그린유치원 사립(사인)  송강동 정원 212 현원 183 차량 {'yn': 'Y', 'cnt': 3}
+학교 82곳 중 82곳 확인 (실패 0), 식단 있는 학교 63곳
+: 도서관 8곳
+  주소로 더 찾은 도서관 1곳
+  표준데이터로 더한 도서관 3곳
+유성구 도서관 12곳 저장
+  · 관평도서관 · 대전광역시 유성구 테크노4로 131 · 어린이자료실 9:00~18:00(화~일), 종합자료실  · 휴관 매주 월요일 / 법정공휴일
+  · 구암도서관 · 대전광역시 유성구 유성대로626번길 57 · 열람실 : 월~토 8:00~21:00 / 종합자료실 : · 휴관 매주 일요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 구즉도서관 · 대전광역시 유성구 와룡로37번길 20 · 화요일-일요일 08:00~22:00 · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 노은도서관 · 대전광역시 유성구 노은동로234번길 34 · 화요일-일요일 · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 아가랑도서관 · 대전광역시 유성구 반석로 78(반석동) · 평일 09:00~18:00, 토요일 09:00~18:0 · 휴관 월, 공휴일
+  · 용산도서관 · 대전광역시 유성구 반석로 78(반석동) · 평일 09:00~21:00, 토요일 09:00~18:0 · 휴관 월, 공휴일
+  · 원신흥도서관 · 대전광역시 유성구 원신흥남로 59 · 종합/어린이자료실 09:00-18:00 (종합자료실은  · 휴관 매주 월요일 / 법정공휴일, 정부지정 공휴일
+  · 유성도서관 · 대전광역시 유성구 대덕대로 507-38 · - · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 유성도서관 엑스포분관 · 대전광역시 유성구 엑스포로 448 · - · 휴관 매주 월요일, 일요일 / 국경일, 정부에서 정한 공휴일
+  · 전민도서관 · 대전광역시 유성구 문지로299번길 18 · 화~금 09:00~21:00, 주말 09:00~18:0 · 휴관 매월 월요일 / 법정공휴일, 근로자의 날
+  · 전민복합문화센터 · 대전광역시 유성구 문지로299번길 18(문지동) · 평일 10:00~19:00, 토요일 10:00~19:0 · 휴관 공휴일
+  · 진잠도서관 · 대전광역시 유성구 진잠로160번길 19 · - · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+[초등 인기 도서]
+  : 60권
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 8)
+  2. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 8)
+  3. 백앤아 :교양이 층층 쌓이는 점프 맵 / 원작: 백앤아, 돌만 (대출 8)
+  4. 건방이의 건방진 수련기 / 천효정 글, 강경수 그림 (대출 7)
+  5. 남달리 멍멍타로 / 은소홀 글, 김수영 그림 (대출 7)
+[유성구 대출 베스트]
+  : 60권
+  1. 소년이 온다 :한강 장편소설 / 한강 (대출 21)
+  2. 흔한남매 이상한 나라의 고전 읽기 / 최재훈 글, 정주연 그림 (대출 20)
+  3. 흔한남매 / 원작: 흔한남매, 유난희 (대출 20)
+  4. 트렌드 코리아 2027 - 2027 대한민국 소비트렌드 전망 / 김난도, 전미영, 최지혜, 권정윤, 한다혜, 이혜원, 이수진, 전다현, 서유현, 이준영, 이향은, 김나은, 문지수 (지은이) (대출 17)
+  5. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 17)
+  관광공사 축제: 이 지역 설정(events_tour=false)으로 건너뜀
+  KOPIS 유성구 아동공연 3건
+  KOPIS 유성구 아동공연 3건
+  출처 상태 kopis: 정상 3건
+공연·축제 3건, 체험·교육 0건 저장
+  [행사] 2026-12-31 미녀와 야수 [대전] | 조이마루아트홀 | 아동공연 
+  [행사] 2027-01-16 영유아를 위한 아장아장 콘서트: 내 아이의 첫 클래식 [대전] (1월) | 음악정원홀 | 아동공연 
+  [행사] 2027-01-23 라푼젤 [대전] | 한밭대학교 | 아동공연 
+경기도가 아니라 채용 정보는 건너뜀
+유성 : 운동교실 준비 중
+  동네 가게 할인 0건
+  대전신세계 Art & Science: 4건 중 3건
+  현대프리미엄아울렛 대전점: 2건 중 2건
+저장: 유성 할인 5건 (지역화폐 0, 백화점 5)
+  [백화점] 2026-12-29 대전 신세계백화점 팝업 설산도 | 줄 서서 사 온 설기산도 솔직 후기!! 한정수량 피자 설
+  [백화점] 2026-12-29 뉴발란스 키즈 초등학생 신상 책가방 신발주머니 세트 후기 (대전 신세계백화점 구매)
+  [백화점] 2026-12-29 [대전] 아이와함께 대전 엑스포 아쿠아리움 신세계백화점&푸드코트 후기
+  [백화점] 2026-12-30 대전현대아울렛, 아이랑 대형 고양이 보러 갔다가 눈 구경까지 했어요
+  [백화점] 2026-12-29 대전 현대프리미엄아울렛 3층 스시덴고쿠 메뉴·가격·키즈세트 정리 (아기랑 가기 좋은 회전초
+유성구 초등학교 42곳
+유성구 중학교 23곳
+유성구 고등학교 17곳
+  구즉초등학교: 학교 일정 54건
+  금성초등학교: 학교 일정 52건
+  남선초등학교: 학교 일정 51건
+  대덕초등학교: 학교 일정 54건
+  대덕초등학교도룡분교장: 학교 일정 54건
+  대전계산초등학교: 학교 일정 52건
+  대전관평초등학교: 학교 일정 47건
+  대전교촌초등학교: 학교 일정 58건
+  대전노은초등학교: 학교 일정 60건
+  대전대정초등학교: 학교 일정 51건
+  대전동화초등학교: 학교 일정 50건
+  대전두리초등학교: 학교 일정 47건
+  대전둔곡초등학교: 학교 일정 63건
+  대전반석초등학교: 학교 일정 56건
+  대전배울초등학교: 학교 일정 54건
+  대전복용초등학교: 학교 일정 54건
+  대전봉명초등학교: 학교 일정 58건
+  대전상대초등학교: 학교 일정 37건
+  대전상원초등학교: 학교 일정 54건
+  대전상지초등학교: 학교 일정 60건
+  대전새미래초등학교: 학교 일정 36건
+  대전송강초등학교: 학교 일정 51건
+  대전송림초등학교: 학교 일정 54건
+  대전수정초등학교: 학교 일정 53건
+  대전어은초등학교: 학교 일정 37건
+  대전용산초등학교: 학교 일정 47건
+  대전원신흥초등학교: 학교 일정 58건
+  대전원신흥초등학교복용분교장: 학교 일정 54건
+  대전자운초등학교: 학교 일정 39건
+  대전장대초등학교: 학교 일정 42건
+  대전전민초등학교: 학교 일정 45건
+  대전죽동초등학교: 학교 일정 38건
+  대전지족초등학교: 학교 일정 53건
+  대전하기초등학교: 학교 일정 12건
+  덕송초등학교: 학교 일정 60건
+  문지초등학교: 학교 일정 41건
+  봉암초등학교: 학교 일정 11건
+  외삼초등학교: 학교 일정 14건
+  유성초등학교: 학교 일정 36건
+  진잠초등학교: 학교 일정 54건
+  학하초등학교: 학교 일정 51건
+  흥도초등학교: 학교 일정 37건
+  대덕중학교: 학교 일정 56건
+  대전관평중학교: 학교 일정 55건
+  대전노은중학교: 학교 일정 36건
+  대전덕명중학교: 학교 일정 42건
+  대전동화중학교: 학교 일정 35건
+  대전두리중학교: 학교 일정 60건
+  대전둔곡중학교: 학교 일정 56건
+  대전문지중학교: 학교 일정 56건
+  대전봉명중학교: 학교 일정 55건
+  대전새미래중학교: 학교 일정 56건
+  대전송강중학교: 학교 일정 57건
+  대전어은중학교: 학교 일정 55건
+  대전외삼중학교: 학교 일정 45건
+  대전원신흥중학교: 학교 일정 49건
+  대전자운중학교: 학교 일정 54건
+  대전장대중학교: 학교 일정 37건
+  대전전민중학교: 학교 일정 51건
+  대전지족중학교: 학교 일정 51건
+  대전체육중학교: 학교 일정 53건
+  대전하기중학교: 학교 일정 56건
+  성덕중학교: 학교 일정 17건
+  유성중학교: 학교 일정 50건
+  진잠중학교: 학교 일정 1건
+  대덕고등학교: 학교 일정 53건
+  대덕소프트웨어마이스터고등학교: 학교 일정 60건
+  대전과학고등학교: 학교 일정 62건
+  대전노은고등학교: 학교 일정 61건
+  대전도시과학고등학교: 학교 일정 53건
+  대전도안고등학교: 학교 일정 109건
+  대전반석고등학교: 학교 일정 53건
+  대전예술고등학교: 학교 일정 55건
+  대전용산고등학교: 학교 일정 43건
+  대전전민고등학교: 학교 일정 61건
+  대전전자디자인고등학교: 학교 일정 56건
+  대전지족고등학교: 학교 일정 68건
+  대전체육고등학교: 학교 일정 51건
+  유성고등학교: 학교 일정 62건
+  유성생명과학고등학교: 학교 일정 49건
+  유성여자고등학교: 학교 일정 43건
+  중일고등학교: 학교 일정 51건
+저장 완료: 주요 일정 3953건, 공휴일 5건
+1쪽: 1000건 (전체 1199)
+2쪽: 199건 (전체 1199)
+개원 학원·교습소 1199곳 저장: {'구 미상': 1199}
+동 모름: 7 곳
+수강료 공개: 285 곳
+  필드: addr, ag3fpcnt, ag4fpcnt, ag5fpcnt, clcnt3, clcnt4, clcnt5, edate, establish, faxno, hpaddr, key, kindercode, kindername, ldgrname, lngtcdnt, lttdcdnt, mixclcnt, mixfpcnt, mixppcnt, odate, officeedu, opertime, pbnttmng, ppcnt3, ppcnt4, ppcnt5, prmstfcnt, rppnname, rpst_yn, shclcnt, shppcnt, spcnfpcnt, subofficeedu, telno
+(30200): 유치원 75곳, 통학차량 75, 방과후 75
+유치원 75곳 저장 · 설립유형 {'사립(사인)': 37, '공립(병설)': 32, '공립(단설)': 3, '사립(법인)': 3}
+  예: BK꿈사랑유치원 사립(사인)  전민동 정원 126 현원 18 차량 {'yn': 'Y', 'cnt': 1}
+  예: 구즉초등학교병설유치원 공립(병설)  봉산동 정원 42 현원 9 차량 {'yn': 'N', 'cnt': 0}
+  예: 그린유치원 사립(사인)  송강동 정원 212 현원 183 차량 {'yn': 'Y', 'cnt': 3}
+학교 82곳 중 82곳 확인 (실패 0), 식단 있는 학교 54곳
+: 도서관 8곳
+  주소로 더 찾은 도서관 1곳
+  표준데이터로 더한 도서관 3곳
+유성구 도서관 12곳 저장
+  · 관평도서관 · 대전광역시 유성구 테크노4로 131 · 어린이자료실 9:00~18:00(화~일), 종합자료실  · 휴관 매주 월요일 / 법정공휴일
+  · 구암도서관 · 대전광역시 유성구 유성대로626번길 57 · 열람실 : 월~토 8:00~21:00 / 종합자료실 : · 휴관 매주 일요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 구즉도서관 · 대전광역시 유성구 와룡로37번길 20 · 화요일-일요일 08:00~22:00 · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 노은도서관 · 대전광역시 유성구 노은동로234번길 34 · 화요일-일요일 · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 아가랑도서관 · 대전광역시 유성구 반석로 78(반석동) · 평일 09:00~18:00, 토요일 09:00~18:0 · 휴관 월, 공휴일
+  · 용산도서관 · 대전광역시 유성구 반석로 78(반석동) · 평일 09:00~21:00, 토요일 09:00~18:0 · 휴관 월, 공휴일
+  · 원신흥도서관 · 대전광역시 유성구 원신흥남로 59 · 종합/어린이자료실 09:00-18:00 (종합자료실은  · 휴관 매주 월요일 / 법정공휴일, 정부지정 공휴일
+  · 유성도서관 · 대전광역시 유성구 대덕대로 507-38 · - · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 유성도서관 엑스포분관 · 대전광역시 유성구 엑스포로 448 · - · 휴관 매주 월요일, 일요일 / 국경일, 정부에서 정한 공휴일
+  · 전민도서관 · 대전광역시 유성구 문지로299번길 18 · 화~금 09:00~21:00, 주말 09:00~18:0 · 휴관 매월 월요일 / 법정공휴일, 근로자의 날
+  · 전민복합문화센터 · 대전광역시 유성구 문지로299번길 18(문지동) · 평일 10:00~19:00, 토요일 10:00~19:0 · 휴관 공휴일
+  · 진잠도서관 · 대전광역시 유성구 진잠로160번길 19 · - · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+[초등 인기 도서]
+  : 60권
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 9)
+  2. 흔한남매 과학 탐험대 / 원작: 흔한남매, 임혜영 (대출 8)
+  3. 남달리 멍멍타로 / 은소홀 글, 김수영 그림 (대출 7)
+  4. 웃소 =Wootso / 원작: 웃소, 박강호 (대출 7)
+  5. 내일은 발명왕 :본격 대결 과학발명 만화 / 곰돌이 co., 홍종현 (대출 7)
+[유성구 대출 베스트]
+  : 60권
+  1. 소년이 온다 :한강 장편소설 / 한강 (대출 20)
+  2. 트렌드 코리아 2027 - 2027 대한민국 소비트렌드 전망 / 김난도, 전미영, 최지혜, 권정윤, 한다혜, 이혜원, 이수진, 전다현, 서유현, 이준영, 이향은, 김나은, 문지수 (지은이) (대출 20)
+  3. 흔한남매 / 원작: 흔한남매, 유난희 (대출 20)
+  4. 흔한남매 이상한 나라의 고전 읽기 / 최재훈 글, 정주연 그림 (대출 18)
+  5. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 17)
+  관광공사 축제: 이 지역 설정(events_tour=false)으로 건너뜀
+  KOPIS 유성구 아동공연 3건
+  KOPIS 유성구 아동공연 3건
+  출처 상태 kopis: 정상 3건
+공연·축제 3건, 체험·교육 0건 저장
+  [행사] 2026-12-31 미녀와 야수 [대전] | 조이마루아트홀 | 아동공연 
+  [행사] 2027-01-16 영유아를 위한 아장아장 콘서트: 내 아이의 첫 클래식 [대전] (1월) | 음악정원홀 | 아동공연 
+  [행사] 2027-01-23 라푼젤 [대전] | 한밭대학교 | 아동공연 
+경기도가 아니라 채용 정보는 건너뜀
+유성 : 운동교실 준비 중
+  동네 가게 할인 0건
+  대전신세계 Art & Science: 7건 중 3건
+  현대프리미엄아울렛 대전점: 2건 중 2건
+저장: 유성 할인 5건 (지역화폐 0, 백화점 5)
+  [백화점] 2026-12-30 대전신세계 아트앤사이언스 (Art&Science) · 공연장
+  [백화점] 2026-12-30 [대전 아이랑 여행] 대전 엑스포 아쿠아리움 총정리 — 입장료·주차·투명보트·회전목마·공연
+  [백화점] 2026-12-30 아이와 대전 엑스포아쿠아리움 맛집 6선｜신세계 지하 1층에서 5층 식당가로, 생선구이·딤섬
+  [백화점] 2026-12-31 2027년 1월 3주차 인천 송도 여행 추천, 가족·커플 송도센트럴파크·트라이보울·현대아울
+  [백화점] 2026-12-30 대전현대아울렛, 아이랑 대형 고양이 보러 갔다가 눈 구경까지 했어요
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 841, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 205, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 134, in main
+    schools = find_schools()
+              ^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 69, in find_schools
+    rows += call("schoolInfo", ATPT_OFCDC_SC_CODE=OFFICE, SCHUL_KND_SC_NM=level)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/collect.py", line 44, in call
+    with urllib.request.urlopen(url, timeout=30) as res:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  1쪽 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+Traceback (most recent call last):
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 191, in <module>
+    main()
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 139, in main
+    total, got = fetch_page(page)
+                 ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/airang-cities/airang-cities/academies.py", line 40, in fetch_page
+    raise RuntimeError(f"{page}쪽을 가져오지 못했습니다")
+RuntimeError: 1쪽을 가져오지 못했습니다
+  basicInfo2.do 30200 다시 시도 1/3: HTTP Error 400: Bad Request
+  basicInfo2.do 30200 다시 시도 2/3: HTTP Error 400: Bad Request
+  basicInfo2.do 30200 다시 시도 3/3: HTTP Error 400: Bad Request
+ 일반현황을 가져오지 못했습니다
+  7451058 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451058 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451058 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451059 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451059 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451059 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451062 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451062 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451062 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451063 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451063 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451063 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451064 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451064 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451064 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451264 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451264 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451264 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451069 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451069 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451069 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451070 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451070 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451070 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451074 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451074 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451074 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451076 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451076 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451076 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451078 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451078 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451078 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451079 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451079 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451079 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451349 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451349 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451349 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451085 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451085 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451085 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451086 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451086 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451086 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451347 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451347 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451347 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451256 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451256 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451256 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451093 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451093 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451093 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451263 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451263 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451263 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451094 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451094 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451094 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451311 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451311 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451311 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451101 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451101 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451101 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451102 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451102 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451102 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451104 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451104 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451104 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451106 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451106 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451106 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451107 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451107 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451107 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451257 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451257 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451257 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451344 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451344 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451344 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451111 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451111 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451111 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451112 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451112 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451112 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451113 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451113 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451113 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451324 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451324 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451324 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451115 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451115 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451115 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451117 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451117 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451117 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451118 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451118 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451118 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451119 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451119 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451119 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451120 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451120 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451120 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451121 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451121 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451121 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451122 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451122 다시 시도 2/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451122 다시 시도 3/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+  7451123 다시 시도 1/3: <urlopen error [Errno -3] Temporary failure in name resolution>
+: 도서관 8곳
+  주소로 더 찾은 도서관 1곳
+  표준데이터로 더한 도서관 3곳
+유성구 도서관 12곳 저장
+  · 관평도서관 · 대전광역시 유성구 테크노4로 131 · 어린이자료실 9:00~18:00(화~일), 종합자료실  · 휴관 매주 월요일 / 법정공휴일
+  · 구암도서관 · 대전광역시 유성구 유성대로626번길 57 · 열람실 : 월~토 8:00~21:00 / 종합자료실 : · 휴관 매주 일요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 구즉도서관 · 대전광역시 유성구 와룡로37번길 20 · 화요일-일요일 08:00~22:00 · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 노은도서관 · 대전광역시 유성구 노은동로234번길 34 · 화요일-일요일 · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 아가랑도서관 · 대전광역시 유성구 반석로 78(반석동) · 평일 09:00~18:00, 토요일 09:00~18:0 · 휴관 월, 공휴일
+  · 용산도서관 · 대전광역시 유성구 반석로 78(반석동) · 평일 09:00~21:00, 토요일 09:00~18:0 · 휴관 월, 공휴일
+  · 원신흥도서관 · 대전광역시 유성구 원신흥남로 59 · 종합/어린이자료실 09:00-18:00 (종합자료실은  · 휴관 매주 월요일 / 법정공휴일, 정부지정 공휴일
+  · 유성도서관 · 대전광역시 유성구 대덕대로 507-38 · - · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+  · 유성도서관 엑스포분관 · 대전광역시 유성구 엑스포로 448 · - · 휴관 매주 월요일, 일요일 / 국경일, 정부에서 정한 공휴일
+  · 전민도서관 · 대전광역시 유성구 문지로299번길 18 · 화~금 09:00~21:00, 주말 09:00~18:0 · 휴관 매월 월요일 / 법정공휴일, 근로자의 날
+  · 전민복합문화센터 · 대전광역시 유성구 문지로299번길 18(문지동) · 평일 10:00~19:00, 토요일 10:00~19:0 · 휴관 공휴일
+  · 진잠도서관 · 대전광역시 유성구 진잠로160번길 19 · - · 휴관 매주 월요일 / 국경일, 정부에서 정한 공휴일, 도서관
+[초등 인기 도서]
+  : 60권
+  1. 흔한남매 / 원작: 흔한남매, 유난희 (대출 9)
+  2. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 9)
+  3. 흔한남매 방방곡곡 한국사 / 원작: 흔한남매, 유난희 (대출 9)
+  4. 흔한남매 과학 탐험대 / 원작: 흔한남매, 임혜영 (대출 8)
+  5. 남달리 멍멍타로 / 은소홀 글, 김수영 그림 (대출 7)
+[유성구 대출 베스트]
+  : 60권
+  1. 소년이 온다 :한강 장편소설 / 한강 (대출 23)
+  2. 트렌드 코리아 2027 - 2027 대한민국 소비트렌드 전망 / 김난도, 전미영, 최지혜, 권정윤, 한다혜, 이혜원, 이수진, 전다현, 서유현, 이준영, 이향은, 김나은, 문지수 (지은이) (대출 21)
+  3. 흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식 / 원작: 흔한남매, 유난희 (대출 21)
+  4. 흔한남매 / 원작: 흔한남매, 유난희 (대출 20)
+  5. 흔한남매 이상한 나라의 고전 읽기 / 최재훈 글, 정주연 그림 (대출 18)
+  관광공사 축제: 이 지역 설정(events_tour=false)으로 건너뜀
+  KOPIS 유성구 아동공연 3건
+  KOPIS 유성구 아동공연 3건
+  출처 상태 kopis: 정상 3건
+공연·축제 3건, 체험·교육 0건 저장
+  [행사] 2026-12-31 미녀와 야수 [대전] | 조이마루아트홀 | 아동공연 
+  [행사] 2027-01-16 영유아를 위한 아장아장 콘서트: 내 아이의 첫 클래식 [대전] (1월) | 음악정원홀 | 아동공연 
+  [행사] 2027-01-23 라푼젤 [대전] | 한밭대학교 | 아동공연 
+경기도가 아니라 채용 정보는 건너뜀
+유성 : 운동교실 준비 중
+  동네 가게 할인 0건
+  대전신세계 Art & Science: 7건 중 3건
+  현대프리미엄아울렛 대전점: 3건 중 3건
+저장: 유성 할인 6건 (지역화폐 0, 백화점 6)
+  [백화점] 2026-12-31 가전제품 LG전자 베스트샵 신세계 대전점 팝업스토어 GRAND OPEN 행사 START(+
+  [백화점] 2026-12-30 [대전 아이랑 여행] 대전 엑스포 아쿠아리움 총정리 — 입장료·주차·투명보트·회전목마·공연
+  [백화점] 2026-12-30 아이와 대전 엑스포아쿠아리움 맛집 6선｜신세계 지하 1층에서 5층 식당가로, 생선구이·딤섬
+  [백화점] 2027-01-01 백화점 신년 세일 2027 총정리 (롯데 정기 세일·온리 신세계·현대 더 세일)
+  [백화점] 2026-12-31 2027년 1월 3주차 인천 송도 여행 추천, 가족·커플 송도센트럴파크·트라이보울·현대아울
+  [백화점] 2026-12-30 대전현대아울렛, 아이랑 대형 고양이 보러 갔다가 눈 구경까지 했어요
