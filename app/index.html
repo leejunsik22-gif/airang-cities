@@ -1700,7 +1700,16 @@ function shortTitle(x) { x = x.replace(/^\[[^\]]*\]\s*/, "").replace(/\s*\(.*$/,
 function wxIsToday(W) {   /* 292(피트 지적): 수집이 막혀 직전 판이 남아 있어도 '오늘 날씨'로 보이지 않게 — 날짜 필수, 한국 날짜(Asia/Seoul)로 비교 */
   if (!W || typeof W.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(W.date)) return false;
   const k = kstDay(new Date()); const t = `${k.getFullYear()}-${String(k.getMonth() + 1).padStart(2, "0")}-${String(k.getDate()).padStart(2, "0")}`;
-  return W.date === t;
+  if (W.date !== t) return false;
+  const h = wxAgeH(W); if (h === null || h > WX_HIDE_H || h < -1) return false;   /* 325(피트 01-02): 발표 시각이 없거나 12시간 넘게 지났거나(수집 3회 이상 연속 실패) 미래면 '오늘 날씨'로 안 보임 */
+  return true;
+}
+/* 325: 기상청 단기예보는 3시간마다(02·05·08·11·14·17·20·23시) 발표, 효숲 수집은 하루 10회(최대 간격 약 3시간 40분) → 6시간 넘으면 '갱신 지연' 표시, 12시간 넘으면 숨김 */
+const WX_LATE_H = 6, WX_HIDE_H = 12;
+function wxAgeH(W) {   /* base "YYYY-MM-DD HH:MM"(한국 시각) → 지금까지 지난 시간(시간 단위). 형식이 틀리면 null */
+  const m = W && typeof W.base === "string" && W.base.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if (!m) return null;
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]);   /* 한국 시각 = UTC+9 */
+  return (Date.now() - t) / 3600e3;
 }
 const AIR_ON = false;   /* 277: 미세먼지 숨김 — 켜기 전 피트 재검수 */
 function wxBlock(w) {  // 오늘 아침 체크 — 날씨 크게 (실제 날씨 데이터)
@@ -1708,14 +1717,14 @@ function wxBlock(w) {  // 오늘 아침 체크 — 날씨 크게 (실제 날씨 
   return `<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);">
     <div style="display:flex;align-items:center;gap:8px;flex:1 1 52%;min-width:0">${e3d(w.icon || "🌤️", 46)}
       <div style="min-width:0"><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><b style="font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.1">${w.hi}°</b><span style="font-size:14px;font-weight:700">${esc(w.sky)}</span></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:2px">최고 ${w.hi}° · 최저 ${w.lo}°${w.pop ? ` · 비 ${w.pop}%` : ""}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">기상청 예보${WEATHER.base ? " · " + esc(String(WEATHER.base).slice(11, 16)) + " 발표" : ""}</div></div></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">최고 ${w.hi}° · 최저 ${w.lo}°${w.pop ? ` · ${/눈/.test(w.sky || "") ? "눈" : "비"} ${w.pop}%` : ""}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">기상청 예보${WEATHER.base ? " · " + esc(String(WEATHER.base).slice(11, 16)) + " 발표" : ""}${(wxAgeH(WEATHER) || 0) > WX_LATE_H ? ` · <b class="wx-late" style="color:var(--warn,#b45309)">갱신 지연</b>` : ""}</div></div></div>
     <div style="flex:1 1 48%;min-width:0;border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.45">
       <div style="color:var(--city-ink);font-weight:700">${esc(weatherTip({ ...w, air }))}</div>
       ${air && (air.pm10 || air.pm25) ? `<div>${[air.pm10 ? `미세먼지 <b>${esc(air.pm10)}</b>` : "", air.pm25 ? `초미세 <b>${esc(air.pm25)}</b>` : ""].filter(Boolean).join(" · ")}</div>` : ""}</div></div>`;   /* 292: 없는 등급은 표시 안 함(서로 대신 넣지 않음) */
 }
 function weatherTip(w) {
   const t = [];
-  if (w.pop >= 60) t.push("☔ 비 소식이 있어요. 우산 챙기세요");
+  if (w.pop >= 60) t.push(/눈/.test(w.sky || "") ? "❄️ 눈 소식이 있어요. 미끄러지지 않게 조심하세요" : "☔ 비 소식이 있어요. 우산 챙기세요");   /* 325: 눈 오는 날 우산 안내 대신 눈 안내 */
   if (w.air && /나쁨/.test((w.air.pm10 || "") + (w.air.pm25 || ""))) t.push("😷 미세먼지가 나빠요. 마스크 챙기세요");
   if (w.lo <= 5) t.push("🧥 아침이 추워요. 두꺼운 겉옷 입혀 보내세요");
   else if (w.hi - w.lo >= 10) t.push("🧥 일교차가 커요. 얇은 겉옷 챙기세요");
