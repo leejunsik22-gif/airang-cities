@@ -1,11 +1,328 @@
 {
  "city": "유성",
- "updated": "2027-01-02 02:37",
+ "updated": "2027-01-02 10:06",
  "src": {
-  "nat": "prev",
-  "local": false
+  "nat": true,
+  "local": 14
  },
  "items": [
+  {
+   "id": "WLF00001230",
+   "n": "소규모 육아커뮤니티 지원사업",
+   "sum": "커뮤니티 활성화를 통해 아이키우기 좋은 환경 조성 및 저출산 극복에 기여",
+   "org": "대전광역시 유성구 주민복지국 사회돌봄과",
+   "life": [
+    "영유아",
+    "아동"
+   ],
+   "tgt": [],
+   "theme": [
+    "서민금융"
+   ],
+   "cyc": "1회성",
+   "kind": "현금지급",
+   "tel": "042-611-2437",
+   "telTxt": "대전광역시 유성구 사회돌봄과 042-611-2437",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001230&wlfareInfoReldBztpCd=02",
+   "scope": "local",
+   "start": "2019-01-01"
+  },
+  {
+   "id": "WLF00004912",
+   "n": "장애인가정 출산지원금 지원",
+   "sum": "경제적 부담을 경감하여 생활안정을 돕고, 출산장려 문화를 조성하여 저출산시대 사회적 문제 해소에 기여",
+   "org": "대전광역시 유성구 주민복지국 노인장애인과",
+   "life": [
+    "영유아",
+    "임신·출산"
+   ],
+   "tgt": [
+    "장애인"
+   ],
+   "theme": [
+    "임신·출산",
+    "서민금융"
+   ],
+   "cyc": "1회성",
+   "kind": "현금지급",
+   "tel": "042-611-2724",
+   "telTxt": "유성구 노인장애인과 042-611-2724",
+   "online": false,
+   "apply": "방문",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004912&wlfareInfoReldBztpCd=02",
+   "scope": "local",
+   "start": "2022-01-01"
+  },
+  {
+   "id": "WLF00002543",
+   "n": "산모신생아 건강관리지원 확대(자체, 구 공공산후조리지원)",
+   "sum": "1. 건강보험료 기준중위소득 150%초과 출산가정에 건강관리사를 파견하여 산모의 산후 회복과 신생아의 양육을 지원 2. 산모신생아 건강관리사 양성을 통해 사회적 일자리 창출 3. 정부지원 산모신생아 건강관리지원사업 대상자 확대를 통해 출산가정의 경제적 부담을 경감하고, 안전한 산후조리 서비스 지원과 출산·양육에 대한 공동책임 실현",
+   "org": "대전광역시 체육건강국 질병관리과",
+   "life": [
+    "임신·출산"
+   ],
+   "tgt": [],
+   "theme": [
+    "임신·출산"
+   ],
+   "cyc": "1회성",
+   "kind": "전자바우처(바우처)",
+   "tel": "042-270-4841",
+   "telTxt": "대전광역시 체육건강국 질병관리과 042-270-4841",
+   "online": false,
+   "apply": "방문, 인터넷",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002543&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2019-01-01"
+  },
+  {
+   "id": "WLF00004482",
+   "n": "저소득층 학생 교육비(졸업앨범비) 지원",
+   "sum": "저소득층 학생의 졸업앨범비 지원으로 학부모의 경제적 부담 경감 및 교육복지 증진",
+   "org": "대전광역시교육청 기획국 교육복지안전과",
+   "life": [
+    "아동",
+    "청소년"
+   ],
+   "tgt": [
+    "저소득",
+    "한부모·조손"
+   ],
+   "theme": [
+    "교육"
+   ],
+   "cyc": "1회성",
+   "kind": "기타",
+   "tel": "042-616-8900",
+   "telTxt": "대전시교육청 대표번호 042-616-8900",
+   "online": false,
+   "apply": "방문, 인터넷",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004482&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2020-03-01"
+  },
+  {
+   "id": "WLF00004977",
+   "n": "학교 밖 청소년 꿈 키움 수당",
+   "sum": "학교 밖 청소년과 재학 청소년 간의 시 예산 지원의 형평성 고려 은둔형 학교 밖 청소년 조기 발굴을 도모하고 건전한 성장지원",
+   "org": "대전광역시 교육정책전략국 여성가족청소년과",
+   "life": [
+    "청소년"
+   ],
+   "tgt": [],
+   "theme": [],
+   "cyc": "월",
+   "kind": "기타",
+   "tel": "042-270-3173",
+   "telTxt": "대전광역시 교육정책전략국 여성가족청소년과 042-270-3173",
+   "online": false,
+   "apply": "방문",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004977&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2020-01-01"
+  },
+  {
+   "id": "WLF00000881",
+   "n": "장애아동수당 추가지원",
+   "sum": "중증장애아동 저소득 가구의 생활안정지원",
+   "org": "대전광역시 복지국 장애인복지과",
+   "life": [
+    "아동"
+   ],
+   "tgt": [
+    "장애인",
+    "저소득"
+   ],
+   "theme": [
+    "서민금융"
+   ],
+   "cyc": "월",
+   "kind": "현금지급",
+   "tel": "",
+   "telTxt": "",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000881&wlfareInfoReldBztpCd=02",
+   "scope": "sido"
+  },
+  {
+   "id": "WLF00000883",
+   "n": "저소득층아동 입소료 및 현장학습비 지원",
+   "sum": "관내 어린이집 재원 법정 저소득층 아동에게 입소료 및 현장학습비 지원으로 균등한 보육의 기회 제공",
+   "org": "대전광역시 복지국 아동보육과",
+   "life": [
+    "영유아"
+   ],
+   "tgt": [],
+   "theme": [],
+   "cyc": "월",
+   "kind": "기타",
+   "tel": "042-270-0682",
+   "telTxt": "대전시청 아동보육과 042-270-0682",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000883&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2010-03-01"
+  },
+  {
+   "id": "WLF00004946",
+   "n": "대전형 양육기본수당",
+   "sum": "저출산 심화로 출산 장려, 출생 초기 양육비용 부담 경감으로 사회적 책임을 강화하고 질 높은 양육 서비스 및 친화적인 분위기 조성",
+   "org": "대전광역시 복지국 아동보육과",
+   "life": [
+    "영유아"
+   ],
+   "tgt": [],
+   "theme": [
+    "서민금융"
+   ],
+   "cyc": "월",
+   "kind": "현금지급",
+   "tel": "042-270-0693",
+   "telTxt": "대전광역시 아동보육과 042-270-0693",
+   "online": false,
+   "apply": "방문",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004946&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2022-01-01"
+  },
+  {
+   "id": "WLF00004240",
+   "n": "누리과정 아동 차액보육료 지원",
+   "sum": "기관보육료지원 어린이집 이용 누리과정 아동(만3~5세) 부모부담 보육료 지원으로 아이 키우기 좋은 보육환경 조성",
+   "org": "대전광역시 복지국 아동보육과",
+   "life": [
+    "영유아"
+   ],
+   "tgt": [],
+   "theme": [
+    "입양·위탁"
+   ],
+   "cyc": "월",
+   "kind": "전자바우처(바우처)",
+   "tel": "042-270-0684",
+   "telTxt": "대전광역시 아동보육과 042-270-0684",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004240&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2017-10-01"
+  },
+  {
+   "id": "WLF00004241",
+   "n": "최중증장애인 24시간 활동지원",
+   "sum": "상시돌봄이 필요한 최중중 독거 장애인의 안전 및 생명보호 등 사회안전망 마련",
+   "org": "대전광역시 복지국 장애인복지과",
+   "life": [
+    "영유아",
+    "아동",
+    "청소년",
+    "청년",
+    "중장년"
+   ],
+   "tgt": [
+    "장애인"
+   ],
+   "theme": [],
+   "cyc": "수시",
+   "kind": "전자바우처(바우처)",
+   "tel": "042-270-4782",
+   "telTxt": "대전광역시청 장애인복지과 재활지원팀 042-270-4782",
+   "online": false,
+   "apply": "방문",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004241&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2019-01-01"
+  },
+  {
+   "id": "WLF00005186",
+   "n": "사립유치원 유아교육비 지원",
+   "sum": "대전광역시 유아교육비를 지원함으로써 「유아교육법」 제24조의 무상교육을 실현하여 유아교육의 공공성을 강화하고 저출생․인구감소 문제를 해결하고자 함.",
+   "org": "대전광역시 문화관광국 교육도서관과",
+   "life": [
+    "영유아"
+   ],
+   "tgt": [],
+   "theme": [],
+   "cyc": "년",
+   "kind": "기타",
+   "tel": "042-270-0851",
+   "telTxt": "대전광역시 교육도서관과 042-270-0851",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005186&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2023-03-01"
+  },
+  {
+   "id": "WLF00005281",
+   "n": "저소득층 학생 교육비(고교 석식비) 지원",
+   "sum": "저소득층 및 특수교육대상 학생의 학교급식(석식비)를 지원하여 교육기회의 형평성을 도모하고 성장기 학생들의 건전한 심신발달에 기여",
+   "org": "대전광역시교육청 기획국 교육복지안전과",
+   "life": [
+    "청소년"
+   ],
+   "tgt": [
+    "저소득",
+    "한부모·조손"
+   ],
+   "theme": [],
+   "cyc": "반기",
+   "kind": "기타",
+   "tel": "042-616-8900",
+   "telTxt": "대전시교육청 대표번호 042-616-8900",
+   "online": false,
+   "apply": "방문, 인터넷",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005281&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2008-03-01"
+  },
+  {
+   "id": "WLF00005288",
+   "n": "저소득층 학생 교육비(현장체험학습비) 지원",
+   "sum": "- 취약 계층 및 다자녀 가정 학생들이 수학여행,수련활동 등 현장체험학습에 소외감 없이 참여할 수 있도록 수익자부담 경비 지원 및 교육복지 이념 실현 - 다자녀 가정 학생에 대한 교육비 지원으로 정부의 출산 장려 정책 부응",
+   "org": "대전광역시교육청 기획국 교육복지안전과",
+   "life": [
+    "청소년"
+   ],
+   "tgt": [
+    "저소득",
+    "한부모·조손"
+   ],
+   "theme": [],
+   "cyc": "분기",
+   "kind": "기타",
+   "tel": "042-616-8900",
+   "telTxt": "대전시교육청 대표번호 042-616-8900",
+   "online": false,
+   "apply": "방문, 인터넷",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005288&wlfareInfoReldBztpCd=02",
+   "scope": "sido",
+   "start": "2011-03-01"
+  },
+  {
+   "id": "WLF00005770",
+   "n": "대전형 지역사회통합돌봄",
+   "sum": "돌봄이 필요한 시민 누구나 필요할 때 병원이나 시설이 아닌 자신이 살던 곳에서 돌봄 서비스를 받음으로 건강한 여생을 보낼 수 있도록 지원하는 사업임",
+   "org": "대전광역시 복지국 복지정책과",
+   "life": [
+    "중장년",
+    "노년"
+   ],
+   "tgt": [],
+   "theme": [],
+   "cyc": "월",
+   "kind": "프로그램/서비스(서비스)",
+   "tel": "",
+   "telTxt": "",
+   "online": false,
+   "apply": "방문",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005770&wlfareInfoReldBztpCd=02",
+   "scope": "sido"
+  },
   {
    "id": "WLF00000781",
    "n": "여성청소년 생리용품 지원",
@@ -1700,6 +2017,33 @@
    "scope": "nat"
   },
   {
+   "id": "WLF00001182",
+   "n": "학교우유급식",
+   "sum": "학교우유급식을 통해 성장기 학생들에게 필수 영양소를 공급하여 신체 발달과 건강 증진을 돕고, 낙농산업의 안정적 발전을 도모합니다.",
+   "org": "농림축산식품부",
+   "life": [
+    "아동",
+    "청소년"
+   ],
+   "tgt": [
+    "보훈대상자",
+    "장애인",
+    "저소득",
+    "한부모·조손"
+   ],
+   "theme": [
+    "생활지원"
+   ],
+   "cyc": "수시",
+   "kind": "현물지급",
+   "tel": "044-330-1114",
+   "telTxt": "044-330-1114",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001182&wlfareInfoReldBztpCd=01",
+   "scope": "nat"
+  },
+  {
    "id": "WLF00001180",
    "n": "학대피해아동 쉼터 설치 및 운영",
    "sum": "학대피해아동에게 보호와 치료, 양육서비스 등을 제공함으로써 심신의 회복과 원가정 복귀를 지원합니다.",
@@ -2071,6 +2415,32 @@
    "scope": "nat"
   },
   {
+   "id": "WLF00006264",
+   "n": "생활안정자금(융자)(이차보전)",
+   "sum": "근로자, 특수형태근로종사자, 1인 자영업자가 혼례·자녀 양육 등을 대출할 대, 대출 이자의 일부를 근로복지공단이 지원해 금융부담을 완화합니다.",
+   "org": "고용노동부",
+   "life": [
+    "청년",
+    "중장년",
+    "노년"
+   ],
+   "tgt": [
+    "다자녀",
+    "저소득"
+   ],
+   "theme": [
+    "일자리"
+   ],
+   "cyc": "1회성",
+   "kind": "기타",
+   "tel": "1588-0075",
+   "telTxt": "1588-0075",
+   "online": false,
+   "apply": "",
+   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006264&wlfareInfoReldBztpCd=01",
+   "scope": "nat"
+  },
+  {
    "id": "WLF00000086",
    "n": "(북한이탈주민) 탈북청소년 교육지원",
    "sum": "탈북청소년의 학교생활 적응 지원을 통해 대한민국의 건강한 구성원으로 자립할 수 있도록 지원합니다.",
@@ -2091,33 +2461,6 @@
    "online": false,
    "apply": "",
    "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000086&wlfareInfoReldBztpCd=01",
-   "scope": "nat"
-  },
-  {
-   "id": "WLF00001182",
-   "n": "학교우유급식",
-   "sum": "학교우유급식을 통해 성장기 학생들에게 필수 영양소를 공급하여 신체 발달과 건강 증진을 돕고, 낙농산업의 안정적 발전을 도모합니다.",
-   "org": "농림축산식품부",
-   "life": [
-    "아동",
-    "청소년"
-   ],
-   "tgt": [
-    "보훈대상자",
-    "장애인",
-    "저소득",
-    "한부모·조손"
-   ],
-   "theme": [
-    "생활지원"
-   ],
-   "cyc": "수시",
-   "kind": "현물지급",
-   "tel": "044-330-1114",
-   "telTxt": "044-330-1114",
-   "online": false,
-   "apply": "",
-   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001182&wlfareInfoReldBztpCd=01",
    "scope": "nat"
   },
   {
@@ -2537,32 +2880,6 @@
    "online": false,
    "apply": "",
    "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006292&wlfareInfoReldBztpCd=01",
-   "scope": "nat"
-  },
-  {
-   "id": "WLF00006264",
-   "n": "생활안정자금(융자)(이차보전)",
-   "sum": "근로자, 특수형태근로종사자, 1인 자영업자가 혼례·자녀 양육 등을 대출할 대, 대출 이자의 일부를 근로복지공단이 지원해 금융부담을 완화합니다.",
-   "org": "고용노동부",
-   "life": [
-    "청년",
-    "중장년",
-    "노년"
-   ],
-   "tgt": [
-    "다자녀",
-    "저소득"
-   ],
-   "theme": [
-    "일자리"
-   ],
-   "cyc": "1회성",
-   "kind": "기타",
-   "tel": "1588-0075",
-   "telTxt": "1588-0075",
-   "online": false,
-   "apply": "",
-   "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006264&wlfareInfoReldBztpCd=01",
    "scope": "nat"
   },
   {
