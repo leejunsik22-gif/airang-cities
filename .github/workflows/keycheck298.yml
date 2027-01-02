@@ -1,4 +1,5 @@
 name: keycheck298 (새 공공데이터포털 키 확인 — 읽기 전용, 커밋 없음)
+# 323(01-02): 잡알리오 읽기 전용 1회
 # 315 v04b(12-31 재시도)
 # 315 v04(12-30 16:2x): ASOS 일자료만(활용신청 승인 뒤)
 # 315(12-30): 날씨 공식 원본 대조(단기예보 원본·ASOS 일자료) — 읽기 전용
@@ -12,7 +13,7 @@ name: keycheck298 (새 공공데이터포털 키 확인 — 읽기 전용, 커�
 on:
   push:
     branches: [keycheck-298]
-    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py", "tools/keycheck298c.py", "tools/run300.txt", "tools/neis299.py", "tools/kinder302.py", "tools/run300.txt", "tools/hp303.py", "tools/sports308.py", "tools/wx315.py", "tools/asos315.py"]
+    paths: [".github/workflows/keycheck298.yml", "tools/keycheck298.py", "tools/keycheck298b.py", "tools/keycheck298c.py", "tools/run300.txt", "tools/neis299.py", "tools/kinder302.py", "tools/run300.txt", "tools/hp303.py", "tools/sports308.py", "tools/wx315.py", "tools/asos315.py", "tools/jobs323probe.py"]
 permissions:
   contents: read
 jobs:
@@ -21,6 +22,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tools/asos315.py
+      - run: python3 -u tools/jobs323probe.py
         env:
           WEATHER_KEY: ${{ secrets.WEATHER_KEY }}
