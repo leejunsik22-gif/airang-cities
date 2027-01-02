@@ -227,16 +227,23 @@
     },
     "sports.json": {
       "label": "체육센터",
-      "verify_status": "미확인",
-      "source_org": "",
-      "source_url": "",
+      "verify_status": "확인 완료",
+      "source_org": "대전광역시·5개 구청 누리집, 구 제공 공공데이터, 시설 운영기관 누리집(공식 보정표 ops/sports308/official_v03.json)",
+      "source_url": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=2493",
       "required": [
-        "updated"
+        "updated",
+        "centers"
       ],
-      "note": "대전 체육센터 수집기 미연결 — 제외",
-      "official_verify": "미확인",
-      "verified_at": "",
-      "verified_by": ""
+      "list": "centers",
+      "min_count": 3,
+      "updated_key": "updated",
+      "max_age_days": 100,
+      "max_age_note": "322: updated = 보정표 마지막 공식 확인일(수집 실행일 아님). 100일 안에 보정표를 다시 대조하지 않으면 자동 검사 실패 → 직전 공개본 유지",
+      "valid_days": 100,
+      "note": "322 시험판: 공식 주소 확인된 센터만(30곳), 전화는 공식 출처 번호만(19곳). 공단 API 값은 화면에 안 씀",
+      "official_verify": "확인 완료",
+      "verified_at": "2027-01-02",
+      "verified_by": "클로드 308·322: 대전시 누리집 10곳, 구청 공개 파일(서구·중구·대덕), 동구·유성 운영기관·구청 누리집 대조 — 주소 일치 확인분만 공개 후보, 주소 미확인·출처 충돌·공식 출처 없음 7곳 제외. 피트 검수 전(시험판)"
     },
     "deals.json": {
       "label": "동네 할인",
