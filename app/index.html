@@ -3681,6 +3681,42 @@ function storeCard(x, tag) {
     <div style="display:flex;gap:8px;margin-top:12px">${x.tel ? btn("tel:" + x.tel, "📞 전화", "tel", true) : ""}${btn("https://map.naver.com/p/search/" + encodeURIComponent(x.store || x.title), "📍 길찾기", "map")}${/^https?:/.test(x.link || "") ? btn(x.link, "자세히 ›", "link") : ""}</div>
     <div style="font-size:11.5px;color:var(--muted);margin-top:8px">가게에서 직접 알려 준 할인이에요. 가기 전에 가게에 한 번 더 확인해 주세요.</div></div>`;
 }
+/* 324(2027-01-02, 대표 "빨리 만들어서 준비하자"): 동네 할인 — 공식 자료만. ① 대전시 꿈나무사랑카드(다자녀 우대) 참여업체 ② 행안부 착한가격업소.
+   출처·기준일을 화면에 보이고, 지어낸 내용·개인 연락처 없음(원본에 전화 칸 없음). 지도는 네이버 지도 검색 링크만. */
+let dlSrc = "kkum", dlOc = "전체", dlQ = "", dlMore = 30;
+function pickDealSrc(s) { dlSrc = s; dlOc = "전체"; dlMore = 30; render(); }
+function pickDealOc(c) { dlOc = c; dlMore = 30; render(); }
+function viewDealsOfficial() {
+  const D = DEALS, S = D.sources || {}, city = D.city || document.title.split(" | ")[0].replace("효숲 ", "");
+  const tag = (t, bg, c) => `<span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:${bg};color:${c}">${esc(t)}</span>`;
+  const all = (D.items || []).filter(x => x.src === dlSrc), cw = dlSrc === "kkum" ? (D.city_wide || []) : [];
+  const cnt = {}; all.forEach(x => cnt[x.cat] = (cnt[x.cat] || 0) + 1);
+  const cats = ["전체", ...Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])];
+  if (!cats.includes(dlOc)) dlOc = "전체";
+  const q = dlQ.trim(), list = all.filter(x => (dlOc === "전체" || x.cat === dlOc) && (!q || (x.name + " " + x.addr + " " + (x.benefit || x.menus || "")).includes(q)));
+  const src = S[dlSrc] || {};
+  const tabs = `<div style="display:flex;gap:8px;margin:14px 0 6px">${["kkum", "good"].filter(k => S[k]).map(k => `<button class="btn ${dlSrc === k ? "btn-3d" : "btn-soft"}" style="flex:1;height:44px;font-size:14px" onclick="pickDealSrc('${k}')">${k === "kkum" ? "👨‍👩‍👧‍👦 다자녀 우대" : "💰 착한가격업소"}<span style="font-size:11.5px;opacity:.8;margin-left:4px">${(D.items || []).filter(x => x.src === k).length}</span></button>`).join("")}</div>`;
+  const chips = `<div class="dl324-chips" style="display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:6px 0 8px">${cats.map(k => `<button class="btn ${dlOc === k ? "btn-3d" : "btn-soft"}" style="height:34px;font-size:12.5px;padding:0 12px;flex:0 0 auto" onclick="pickDealOc('${esc(k)}')">${esc(k)}${k === "전체" ? "" : ` ${cnt[k]}`}</button>`).join("")}</div>`;
+  const search = `<label class="search lift">${icon.search}<input id="dlq" placeholder="가게 이름·동네 찾기 (예: 안경, 둔산)" value="${esc(dlQ)}" aria-label="가게 이름이나 동네로 찾기"></label>`;
+  const map = x => "https://map.naver.com/p/search/" + encodeURIComponent((x.name || "") + " " + (x.addr || "").replace(/\(.*$/, ""));
+  const card = x => `<div class="lift dl324-card" style="padding:13px 15px;margin-bottom:9px">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="dl324-cat" style="display:contents">${tag(x.cat, "#EEF0FF", "#4B4FD6")}</span>${x.src === "kkum" ? tag("꿈나무사랑카드", "#E6F6EF", "#127A52") : tag("착한가격", "#FFF0E6", "#B5541C")}</div>
+    <div style="font-size:15.5px;font-weight:800;margin-top:6px;line-height:1.4;overflow-wrap:anywhere">${esc(x.name)}</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5;overflow-wrap:anywhere">${esc(x.addr)}${x.addr_note ? ` · ${esc(x.addr_note)}` : ""}</div>
+    ${x.benefit ? `<div style="font-size:13.5px;margin-top:8px;line-height:1.55;padding:8px 10px;background:#F4F6FB;border-radius:10px;overflow-wrap:anywhere">🎁 ${esc(x.benefit)}</div>` : ""}
+    ${x.menus ? `<div style="font-size:13px;margin-top:8px;line-height:1.55;padding:8px 10px;background:#FFF7EE;border-radius:10px;overflow-wrap:anywhere">🍽️ ${esc(x.menus)}</div>` : ""}
+    <div style="display:flex;gap:8px;margin-top:10px"><a class="btn btn-soft" style="flex:1;height:38px;font-size:13px;text-decoration:none" href="${esc(map(x))}" target="_blank" rel="noopener" onclick="trackEvent('할인공식-지도')">📍 지도에서 보기</a></div></div>`;
+  const cwBox = cw.length && dlOc === "전체" && !q ? `<div class="lift" style="padding:13px 15px;margin-bottom:9px;background:#F3FBF7"><div style="font-size:13px;font-weight:800;color:#127A52">대전 전체에서 쓸 수 있는 우대</div>${cw.map(x => `<div style="font-size:13px;margin-top:6px;line-height:1.5"><b>${esc(x.name)}</b> — ${esc(x.benefit)}</div>`).join("")}</div>` : "";
+  const shown = list.slice(0, dlMore);
+  const more = list.length > dlMore ? `<button class="btn btn-soft" style="width:100%;height:44px;margin:4px 0 10px" onclick="dlMore+=30;render()">더 보기 (${list.length - dlMore}곳 남음)</button>` : "";
+  const head = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
+    <h1 style="font-size:25px;font-weight:800;margin-top:14px">동네 할인</h1>
+    <p style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.55">${esc(city)}에서 아이 키우는 집이 쓸 수 있는 할인을 <b>기관 공식 자료</b>로만 모았어요.</p>
+    <div class="dl324-src" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#F1F3F8;font-size:12.5px;line-height:1.6">📄 출처: ${esc(src.org || "")} 「${esc(src.data || src.name || "")}」 · <b>기준일 ${esc(src.base || "")}</b> · 확인 ${esc(src.checked || D.checked || "")}<br>${esc(src.note || "")} 할인 내용·영업 여부는 가게 사정으로 바뀔 수 있으니 가기 전에 가게에 확인해 주세요.</div>`;
+  $view.innerHTML = head + tabs + search + chips + cwBox + (shown.map(card).join("") || `<div class="lift empty">조건에 맞는 곳이 없어요.</div>`) + more +
+    `<div class="foot">자료: <a href="${esc(src.url || "#")}" target="_blank" rel="noopener">공공데이터포털 원본</a> · ${esc(src.org || "")} 발표 ${esc(src.base || "")} 기준. 목록에서 빼기·정정은 <a href="${inqUrl('fix', '동네 할인(공식) 정정')}">문의하기</a>로 알려 주세요.</div>`;
+  const qi = document.getElementById("dlq"); if (qi) qi.oninput = e => { dlQ = e.target.value; dlMore = 30; clearTimeout(qi._t); qi._t = setTimeout(() => { const pos = qi.selectionStart; render(); refocus(document.getElementById("dlq"), pos); }, 350); };   /* 한글 조합 입력 보호: 기존 acaq 와 같은 방식 */
+}
 function viewDeals() {
   const city = (DEALS && DEALS.city) || document.title.split(" | ")[0].replace("효숲 ", "");
   const back = `<button class="back glass" onclick="history.back()" aria-label="뒤로">${icon.back}</button>
@@ -3688,6 +3724,7 @@ function viewDeals() {
     <p style="font-size:13px;color:var(--muted);margin-top:4px">${esc(city)}에서 아낄 수 있는 방법을 모았어요. 매일 아침 새로 받아 와요.<br><span style="font-size:12px">블로그·기사는 다음(카카오) 검색으로 찾은 <b>제목과 링크</b>만 보여 드려요. 내용은 글쓴 분의 원문에서 확인해 주세요.</span></p>
     <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7DB;color:#7A5A00;font-size:12.5px;line-height:1.55">⚠️ 자동으로 모은 정보라 실제와 다를 수 있어요. <b>정확한 할인 내용과 기간은 해당 가게·기관에 직접 문의해 주세요.</b></div><p style="display:none"></p>`;
   if (!DEALS) { loadDeals(); $view.innerHTML = back + `<div class="lift empty" style="margin-top:16px">할인 정보를 불러오는 중이에요…</div>`; return; }
+  if (DEALS.kind === "official") return viewDealsOfficial();   /* 324: 공식 자료판(꿈나무사랑카드·착한가격업소) — 옛 검색 방식은 아래에 그대로 둠 */
   const items = DEALS.items || [];
   const cats = ["전체", ...Object.keys(DEAL_CAT).filter(k => items.some(x => x.cat === k))];
   if (!cats.includes(dlCat)) dlCat = "전체";

@@ -1,0 +1,68 @@
+{
+ "checked": "2027-01-02",
+ "moved_out": [
+  {
+   "src": "kkum",
+   "name": "신광이용원",
+   "list_gu": "유성구",
+   "addr_gu": "대덕구",
+   "addr": "대덕구 중리동로 50(주소이전)"
+  }
+ ],
+ "no_gu_in_addr": [
+  {
+   "src": "kkum",
+   "name": "거주자우선주차제",
+   "list_gu": "서구",
+   "addr": "관내 거주자 운영구역 (도마1동,갈마1동,내동, 변동,가장동,괴정동)"
+  },
+  {
+   "src": "kkum",
+   "name": "경희태권도장",
+   "list_gu": "중구",
+   "addr": "보문산로31 한밭가든 114동 후문상가 3층"
+  },
+  {
+   "src": "kkum",
+   "name": "양반청원삼계탕",
+   "list_gu": "대덕구",
+   "addr": "중리로 44번길 16 (중리동)"
+  },
+  {
+   "src": "kkum",
+   "name": "향낭꽃집",
+   "list_gu": "대덕구",
+   "addr": "대전로 1175(오정동)"
+  },
+  {
+   "src": "kkum",
+   "name": "블루당구클럽",
+   "list_gu": "서구",
+   "addr": "월평북로 82, 대주빌딩 5층(월평2동)"
+  }
+ ],
+ "phone_removed": 0,
+ "summary": {
+  "djdonggu": {
+   "kkum": 106,
+   "good": 83
+  },
+  "djjunggu": {
+   "kkum": 113,
+   "good": 115
+  },
+  "djseogu": {
+   "kkum": 178,
+   "good": 235
+  },
+  "yuseong": {
+   "kkum": 70,
+   "good": 67
+  },
+  "daedeok": {
+   "kkum": 104,
+   "good": 65
+  }
+ },
+ "city_wide": 2
+}
