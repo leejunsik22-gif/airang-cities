@@ -1,9 +1,8 @@
 # 323 시험: 일자리·동네 할인 공식 파일 데이터 내려받기 — 키 없음, staging/323 에만 저장(비공개), main·data/ 무관
 name: jd323 (323 시험 수집 — 비공개)
+# 2027-01-02: GitHub 실행기에서 data.go.kr 접속이 시간 초과(실행 53231381122) → 자동 실행 끔, 손으로만 실행
 on:
-  push:
-    branches: [fix-323-jobs-deals]
-    paths: ["tools/jd323/**", ".github/workflows/jd323.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
