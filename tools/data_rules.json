@@ -238,7 +238,7 @@
       "verified_at": "",
       "verified_by": ""
     },
-    "deals.json": {"label": "동네 할인", "verify_status": "시험", "source_org": "대전광역시(꿈나무사랑카드 다자녀 우대 참여업체)·행정안전부(착한가격업소)", "source_url": "https://www.data.go.kr/data/15178228/fileData.do", "required": ["kind", "items", "sources", "updated"], "list": "items", "min_count": 30, "updated_key": "updated", "max_age_days": 120, "valid_days": 120, "note": "324 초안(2027-01-02): 옛 블로그·기사 검색 방식 폐기 → 공식 파일 데이터 2종(15178228 월간·15172358 분기). 원본에 전화 칸 없음, 개인 연락처 0. 갱신: 월 1회 대표 PC 내장 브라우저로 받기(자동 수집 경로 없음 — GitHub·작업 공간에서 data.go.kr 접속 안 됨). 공개 전 표본 대조·피트 검수 필요", "official_verify": "부분 확인", "verified_at": "", "verified_by": "", "old_rule_kept_in_note": "이전: 블로그·기사 검색(다음), 공개 금지(2026-11-02 타 지역·홈쇼핑 섞임)"}
+    "deals.json": {"label": "동네 할인", "verify_status": "시험", "source_org": "대전광역시(꿈나무사랑카드 다자녀 우대 참여업체)·행정안전부(착한가격업소)", "source_url": "https://www.data.go.kr/data/15178228/fileData.do", "required": ["kind", "items", "sources", "updated"], "list": "items", "min_count": 30, "updated_key": "updated", "max_age_days": 120, "valid_days": 120, "note": "324 초안(2027-01-02): 옛 블로그·기사 검색 방식 폐기 → 공식 파일 데이터 2종(15178228 월간·15172358 분기). 원본에 전화 칸 없음, 개인 연락처 0. 갱신: 착한가격업소는 파일 자동변환 API(api.odcloud.kr, 2027-01-02 활용신청 승인)로 자동 받기(325), 꿈나무사랑카드는 자동 API 없음 → 월 1회 대표 PC 내장 브라우저로 받기. 공개 전 표본 대조·피트 검수 필요", "official_verify": "부분 확인", "verified_at": "", "verified_by": "", "old_rule_kept_in_note": "이전: 블로그·기사 검색(다음), 공개 금지(2026-11-02 타 지역·홈쇼핑 섞임)"}
   },
   "_상태설명": {
     "verify_status": "공개 허용 등급(확인 완료·부분 확인=공개 / 미확인·제외=비공개) — 대표·피트가 정함",

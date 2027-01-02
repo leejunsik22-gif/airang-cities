@@ -17,14 +17,25 @@ SRC = {
 }
 PHONE = re.compile(r"01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}")
 def rows(prefix):
-    f = next((x for x in sorted(os.listdir(R)) if x.startswith(prefix)), None)
+    fs = [x for x in sorted(os.listdir(R)) if x.startswith(prefix) and x.endswith(".tsv")]  # 325: 이름의 기준일이 가장 늦은 판을 쓴다
+    f = fs[-1] if fs else None
     if not f: return []
     L = open(os.path.join(R, f), encoding="utf-8").read().splitlines()[1:]
     return [l.split("\t") for l in L if l.strip()]
 def addr_gu(a):
     m = re.match(r"\s*(?:대전(?:광역시)?\s*)?(동구|중구|서구|유성구|대덕구)(?=\s|[가-힣]|\d)", a or "")
     return m.group(1) if m else None
+def set_good_version():
+    """325: 착한가격업소 판(기준일)을 파일 이름에서 읽어 출처 표시에 반영."""
+    fs = [x for x in sorted(os.listdir(R)) if x.startswith("goodprice_") and x.endswith(".tsv")]
+    m = re.search(r"_(20\d{6})_", fs[-1]) if fs else None
+    if m:
+        d = m.group(1); SRC["good"]["base"] = f"{d[:4]}-{d[4:6]}-{d[6:]}"; SRC["good"]["data"] = f"행정안전부_착한가격업소 등록현황_{d}"
+    lg = os.path.join(R, "goodprice_fetch_log.json")
+    if os.path.exists(lg):
+        SRC["good"]["how"] = "공공데이터포털 파일 자동변환 API로 자동 받기"
 def main():
+    set_good_version()
     per = {g: [] for g, _ in CODE.values()}; city_wide = []; rc = {"checked": CHECKED, "moved_out": [], "no_gu_in_addr": [], "phone_removed": 0}
     def put(code, item):
         g, gname = CODE[code]; ag = addr_gu(item["addr"])

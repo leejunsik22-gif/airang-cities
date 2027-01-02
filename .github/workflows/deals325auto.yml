@@ -1,0 +1,41 @@
+name: deals325auto (착한가격업소 자동 받기 — 시험 가지 staging 전용)
+# 325(2027-01-02): 공공데이터포털 파일 자동변환 API(api.odcloud.kr)로 착한가격업소를 받아 staging/324 를 다시 만든다.
+# 운영 data/ 는 건드리지 않는다. 꿈나무사랑카드는 자동 API 가 없어 대표 PC 월간 받기(예약 작업)로 유지.
+# 월간 예약(매월 2일 10:37 KST)은 운영 반영(대표 승인) 뒤 기본 가지에서만 작동 — 시험 가지에서는 손으로/밀어넣기로만 돈다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix-324-deals]
+    paths: [".github/workflows/deals325auto.yml", "tools/deals324/fetch_good.py"]
+  schedule:
+    - cron: "37 1 2 * *"
+permissions:
+  contents: write
+concurrency: { group: deals325auto, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: fix-324-deals }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 착한가격업소 받기(실패해도 기존 파일 유지)
+        env:
+          DATA_KEY: ${{ secrets.WEATHER_KEY }}   # 같은 공공데이터포털 계정 일반 인증키(새 비밀값 등록 없음)
+        run: python -u tools/deals324/fetch_good.py
+      - name: 구별 정리 + 이전 판과 비교
+        run: |
+          python -u tools/deals324/build.py
+          ls staging/324/raw/
+          for f in staging/324/raw/goodprice_*_daejeon.tsv; do echo "$f $(($(wc -l < "$f")-1))곳"; done
+          git diff --stat -- staging/324 | tail -5
+      - name: 바뀐 것만 시험 가지에 저장(staging 만)
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add staging/324
+          git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
+          git diff --cached --name-only | grep -v '^staging/324/' && { echo "staging 밖 변경 — 중단"; exit 1; }
+          git commit -m "325 착한가격업소 자동 받기 결과(staging, 비공개)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep $((i*5)); done
