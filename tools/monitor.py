@@ -190,7 +190,10 @@ def main():
             _wx = ""
             if name == "weather":   # 318: 날씨는 구별 결과(성공·수집 실패·미시도)를 함께 적는다 — logs/weather_run.json(수집 작업이 실패해도 기록·커밋)
                 _st, _wr = F.json(f"{RAW}/{CITIES_REPO}/{app_branch}/logs/weather_run.json")
-                if _st == 200 and isinstance(_wr, dict) and isinstance(_wr.get("results"), dict):
+                _last_id = (re.search(r"/runs/(\d+)", r.get("last_url") or "") or [None, ""])[1]   # 326(P318-04): 마지막 실행 번호
+                if _st == 200 and isinstance(_wr, dict) and isinstance(_wr.get("results"), dict) and (not _last_id or str(_wr.get("run_id", "")) != _last_id):
+                    _wx = f"구별 결과 미확인(기록은 실행 {_wr.get('run_id') or '번호 없음'} · 마지막 실행 {_last_id or '번호 없음'}) — "   # 다른 실행의 결과를 지금 장애에 쓰지 않음
+                elif _st == 200 and isinstance(_wr, dict) and isinstance(_wr.get("results"), dict):
                     _bad = [f"{v.get('area', k)} {v.get('result', '')}({v.get('reason', '')})" for k, v in _wr["results"].items() if v.get("result") != "성공"]
                     _wx = f"구별 결과 {_wr.get('run_at', '')}: 성공 {(_wr.get('summary') or {}).get('성공', 0)}곳" + (" · " + ", ".join(_bad)[:300] if _bad else "") + " — 실패·미시도 구는 직전 공개본 유지 · "   # 관리자 표가 설명 앞 120자만 보여 줘서 맨 앞에 둠
             add("run_failed", "장애", "P1", f"'{name}' 마지막 실행 실패({r['last_conclusion']})", f"{_wx}{r['last_at']} — 수집본·배포가 반영되지 않았을 수 있음(올리기 실패 포함)", url=r["last_url"])

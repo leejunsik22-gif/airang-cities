@@ -112,17 +112,34 @@ def _slow_open(self, req, timeout=None):
     return _FO(self, req, timeout)
 FakeOpener.open = _slow_open
 ''')
+# 326: 파이썬 실행 감싸개 — 특정 구에서 수집기 기타 오류(종료 1)·멈춤(응답 읽기 중 멈춘 것처럼), 검문 실패·반영 안 됨을 흉내
+wrap = os.path.join(tmp_b, "pywrap.sh")
+open(wrap, "w").write(r'''#!/usr/bin/env bash
+if [ "${2:-}" = "weather.py" ] || [ "${1:-}" = "weather.py" ]; then
+  [ -n "${WX_FAKE_CRASH:-}" ] && [[ " $WX_FAKE_CRASH " == *" $CITY "* ]] && { echo "가짜 기타 오류"; exit 1; }
+  [ -n "${WX_FAKE_HANG:-}" ] && [[ " $WX_FAKE_HANG " == *" $CITY "* ]] && { exec sleep 100000; }
+fi
+if [ "${1:-}" = "tools/gate.py" ]; then
+  city="$3"
+  [ -n "${WX_FAKE_GATEFAIL:-}" ] && [[ " $WX_FAKE_GATEFAIL " == *" $city "* ]] && { echo "가짜 검문 실패"; exit 1; }
+  if [ -n "${WX_FAKE_GATEHOLD:-}" ] && [[ " $WX_FAKE_GATEHOLD " == *" $city "* ]]; then
+    mkdir -p "data/$city"; printf '{"files":{"weather.json":{"auto_check":"보류(의미 변경 과다)"}}}' > "data/$city/_status.json"; exit 0
+  fi
+fi
+exec python3 "$@"
+''')
+os.chmod(wrap, 0o755)
 GUS = [("대전동구", "djdonggu"), ("대전중구", "djjunggu"), ("대전서구", "djseogu"), ("유성", "yuseong"), ("대덕", "daedeok")]
 def fp(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()[:12] if os.path.exists(p) else "-"
 def snap():
     return {d: (fp(os.path.join(repo, "data", d, "weather.json")), fp(os.path.join(repo, "review", d, "weather.json"))) for _, d in GUS}
-def sim(plan, budget=840, label="", delay=0):
-    env = {**os.environ, "WX_FAKE_DELAY": str(delay), "PYTHONPATH": fake, "WEATHER_KEY": "test-not-a-key", "WX_FAKE_PLAN": ",".join(f"{c}={m}" for c, m in plan.items()), "WX_BUDGET": str(budget)}
+def sim(plan, budget=840, label="", delay=0, extra=None):
+    env = {**os.environ, "WX_PY": wrap, **(extra or {}), "WX_FAKE_DELAY": str(delay), "PYTHONPATH": fake, "WEATHER_KEY": "test-not-a-key", "WX_FAKE_PLAN": ",".join(f"{c}={m}" for c, m in plan.items()), "WX_BUDGET": str(budget)}
     env.pop("GITHUB_ENV", None)
     before = snap()
     t0 = time.time()
-    p = subprocess.run(["bash", "tools/weather_run.sh"], cwd=repo, env=env, capture_output=True, text=True, timeout=300)
+    p = subprocess.run(["bash", "tools/weather_run.sh"], cwd=repo, env=env, capture_output=True, text=True, timeout=600)
     r = json.load(open(os.path.join(repo, "logs", "weather_run.json"), encoding="utf-8"))
     failed = [ln for ln in p.stdout.splitlines() if ln.startswith("FAILED=")][-1][len("FAILED="):].split()
     keys_in_log = "test-not-a-key" in open(os.path.join(repo, "logs", "weather.txt"), encoding="utf-8").read()
@@ -135,7 +152,7 @@ chk(res(r) == {"djdonggu": "수집 실패", "djjunggu": "수집 실패", "djseog
 chk("빠른 확인" in r["results"]["djjunggu"]["reason"] and "연속" in r["results"]["yuseong"]["reason"], f"B① 이유 기록: 중구 '{r['results']['djjunggu']['reason']}' · 유성 '{r['results']['yuseong']['reason']}'")
 chk(a == b, "B① 5개 구 모두 data/·review/ 날씨 파일 지문 그대로(직전 공개본·review 본 보존)")
 chk(sorted(failed) == sorted(c for c, _ in GUS) and rc == 0, f"B① 실패·미시도 구 5곳이 FAILED 로 넘어감(워크플로 마지막 단계가 실패 처리 → 관리자 장애 표시) · 수집 단계 자체는 끝까지 감(rc {rc}) → {failed}")
-chk(r["summary"] == {"성공": 0, "수집 실패": 3, "미시도": 2} and not kl, f"B① 요약 {r['summary']} · 기록에 키 없음 {not kl}")
+chk(r["summary"] == {"성공": 0, "수집 실패": 3, "검문 실패": 0, "미시도": 2} and not kl, f"B① 요약 {r['summary']} · 기록에 키 없음 {not kl}")
 b1 = json.load(open(os.path.join(repo, "logs", "weather_run.json"), encoding="utf-8"))
 # ② 일부 구만 장애
 rc, r, failed, b, a, el, kl = sim({"대전중구": "timeout"})
@@ -147,12 +164,32 @@ rc, r, failed, b, a, el, kl = sim({})
 chk(all(v == "성공" for v in res(r).values()) and failed == [], f"B③ 회복: 5곳 성공·FAILED 비어 있음(워크플로 성공 → 다음 감시에서 장애 자동 복구 기록) → {r['summary']}")
 chk(all(a[d][1] != "-" for _, d in GUS), "B③ 5개 구 review 날씨 파일 있음(검문 거쳐 반영 — 날씨는 아직 공개 보류라 data/ 공개 여부는 검문 규칙 그대로)")
 # ④ 시간 예산
-rc, r, failed, b, a, el, kl = sim({}, budget=64, delay=1)   # 구마다 요청 5번 × 1초 → 첫 구 뒤 남은 시간 60초 미만
-chk(res(r)["djdonggu"] == "성공" and all(res(r)[d] == "미시도" and "시간 예산" in r["results"][d]["reason"] for d in ("djjunggu", "djseogu", "yuseong", "daedeok")), f"B④ 시간 예산 64초(요청마다 1초 지연): 남은 시간 60초 미만이면 시작하지 않고 미시도 → {res(r)}")
+rc, r, failed, b, a, el, kl = sim({}, budget=76, delay=1)   # 326: 시작 문턱 = 검문 몫 55초 + 20초 = 75초 → 첫 구(요청 1초 지연) 뒤 남은 시간 75초 미만
+chk(res(r)["djdonggu"] == "성공" and all(res(r)[d] == "미시도" and "시간 예산" in r["results"][d]["reason"] for d in ("djjunggu", "djseogu", "yuseong", "daedeok")), f"B④ 시간 예산 76초(요청마다 1초 지연): 남은 시간이 검문·기록 몫보다 적으면 시작하지 않고 미시도 → {res(r)}")
 # ⑤ 섞인 장애 — 첫 구 실패로 무조건 건너뛰지 않음
 rc, r, failed, b, a, el, kl = sim({"대전동구": "timeout", "대전서구": "timeout"})
 chk(res(r) == {"djdonggu": "수집 실패", "djjunggu": "성공", "djseogu": "수집 실패", "yuseong": "성공", "daedeok": "성공"}, f"B⑤ 동구 실패 뒤에도 중구는 빠른 확인으로 시도해 성공, 서구 실패 뒤 유성·대덕도 시도 → {res(r)}")
 chk(r["elapsed_s"] < 840 and r["budget_s"] == 840, f"B 기록에 경과·예산: {r['elapsed_s']}초 / {r['budget_s']}초")
+# ⑥ 326 P318-01: 검문 실패·반영 안 됨은 '성공'이 아님
+rc, r, failed, b, a, el, kl = sim({}, extra={"WX_FAKE_GATEFAIL": "djjunggu", "WX_FAKE_GATEHOLD": "yuseong"})
+chk(res(r)["djjunggu"] == "검문 실패" and "실패" in r["results"]["djjunggu"]["gate"], f"B⑥ 중구 수집은 됐지만 검문 실패 → '검문 실패'(성공 아님): {r['results']['djjunggu']}")
+chk(res(r)["yuseong"] == "검문 실패" and r["results"]["yuseong"]["gate"] == "반영 안 됨", f"B⑥ 유성 검문이 '통과(새 자료)'가 아님(보류) → '검문 실패'·반영 안 됨: {r['results']['yuseong']}")
+chk(sorted(failed) == ["대전중구", "유성"] and r["summary"]["검문 실패"] == 2 and r["summary"]["성공"] == 3, f"B⑥ FAILED={failed} · 요약 {r['summary']} → 워크플로 실패 처리(정상 완료 아님)")
+chk(all(r["results"][d]["gate"] == "통과" for d in ("djdonggu", "djseogu", "daedeok")), "B⑥ 나머지 3곳 검문 '통과' 기록")
+# ⑦ 326 P318-02: 연결 장애가 아닌 실패는 연속 횟수를 끊는다
+rc, r, failed, b, a, el, kl = sim({"대전동구": "timeout", "대전서구": "timeout", "유성": "timeout", "대덕": "timeout"}, extra={"WX_FAKE_CRASH": "대전중구"})
+chk(res(r)["djjunggu"] == "수집 실패" and "기타 오류" in r["results"]["djjunggu"]["reason"], f"B⑦ 중구 기타 오류(종료 1): {r['results']['djjunggu']['reason']}")
+chk(res(r)["daedeok"] == "수집 실패" and "연속" not in r["results"]["daedeok"]["reason"], f"B⑦ 동구 장애 → 중구 기타 오류(연속 끊김) → 서구·유성 장애(연속 2) → 대덕은 시도함(미시도 아님): {res(r)}")
+rc, r, failed, b, a, el, kl = sim({c: "timeout" for c, _ in GUS if c != "대전중구"}, extra={"WX_FAKE_CRASH": "대전중구"})
+chk(res(r)["daedeok"] != "미시도", f"B⑦ 기타 오류가 끼면 '연결 장애 연속 3곳'이 아니므로 남은 구를 건너뛰지 않음: {res(r)}")
+# ⑧ 326 P318-03: 응답 읽기 중 멈춰도(요청 시간 제한이 안 먹는 경우) 전체 예산 안에서 끝남
+rc, r, failed, b, a, el, kl = sim({}, budget=110, extra={"WX_FAKE_HANG": "대전동구"})
+chk(res(r)["djdonggu"] == "미시도" and "강제 종료" in r["results"]["djdonggu"]["reason"], f"B⑧ 동구 수집기가 멈춤 → 강제 종료 후 미시도: {r['results']['djdonggu']['reason']}")
+chk(r["elapsed_s"] <= 110, f"B⑧ 전체 종료 시간(스크립트 시계) {r['elapsed_s']}초 ≤ 예산 110초 — 멈춘 수집기 강제 종료·검문 포함")
+chk(a["djdonggu"] == b["djdonggu"] and os.path.exists(os.path.join(repo, "logs", "weather_run.json")), "B⑧ 멈춘 구 날씨 파일 그대로 · 결과 기록 파일 남음")
+chk(all(res(r)[d] == "미시도" for d in ("djjunggu", "djseogu", "yuseong", "daedeok")), f"B⑧ 남은 시간이 검문·기록 몫보다 적어 나머지 구는 시작 안 함: {res(r)}")
+rc, r, failed, b, a, el, kl = sim({}, extra={"GITHUB_RUN_ID": "777", "GITHUB_RUN_ATTEMPT": "1"})
+chk(r.get("run_id") == "777" and r.get("run_attempt") == "1", f"B⑨ 결과 기록에 실행 번호: {r.get('run_id')}/{r.get('run_attempt')}")
 wf = open(os.path.join(ROOT, ".github", "workflows", "weather.yml"), encoding="utf-8").read()
 chk("bash tools/weather_run.sh" in wf and "timeout-minutes: 20" in wf and "git add data logs" in wf, "워크플로: 수집 단계가 weather_run.sh 사용 · 작업 제한 20분 그대로(예산 14분+올리기) · logs/ 커밋(실패해도 결과 기록)")
 
@@ -178,6 +215,7 @@ def monitor(conc, run_json):
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "monitor.py"), "--out", out, "--log", lg, "--fixtures", fp_], capture_output=True, text=True, timeout=120)
     m = json.load(open(out, encoding="utf-8"))
     return [i for i in m["incidents"] if i["kind"] == "run_failed" and "weather" in i["title"]], m
+b1["run_id"] = "2"   # 326: 마지막 실행(runs/2)의 결과
 inc, m = monitor("failure", b1)
 det = inc[0]["detail"] if inc else ""
 chk(len(inc) == 1 and inc[0]["state"] == "장애" and inc[0]["severity"] == "P1", f"C① 날씨 마지막 실행 실패 → 감시 '장애 P1' 1건: {inc[0]['title'] if inc else '없음'}")
@@ -187,5 +225,10 @@ chk(not inc2, "C③ 다음 실행이 성공하면 날씨 장애 없음(직전 �
 inc3, _ = monitor("cancelled", {"bad": 1})
 chk(len(inc3) == 1 and "구별 결과" not in inc3[0]["detail"], "C 구별 결과 파일이 없거나 형식이 달라도 장애는 그대로 표시(설명만 빠짐)")
 
+# 326 P318-04: 실행 번호가 다르거나 없으면 구별 결과를 쓰지 않고 '미확인'
+inc4, _ = monitor("failure", {**b1, "run_id": "1"})
+chk(len(inc4) == 1 and inc4[0]["detail"].startswith("구별 결과 미확인") and "성공 0곳" not in inc4[0]["detail"], f"C④ 기록은 이전 실행(1)·마지막 실행(2) → '구별 결과 미확인': {inc4[0]['detail'][:90] if inc4 else '없음'}")
+inc5, _ = monitor("failure", {k: v for k, v in b1.items() if k != "run_id"})
+chk(len(inc5) == 1 and inc5[0]["detail"].startswith("구별 결과 미확인"), f"C⑤ 기록에 실행 번호 없음 → '구별 결과 미확인': {inc5[0]['detail'][:90] if inc5 else '없음'}")
 for t in (tmp_a, tmp_b, fx_dir): shutil.rmtree(t, ignore_errors=True)
 print("합계: 실패", len(fails)); sys.exit(1 if fails else 0)
