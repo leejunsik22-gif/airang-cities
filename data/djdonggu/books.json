@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 10:56:28",
+  "updated_at": "2027-01-02 10:52:04",
   "source": "도서관 정보나루 (국립중앙도서관)",
   "lists": [
     {
@@ -30,17 +30,6 @@
           "series": 8
         },
         {
-          "title": "흔한남매의 흔한 호기심 :일상에서 만나는 과학 상식",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/30224/42/cover/k502839203_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6568400",
-          "isbn": "9791168413931",
-          "loans": 4,
-          "rank": 3,
-          "series": 1
-        },
-        {
           "title": "흔한남매 이무기 :이해하면 무서운 이야기",
           "author": "원작: 흔한남매, 도니패밀리",
           "publisher": "미래엔",
@@ -48,7 +37,7 @@
           "link": "https://data4library.kr/bookV?seq=6735778",
           "isbn": "9791168415577",
           "loans": 4,
-          "rank": 4,
+          "rank": 3,
           "series": 2
         },
         {
@@ -59,7 +48,7 @@
           "link": "https://data4library.kr/bookV?seq=7197694",
           "isbn": "9791175485334",
           "loans": 4,
-          "rank": 5,
+          "rank": 4,
           "series": 1
         },
         {
@@ -70,7 +59,7 @@
           "link": "https://data4library.kr/bookV?seq=6956698",
           "isbn": "9791193031711",
           "loans": 4,
-          "rank": 6,
+          "rank": 5,
           "series": 1
         },
         {
@@ -81,7 +70,7 @@
           "link": "https://data4library.kr/bookV?seq=7224627",
           "isbn": "9788936429577",
           "loans": 3,
-          "rank": 7,
+          "rank": 6,
           "series": 1
         },
         {
@@ -92,7 +81,7 @@
           "link": "https://data4library.kr/bookV?seq=3146960",
           "isbn": "9788937839726",
           "loans": 3,
-          "rank": 8,
+          "rank": 7,
           "series": 1
         },
         {
@@ -103,19 +92,8 @@
           "link": "https://data4library.kr/bookV?seq=7098310",
           "isbn": "9788949122090",
           "loans": 3,
-          "rank": 9,
+          "rank": 8,
           "series": 1
-        },
-        {
-          "title": "어쩔뚱땡! 고구마머리TV :호기심·상상력이 쑥쑥 자라나는 과학학습만화",
-          "author": "원작: 고구마머리TV, 이정수",
-          "publisher": "아울북(북이십일 아울북)",
-          "cover": "https://image.aladin.co.kr/product/31325/22/cover/8950917076_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6657755",
-          "isbn": "9788950917074",
-          "loans": 3,
-          "rank": 10,
-          "series": 3
         },
         {
           "title": "마법천자문 :손오공의 한자 대탐험",
@@ -125,7 +103,7 @@
           "link": "https://data4library.kr/bookV?seq=5586945",
           "isbn": "9788950984748",
           "loans": 3,
-          "rank": 11,
+          "rank": 9,
           "series": 1
         },
         {
@@ -136,7 +114,7 @@
           "link": "https://data4library.kr/bookV?seq=7234047",
           "isbn": "9788955828368",
           "loans": 3,
-          "rank": 12,
+          "rank": 10,
           "series": 1
         },
         {
@@ -147,7 +125,7 @@
           "link": "https://data4library.kr/bookV?seq=3471253",
           "isbn": "9788965793250",
           "loans": 3,
-          "rank": 13,
+          "rank": 11,
           "series": 1
         },
         {
@@ -158,7 +136,7 @@
           "link": "https://data4library.kr/bookV?seq=7290399",
           "isbn": "9791124580028",
           "loans": 3,
-          "rank": 14,
+          "rank": 12,
           "series": 1
         },
         {
@@ -169,7 +147,7 @@
           "link": "https://data4library.kr/bookV?seq=6775710",
           "isbn": "9791130646893",
           "loans": 3,
-          "rank": 15,
+          "rank": 13,
           "series": 1
         },
         {
@@ -180,7 +158,18 @@
           "link": "https://data4library.kr/bookV?seq=7022584",
           "isbn": "9791130664606",
           "loans": 3,
-          "rank": 16,
+          "rank": 14,
+          "series": 1
+        },
+        {
+          "title": "다판다 편의점",
+          "author": "강효미 글, 밤코 그림",
+          "publisher": "다산북스",
+          "cover": "https://image.aladin.co.kr/product/39448/53/cover200/k752139497_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7276765",
+          "isbn": "9791130677415",
+          "loans": 3,
+          "rank": 15,
           "series": 1
         },
         {
@@ -191,7 +180,7 @@
           "link": "https://data4library.kr/bookV?seq=7238075",
           "isbn": "9791142344305",
           "loans": 3,
-          "rank": 17,
+          "rank": 16,
           "series": 1
         },
         {
@@ -202,7 +191,7 @@
           "link": "https://data4library.kr/bookV?seq=7229982",
           "isbn": "9791158683122",
           "loans": 3,
-          "rank": 18,
+          "rank": 17,
           "series": 1
         },
         {
@@ -213,7 +202,7 @@
           "link": "https://data4library.kr/bookV?seq=7179222",
           "isbn": "9791158733469",
           "loans": 3,
-          "rank": 19,
+          "rank": 18,
           "series": 1
         },
         {
@@ -224,11 +213,22 @@
           "link": "https://data4library.kr/bookV?seq=6750808",
           "isbn": "9791162041475",
           "loans": 3,
+          "rank": 19,
+          "series": 2
+        },
+        {
+          "title": "용선생 처음 세계사 :세계 역사 첫걸음",
+          "author": "사회평론 역사연구소,캐릭터: 이우일",
+          "publisher": "사회평론",
+          "cover": "https://image.aladin.co.kr/product/19794/57/cover/k572635036_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=5445529",
+          "isbn": "9791162730522",
+          "loans": 3,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2027-01-01 10:56:28"
+      "as_of": "2027-01-02 10:52:04"
     },
     {
       "key": "suwon",
@@ -247,17 +247,6 @@
           "series": 1
         },
         {
-          "title": "흔한남매",
-          "author": "원작: 흔한남매, 유난희",
-          "publisher": "미래엔",
-          "cover": "https://image.aladin.co.kr/product/33815/12/cover200/k832930683_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6863020",
-          "isbn": "9791168418011",
-          "loans": 12,
-          "rank": 2,
-          "series": 9
-        },
-        {
           "title": "슈뻘맨의 숨은 과학 찾기 :엉뚱 도전 속에 숨은 과학 상식",
           "author": "슈뻘맨 원작, 류수형 그림",
           "publisher": "미래엔",
@@ -265,7 +254,7 @@
           "link": "https://data4library.kr/bookV?seq=7185742",
           "isbn": "9791175483521",
           "loans": 12,
-          "rank": 3,
+          "rank": 2,
           "series": 1
         },
         {
@@ -276,8 +265,19 @@
           "link": "https://data4library.kr/bookV?seq=2037399",
           "isbn": "9788936434120",
           "loans": 11,
-          "rank": 4,
+          "rank": 3,
           "series": 1
+        },
+        {
+          "title": "흔한남매",
+          "author": "원작: 흔한남매, 유난희",
+          "publisher": "미래엔",
+          "cover": "https://image.aladin.co.kr/product/33815/12/cover200/k832930683_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=6863020",
+          "isbn": "9791168418011",
+          "loans": 11,
+          "rank": 4,
+          "series": 9
         },
         {
           "title": "혼모노 :성해나 소설집",
@@ -302,28 +302,6 @@
           "series": 1
         },
         {
-          "title": "인비인 :성해나 기담집",
-          "author": "성해나",
-          "publisher": "한겨레출판",
-          "cover": "https://image.aladin.co.kr/product/39581/25/cover200/k692139247_2.jpg",
-          "link": "https://data4library.kr/bookV?seq=7282052",
-          "isbn": "9791172134297",
-          "loans": 10,
-          "rank": 7,
-          "series": 1
-        },
-        {
-          "title": "윗집 부부 :황보름 장편소설",
-          "author": "황보름",
-          "publisher": "클레이하우스",
-          "cover": "https://image.aladin.co.kr/product/39532/5/cover200/k602139634_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7279843",
-          "isbn": "9791193235966",
-          "loans": 10,
-          "rank": 8,
-          "series": 1
-        },
-        {
           "title": "아코디언 :천명관 장편소설",
           "author": "천명관",
           "publisher": "창비",
@@ -331,7 +309,7 @@
           "link": "https://data4library.kr/bookV?seq=7282009",
           "isbn": "9788936439965",
           "loans": 9,
-          "rank": 9,
+          "rank": 7,
           "series": 1
         },
         {
@@ -342,7 +320,7 @@
           "link": "https://data4library.kr/bookV?seq=6050062",
           "isbn": "9788954681155",
           "loans": 9,
-          "rank": 10,
+          "rank": 8,
           "series": 1
         },
         {
@@ -353,7 +331,7 @@
           "link": "https://data4library.kr/bookV?seq=1938053",
           "isbn": "9788998441012",
           "loans": 9,
-          "rank": 11,
+          "rank": 9,
           "series": 1
         },
         {
@@ -364,18 +342,7 @@
           "link": "https://data4library.kr/bookV?seq=7204893",
           "isbn": "9791124038192",
           "loans": 9,
-          "rank": 12,
-          "series": 1
-        },
-        {
-          "title": "시간의 감촉 :은희경 장편소설",
-          "author": "은희경",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7280669",
-          "isbn": "9791141617226",
-          "loans": 9,
-          "rank": 13,
+          "rank": 10,
           "series": 1
         },
         {
@@ -386,18 +353,7 @@
           "link": "https://data4library.kr/bookV?seq=5962217",
           "isbn": "9791161571188",
           "loans": 9,
-          "rank": 14,
-          "series": 1
-        },
-        {
-          "title": "마음의 어휘력 :언어의 한계를 넘어 마음의 세계를 넓히는 일주일 단어 수업",
-          "author": "조아란,이정윤 지음",
-          "publisher": "Page2(페이지2북스)",
-          "cover": "https://image.aladin.co.kr/product/40014/38/cover200/k842130135_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=7311669",
-          "isbn": "9791169852180",
-          "loans": 9,
-          "rank": 15,
+          "rank": 11,
           "series": 1
         },
         {
@@ -408,18 +364,29 @@
           "link": "https://data4library.kr/bookV?seq=7297704",
           "isbn": "9791170614043",
           "loans": 9,
-          "rank": 16,
+          "rank": 12,
           "series": 1
         },
         {
-          "title": "작별하지 않는다 :한강 장편소설",
-          "author": "한강",
-          "publisher": "문학동네",
-          "cover": "https://image.aladin.co.kr/product/27877/5/cover/8954682154_1.jpg",
-          "link": "https://data4library.kr/bookV?seq=6086446",
-          "isbn": "9788954682152",
-          "loans": 8,
-          "rank": 17,
+          "title": "인비인 :성해나 기담집",
+          "author": "성해나",
+          "publisher": "한겨레출판",
+          "cover": "https://image.aladin.co.kr/product/39581/25/cover200/k692139247_2.jpg",
+          "link": "https://data4library.kr/bookV?seq=7282052",
+          "isbn": "9791172134297",
+          "loans": 9,
+          "rank": 13,
+          "series": 1
+        },
+        {
+          "title": "윗집 부부 :황보름 장편소설",
+          "author": "황보름",
+          "publisher": "클레이하우스",
+          "cover": "https://image.aladin.co.kr/product/39532/5/cover200/k602139634_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7279843",
+          "isbn": "9791193235966",
+          "loans": 9,
+          "rank": 14,
           "series": 1
         },
         {
@@ -430,7 +397,18 @@
           "link": "https://data4library.kr/bookV?seq=7073819",
           "isbn": "9791141602376",
           "loans": 8,
-          "rank": 18,
+          "rank": 15,
+          "series": 1
+        },
+        {
+          "title": "시간의 감촉 :은희경 장편소설",
+          "author": "은희경",
+          "publisher": "문학동네",
+          "cover": "https://image.aladin.co.kr/product/39536/43/cover200/k182139749_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7280669",
+          "isbn": "9791141617226",
+          "loans": 8,
+          "rank": 16,
           "series": 1
         },
         {
@@ -441,7 +419,7 @@
           "link": "https://data4library.kr/bookV?seq=7292520",
           "isbn": "9791168343887",
           "loans": 8,
-          "rank": 19,
+          "rank": 17,
           "series": 1
         },
         {
@@ -452,11 +430,33 @@
           "link": "https://data4library.kr/bookV?seq=6831155",
           "isbn": "9791168414488",
           "loans": 8,
+          "rank": 18,
+          "series": 1
+        },
+        {
+          "title": "마음의 어휘력 :언어의 한계를 넘어 마음의 세계를 넓히는 일주일 단어 수업",
+          "author": "조아란,이정윤 지음",
+          "publisher": "Page2(페이지2북스)",
+          "cover": "https://image.aladin.co.kr/product/40014/38/cover200/k842130135_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7311669",
+          "isbn": "9791169852180",
+          "loans": 8,
+          "rank": 19,
+          "series": 1
+        },
+        {
+          "title": "흔한남매 과학 탐험대",
+          "author": "원작: 흔한남매, 임혜영",
+          "publisher": "김영사",
+          "cover": "https://image.aladin.co.kr/product/40095/2/cover200/k902130256_1.jpg",
+          "link": "https://data4library.kr/bookV?seq=7319008",
+          "isbn": "9791173327636",
+          "loans": 8,
           "rank": 20,
           "series": 1
         }
       ],
-      "as_of": "2027-01-01 10:56:28"
+      "as_of": "2027-01-02 10:52:04"
     }
   ]
 }
