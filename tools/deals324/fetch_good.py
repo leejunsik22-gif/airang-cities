@@ -40,7 +40,7 @@ def main():
         if not data or len(rows) >= total: break
         page += 1
     if len(rows) != total: raise SystemExit(f"받은 줄 수 {len(rows)} ≠ 전체 {total}")
-    out = []
+    out = []  # 주소는 324 화면과 같은 꼴(구 이름부터)로 "대전광역시"를 뗀다
     for r in rows:
         if "대전" not in str(r.get("광역", "")): continue
         g = GU.get(str(r.get("기초", "")).strip())
@@ -50,7 +50,7 @@ def main():
             n = str(r.get(f"착한가격메뉴 품목{i}") or "").strip()
             if n: menus.append(f"{n} {price(r.get(f'착한가격메뉴 가격{i}'))}".strip())
         clean = lambda s: re.sub(r"[\t\r\n]+", " ", str(s or "")).strip()
-        out.append([g, clean(r.get("업종2(세분류)") or r.get("업종1(대분류)")), clean(r.get("업소명")), re.sub(r"^대전(광역시)?\s+", "", clean(r.get("주소")))  # 324 화면과 같은 꼴(구 이름부터), "·".join(clean(m) for m in menus)])
+        out.append([g, clean(r.get("업종2(세분류)") or r.get("업종1(대분류)")), clean(r.get("업소명")), re.sub(r"^대전(광역시)?\s+", "", clean(r.get("주소"))), "·".join(clean(m) for m in menus)])
     if len(out) < 100: raise SystemExit(f"대전 {len(out)}곳 — 너무 적어 저장 안 함")
     os.makedirs(R, exist_ok=True)
     f = f"{R}/goodprice_15172358_{base}_daejeon.tsv"
