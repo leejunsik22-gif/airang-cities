@@ -1,0 +1,18 @@
+{
+ "kkum": {
+  "ok": false,
+  "err": "URLError"
+ },
+ "ontong": {
+  "ok": false,
+  "err": "URLError"
+ },
+ "goodprice": {
+  "ok": false,
+  "err": "URLError"
+ },
+ "dje_notice": {
+  "ok": false,
+  "err": "URLError"
+ }
+}
