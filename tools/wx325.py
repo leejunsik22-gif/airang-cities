@@ -14,11 +14,11 @@ def get(url, p=None, t=30):
 FC = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"
 GU = [("djdonggu", "대전동구"), ("djjunggu", "대전중구"), ("djseogu", "대전서구"), ("yuseong", "유성"), ("daedeok", "대덕")]
 for k, city in GU:
-    prod = get(f"https://raw.githubusercontent.com/leejunsik22-gif/airang-cities/main/data/{k}/weather.json")
+    prod = {}
     p = {x: prod.get(x) for x in ("updated", "base", "base_time", "date", "lo", "hi", "tmn", "tmx", "pop", "sky", "pty", "desc") if x in prod}
     print("PROD", k, json.dumps(p if p else {"keys": list(prod)[:20]}, ensure_ascii=False)[:400])
     nx, ny = W.KMA_GRID[city]
-    for bd, bt in [("20270102", "0500"), ("20270102", "1100"), ("20270102", "1400")]:
+    for bd, bt in [("20270101", "2300"), ("20270102", "0200")]:
         js = get(FC, {"pageNo": 1, "numOfRows": 1000, "dataType": "JSON", "base_date": bd, "base_time": bt, "nx": nx, "ny": ny})
         items = (((js.get("response") or {}).get("body") or {}).get("items") or {}).get("item") or []
         ext, pop, pty = {}, {}, {}
